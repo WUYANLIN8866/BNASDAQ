@@ -37,6 +37,7 @@ RAW = 'https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/'
 TPE = dt.timezone(dt.timedelta(hours=8)); NOW = time.time()
 KEEP, NEWS_DAYS, OTHER_DAYS = 60, 21, 150
 LOGS = []
+ONLY = set()          # --only 指定的來源（手動重跑時不看「這一期已處理」）
 
 
 def log(*a):
@@ -444,9 +445,9 @@ def eog_week(now=None):
 def src_uspto(U, S, st):
     """USPTO Official Gazette 專利權人索引（每週二）：依公司名稱彙總當週核准的發明專利"""
     tue, wk = eog_week(); key = '%d-%02d' % (tue.year, wk)
-    if st.get('eog2') == key: return dict(ok=True, n=0, new=0, note='%s 已處理' % key)
+    if st.get('eog2') == key and 'uspto' not in ONLY: return dict(ok=True, n=0, new=0, note='%s 已處理' % key)
     base = 'https://patentsgazette.uspto.gov/week%02d/OG/patentee/' % wk
-    found = {}; pages = 0
+    found = {}; pages = 0; miss = {}
     for ch in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ':
         stc, b = http(base + 'alpha%s_Utility.html' % ch, timeout=60)
         if stc != 200 or len(b) < 2000: continue
@@ -457,11 +458,14 @@ def src_uspto(U, S, st):
         pages += 1
         for m in re.finditer(r'<div class="list_item1">(?:<a name="([^"]*)">)?(.*?): See--(?:</a>)?</div>(.*?)(?=<div class="list_item1">|</body>)', t, re.S):
             name = re.sub(r'<[^>]+>', '', m.group(2)).strip()
-            if ',' in name and not re.search(r'\b(INC|CORP|LLC|LTD|CO|COMPANY|LIMITED|GMBH|AG|PLC)\b', name.upper()): continue      # 「姓, 名」＝發明人
+            org = re.search(r'\b(INC|INCORPORATED|CORP|CORPORATION|LLC|LTD|CO|COMPANY|LIMITED|GMBH|AG|PLC|L\.P|LP|B\.V|N\.V|S\.A|KK|UNIVERSITY|INSTITUTE)\b', name.upper())
+            if ',' in name and not org: continue      # 「姓, 名」＝發明人
             code = U.patentee(name)
-            if not code: continue
             pats = re.findall(r'<a href="([^"]+)">(\d{7,9})</a>\s*Cl\.(?:&#xa0;|\s)*([A-Z]\d{2}[A-Z])', m.group(3))
             if not pats: continue
+            if not code:
+                if org: miss[name] = miss.get(name, 0) + len(pats)
+                continue
             f = found.setdefault(code, dict(n=0, cls={}, names={}))
             f['n'] += len(pats); old = f['names'].get(name) or [0, m.group(1) or '', ch]; old[0] += len(pats); f['names'][name] = old   # 同一家公司可能用好幾個名義（母公司、子公司）登記
             for href, no, cl in pats: f['cls'][cl] = f['cls'].get(cl, 0) + 1
@@ -480,7 +484,8 @@ def src_uspto(U, S, st):
     for c in codes:                                             # 同一期重跑時，把之前比對錯、這次已不成立的專利事件拿掉
         if c not in done: S.drop(c, 'p:us:' + key)
     st['eog2'] = key; st.pop('eog', None)
-    return dict(ok=True, n=pages, new=new, note='%s：%d 家公司有新專利' % (key, len(found)))
+    top = sorted(miss.items(), key=lambda kv: -kv[1])[:15]
+    return dict(ok=True, n=pages, new=new, note='%s：%d 家公司有新專利' % (key, len(found)), unmatched=[[k[:60], v] for k, v in top])      # unmatched＝這一期件數最多、但不在本站公司名單（或還沒設定別名）的專利權人
 
 
 def one_gp(args):
@@ -541,7 +546,7 @@ def main():
     sp = os.path.join(a.live, 'state.json')
     try: st = json.load(open(sp, encoding='utf-8'))
     except Exception: st = {}
-    first = not st; S = Store(a.live, first); due = st.setdefault('due', {}); only = set(x for x in a.only.split(',') if x); res = {}
+    first = not st; S = Store(a.live, first); due = st.setdefault('due', {}); only = set(x for x in a.only.split(',') if x); res = {}; ONLY.update(only)
     log('公司 %d 家（美股 %d、台股 %d）%s' % (len(U.rows), len(U.us), len(U.tw), '｜第一次建檔：這一輪的事件只當背景資料，不觸發 Agent' if first else ''))
     for key, name, fn, every in SOURCES:
         if only and key not in only: continue
