@@ -1,5 +1,8 @@
 /* BNASDAQ｜公司深度分析（會員專屬；2026-11-30 站主：「為每一家有資料的美股台股公司建立一個專屬 AI Agent」「公司深度分析僅開放會員瀏覽」「不可下載」）
    入口：個股頁（valuation.html）標題右邊的「公司深度分析」按鈕；會員專區（member.html）標題右邊的「深度報告搜尋」。兩邊都呼叫 BN.deep.open(容器, {code, name})。
+   版面（2026-11-30 19:54 站主：「報告請大量減少文字，多使用圖表及流程說明；文不如表、表不如圖、圖不如影」）：
+     一句話結論＋四個數字＋動態導覽（打開後自動播一次，把整份報告的圖串成一支短片）→ 每一章先放一句重點與圖（橫條、直條、組成、流程、時間軸、重點數字），
+     長段文字與長表格一律收進「展開」。報告格式見 scripts/agents/FORMAT.md，由 scripts/agents/deep_lib.py 的 validate() 把關。
    兩層內容：
      A＝AI 深度研究：每家公司的專屬 Agent 寫的報告。全文加密後放在 agents 分支的 deep/<代號>.enc.json
         （一次性 AES-256-GCM 金鑰，再用會員規則公鑰 RSA-OAEP 包裝；私鑰以會員主金鑰加密在 data/rules-key.json，所以只有登入的會員解得開；公開 repo 裡只有密文）。
@@ -101,6 +104,7 @@
       '.dp-print{display:none}.dp-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:2px;font-size:14px;z-index:99;box-shadow:0 6px 22px rgba(0,0,0,.3)}' +
       '.dp-bar svg{width:100%;height:auto;display:block}@media (max-width:640px){.dp-bar{overflow-x:auto;-webkit-overflow-scrolling:touch}.dp-bar svg{min-width:600px}}' +   // 手機：區間圖縮到看不清楚，改成可以左右滑
 
+      '.dp-key{font:600 16.5px/1.65 var(--sans);margin:0 0 12px;padding:9px 14px;border-left:4px solid var(--gold);background:var(--band-2);color:var(--ink);max-width:none}.dp-more{margin:8px 0 14px;border:1px solid var(--line);background:var(--paper)}.dp-more>summary{padding:9px 14px;font-size:14px;font-weight:400;line-height:1.6;color:var(--ink-2)}.dp-more>summary:hover,.dp-more>summary b{color:var(--ink)}.dp-more>div{padding:4px 16px 12px;border-top:1px dashed var(--line)}.dp .dp-more>div p,.dp .dp-more>div li{font-size:14.5px;line-height:1.8}.dp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:10px 0 14px}.dp-tiles>div{border:1px solid var(--line);border-left:4px solid var(--gold);padding:10px 12px;background:var(--paper)}.dp-tiles>div.p{border-left-color:var(--good)}.dp-tiles>div.m{border-left-color:var(--bad)}.dp-tiles span{display:block;font-size:12.5px;color:var(--ink-2)}.dp-tiles b{display:block;font-size:21px;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}.dp-tiles>div.p b{color:var(--good)}.dp-tiles>div.m b{color:var(--bad)}.dp-tiles small{display:block;font-size:12px;color:var(--ink-2)}.dp-pj{list-style:none;margin:6px 0 0;padding:0;display:block}.dp .dp-sec .dp-pj>li{border-bottom:1px solid var(--line-2);margin:0;font-size:15px;line-height:1.6}.dp-pj summary{justify-content:flex-start;gap:10px;align-items:center;padding:10px 4px;font-weight:400}.dp-pj summary b{flex:1;min-width:0;font-weight:600}.dp-pj .tag{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--ink-2);white-space:nowrap}.dp-pj details>div{padding:0 4px 12px 25px}.dp .dp-sec .dp-pj details>div p{font-size:14px;line-height:1.75;margin:0 0 6px}.dp-pj .nums{color:var(--ink-2);font-variant-numeric:tabular-nums}.dp-tour{border-color:var(--gold);margin:14px 0 10px}.dp-verdict .dp-more{margin-bottom:0}.dp-ev small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.dp-ev li.op small{white-space:normal}' +
       '@media print{.dp,.dp-reader{display:none!important}.dp-print{display:block!important;padding:30px;font-size:16px}}';
     document.head.appendChild(s);
   }
@@ -140,13 +144,148 @@
     const LOG = Math.max(Z.sellHi, P) * 1.08 / (Math.min(Z.buyLo, P) * 0.9) > 4;
     return '<div class="fig dp-bar"><p class="ftitle">目前股價落在哪一段</p>' + zoneSvg(Z, P, zi, cur, null, pk) + '<p class="fnote">綠＝價值買進（股價低於估值）、黃＝合理、紅＝價值賣出（股價高於估值）；三角形＝目前股價。' + (LOG ? '高低差距大，橫軸用對數刻度（每一段寬度代表漲跌的倍數）。' : '') + '</p></div>';
   }
-  function barsFig(b) {   // 報告裡的橫條圖：{title, unit, items:[[名稱, 數值], …]}
-    const it = b.items || [], W = 760, bh = 28, L = 220, Rr = 90, H = 8 + it.length * bh, mx = Math.max(...it.map(r => Math.abs(r[1])), 1e-9), u = b.unit || '', SG = 8, E = t => 1 - Math.pow(1 - t, 3);
-    const draw = fr => { let s = ''; it.forEach((r, i) => { const y = 4 + i * bh, g = fr && i === fr.k ? fr.t : 1, w = (W - L - Rr) * Math.abs(r[1]) / mx * g;
-      s += '<text class="viz-lbl" x="' + (L - 8) + '" y="' + (y + bh / 2 + 4) + '" text-anchor="end" font-size="13">' + esc(r[0]) + '</text>'; if (fr && i > fr.k) return;
-      s += '<rect x="' + L + '" y="' + (y + 5) + '" width="' + Math.max(1.5, w).toFixed(1) + '" height="' + (bh - 10) + '" rx="2" style="fill:' + (r[1] < 0 ? 'var(--bad)' : 'var(--gold)') + '"/>' + (g < 1 ? '' : '<text class="viz-lbl" x="' + (L + w + 6).toFixed(1) + '" y="' + (y + bh / 2 + 4) + '" font-size="13">' + esc(fp(r[1]) + u) + '</text>'); }); return s; };
-    const pk = BN.play && it.length > 1 ? BN.play.reg({ n: it.length * SG, ms: 45, frame: f => '<svg class="hb" viewBox="0 0 ' + W + ' ' + H + '">' + draw({ k: Math.floor(f / SG), t: E((f % SG + 1) / SG) }) + '</svg>', label: f => '逐一畫出（第 ' + (Math.floor(f / SG) + 1) + '／' + it.length + ' 項：' + it[Math.floor(f / SG)][0] + '）' }) : '';
-    return '<div class="fig dp-bar">' + (b.title ? '<p class="ftitle">' + esc(b.title) + '</p>' : '') + '<svg class="hb"' + pk + ' viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc((b.title || '') + '：' + it.map(r => r[0] + ' ' + fp(r[1]) + u).join('、')) + '">' + draw(null) + '</svg></div>';
+  // ---------------------------------------------------------------- 圖形庫（2026-11-30 19:54 站主：報告大量減少文字，文不如表、表不如圖、圖不如影）
+  // 每一種圖回傳 G＝{W, H, n, ms, svg(f), label(f), aria}：svg(null)＝完成圖（不含外層 <svg>），svg(f)＝動態走勢的第 f 格。
+  const E3 = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
+  const cw = ch => ch.charCodeAt(0) > 0x2e7f ? 1 : 0.56;   // 以一個中文字的寬度為 1
+  const tw = s => { let w = 0; for (const ch of String(s)) w += cw(ch); return w; };
+  function wrap(s, max, lines) {   // 依估計寬度斷行（中英混排）；超過 lines 行就截斷加「…」
+    const out = []; let cur = '', w = 0;   // 數字、金額、英文單字不從中間斷開（例：$165.05、Vera）
+    for (const tk of String(s).match(/[A-Za-z0-9$.,%+\-−～~/:]+|[\s\S]/gu) || []) { const c = tw(tk); if (w + c > max && cur) { out.push(cur.replace(/\s+$/, '')); cur = ''; w = 0; if (tk === ' ') continue; } cur += tk; w += c; }
+    if (cur) out.push(cur);
+    if (lines && out.length > lines) { out.length = lines; out[lines - 1] = out[lines - 1].replace(/.$/, '…'); }
+    return out;
+  }
+  const fv = v => v == null || !isFinite(v) ? '—' : (v < 0 ? '−' : '') + (Math.abs(v) >= 1000 ? Math.round(Math.abs(v)).toLocaleString('en-US') : String(+Math.abs(v).toFixed(2)));
+  const T = (x, y, s, sz, o) => '<text x="' + (+x).toFixed(1) + '" y="' + (+y).toFixed(1) + '" font-size="' + sz + '"' + (o && o.a ? ' text-anchor="' + o.a + '"' : '') + (o && o.w ? ' font-weight="' + o.w + '"' : '') + ' style="fill:' + ((o && o.f) || 'var(--ink)') + '">' + esc(s) + '</text>';
+  const TL = (x, y, lines, sz, o) => lines.map((l, i) => T(x, y + i * sz * 1.32, l, sz, o)).join('');
+  const PAL = ['var(--gold)', 'var(--pc-1)', 'var(--good)', 'var(--warn)', 'var(--bad)', 'var(--muted)'];
+  const stage = (f, SG) => f == null ? null : { k: Math.floor(f / SG), t: E3((f % SG + 1) / SG) };
+
+  function gBars(b) {   // 橫條圖：{title, unit, items:[[名稱, 數值], …]}（可以有負值）
+    const it = b.items || [], W = 760, bh = 30, u = b.unit || '', L = Math.min(270, Math.max(90, Math.max(...it.map(r => tw(r[0]))) * 13.6 + 18)), Rr = 104, H = 8 + it.length * bh, SG = 8;
+    const mn = Math.min(0, ...it.map(r => r[1])), mx = Math.max(0, ...it.map(r => r[1])), pl = mn < 0 ? 60 : 0, x = v => L + pl + (W - L - Rr - pl) * (v - mn) / ((mx - mn) || 1);
+    const svg = f => { const fr = stage(f, SG); let s = mn < 0 ? '<line x1="' + x(0).toFixed(1) + '" x2="' + x(0).toFixed(1) + '" y1="2" y2="' + (H - 2) + '" stroke="var(--line)"/>' : '';
+      it.forEach((r, i) => { const y = 4 + i * bh, g = fr && i === fr.k ? fr.t : 1; s += T(L - 8, y + bh / 2 + 4.5, r[0], 13, { a: 'end', f: 'var(--ink-2)' }); if (fr && i > fr.k) return;
+        const x0 = x(0), x1 = x0 + (x(r[1]) - x0) * g; s += '<rect x="' + Math.min(x0, x1).toFixed(1) + '" y="' + (y + 5) + '" width="' + Math.max(1.5, Math.abs(x1 - x0)).toFixed(1) + '" height="' + (bh - 10) + '" rx="2" style="fill:' + (r[1] < 0 ? 'var(--bad)' : 'var(--gold)') + '"/>';
+        if (g >= 1) s += r[1] < 0 ? T(x1 - 6, y + bh / 2 + 4.5, fv(r[1]) + u, 13, { a: 'end', w: 600 }) : T(x1 + 6, y + bh / 2 + 4.5, fv(r[1]) + u, 13, { w: 600 }); });
+      return s; };
+    return { W, H, n: it.length * SG, ms: 45, svg, label: f => '逐一畫出（第 ' + (Math.floor(f / SG) + 1) + '／' + it.length + ' 項：' + it[Math.floor(f / SG)][0] + '）', aria: (b.title || '橫條圖') + '：' + it.map(r => r[0] + ' ' + fv(r[1]) + u).join('、') };
+  }
+  function gCols(v) {   // 分組直條圖：{title, unit, series:[數列名稱…], items:[[標籤, 數值1, 數值2…], …]}
+    const it = v.items || [], ns = Math.max(1, ...it.map(r => r.length - 1)), ser = v.series || [], W = 760, H = 300, L = 14, R = 14, top = 46, bot = 46, u = v.unit || '', SG = 8;
+    const all = [].concat(...it.map(r => r.slice(1))), mn = Math.min(0, ...all), mx = Math.max(0, ...all), y = val => top + (H - top - bot) * (1 - (val - mn) / ((mx - mn) || 1)), gw = (W - L - R) / it.length, bw = Math.min(70, gw * 0.8 / ns);
+    const svg = f => { const fr = stage(f, SG); let s = '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="var(--line)"/>' + (u ? T(W - R, 19, '單位：' + u, 12.5, { a: 'end', f: 'var(--ink-2)' }) : '');
+      let lx = L + 2; ser.forEach((n, j) => { s += '<rect x="' + lx.toFixed(1) + '" y="8" width="13" height="13" rx="2" style="fill:' + PAL[j % PAL.length] + '"/>' + T(lx + 19, 19.5, n, 13, { f: 'var(--ink-2)' }); lx += 19 + tw(n) * 13.6 + 22; });
+      it.forEach((r, i) => { const cx = L + gw * (i + 0.5); s += TL(cx, H - bot + 18, wrap(r[0], Math.max(4, gw / 13.4), 2), 12.5, { a: 'middle', f: 'var(--ink-2)' }); if (fr && i > fr.k) return; const g = fr && i === fr.k ? fr.t : 1;
+        r.slice(1).forEach((val, j) => { const x0 = cx - bw * ns / 2 + j * bw, y0 = y(0), y1 = y0 + (y(val) - y0) * g;
+          s += '<rect x="' + (x0 + 2).toFixed(1) + '" y="' + Math.min(y0, y1).toFixed(1) + '" width="' + (bw - 4).toFixed(1) + '" height="' + Math.max(1.5, Math.abs(y1 - y0)).toFixed(1) + '" rx="2" style="fill:' + PAL[j % PAL.length] + '"/>';
+          if (g >= 1) s += T(x0 + bw / 2, val < 0 ? y1 + 15 : y1 - 5, fv(val), bw < 46 ? 11 : 12.5, { a: 'middle', w: 600 }); }); });
+      return s; };
+    return { W, H, n: it.length * SG, ms: 45, svg, label: f => '逐一畫出（第 ' + (Math.floor(f / SG) + 1) + '／' + it.length + ' 組：' + it[Math.floor(f / SG)][0] + '）', aria: (v.title || '直條圖') + '：' + it.map(r => r[0] + ' ' + r.slice(1).map((x, j) => (ser[j] ? ser[j] + ' ' : '') + fv(x) + u).join('、')).join('；') };
+  }
+  function gStack(v) {   // 組成圖（一條 100% 橫條）：{title, unit, items:[[名稱, 數值], …]}
+    const pal = v.pal || PAL, it = (v.items || []).map((r, i) => [r[0], r[1], pal[i % pal.length]]).filter(r => r[1] > 0), W = 760, L = 14, R = 14, tot = it.reduce((a, r) => a + r[1], 0) || 1, u = v.unit || '', per = 2, H = 66 + Math.ceil(it.length / per) * 25 + 4, SG = 8, pct = r => (r[1] / tot * 100).toFixed(r[1] / tot < 0.1 ? 1 : 0) + '%';
+    const svg = f => { const fr = stage(f, SG); let s = '', x = L;
+      it.forEach((r, i) => { const w = (W - L - R) * r[1] / tot, g = fr ? (i < fr.k ? 1 : i === fr.k ? fr.t : 0) : 1;
+        if (g > 0) { s += '<rect x="' + x.toFixed(1) + '" y="10" width="' + Math.max(1, w * g - 1.5).toFixed(1) + '" height="38" style="fill:' + r[2] + '"/>'; if (g >= 1 && w > 48) s += T(x + w / 2, 34, pct(r), 14, { a: 'middle', w: 700, f: 'var(--paper)' }); }
+        x += w; const lx = L + (i % per) * (W - L - R) / per, ly = 66 + Math.floor(i / per) * 25;
+        s += '<rect x="' + lx.toFixed(1) + '" y="' + (ly - 1) + '" width="13" height="13" rx="2" style="fill:' + r[2] + '"/>' + T(lx + 19, ly + 10.5, r[0] + '　' + fv(r[1]) + u + '（' + pct(r) + '）', 13, { f: 'var(--ink-2)' }); });
+      return s; };
+    return { W, H, n: it.length * SG, ms: 45, svg, label: f => '逐段畫出（第 ' + (Math.floor(f / SG) + 1) + '／' + it.length + ' 段：' + it[Math.floor(f / SG)][0] + '）', aria: (v.title || '組成圖') + '：' + it.map(r => r[0] + ' ' + fv(r[1]) + u + '（' + pct(r) + '）').join('、') };
+  }
+  function gFlow(v) {   // 流程圖：{title, steps:[[名稱, 說明], …], loop:true＝最後一步回到第一步}；超過 4 步排成兩列（第二列由右往左）
+    const st = v.steps || [], n = st.length, per = n <= 4 ? n : Math.ceil(n / 2), rows = Math.ceil(n / per), W = 820, gap = 34, bw = (W - 8 - gap * (per - 1)) / per, bh = 96, rg = 36, H = rows * bh + (rows - 1) * rg + 12 + (v.loop ? 44 : 6), SG = 8;
+    const pos = i => { const r = Math.floor(i / per), c = i % per, cc = r % 2 ? per - 1 - c : c; return { x: 4 + cc * (bw + gap), y: 12 + r * (bh + rg), r }; };
+    const box = (i, op) => { const p = pos(i), s = st[i], t1 = wrap(s[0], (bw - 22) / 14.8, 2), t2 = s[1] ? wrap(s[1], (bw - 20) / 12.8, 2) : [], th = t1.length * 19 + (t2.length ? 4 + t2.length * 16.5 : 0), ty = p.y + (bh - th) / 2 + 15;
+      return '<g opacity="' + op.toFixed(2) + '"><rect x="' + p.x.toFixed(1) + '" y="' + p.y + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="4" style="fill:var(--paper);stroke:var(--gold)" stroke-width="1.6"/>' +
+        '<circle cx="' + (p.x + 17).toFixed(1) + '" cy="' + p.y + '" r="11" style="fill:var(--gold)"/>' + T(p.x + 17, p.y + 4.5, i + 1, 12.5, { a: 'middle', w: 700, f: 'var(--paper)' }) +
+        TL(p.x + bw / 2, ty, t1, 14.5, { a: 'middle', w: 700 }) + TL(p.x + bw / 2, ty + t1.length * 19 + 3, t2, 12.5, { a: 'middle', f: 'var(--ink-2)' }) + '</g>'; };
+    const head = (xe, ye, ang) => '<polygon points="' + [[xe, ye], [xe - 8 * Math.cos(ang - 0.5), ye - 8 * Math.sin(ang - 0.5)], [xe - 8 * Math.cos(ang + 0.5), ye - 8 * Math.sin(ang + 0.5)]].map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '" style="fill:var(--ink-2)"/>';
+    const arrow = (i, t) => { const a = pos(i), b = pos(i + 1); let x1, y1, x2, y2;
+      if (a.r === b.r) { const d = b.x > a.x ? 1 : -1; x1 = d > 0 ? a.x + bw + 4 : a.x - 4; x2 = d > 0 ? b.x - 5 : b.x + bw + 5; y1 = y2 = a.y + bh / 2; } else { x1 = x2 = a.x + bw / 2; y1 = a.y + bh + 4; y2 = b.y - 5; }
+      const xe = x1 + (x2 - x1) * t, ye = y1 + (y2 - y1) * t;
+      return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + xe.toFixed(1) + '" y2="' + ye.toFixed(1) + '" stroke="var(--ink-2)" stroke-width="2"/>' + head(xe, ye, Math.atan2(y2 - y1, x2 - x1)); };
+    const loop = op => { const a = pos(n - 1), b = pos(0), yb = H - 14, xa = a.x + bw / 2, xb = b.x + bw / 2 + (a.r === b.r ? 0 : -bw / 4);
+      if (a.r !== b.r && Math.abs(a.x - b.x) > 1) return '<g opacity="' + op.toFixed(2) + '">' + T(W / 2, H - 10, '↺ 最後一步回到第 1 步，循環進行', 13, { a: 'middle', w: 600, f: 'var(--ink-2)' }) + '</g>';
+      const d = a.r === b.r ? 'M' + xa.toFixed(1) + ' ' + (a.y + bh + 3) + ' V' + yb + ' H' + xb.toFixed(1) + ' V' + (b.y + bh + 9) : 'M' + (a.x + bw / 4).toFixed(1) + ' ' + (a.y - 4) + ' V' + (b.y + bh + 9), ex = a.r === b.r ? xb : a.x + bw / 4;
+      return '<g opacity="' + op.toFixed(2) + '"><path d="' + d + '" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="6 4"/>' + head(ex, b.y + bh + 5, -Math.PI / 2) + (a.r === b.r ? T((xa + xb) / 2, yb - 7, '循環', 12.5, { a: 'middle', w: 600, f: 'var(--ink-2)' }) : T(ex + 10, (a.y + b.y + bh) / 2 + 4, '循環', 12.5, { w: 600, f: 'var(--ink-2)' })) + '</g>'; };
+    const N = n + (v.loop ? 1 : 0);
+    const svg = f => { const fr = stage(f, SG); let s = '';
+      for (let i = 0; i < n; i++) { if (fr && i > fr.k) break; const cur = fr && i === fr.k; if (i > 0) s += arrow(i - 1, cur ? Math.min(1, fr.t * 2) : 1); s += box(i, cur ? (i === 0 ? fr.t : Math.max(0, fr.t * 2 - 1)) : 1); }
+      if (v.loop && (!fr || fr.k >= n)) s += loop(fr ? fr.t : 1);
+      return s; };
+    return { W, H, n: N * SG, ms: 60, svg, label: f => { const k = Math.floor(f / SG); return k >= n ? '最後一步回到第 1 步' : '第 ' + (k + 1) + '／' + n + ' 步：' + st[k][0]; }, aria: (v.title || '流程圖') + '：' + st.map((s, i) => (i + 1) + '. ' + s[0] + (s[1] ? '（' + s[1] + '）' : '')).join(' → ') + (v.loop ? ' → 回到第 1 步' : '') };
+  }
+  function gTime(v) {   // 時間軸：{title, items:[[日期, 事件, '+'｜'0'｜'-'], …]}（3～8 項，上下交錯）
+    const it = v.items || [], n = it.length, W = 820, H = 232, L = 78, R = 78, my = 120, SG = 8, xs = i => n === 1 ? W / 2 : L + (W - L - R) * i / (n - 1), cpl = Math.max(5, Math.min(11, (W - L - R) / Math.max(1, n - 1) * 1.86 / 13)), col = { '+': 'var(--good)', '-': 'var(--bad)' };
+    const svg = f => { const fr = stage(f, SG), xe = fr ? xs(Math.max(0, fr.k - 1)) + (xs(fr.k) - xs(Math.max(0, fr.k - 1))) * fr.t : xs(n - 1);
+      let s = '<line x1="' + xs(0).toFixed(1) + '" x2="' + xe.toFixed(1) + '" y1="' + my + '" y2="' + my + '" stroke="var(--ink-2)" stroke-width="2"/>';
+      it.forEach((r, i) => { if (fr && i > fr.k) return; const op = fr && i === fr.k ? fr.t : 1, x = xs(i), c = col[r[2]] || 'var(--muted)', tc = col[r[2]] || 'var(--ink-2)', lines = wrap(r[1], cpl, 3), up = i % 2 === 0;
+        s += '<g opacity="' + op.toFixed(2) + '"><line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + (up ? my - 14 : my + 14) + '" y2="' + my + '" stroke="' + c + '" stroke-width="1.5"/><circle cx="' + x.toFixed(1) + '" cy="' + my + '" r="6.5" style="fill:' + c + ';stroke:var(--paper)" stroke-width="2"/>';
+        if (up) { const y0 = my - 22 - (lines.length - 1) * 16.5; s += T(x, y0 - 18, r[0], 12.5, { a: 'middle', w: 700, f: tc }) + TL(x, y0, lines, 12.5, { a: 'middle' }); }
+        else s += T(x, my + 31, r[0], 12.5, { a: 'middle', w: 700, f: tc }) + TL(x, my + 49, lines, 12.5, { a: 'middle' });
+        s += '</g>'; });
+      return s; };
+    return { W, H, n: n * SG, ms: 60, svg, label: f => { const k = Math.floor(f / SG); return it[k][0] + '：' + it[k][1]; }, aria: (v.title || '時間軸') + '：' + it.map(r => r[0] + ' ' + r[1]).join('；') };
+  }
+  function gTiles(v) {   // 重點數字（動態導覽用的 SVG 版；頁面上用 tilesHTML）
+    const it = v.items || [], n = it.length, per = n <= 4 ? Math.max(1, n) : 3, W = 820, gap = 12, wd = (W - gap * (per - 1)) / per, th = 98, H = Math.ceil(n / per) * (th + gap) - gap, SG = 9, col = { '+': 'var(--good)', '-': 'var(--bad)' };
+    const cnt = (s, t) => { const m = /^([^\d]*?)(\d[\d,]*\.?\d*)([\s\S]*)$/.exec(String(s)); if (!m || t >= 1) return String(s); const d = (m[2].split('.')[1] || '').length, x = parseFloat(m[2].replace(/,/g, '')) * t; return m[1] + (m[2].indexOf(',') >= 0 ? Math.round(x).toLocaleString('en-US') : x.toFixed(d)) + m[3]; };
+    const svg = f => { const fr = stage(f, SG); let s = '';
+      it.forEach((r, i) => { if (fr && i > fr.k) return; const t = fr && i === fr.k ? fr.t : 1, x = (i % per) * (wd + gap), y = Math.floor(i / per) * (th + gap), val = String(r[1]), sz = Math.max(13, Math.min(27, (wd - 30) / Math.max(1, tw(val)) / 1.02));
+        s += '<g opacity="' + Math.min(1, t * 2).toFixed(2) + '"><rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + wd.toFixed(1) + '" height="' + th + '" style="fill:var(--paper);stroke:var(--line)"/><rect x="' + x.toFixed(1) + '" y="' + y + '" width="4" height="' + th + '" style="fill:' + (col[r[3]] || 'var(--gold)') + '"/>' +
+          T(x + 16, y + 25, wrap(r[0], (wd - 28) / 12.6, 1)[0], 12.5, { f: 'var(--ink-2)' }) + T(x + 16, y + 60, cnt(val, t), sz.toFixed(1), { w: 700, f: col[r[3]] || 'var(--ink)' }) + (r[2] ? T(x + 16, y + 82, wrap(r[2], (wd - 28) / 12.2, 1)[0], 12, { f: 'var(--ink-2)' }) : '') + '</g>'; });
+      return s; };
+    return { W, H, n: n * SG, ms: 55, svg, label: f => it[Math.floor(f / SG)][0], aria: it.map(r => r[0] + ' ' + r[1]).join('、') };
+  }
+  const WHO = [['zero', '零持股・觀望中', '完全沒有持股，有意願投資', '零持股'], ['part', '部分持股', '已持有，占總資產不到 30%', '部分持股 <30%'], ['heavy', '重倉持股', '已大量持有，占總資產超過 50%', '重倉 >50%']];
+  const zRange = (Z, i) => !Z ? '' : i === 0 ? '低於 ' + fp(Z.buyLo) : i === 1 ? fp(Z.buyLo) + '～' + fp(Z.buyHi) : i === 2 ? fp(Z.buyHi) + '～' + fp(Z.sellLo) : i === 3 ? fp(Z.sellLo) + '～' + fp(Z.sellHi) : '高於 ' + fp(Z.sellHi);
+  function gMatrix(act, zi, Z) {   // 行動矩陣：三類投資人 × 五個價值區間；金框＝目前股價所在的區間
+    const W = 820, L = 132, cwd = (W - L) / 5, hh = 54, rh = 60, H = hh + rh * 3 + 26, SG = 6, zc = ['rgba(31,122,58,.34)', 'rgba(31,122,58,.16)', 'rgba(183,121,31,.18)', 'rgba(179,38,30,.16)', 'rgba(179,38,30,.34)'];
+    const svg = f => { const k = f == null ? 5 : Math.floor(f / SG), t = f == null ? 1 : E3((f % SG + 1) / SG); let s = '';
+      WHO.forEach((w, r) => { const y = hh + r * rh; s += T(6, y + 27, w[3].split(' ')[0], 14.5, { w: 700 }) + T(6, y + 45, r === 0 ? '觀望、有意願' : r === 1 ? '占總資產 <30%' : '占總資產 >50%', 11.5, { f: 'var(--ink-2)' }); });
+      for (let i = 0; i < 5 && i <= k; i++) { const op = i === k ? t : 1, x = L + i * cwd, on = zi === i;
+        s += '<g opacity="' + op.toFixed(2) + '"><rect x="' + (x + 2).toFixed(1) + '" y="2" width="' + (cwd - 4).toFixed(1) + '" height="' + (hh - 6) + '" style="fill:' + zc[i] + '"/>' + T(x + cwd / 2, 22, ZN[i], 13.5, { a: 'middle', w: 700 }) + T(x + cwd / 2, 39, zRange(Z, i), 11.5, { a: 'middle', f: 'var(--ink-2)' });
+        WHO.forEach((w, r) => { const y = hh + r * rh, lines = wrap((act[w[0]] || [])[i] || '—', (cwd - 14) / 13.8, 2);
+          s += '<rect x="' + (x + 2).toFixed(1) + '" y="' + (y + 2) + '" width="' + (cwd - 4).toFixed(1) + '" height="' + (rh - 4) + '" style="fill:var(--paper);stroke:var(--line)"/>' + TL(x + cwd / 2, y + (lines.length > 1 ? 26 : 35), lines, 13.5, { a: 'middle', w: on ? 700 : 400 }); });
+        s += '</g>'; }
+      if (zi != null && k >= 5) { const x = L + zi * cwd; s += '<g opacity="' + t.toFixed(2) + '"><rect x="' + (x + 1).toFixed(1) + '" y="1" width="' + (cwd - 2).toFixed(1) + '" height="' + (hh + rh * 3) + '" fill="none" stroke="var(--gold)" stroke-width="3.5"/>' + T(Math.max(L + 70, Math.min(W - 70, x + cwd / 2)), H - 7, '▲ 目前股價在這一欄', 12.5, { a: 'middle', w: 700 }) + '</g>'; }
+      return s; };
+    return { W, H, n: 6 * SG, ms: 60, svg, label: f => { const k = Math.floor(f / SG); return k < 5 ? '由低到高列出五個區間（' + ZN[k] + '）' : zi != null ? '目前股價落在「' + ZN[zi] + '」' : '五個區間的做法'; },
+      aria: '三類投資人在五個價值區間的做法：' + WHO.map(w => w[1] + '：' + ZN.map((z, i) => z + ' ' + ((act[w[0]] || [])[i] || '—')).join('、')).join('；') };
+  }
+  function gZone(Z, P, zi, cur) {   // 把區間帶包成 G（動態導覽用）
+    const ZS = 6, MS = 14, fr = f => f < 5 * ZS ? { z: Math.floor(f / ZS), t: 1 - Math.pow(1 - (f % ZS + 1) / ZS, 3), m: null } : { z: 4, t: 1, m: Math.min(1, 1 - Math.pow(1 - (f - 5 * ZS + 1) / MS, 3)) }, inner = s => s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+    return { W: 820, H: 132, n: 5 * ZS + MS, ms: 70, svg: f => inner(zoneSvg(Z, P, zi, cur, f == null ? null : fr(f))), label: () => '', aria: '' };
+  }
+  function gJoin(a, b, gap) {   // 上下兩張圖接成一幕：先畫 a、再畫 b
+    const W = Math.max(a.W, b.W), kb = W / b.W, ka = W / a.W, H = a.H * ka + (gap || 22) + b.H * kb;
+    return { W, H, n: a.n + b.n, ms: a.ms, label: f => f < a.n ? a.label(f) : b.label(f - a.n), aria: (a.aria || '') + ' ' + (b.aria || ''),
+      svg: f => '<g transform="scale(' + ka.toFixed(4) + ')">' + a.svg(f == null || f >= a.n ? null : f) + '</g>' + (f != null && f < a.n ? '' : '<g transform="translate(0,' + (a.H * ka + (gap || 22)).toFixed(1) + ') scale(' + kb.toFixed(4) + ')">' + b.svg(f == null ? null : f - a.n) + '</g>') };
+  }
+  const figSvg = (G, f, extra) => '<svg' + (extra || '') + ' viewBox="0 0 ' + G.W + ' ' + G.H + '">' + G.svg(f) + '</svg>';
+  function figHTML(G, title, note, cls) {
+    const pk = BN.play && G.n >= 2 ? BN.play.reg({ n: G.n, ms: G.ms, frame: f => figSvg(G, f), label: G.label }) : '';
+    return '<div class="fig dp-bar' + (cls ? ' ' + cls : '') + '">' + (title ? '<p class="ftitle">' + esc(title) + '</p>' : '') + figSvg(G, null, pk + ' role="img" aria-label="' + esc(G.aria || title || '') + '"') + (note ? '<p class="fnote">' + rich(note) + '</p>' : '') + '</div>';
+  }
+  const barsFig = b => figHTML(gBars(b), b.title, b.note);
+  const tilesHTML = v => '<div class="dp-tiles">' + (v.items || []).map(r => '<div' + (r[3] === '+' ? ' class="p"' : r[3] === '-' ? ' class="m"' : '') + '><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b>' + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</div>').join('') + '</div>';
+  function lightsG(ck) { const cn = lv => ck.filter(x => x.lv === lv).length; return gStack({ unit: ' 項', pal: ['var(--good)', 'var(--warn)', 'var(--bad)', 'var(--muted)'], items: [['正面', cn('g')], ['留意', cn('w')], ['警訊', cn('b')], ['中性', ck.length - cn('g') - cn('w') - cn('b')]] }); }
+  const FIGK = { bars: gBars, cols: gCols, stack: gStack, flow: gFlow, time: gTime, tiles: gTiles };
+  const more = (sum, html, cls) => '<details class="dp-more' + (cls ? ' ' + cls : '') + '"><summary><span>' + sum + '</span></summary><div>' + html + '</div></details>';
+  // 動態導覽：把整份報告的圖串成一支短片（每一幕＝一句重點＋一張會動的圖）；海報＝第一幕的完成圖
+  function tourFig(name, scenes) {
+    const sc = scenes.filter(s => s && s.G && s.G.n >= 1); if (!sc.length || !BN.play) return '';
+    const W = 820, H = 470, HOLD = 30, tot = sc.reduce((a, s) => a + s.G.n + HOLD, 0), AW = W - 44, AH = H - 128;
+    const at = f => { let i = 0; while (i < sc.length - 1 && f >= sc[i].G.n + HOLD) { f -= sc[i].G.n + HOLD; i++; } return { i, f }; };
+    const frame = (f, extra) => { const p = f == null ? { i: 0, f: null } : at(f), s = sc[p.i], G = s.G, inf = p.f == null || p.f >= G.n ? null : p.f, k = Math.min(AW / G.W, AH / G.H, 1.25), w = G.W * k, h = G.H * k, cap = wrap(s.cap, 39, 2);
+      let o = '<svg' + (extra || '') + ' viewBox="0 0 ' + W + ' ' + H + '"><rect width="' + W + '" height="' + H + '" style="fill:var(--band-2)"/>' + T(22, 28, name + ' 動態導覽', 12.5, { f: 'var(--ink-2)' }) + T(W - 22, 28, (p.i + 1) + '／' + sc.length, 12.5, { a: 'end', f: 'var(--ink-2)' }) +
+        TL(22, cap.length > 1 ? 54 : 64, cap, 19.5, { w: 700 }) + '<g transform="translate(' + ((W - w) / 2).toFixed(1) + ',' + (98 + (AH - h) / 2).toFixed(1) + ') scale(' + k.toFixed(4) + ')">' + G.svg(inf) + '</g>';
+      sc.forEach((x, i) => { const bw = (W - 44 - 6 * (sc.length - 1)) / sc.length; o += '<rect x="' + (22 + i * (bw + 6)).toFixed(1) + '" y="' + (H - 14) + '" width="' + bw.toFixed(1) + '" height="4" rx="2" style="fill:' + (f != null && i <= p.i ? 'var(--gold)' : 'var(--line)') + '"/>'; });
+      return o + '</svg>'; };
+    const pk = BN.play.reg({ n: tot, ms: 55, txt: '▶ 播放動態導覽', frame: f => frame(f), label: f => { const p = at(f); return '第 ' + (p.i + 1) + '／' + sc.length + ' 幕：' + sc[p.i].cap; } });
+    return '<div class="fig dp-bar dp-tour"><p class="ftitle">動態導覽：' + sc.length + ' 幕看完這份報告（約 ' + Math.round(tot * 55 / 1000) + ' 秒）</p>' + frame(null, pk + ' role="img" aria-label="' + esc(name + ' 動態導覽：' + sc.map(s => s.cap).join('；')) + '"') + '</div>';
   }
 
   // ---------------------------------------------------------------- 資料
@@ -176,7 +315,7 @@
   // ---------------------------------------------------------------- 三類投資人（Q 層的通用寫法；A 層用報告裡 Agent 寫的）
   function adviceQ(Z, R) {
     const b = fp(Z.buyLo), B = fp(Z.buyHi), S = fp(Z.sellLo), s = fp(Z.sellHi), mid = fp((Z.buyHi + Z.sellLo) / 2), dd = R.dd5 != null ? Math.round(-R.dd5 * 100) : null, ddT = dd != null ? '這檔近 5 年（月收盤）最大跌幅 ' + dd + '%，占總資產 50% 時等於總資產少 ' + Math.round(dd / 2) + '%' : '單一個股占總資產一半時，個股跌多少、總資產就少一半的幅度';
-    return {
+    return { act: ACTQ,
       zero: ['股價低於保守估值的下緣（' + b + '）。跌到這裡通常代表市場認定獲利會明顯衰退：先確認最新一季營收與毛利率沒有轉壞（看下方體檢的警訊項與最新事件），確認得了再分批、確認不了先不動。',
         '股價落在價值買進區間（' + b + '～' + B + '）：用保守假設算仍低於合理價。常見做法是分 3～4 批建立部位而不是一次買滿，並先替單一個股訂一個占總資產的上限，把資金留給後面的批次。',
         '股價在合理區，沒有明顯折價。零持股不必急：想參與可以小額定期定額，或等回到 ' + B + ' 以下的價值買進區間再放大。',
@@ -194,14 +333,14 @@
         '過熱區：優先大幅降低部位。單一個股占總資產一半以上、價格又過熱，是整體資產最大的風險來源。'],
     };
   }
+  const ACTQ = { zero: ['先查證再分批', '分 3～4 批建立', '小額或等待', '觀望等回檔', '不追價'], part: ['理由還在才加碼', '可加碼到上限', '續抱', '分批調節', '降回目標比重'], heavy: ['不加碼先降風險', '續抱不加碼', '開始分散', '分批降到 30%', '優先大幅降低'] };
   function adviceHTML(adv, zi, R, Z) {
-    const WHO = [['zero', '零持股・觀望中', '完全沒有持股，有意願投資'], ['part', '部分持股', '已持有，占總資產不到 30%'], ['heavy', '重倉持股', '已大量持有，占總資產超過 50%']];
-    const rk = k => { const dd = R.dd5; if (dd == null) return ''; const w = k === 'zero' ? 0.1 : k === 'part' ? 0.3 : 0.5, t = k === 'zero' ? '若先買到總資產 10%' : k === 'part' ? '若占總資產 30%' : '若占總資產 50%';
-      return '<p class="rk">風險試算：' + t + '，這檔重演近 5 年最大跌幅（' + Math.round(-dd * 100) + '%）時，總資產約少 ' + (-dd * w * 100).toFixed(1) + '%。</p>'; };
-    return '<div class="dp-adv">' + WHO.map(([k, t, w]) => { const a = (adv && adv[k]) || [];
-      return '<div><h4>' + t + '</h4><p class="who">' + w + '</p>' + (zi == null ? '<p>' + rich(a[2] || '') + '</p>' : '<p><span class="dp-zone dp-z' + zi + '">' + ZN[zi] + '</span></p><p>' + rich(a[zi] || '') + '</p>') + rk(k) +
-        (zi == null ? '' : '<details><summary>股價到其他區間時怎麼做</summary>' + a.map((x, i) => i === zi ? '' : '<p><b>' + ZN[i] + (Z ? '（' + (i === 0 ? '低於 ' + fp(Z.buyLo) : i === 1 ? fp(Z.buyLo) + '～' + fp(Z.buyHi) : i === 2 ? fp(Z.buyHi) + '～' + fp(Z.sellLo) : i === 3 ? fp(Z.sellLo) + '～' + fp(Z.sellHi) : '高於 ' + fp(Z.sellHi)) + '）' : '') + '</b>：' + rich(x) + '</p>').join('') + '</details>') + '</div>'; }).join('') + '</div>' +
-      '<p class="small">以上是依「股價落在哪個價值區間」寫的通用做法，沒有考慮你的收入、負債、稅務與其他持股，不是針對個人的投資建議；本站不是持牌投資顧問。比重數字（30%、50%）沿用本頁對三類持股者的定義。</p>';
+    const act = adv && adv.act, dd = R.dd5;
+    let h = act && Z ? figHTML(gMatrix(act, zi, Z), '三類投資人 × 五個價值區間：各自怎麼做', '金色框＝目前股價所在的區間；每一類的完整說明在下方展開。') : '';
+    if (dd != null) h += figHTML(gBars({ unit: '%', items: [['零持股：先買到總資產 10%', dd * 10], ['部分持股：占總資產 30%', dd * 30], ['重倉持股：占總資產 50%', dd * 50]] }), '風險試算：這檔重演近 5 年最大跌幅（−' + Math.round(-dd * 100) + '%）時，總資產少多少');
+    h += WHO.map(([k, t, w]) => { const a = (adv && adv[k]) || [];
+      return more('<b>' + t + '</b>（' + w + '）' + (zi == null ? '的做法' : '：目前「' + ZN[zi] + '」的完整做法'), zi == null ? '<p>' + rich(a[2] || '') + '</p>' : '<p><span class="dp-zone dp-z' + zi + '">' + ZN[zi] + '</span></p><p>' + rich(a[zi] || '') + '</p>' + a.map((x, i) => i === zi ? '' : '<p><b>' + ZN[i] + (Z ? '（' + zRange(Z, i) + '）' : '') + '</b>：' + rich(x) + '</p>').join(''), 'dp-who'); }).join('');
+    return h + '<p class="small">以上是依「股價落在哪個價值區間」寫的通用做法，沒有考慮你的收入、負債、稅務與其他持股，不是針對個人的投資建議；本站不是持牌投資顧問。比重數字（30%、50%）沿用本頁對三類持股者的定義。</p>';
   }
 
   // ---------------------------------------------------------------- Q 層：量化體檢（十項，全部由本站公開資料即時算出）
@@ -259,22 +398,34 @@
     ((EV && EV.ev) || []).slice(0, 40).forEach(e => { if (e[3] && seen.has(e[3])) return; rows.push({ t: e[0], d: tpe(e[0]), ty: TY[e[1]] || e[1], ti: e[2], u: e[3], src: e[4] }); });
     rows.sort((a, b) => b.t - a.t);
     if (!rows.length) return '<p class="small">最近 30 天巡檢沒有抓到這家公司的新事件。</p>';
-    return '<ul class="dp-ev">' + rows.slice(0, 40).map(r => '<li><time>' + esc(r.d) + '</time><span class="ty">' + esc(r.ty) + '</span><div>' + (r.im ? '<span class="im ' + (r.im === '+' ? 'p' : r.im === '-' ? 'm' : '') + '">' + (r.im === '+' ? '偏多' : r.im === '-' ? '偏空' : '中性') + '</span>' : '') +
-      (r.u && /^https:\/\//.test(r.u) ? '<a href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.ti) + '</a>' : esc(r.ti)) + (r.note ? '<small>' + rich(r.note) + '</small>' : r.src ? '<small>' + esc(r.src) + '</small>' : '') + '</div></li>').join('') + '</ul>';
+    const li = r => '<li><time>' + esc(r.d) + '</time><span class="ty">' + esc(r.ty) + '</span><div>' + (r.im ? '<span class="im ' + (r.im === '+' ? 'p' : r.im === '-' ? 'm' : '') + '">' + (r.im === '+' ? '偏多' : r.im === '-' ? '偏空' : '中性') + '</span>' : '') +
+      (r.u && /^https:\/\//.test(r.u) ? '<a href="' + esc(r.u) + '" target="_blank" rel="noopener noreferrer">' + esc(r.ti) + '</a>' : esc(r.ti)) + (r.note ? '<small>' + rich(r.note) + '</small>' : r.src ? '<small>' + esc(r.src) + '</small>' : '') + '</div></li>';
+    return '<ul class="dp-ev">' + rows.slice(0, 8).map(li).join('') + '</ul>' + (rows.length > 8 ? more('其餘 ' + (Math.min(rows.length, 40) - 8) + ' 則事件', '<ul class="dp-ev">' + rows.slice(8, 40).map(li).join('') + '</ul>') : '');
   }
 
   // ---------------------------------------------------------------- A 層：報告內文
+  // 圖表優先：圖（橫條、直條、組成、流程、時間軸、重點數字）與短表直接顯示；長段文字、長表格收進「展開」裡。
+  const numCell = c => /^[\s+\-−–~～約]*\$?\d[\d,.\s%～~$BMKx×倍億萬件年天+\-−–]*$/.test(String(c)) && String(c).length < 22;
+  function tblHTML(v) { const cls = (c, i) => i && numCell(c) ? ' class="n"' : String(c).length > 40 ? ' class="w"' : '';   // 純數字的格子靠右不換行；長文字的格子給較寬的欄並自動換行
+    return '<div class="tblwrap"><table class="tbl">' + (v.cap ? '<caption>' + esc(v.cap) + '</caption>' : '') + '<thead><tr>' + v.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + v.rows.map(r => '<tr>' + r.map((c, i) => '<td' + cls(c, i) + '>' + rich(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'; }
+  const shortTbl = v => v.rows.length <= 10 && v.rows.every(r => r.every(c => String(c).length <= 26));
   function bodyHTML(body) {
-    return (body || []).map(b => { const k = Object.keys(b)[0], v = b[k];
-      if (k === 'p') return '<p>' + rich(v) + '</p>';
-      if (k === 'h') return '<h4>' + esc(v) + '</h4>';
-      if (k === 'note') return '<div class="note"><p>' + rich(v) + '</p></div>';
-      if (k === 'ul') return '<ul>' + v.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>';
-      if (k === 'kv') return '<div class="tblwrap"><table class="tbl"><tbody>' + v.map(r => '<tr><td style="width:28%"><b>' + esc(r[0]) + '</b></td><td>' + rich(r[1]) + '</td></tr>').join('') + '</tbody></table></div>';
-      if (k === 'tbl') { const num = c => /^[\s+\-−–~～約]*\$?\d[\d,.\s%～~$BMKx×倍億萬件年天+\-−–]*$/.test(String(c)) && String(c).length < 22, cls = (c, i) => i && num(c) ? ' class="n"' : String(c).length > 40 ? ' class="w"' : '';   // 純數字的格子靠右不換行；長文字的格子給較寬的欄並自動換行 return '<div class="tblwrap"><table class="tbl">' + (v.cap ? '<caption>' + esc(v.cap) + '</caption>' : '') + '<thead><tr>' + v.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
-        v.rows.map(r => '<tr>' + r.map((c, i) => '<td' + cls(c, i) + '>' + rich(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'; }
-      if (k === 'bars') return barsFig(v);
-      return ''; }).join('');
+    const out = []; let buf = [], n = 0, ph = null, bt = null;
+    const flush = () => { if (buf.length) out.push(more(bt ? '<b>' + esc(bt) + '</b>' : '展開文字說明（約 ' + n + ' 字）', buf.join(''))); buf = []; n = 0; bt = null; };
+    const show = html => { flush(); if (ph) { out.push('<h4>' + esc(ph) + '</h4>'); ph = null; } out.push(html); };
+    (body || []).forEach(b => { const k = Object.keys(b)[0], v = b[k];
+      if (k === 'h') { flush(); if (ph) out.push('<h4>' + esc(ph) + '</h4>'); ph = v; return; }
+      if (FIGK[k]) return show(k === 'tiles' ? tilesHTML(v) : figHTML(FIGK[k](v), v.title, v.note));
+      if (k === 'note' && v.length <= 90) return show('<div class="note"><p>' + rich(v) + '</p></div>');
+      if (k === 'p' && v.length <= 70) return show('<p>' + rich(v) + '</p>');   // 一兩句話的短段落照常顯示
+      if (k === 'kv' && v.length <= 8 && v.every(r => String(r[1]).length <= 16)) return show(tilesHTML({ items: v }));
+      if (k === 'tbl' && shortTbl(v) && !v.fold) return show(tblHTML(v));   // fold:true＝這張表已經畫成圖了，明細預設收起
+      if (!buf.length) { if (ph) { bt = ph; ph = null; } else if (k === 'tbl' && v.cap) bt = v.cap; }
+      n += k === 'p' || k === 'note' ? v.length : JSON.stringify(v).length;
+      buf.push(k === 'p' ? '<p>' + rich(v) + '</p>' : k === 'note' ? '<div class="note"><p>' + rich(v) + '</p></div>' : k === 'ul' ? '<ul>' + v.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>' :
+        k === 'kv' ? '<div class="tblwrap"><table class="tbl"><tbody>' + v.map(r => '<tr><td style="width:28%"><b>' + esc(r[0]) + '</b></td><td>' + rich(r[1]) + '</td></tr>').join('') + '</tbody></table></div>' : k === 'tbl' ? tblHTML(v) : ''); });
+    flush(); if (ph) out.push('<h4>' + esc(ph) + '</h4>');
+    return out.join('');
   }
 
   // ---------------------------------------------------------------- 主畫面
@@ -307,70 +458,93 @@
     if (BN.liveq && !host._dpSub) { host._dpSub = true; BN.liveq.on(() => { const c = host._dp; if (c && host.isConnected && host.offsetParent !== null && !(BN.play && BN.play.busy && [...host.querySelectorAll('.fig')].some(f => BN.play.busy(f)))) { const pn = priceNow(c.code, c.mk, c.F, c.D); if (pn && c.lastP && Math.abs(pn.p / c.lastP - 1) > 0.002) draw(c); } }); }
   }
   function draw(c) {
-    const { host, code, name, mk, cur, D, F, TSY, ST, EV, REP, Peers, sess } = c, m = D.m || {}, pn = priceNow(code, mk, F, D), P = pn ? pn.p : null; c.lastP = P;
+    const { host, code, name, mk, cur, D, F, TSY, ST, EV, REP, Peers, sess } = c, pn = priceNow(code, mk, F, D), P = pn ? pn.p : null; c.lastP = P;
     const R = { dd5: (D.p5y || []).length > 6 ? maxDD(D.p5y.map(x => x[1])) : null };
-    let Z = null, zi = null, LQ = null, q = null, valNote = '';
+    let Z = null, zi = null, LQ = null, q = null;
     if (REP && REP.val) { q = bands(REP.val, TSY); if (q) Z = { buyLo: q.p5, buyHi: q.p25, sellLo: q.p75, sellHi: q.p95 }; }
     else if (!REP) { const L = lenses(F, D); if (L) { const qC = bands(L.C, TSY), qO = bands(L.O, TSY); if (qC && qO) { LQ = { L, qC, qO }; Z = { buyLo: qC.p5, buyHi: qC.p25, sellLo: Math.max(qO.p75, qC.p25 * 1.0001), sellHi: Math.max(qO.p95, qC.p25 * 1.0002) }; } } }
     if (Z && P > 0) zi = zoneOf(P, Z);
-    const adv = REP ? REP.advice : Z ? adviceQ(Z, R) : null;
+    const adv = REP ? REP.advice : Z ? adviceQ(Z, R) : null, ck = REP ? null : checks(D, F, P, Peers, LQ);
     // --- 狀態列 ---
     const stOK = ST && ST.at && (Date.now() / 1000 - ST.at) < 3 * 3600, nEv = ((EV && EV.ev) || []).filter(e => Date.now() / 1000 - e[0] < 7 * 86400).length, pos = c.IDX && c.IDX.queue ? c.IDX.queue.indexOf(code) : -1;
     let h = watermark(sess) + '<div class="dp-top"><span><span class="dp-dot' + (stOK ? '' : ST ? ' warn' : ' off') + '"></span><b>' + esc(name) + ' 專屬 AI Agent</b>：每小時巡檢新聞、申報、財報、專利</span>' +
       '<span>上次巡檢 <b>' + (ST && ST.at ? tpe(ST.at) : '尚未開始') + '</b>（台北）</span><span>近 7 天新事件 <b>' + nEv + '</b> 則</span>' +
       '<span class="dp-tier">' + (REP ? 'AI 深度研究 第 ' + REP.ver + ' 版｜' + esc(String(REP.generated).slice(0, 10)) : '量化體檢' + (pos >= 0 ? '｜AI 深度研究排第 ' + (pos + 1) + ' 順位' : '｜AI 深度研究排程中')) + '</span></div>';
     if (c.repErr) h += '<p class="msg err">AI 深度研究報告暫時讀不到（' + esc(c.repErr) + '），先顯示量化體檢；重新整理可再試一次。</p>';
-    // --- 結論 ---
-    const verdict = REP ? REP.verdict : Z && zi != null ? name + ' 目前股價 ' + fp(P) + ' ' + cur + '，落在量化估值的「' + ZN[zi] + '」：' + ['連保守假設算出的下緣都跌破，市場正在反映獲利會明顯衰退。', '用保守假設算仍低於合理價。', '沒有明顯折價，也沒有明顯溢價。', '用樂觀假設算也偏貴。', '已高於樂觀假設算出的上緣。'][zi] : name + ' 近四季沒有正的每股盈餘（或查無 EPS），本益比法不適用，以下只提供體檢與風險試算。';
-    h += '<div class="panel dp-verdict"><p class="small" style="margin:0">' + (REP ? 'Agent 結論' : '量化結論（自動產生，尚未經 AI 逐項研究）') + '</p><p class="big">' + rich(verdict) + '</p>';
+    // --- 結論：一句話＋四個數字＋動態導覽（完整結論收在展開裡）---
+    const vq = Z && zi != null ? name + ' 目前股價 ' + fp(P) + ' ' + cur + '，落在量化估值的「' + ZN[zi] + '」：' + ['連保守假設算出的下緣都跌破，市場正在反映獲利會明顯衰退。', '用保守假設算仍低於合理價。', '沒有明顯折價，也沒有明顯溢價。', '用樂觀假設算也偏貴。', '已高於樂觀假設算出的上緣。'][zi] : name + ' 近四季沒有正的每股盈餘（或查無 EPS），本益比法不適用，以下只提供體檢與風險試算。';
+    const head = REP ? (REP.headline || String(REP.verdict).split('。')[0] + '。') : vq;
+    h += '<div class="panel dp-verdict"><p class="small" style="margin:0">' + (REP ? 'Agent 結論' : '量化結論（自動產生，尚未經 AI 逐項研究）') + '</p><p class="big">' + rich(head) + '</p>';
     if (Z && P > 0) {
       const up = Z.buyHi / P - 1, near = x => Math.abs(x) < 0.005 ? '不到 1%' : sg(x, 0);   // 剛好在交界時不要顯示「+0%」
       h += '<div class="dp-kpis"><div><span>目前股價（' + esc(pn.tag) + '）</span><b>' + fp(P) + ' ' + esc(cur) + '</b></div><div><span>價值買進區間</span><b>' + fp(Z.buyLo) + '～' + fp(Z.buyHi) + '</b></div><div><span>價值賣出區間</span><b>' + fp(Z.sellLo) + '～' + fp(Z.sellHi) + '</b></div>' +
-        '<div><span>' + (zi <= 1 ? '離合理區下緣' : zi === 2 ? '離價值買進區間上緣' : '高於價值賣出區間下緣') + '</span><b>' + near(zi <= 2 ? up : P / Z.sellLo - 1) + '</b></div></div>' + zoneFig(Z, P, zi, cur);
+        '<div><span>' + (zi <= 1 ? '離合理區下緣' : zi === 2 ? '離價值買進區間上緣' : '高於價值賣出區間下緣') + '</span><b>' + near(zi <= 2 ? up : P / Z.sellLo - 1) + '</b></div></div>';
     } else if (Z) h += '<p class="small">讀不到最新股價，暫時無法標示目前落在哪一段。</p>';
+    const scenes = [];
+    if (Z && P > 0) scenes.push({ cap: '目前股價 ' + fp(P) + ' ' + cur + '，落在「' + ZN[zi] + '」', G: gJoin(gZone(Z, P, zi, cur), gTiles({ items: [['價值買進區間', fp(Z.buyLo) + '～' + fp(Z.buyHi), '股價低於估值', '+'], ['價值賣出區間', fp(Z.sellLo) + '～' + fp(Z.sellHi), '股價高於估值', '-'], [zi <= 1 ? '離合理區下緣' : zi === 2 ? '離價值買進區間上緣' : '高於價值賣出區間下緣', Math.abs((zi <= 2 ? Z.buyHi / P : P / Z.sellLo) - 1) < 0.005 ? '不到 1%' : sg((zi <= 2 ? Z.buyHi / P : P / Z.sellLo) - 1, 0), '目前 ' + fp(P) + ' ' + cur]] })) });
+    if (REP) { const flagged = REP.blocks.some(b => (b.body || []).some(x => { const k = Object.keys(x)[0]; return FIGK[k] && x[k].tour; }));   // 動態導覽選哪些圖：報告有標 tour:true 就用標的；沒有標就取每一章的第一張圖＋所有流程圖（最多 10 幕）
+      REP.blocks.forEach(b => { let first = true; (b.body || []).forEach((x, i) => { const k = Object.keys(x)[0]; if (!FIGK[k] || scenes.length >= 11) return; if (flagged ? !x[k].tour : !(first || k === 'flow')) { if (!flagged) first = false; return; }
+        scenes.push({ cap: (first && b.key) || x[k].title || b.key || b.h, G: FIGK[k](x[k]) }); first = false; }); }); }
+    else if (ck && ck.length) { const cn = lv => ck.filter(x => x.lv === lv).length; scenes.push({ cap: '量化體檢 ' + ck.length + ' 項：' + cn('g') + ' 項正面、' + cn('w') + ' 項留意、' + cn('b') + ' 項警訊', G: lightsG(ck) }); }
+    if (adv && adv.act && Z) scenes.push({ cap: '三類投資人：' + (zi != null ? '股價在「' + ZN[zi] + '」時各自怎麼做' : '五個區間各自怎麼做'), G: gMatrix(adv.act, zi, Z) });
+    h += tourFig(name, scenes);
+    if (REP && REP.headline) h += more('完整結論', '<p>' + rich(REP.verdict) + '</p>');
     h += '</div>';
-    // --- 假設（可逆向驗算）---
+    // --- 價值區間（可逆向驗算）：區間帶＋計算流程＋重點數字；逐項假設收在展開裡 ---
     if (Z) {
       const row = (t, a, b) => '<tr><td>' + t + '</td><td class="n">' + a + '</td>' + (b == null ? '' : '<td class="n">' + b + '</td>') + '</tr>', V = REP ? REP.val : null;
       const ap = v => encodeURIComponent(btoa(JSON.stringify({ eps: +(+v.eps).toFixed(4), gLo: v.gLo, gHi: v.gHi, nLo: v.nLo, nHi: v.nHi, peLo: +(+v.peLo).toFixed(2), peHi: +(+v.peHi).toFixed(2), erp: v.erp == null ? 4 : v.erp })));
       const lnk = (v, t) => '<a href="valuation.html#code=' + encodeURIComponent(code) + '&v=an&ap=' + ap(v) + '" data-dp-ap="' + ap(v) + '">' + t + '</a>';
-      h += '<div class="dp-sec" id="dp-val"><h3>價值區間怎麼算的（可逆向驗算）</h3><p>公式和「個股目標價試算」相同：合理價＝EPS ×（1＋成長率）<sup>年數</sup> × 出場本益比 ÷（1＋折現率）<sup>年數</sup>；折現率＝最接近年數的美國公債殖利率＋股市風險溢價。成長率與出場本益比各取 11 點、年數每年一點，全部情境排序後取百分位。</p>';
-      if (V) { h += '<div class="tblwrap"><table class="tbl"><thead><tr><th>假設</th><th class="n">數值</th></tr></thead><tbody>' + row('每股盈餘（EPS）', fp(V.eps) + ' ' + esc(cur)) + row('盈餘成長率（每年）', V.gLo + '%～' + V.gHi + '%') + row('成長期間', V.nLo + '～' + V.nHi + ' 年') + row('出場本益比', V.peLo + '～' + V.peHi + ' 倍') + row('折現率（中位年數 ' + q.nM + ' 年）', (q.rM.r * 100).toFixed(2) + '%（' + q.rM.code + ' 殖利率 ' + q.rM.y + '%＋風險溢價 ' + (V.erp == null ? 4 : V.erp) + '%）') +
-          row('價值買進區間＝第 5～25 百分位', fp(q.p5) + '～' + fp(q.p25)) + row('合理價中位數', fp(q.p50)) + row('價值賣出區間＝第 75～95 百分位', fp(q.p75) + '～' + fp(q.p95)) + (P > 0 ? row('目前股價隱含的每年成長率', sg(impliedG(P, q))) : '') + '</tbody></table></div>' +
-          '<ul>' + (V.why || []).map(t => '<li>' + rich(t) + '</li>').join('') + '</ul><p class="small">' + lnk(V, '在試算器套用這組假設，自己驗算') + '（' + q.n.toLocaleString() + ' 種情境；殖利率資料日 ' + esc(TSY.asof || '') + '，區間會隨殖利率與 EPS 更新而變動）。</p>'; }
-      else { const { L, qC, qO } = LQ; h += '<div class="tblwrap"><table class="tbl"><thead><tr><th>假設</th><th class="n">保守</th><th class="n">樂觀（公開試算器的自動參數）</th></tr></thead><tbody>' + row('每股盈餘（EPS）', fp(L.C.eps) + (L.norm ? '（淨利率打回近年中位數）' : ''), fp(L.O.eps)) + row('盈餘成長率（每年）', L.C.gLo.toFixed(1) + '%～' + L.C.gHi.toFixed(1) + '%', L.O.gLo + '%～' + L.O.gHi + '%') + row('成長期間', L.C.nLo + '～' + L.C.nHi + ' 年', L.O.nLo + '～' + L.O.nHi + ' 年') +
-          row('出場本益比', fp(L.C.peLo) + '～' + fp(L.C.peHi) + ' 倍', L.O.peLo + '～' + L.O.peHi + ' 倍') + row('第 5／25／50／75／95 百分位', [qC.p5, qC.p25, qC.p50, qC.p75, qC.p95].map(fp).join('／'), [qO.p5, qO.p25, qO.p50, qO.p75, qO.p95].map(fp).join('／')) + (P > 0 ? row('目前股價隱含的每年成長率', sg(impliedG(P, qC)), sg(impliedG(P, qO))) : '') + '</tbody></table></div>' +
-          '<p><b>價值買進區間＝保守假設的第 5～25 百分位（' + fp(qC.p5) + '～' + fp(qC.p25) + '）；價值賣出區間＝樂觀假設的第 75～95 百分位（' + fp(Z.sellLo) + '～' + fp(Z.sellHi) + '）。</b>意思是：保守算也便宜才算便宜，樂觀算也貴才算貴；兩者之間都算合理區。</p>' +
-          '<p class="small">驗算：' + lnk(L.C, '在試算器套用保守假設') + '、' + lnk(L.O, '套用樂觀假設') + '。保守假設的規則：成長率取樂觀的一半；出場本益比上限 25 倍、下限 15 倍（原本更低就用原本的）；' + (L.norm ? '近四季淨利率 ' + pc(L.norm.nmT) + ' 高於近年中位數 ' + pc(L.norm.nmM) + '，EPS 依比例打回中位數。' : '近四季淨利率沒有高於近年中位數，EPS 不調整。') + '這是規則自動產生的初估，沒有考慮這家公司的個別狀況；輪到 AI 深度研究後會換成逐項寫明理由的假設。</p>'; }
+      const formula = '<p>公式和「個股目標價試算」相同：合理價＝EPS ×（1＋成長率）<sup>年數</sup> × 出場本益比 ÷（1＋折現率）<sup>年數</sup>；折現率＝最接近年數的美國公債殖利率＋股市風險溢價。成長率與出場本益比各取 11 點、年數每年一點，全部情境排序後取百分位。</p>';
+      h += '<div class="dp-sec" id="dp-val"><h3>價值區間怎麼算的（可逆向驗算）</h3>' + (P > 0 ? zoneFig(Z, P, zi, cur) : '');
+      if (V) { const erp = V.erp == null ? 4 : V.erp;
+        h += figHTML(gFlow({ steps: [['每股盈餘（EPS）', fp(V.eps) + ' ' + cur], ['成長 ' + V.nLo + '～' + V.nHi + ' 年', '每年 ' + V.gLo + '%～' + V.gHi + '%'], ['乘上出場本益比', V.peLo + '～' + V.peHi + ' 倍'], ['折現回今天', '每年 ' + (q.rM.r * 100).toFixed(2) + '%'], [q.n.toLocaleString() + ' 種情境排序', '取第 5、25、75、95 百分位']] }), '計算流程：五步算出價值區間') +
+          tilesHTML({ items: [['價值買進區間', fp(q.p5) + '～' + fp(q.p25), '第 5～25 百分位', '+'], ['合理價中位數', fp(q.p50), '第 50 百分位'], ['價值賣出區間', fp(q.p75) + '～' + fp(q.p95), '第 75～95 百分位', '-']].concat(P > 0 ? [['股價隱含的每年成長', sg(impliedG(P, q)), '市場目前押的成長率']] : []) }) +
+          more('逐項假設與理由（可自己驗算）', formula + '<div class="tblwrap"><table class="tbl"><thead><tr><th>假設</th><th class="n">數值</th></tr></thead><tbody>' + row('每股盈餘（EPS）', fp(V.eps) + ' ' + esc(cur)) + row('盈餘成長率（每年）', V.gLo + '%～' + V.gHi + '%') + row('成長期間', V.nLo + '～' + V.nHi + ' 年') + row('出場本益比', V.peLo + '～' + V.peHi + ' 倍') + row('折現率（中位年數 ' + q.nM + ' 年）', (q.rM.r * 100).toFixed(2) + '%（' + q.rM.code + ' 殖利率 ' + q.rM.y + '%＋風險溢價 ' + erp + '%）') +
+            row('價值買進區間＝第 5～25 百分位', fp(q.p5) + '～' + fp(q.p25)) + row('合理價中位數', fp(q.p50)) + row('價值賣出區間＝第 75～95 百分位', fp(q.p75) + '～' + fp(q.p95)) + (P > 0 ? row('目前股價隱含的每年成長率', sg(impliedG(P, q))) : '') + '</tbody></table></div>' +
+            '<ul>' + (V.why || []).map(t => '<li>' + rich(t) + '</li>').join('') + '</ul><p class="small">' + lnk(V, '在試算器套用這組假設，自己驗算') + '（' + q.n.toLocaleString() + ' 種情境；殖利率資料日 ' + esc(TSY.asof || '') + '，區間會隨殖利率與 EPS 更新而變動）。</p>'); }
+      else { const { L, qC, qO } = LQ;
+        h += tilesHTML({ items: [['價值買進區間', fp(qC.p5) + '～' + fp(qC.p25), '保守假設的第 5～25 百分位', '+'], ['價值賣出區間', fp(Z.sellLo) + '～' + fp(Z.sellHi), '樂觀假設的第 75～95 百分位', '-']].concat(P > 0 ? [['股價隱含的每年成長', sg(impliedG(P, qC)), '用保守假設反推']] : []) }) +
+          '<div class="note"><p>保守算也便宜才算便宜，樂觀算也貴才算貴；兩者之間都算合理區。</p></div>' +
+          more('保守與樂觀兩組假設（明細與驗算）', formula + '<div class="tblwrap"><table class="tbl"><thead><tr><th>假設</th><th class="n">保守</th><th class="n">樂觀（公開試算器的自動參數）</th></tr></thead><tbody>' + row('每股盈餘（EPS）', fp(L.C.eps) + (L.norm ? '（淨利率打回近年中位數）' : ''), fp(L.O.eps)) + row('盈餘成長率（每年）', L.C.gLo.toFixed(1) + '%～' + L.C.gHi.toFixed(1) + '%', L.O.gLo + '%～' + L.O.gHi + '%') + row('成長期間', L.C.nLo + '～' + L.C.nHi + ' 年', L.O.nLo + '～' + L.O.nHi + ' 年') +
+            row('出場本益比', fp(L.C.peLo) + '～' + fp(L.C.peHi) + ' 倍', L.O.peLo + '～' + L.O.peHi + ' 倍') + row('第 5／25／50／75／95 百分位', [qC.p5, qC.p25, qC.p50, qC.p75, qC.p95].map(fp).join('／'), [qO.p5, qO.p25, qO.p50, qO.p75, qO.p95].map(fp).join('／')) + (P > 0 ? row('目前股價隱含的每年成長率', sg(impliedG(P, qC)), sg(impliedG(P, qO))) : '') + '</tbody></table></div>' +
+            '<p><b>價值買進區間＝保守假設的第 5～25 百分位（' + fp(qC.p5) + '～' + fp(qC.p25) + '）；價值賣出區間＝樂觀假設的第 75～95 百分位（' + fp(Z.sellLo) + '～' + fp(Z.sellHi) + '）。</b></p>' +
+            '<p class="small">驗算：' + lnk(L.C, '在試算器套用保守假設') + '、' + lnk(L.O, '套用樂觀假設') + '。保守假設的規則：成長率取樂觀的一半；出場本益比上限 25 倍、下限 15 倍（原本更低就用原本的）；' + (L.norm ? '近四季淨利率 ' + pc(L.norm.nmT) + ' 高於近年中位數 ' + pc(L.norm.nmM) + '，EPS 依比例打回中位數。' : '近四季淨利率沒有高於近年中位數，EPS 不調整。') + '這是規則自動產生的初估，沒有考慮這家公司的個別狀況；輪到 AI 深度研究後會換成逐項寫明理由的假設。</p>'); }
       h += '</div>';
     } else if (REP && REP.val_none) h += '<div class="dp-sec" id="dp-val"><h3>為什麼沒有價值區間</h3><p>' + rich(REP.val_none) + '</p></div>';
-    // --- 三類投資人 ---
+    // --- 三類投資人：行動矩陣＋風險試算；完整做法收在展開裡 ---
     if (adv) h += '<div class="dp-sec" id="dp-adv"><h3>三類投資人的做法</h3>' + adviceHTML(adv, zi, R, Z) + '</div>';
     // --- 內文 ---
+    const acc = (cls, sum, body) => '<li><details><summary><i class="dp-li ' + cls + '"></i>' + sum + '</summary><div>' + body + '</div></details></li>';
     if (REP) {
       const toc = [['dp-val', '價值區間'], ['dp-adv', '三類投資人']].concat(REP.blocks.map(b => ['dp-b-' + b.id, b.h]), [['dp-pj', '專案進度'], ['dp-watch', '追蹤指標'], ['dp-ev', '最新事件整合'], ['dp-src', '來源與限制']]);
-      h = h.replace('<div class="panel dp-verdict">', '<nav class="dp-toc" aria-label="報告章節">' + toc.map(t => '<a href="#' + t[0] + '" data-dp-go="' + t[0] + '">' + esc(t[1]) + '</a>').join('') + '</nav><div class="panel dp-verdict">');
-      REP.blocks.forEach(b => { h += '<div class="dp-sec" id="dp-b-' + esc(b.id) + '"><h3>' + esc(b.h) + '</h3>' + bodyHTML(b.body) + '</div>'; });
-      h += '<div class="dp-sec" id="dp-pj"><h3>各專案與目標的進度</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>專案／目標</th><th>公司的說法</th><th>目前進度</th><th>證據</th><th>下一個檢查點</th></tr></thead><tbody>' + REP.projects.map(p => '<tr><td><b>' + esc(p.name) + '</b></td><td>' + rich(p.goal) + '</td><td>' + rich(p.status) + '</td><td>' + rich(p.evidence) + '</td><td>' + rich(p.next) + '</td></tr>').join('') + '</tbody></table></div></div>';
-      h += '<div class="dp-sec" id="dp-watch"><h3>Agent 每小時在盯什麼</h3><div class="tblwrap"><table class="tbl"><thead><tr><th>追蹤指標</th><th>為什麼重要</th><th>出現什麼就要改變看法</th></tr></thead><tbody>' + REP.watch.map(w => '<tr><td><b>' + esc(w.k) + '</b></td><td>' + rich(w.why) + '</td><td>' + rich(w.trigger) + '</td></tr>').join('') + '</tbody></table></div></div>';
+      h = h.replace('<div class="panel dp-verdict">', '<nav class="dp-toc" aria-label="報告章節">' + toc.map(t => '<a href="#' + t[0] + '" data-dp-go="' + t[0] + '">' + esc(String(t[1]).split(/[：:]/)[0]) + '</a>').join('') + '</nav><div class="panel dp-verdict">');
+      REP.blocks.forEach(b => { h += '<div class="dp-sec" id="dp-b-' + esc(b.id) + '"><h3>' + esc(b.h) + '</h3>' + (b.key ? '<p class="dp-key">' + rich(b.key) + '</p>' : '') + bodyHTML(b.body) + '</div>'; });
+      const LV = { g: 'g', a: 'w', r: 'b' }, pc2 = k => REP.projects.filter(p => p.lv === k).length;
+      h += '<div class="dp-sec" id="dp-pj"><h3>各專案與目標的進度</h3>' + (REP.projects.some(p => LV[p.lv]) ? tilesHTML({ items: [['順利', pc2('g') + ' 項', '綠燈', '+'], ['留意', pc2('a') + ' 項', '黃燈'], ['受阻', pc2('r') + ' 項', '紅燈', '-']] }) : '') +
+        '<ul class="dp-pj">' + REP.projects.map(p => acc(LV[p.lv] || '', '<b>' + esc(p.name) + '</b>' + (p.tag ? '<span class="tag">' + esc(p.tag) + '</span>' : ''), '<p><b>公司的說法：</b>' + rich(p.goal) + '</p><p><b>目前進度：</b>' + rich(p.status) + '</p><p><b>證據：</b>' + rich(p.evidence) + '</p><p><b>下一個檢查點：</b>' + rich(p.next) + '</p>')).join('') + '</ul></div>';
+      h += '<div class="dp-sec" id="dp-watch"><h3>Agent 每小時在盯什麼（' + REP.watch.length + ' 項）</h3><ul class="dp-pj">' + REP.watch.map(w => acc('', '<b>' + esc(w.k) + '</b>', '<p><b>為什麼重要：</b>' + rich(w.why) + '</p><p><b>出現什麼就要改變看法：</b>' + rich(w.trigger) + '</p>')).join('') + '</ul></div>';
     } else {
-      const ck = checks(D, F, P, Peers, LQ);
-      h += '<div class="dp-sec" id="dp-chk"><h3>量化體檢：十個問題</h3><p class="small">綠＝正面、黃＝留意、紅＝警訊、灰＝中性；每一項都由本站的財報與股價資料即時算出（資料日 ' + esc(String(D.updated || '').slice(0, 10)) + '）。</p><div class="dp-chk">' +
-        ck.map(x => '<div><h4><i class="dp-li ' + x.lv + '"></i>' + esc(x.h) + '</h4><p>' + esc(x.t) + '</p><p class="nums">' + esc(x.nums) + '</p></div>').join('') + '</div></div>';
-      h += '<div class="note"><p><b>這家公司的 AI 深度研究還在排程中。</b>專屬 Agent 已經在每小時巡檢它的新聞、申報與公告（見下方）；輪到它時，Agent 會讀財報原文與法說資料，寫出「過去表現 → 市場定位與商業模式 → 未來展望與各專案進度」的完整報告，並把上面的規則式假設換成逐項寫明理由的假設。順序依市值與最近是否有重大事件決定。</p></div>';
+      h += '<div class="dp-sec" id="dp-chk"><h3>量化體檢：十個問題</h3>' + (ck.length ? figHTML(lightsG(ck), '十項體檢的燈號', '綠＝正面、黃＝留意、紅＝警訊、灰＝中性；每一項都由本站的財報與股價資料即時算出（資料日 ' + esc(String(D.updated || '').slice(0, 10)) + '），點開看數字。') : '') +
+        '<ul class="dp-pj dp-chk">' + ck.map(x => acc(x.lv, '<b>' + esc(x.h) + '</b>', '<p>' + esc(x.t) + '</p><p class="nums">' + esc(x.nums) + '</p>')).join('') + '</ul></div>';
+      h += '<div class="note"><p><b>AI 深度研究排程中' + (pos >= 0 ? '（第 ' + (pos + 1) + ' 順位）' : '') + '。</b>輪到時，Agent 會讀財報原文與法說資料，補上商業模式流程圖、事件時間軸與逐項寫明理由的假設。</p></div>';
     }
-    h += '<div class="dp-sec" id="dp-ev"><h3>' + (REP ? '最新事件整合' : '最新事件（每小時巡檢）') + '</h3>' + (REP ? '<p class="small">有標「偏多／中性／偏空」的是 Agent 已經讀過、並寫下對這份報告影響的事件；其餘是巡檢剛抓到、還沒整合的。</p>' : '') + eventsHTML(EV, REP && REP.log) + '</div>';
-    // --- 來源與限制 ---
+    h += '<div class="dp-sec" id="dp-ev"><h3>' + (REP ? '最新事件整合' : '最新事件（每小時巡檢）') + '</h3>' + (REP ? '<p class="small">標「偏多／中性／偏空」＝Agent 已讀過並寫下影響；其餘是巡檢剛抓到、還沒整合的。點一下事件可展開說明。</p>' : '') + eventsHTML(EV, REP && REP.log) + '</div>';
+    // --- 來源與限制（收在展開裡）---
     h += '<div class="dp-sec" id="dp-src"><h3>來源與限制</h3>';
-    if (REP) h += '<ul>' + REP.sources.map(s => '<li><a href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer">' + esc(s.t) + '</a></li>').join('') + '</ul><h4>這份報告的限制</h4><ul>' + REP.limits.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>';
-    else h += '<ul><li>財報與比率：本站公司分析資料（Yahoo Finance 財報、交易所公開資料；每週更新），算法見「個股詳細分析」的資料來源與算法。</li><li>股價：本站即時快照（盤中）或最新收盤。</li><li>殖利率：美國財政部每日公債殖利率（' + esc((TSY && TSY.asof) || '') + '）。</li></ul><h4>限制</h4><ul><li>量化體檢與價值區間是規則自動產生的，沒有讀財報原文、法說內容與產業資訊。</li><li>本益比法不適用於虧損、獲利劇烈波動與金融類公司。</li></ul>';
+    if (REP) h += more('來源（' + REP.sources.length + ' 筆）', '<ul>' + REP.sources.map(s => '<li><a href="' + esc(s.u) + '" target="_blank" rel="noopener noreferrer">' + esc(s.t) + '</a></li>').join('') + '</ul>') + more('這份報告的限制（' + REP.limits.length + ' 條）', '<ul>' + REP.limits.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>');
+    else h += more('資料來源與限制', '<ul><li>財報與比率：本站公司分析資料（Yahoo Finance 財報、交易所公開資料；每週更新），算法見「個股詳細分析」的資料來源與算法。</li><li>股價：本站即時快照（盤中）或最新收盤。</li><li>殖利率：美國財政部每日公債殖利率（' + esc((TSY && TSY.asof) || '') + '）。</li></ul><h4>限制</h4><ul><li>量化體檢與價值區間是規則自動產生的，沒有讀財報原文、法說內容與產業資訊。</li><li>本益比法不適用於虧損、獲利劇烈波動與金融類公司。</li></ul>');
     h += '<p class="small">本頁是研究資料，不是投資建議，也不保證獲利；所有數字來自公開資料並可逆向驗算。內容僅供會員線上閱讀，不提供下載、列印與轉載。</p></div>';
     const y = host.contains(document.activeElement) ? null : window.scrollY;
     host.innerHTML = '<div class="dp">' + h + '</div>';
     if (BN.play) BN.play.scan(host);
     host.querySelectorAll('[data-dp-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const el = document.getElementById(a.dataset.dpGo); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
     host.querySelectorAll('[data-dp-ap]').forEach(a => a.addEventListener('click', e => { if (typeof c.o.onApply === 'function') { e.preventDefault(); try { c.o.onApply(JSON.parse(atob(decodeURIComponent(a.dataset.dpAp)))); } catch (err) { } } }));
+    host.querySelectorAll('.dp-ev li').forEach(li => li.addEventListener('click', e => { if (!e.target.closest('a')) li.classList.toggle('op'); }));
     if (y != null && Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+    // 動態導覽：這份報告打開後自動播放一次（系統設定「減少動態效果」時不自動播；之後要再看按「▶ 播放動態導覽」）
+    if (!c.toured) { c.toured = true; const b = host.querySelector('.dp-tour .fig-play'), calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (b && !calm && c.o.autoplay !== false) setTimeout(() => { if (b.isConnected && host.offsetParent !== null && b.getAttribute('aria-pressed') !== 'true') b.click(); }, 700); }
   }
 
   // 會員專區的搜尋框：輸入代號或名稱 → 回傳代號（找不到回 null）

@@ -14,7 +14,7 @@ const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 0.006 : tol) + Mat
   const srv = await serve(SITE, PORT), gh = new FakeGH(); gh.add(MAIN, { write: [SEC.pat] }); gh.put(MAIN, 'data/accounts.json', fs.readFileSync(T + '/accounts.json', 'utf8'));
   const browser = await chromium.launch({ args: ['--no-sandbox'] }), errors = [], rawHits = [];
   async function ctx(o) {
-    const c = await browser.newContext(Object.assign({ viewport: { width: 1280, height: 900 }, locale: 'zh-TW' }, o || {}));
+    const c = await browser.newContext(Object.assign({ viewport: { width: 1280, height: 900 }, locale: 'zh-TW', reducedMotion: 'reduce' }, o || {}));
     await c.route('**/*', route => { const u = route.request().url();
       if (u.startsWith(BASE)) return route.continue();
       if (u.startsWith('https://api.github.com/')) return gh.handle(route);
@@ -52,18 +52,33 @@ const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 0.006 : tol) + Mat
     const buy = k[1].match(/([\d.,]+)～([\d.,]+)/), sell = k[2].match(/([\d.,]+)～([\d.,]+)/), E = EXP.NVDA;
     check('價值買進區間＝Python 引擎的第 5～25 百分位', near(num(buy[1]), E.p5) && near(num(buy[2]), E.p25), { buy, E }); check('價值賣出區間＝Python 引擎的第 75～95 百分位', near(num(sell[1]), E.p75) && near(num(sell[2]), E.p95), { sell, E });
     const P = num(k[0].match(/([\d.,]+) USD/)[1]), zi = P < E.p5 ? 0 : P < E.p25 ? 1 : P <= E.p75 ? 2 : P <= E.p95 ? 3 : 4, ZN = ['超跌區', '價值買進區', '合理區', '價值賣出區', '過熱區'];
-    const adv = await p.$$eval('#dpv .dp-adv > div', ds => ds.map(d => ({ z: d.querySelector('.dp-zone').textContent, t: d.querySelector('p:nth-of-type(3)').textContent, n: d.querySelectorAll('details p').length })));
+    const adv = await p.$$eval('#dpv details.dp-who', ds => ds.map(d => ({ z: d.querySelector('.dp-zone').textContent, t: d.querySelector('div p:nth-of-type(2)').textContent, n: d.querySelectorAll('div p').length, open: d.open })));
+    const mx = await p.$eval('#dp-adv .dp-bar svg', el => ({ t: el.textContent, gold: el.querySelectorAll('rect[stroke="var(--gold)"]').length })); check('行動矩陣：15 格短語齊全、金框標出目前區間', ['測零一', '測零五', '測部三', '測重五'].every(x => mx.t.includes(x)) && mx.gold === 1 && mx.t.includes('目前股價在這一欄'), mx);
+    check('三類投資人的完整做法預設收起', adv.every(a => !a.open && a.n === 6), adv);
     check('三類投資人都依目前區間顯示對應的做法', adv.length === 3 && adv.every(a => a.z === ZN[zi]) && adv[0].t.includes('零持股・' + ZN[zi]) && adv[1].t.includes('部分持股・' + ZN[zi]) && adv[2].t.includes('重倉・' + ZN[zi]), { P, zi, adv });
-    check('其他四個區間的做法收在展開區', adv.every(a => a.n === 4));
+    check('其他四個區間的做法收在展開區', adv.every(a => a.n === 6));
     check('報告裡的 HTML 只當文字顯示、不執行', await p.evaluate(() => !window.__xss) && await p.locator('#dpv img[src="x"]').count() === 0 && /<img src=x/.test(t));
-    check('粗體語法有轉換', await p.locator('#dpv .dp-verdict .big b').count() === 1);
+    check('最上面是一句話結論、完整結論收在展開裡（粗體語法有轉換）', (await p.textContent('#dpv .dp-verdict .big')).includes('一句話結論放最上面') && await p.locator('#dpv .dp-verdict details.dp-more b').count() === 1 && !(await p.locator('#dpv .dp-verdict details.dp-more > div').isVisible()));
     const ev = await p.$$eval('#dpv .dp-ev li', ls => ls.map(l => l.textContent)); check('事件：已整合的標影響、同一連結不重複、巡檢新抓到的也列出', ev.length === 2 && ev.some(x => /偏多/.test(x) && /已整合的事件/.test(x)) && ev.some(x => /巡檢抓到的新聞/.test(x)), ev);
     check('事件標題的 HTML 也只當文字', await p.locator('#dpv .dp-ev b').count() === 0);
     check('有圖表與動態走勢按鈕', await p.locator('#dpv .dp-bar svg').count() >= 2 && await p.locator('#dpv .fig-play').count() >= 2);
     await p.screenshot({ path: SHOTS + '2_member_A_top.png' }); await p.screenshot({ path: SHOTS + '2_member_A_full.png', fullPage: true });
     // 動態走勢播完回到原圖
-    const before = await p.locator('#dpv .dp-bar svg').first().innerHTML(); await p.locator('#dpv .fig-play').first().click(); await p.waitForTimeout(600);
-    check('動態走勢播放中圖有變化', await p.locator('#dpv .dp-bar svg').first().innerHTML() !== before); await p.waitForTimeout(3600); check('播完回到原圖', await p.locator('#dpv .dp-bar svg').first().innerHTML() === before);
+    const before = await p.locator('#dp-val .dp-bar svg').first().innerHTML(); await p.locator('#dp-val .fig-play').first().click(); await p.waitForTimeout(600);
+    check('動態走勢播放中圖有變化', await p.locator('#dp-val .dp-bar svg').first().innerHTML() !== before); await p.waitForTimeout(3600); check('播完回到原圖', await p.locator('#dp-val .dp-bar svg').first().innerHTML() === before);
+    // 圖表優先（2026-11-30 站主：大量減少文字，文不如表、表不如圖、圖不如影）
+    const vz = await p.evaluate(() => { const q = s => document.querySelector(s), tx = s => (q(s) || {}).textContent || '', n = s => document.querySelectorAll(s).length;
+      return { key: n('#dpv .dp-key'), cols: tx('#dp-b-past .dp-bar svg'), flow: (document.querySelectorAll('#dp-b-now .dp-bar svg')[1] || {}).textContent || '', dash: n('#dp-b-now .dp-bar svg path[stroke-dasharray]'), stack: ((document.querySelectorAll('#dp-b-now .dp-bar svg')[2] || document).querySelectorAll('rect') || []).length, dots: n('#dp-b-future .dp-bar svg circle'), neg: n('#dp-b-dims .dp-bar svg rect[style*="--bad"]'), tiles: n('#dp-b-multi .dp-tiles > div'), tone: n('#dp-b-multi .dp-tiles > div.p') + n('#dp-b-multi .dp-tiles > div.m'),
+        more: [...document.querySelectorAll('#dp-b-dims details.dp-more')].map(d => ({ open: d.open, sum: d.querySelector('summary').textContent, len: d.querySelector('div').textContent.length })), tour: tx('#dpv .dp-tour .ftitle'), btn: tx('#dpv .dp-tour .fig-play'), pressed: (q('#dpv .dp-tour .fig-play') || { getAttribute() { } }).getAttribute('aria-pressed'),
+        pj: [...document.querySelectorAll('#dp-pj .dp-pj > li')].map(li => ({ lv: li.querySelector('.dp-li').className, tag: (li.querySelector('.tag') || {}).textContent, open: li.querySelector('details').open })), pjTiles: tx('#dp-pj .dp-tiles'), watch: n('#dp-watch .dp-pj > li'), src: [...document.querySelectorAll('#dp-src details.dp-more')].map(d => d.open) }; });
+    check('每一章標題下有一句話重點', vz.key === 5, vz.key); check('直條圖：圖例與單位', /營收/.test(vz.cols) && /淨利/.test(vz.cols) && /單位：億/.test(vz.cols), vz.cols);
+    check('流程圖：步驟、編號與循環箭頭', /測試步驟一/.test(vz.flow) && /測試步驟三/.test(vz.flow) && /循環/.test(vz.flow) && vz.dash === 1, vz.flow); check('組成圖有三段', vz.stack >= 6, vz.stack); check('時間軸有四個事件點', vz.dots === 4, vz.dots);
+    check('橫條圖：負值畫成紅色', vz.neg === 1, vz.neg); check('重點數字方塊（含正負色）', vz.tiles === 3 && vz.tone === 2, vz); check('長段落與長表格預設收起（短句照常顯示）', vz.more.length === 1 && !vz.more[0].open && vz.more[0].len > 150 && /展開文字說明（約 \d+ 字）/.test(vz.more[0].sum), vz.more);
+    check('動態導覽：標題、播放鈕；系統要求減少動態時不自動播', /動態導覽：\d+ 幕/.test(vz.tour) && /播放動態導覽/.test(vz.btn) && vz.pressed === 'false', vz); check('專案進度：燈號、標籤、預設收起', vz.pj.length >= 2 && / g$/.test(vz.pj[0].lv) && / w$/.test(vz.pj[1].lv) && vz.pj.every(x => x.tag === '測試標籤' && !x.open) && /順利/.test(vz.pjTiles), vz.pj);
+    check('追蹤指標收成清單、來源與限制預設收起', vz.watch >= 3 && vz.src.length === 2 && vz.src.every(x => !x), vz);
+    await p.click('#dp-b-dims details.dp-more summary'); check('按一下展開文字', await p.locator('#dp-b-dims details.dp-more > div').first().isVisible());
+    { const tb = p.locator('#dpv .dp-tour .fig-play'), t0 = await p.locator('#dpv .dp-tour svg').innerHTML(); await tb.click(); await p.waitForTimeout(6600); const t1 = await p.locator('#dpv .dp-tour svg').textContent(), sub = await p.textContent('#dpv .dp-tour .fsub');
+      check('動態導覽：播放中換到下一幕並顯示字幕', /2／\d+/.test(t1) && /第 2／\d+ 幕/.test(sub), { sub }); await tb.click(); check('動態導覽：可以暫停', await tb.getAttribute('aria-pressed') === 'false' && /繼續播放/.test(await tb.textContent())); }
   }
   // ---------- 3. 不可下載 ----------
   console.log('【3】不可下載');
@@ -78,7 +93,7 @@ const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 0.006 : tol) + Mat
     check('列印時報告整塊隱藏、只印出提示', pr.dp === 'none' && pr.msg === 'block', pr); }
   // ---------- 4. 套用假設到試算器（逆向驗算）----------
   console.log('【4】逆向驗算');
-  { await p.click('#dpv [data-dp-ap]'); await p.waitForFunction(() => !document.getElementById('anv').hidden && /已套用公司深度分析的假設/.test(document.getElementById('cMsg').textContent));
+  { await p.evaluate(() => document.querySelectorAll('#dpv details').forEach(d => { d.open = true; })); await p.click('#dpv [data-dp-ap]'); await p.waitForFunction(() => !document.getElementById('anv').hidden && /已套用公司深度分析的假設/.test(document.getElementById('cMsg').textContent));
     const f = await p.evaluate(() => ['eps', 'gLo', 'gHi', 'nLo', 'nHi', 'peLo', 'peHi', 'erp'].map(i => +document.getElementById(i).value)); check('表單帶入報告的假設', JSON.stringify(f) === JSON.stringify([8.34, 4, 16, 4, 7, 14, 24, 4.5]), f);
     const rows = await p.$$eval('#vTable tbody tr', rs => rs.map(r => r.children[1].textContent)), E = EXP.NVDA, a = rows[1].match(/([\d.,]+) ～ ([\d.,]+)/), b = rows[3].match(/([\d.,]+) ～ ([\d.,]+)/);
     check('試算器（網頁原本的引擎）算出同樣的區間', near(num(a[1]), E.p5) && near(num(a[2]), E.p25) && near(num(b[1]), E.p75) && near(num(b[2]), E.p95), { rows, E });
@@ -88,8 +103,8 @@ const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 0.006 : tol) + Mat
   for (const code of ['2330', 'AAPL', '2317']) { await p.goto(BASE + 'valuation.html#code=' + code + '&v=dp'); await p.waitForSelector('#dpv .dp-chk'); const E = EXP[code], t = await p.textContent('#dpv');
     const k = await p.$$eval('#dpv .dp-kpis div', ds => ds.map(d => d.textContent)), buy = k[1].match(/([\d.,]+)～([\d.,]+)/), sell = k[2].match(/([\d.,]+)～([\d.,]+)/), tol = code === 'AAPL' ? 0.006 : 0.51;
     check(code + '：價值買進／賣出區間＝Python 引擎', near(num(buy[1]), E.buyLo, tol) && near(num(buy[2]), E.buyHi, tol) && near(num(sell[1]), E.sellLo, tol) && near(num(sell[2]), E.sellHi, tol), { buy, sell, E });
-    const n = await p.locator('#dpv .dp-chk > div').count(); check(code + '：體檢項目 ≥ 8 項', n >= 8, n); check(code + '：標示量化體檢與排程順位', /量化體檢/.test(t) && /AI 深度研究排第 \d+ 順位/.test(t));
-    check(code + '：三類投資人齊全', await p.locator('#dpv .dp-adv > div').count() === 3); }
+    const n = await p.locator('#dpv .dp-chk > li').count(); check(code + '：體檢項目 ≥ 8 項', n >= 8, n); check(code + '：標示量化體檢與排程順位', /量化體檢/.test(t) && /AI 深度研究排第 \d+ 順位/.test(t));
+    check(code + '：三類投資人齊全（矩陣＋三段展開）', await p.locator('#dpv details.dp-who').count() === 3 && await p.locator('#dp-adv .dp-bar svg').count() >= 1 && /燈號/.test(await p.textContent('#dp-chk .ftitle')) && await p.locator('#dpv .dp-tour').count() === 1); }
   { const t = await p.textContent('#dp-ev'); check('2317 沒有事件檔時顯示沒有新事件', /沒有抓到這家公司的新事件/.test(t)); await p.goto(BASE + 'valuation.html#code=2330&v=dp'); await p.waitForSelector('#dpv .dp-ev li');
     check('2330：狀態列只算近 7 天的事件（1 則）', /近 7 天新事件 1 則/.test((await p.textContent('#dpv .dp-top')).replace(/\s+/g, ' ')));
     await p.screenshot({ path: SHOTS + '5_member_Q_full.png', fullPage: true }); }
@@ -127,5 +142,13 @@ const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 0.006 : tol) + Mat
     await q.fill('#u', 'M_DEF'); await q.fill('#p', SEC.pw.M_DEF); await q.click('#go'); await q.waitForURL(/valuation\.html/); await q.waitForSelector('#dpv .dp-verdict');
     check('未登入點登入 → 登入後自動回到那一檔的深度分析', /NVDA/.test(await q.textContent('.pagehead h1')) && /結論句/.test(await q.textContent('#dpv'))); await c2.close(); }
   check('全程沒有頁面錯誤', errors.length === 0, errors);
+  // ---------- 動態導覽自動播放（一般設定：打開報告就自動播一次） ----------
+  console.log('【動態導覽】自動播放');
+  { const c = await ctx({ reducedMotion: 'no-preference' }), p = await page(c, 'tour'); await login(p, 'M_DEF'); await p.goto(BASE + 'valuation.html#code=NVDA&v=dp'); await p.waitForSelector('#dpv .dp-tour .fig-play');
+    await p.waitForFunction(() => document.querySelector('#dpv .dp-tour .fig-play').getAttribute('aria-pressed') === 'true', null, { timeout: 5000 }).catch(() => { });
+    check('打開報告後自動播放動態導覽', await p.getAttribute('#dpv .dp-tour .fig-play', 'aria-pressed') === 'true'); await p.waitForTimeout(1500); await p.screenshot({ path: SHOTS + '9_tour_playing.png' });
+    await p.click('#dpv .dp-tour .fig-play'); check('自動播放可以按暫停', await p.getAttribute('#dpv .dp-tour .fig-play', 'aria-pressed') === 'false');
+    await p.goto(BASE + 'valuation.html#code=2330&v=dp'); await p.waitForSelector('#dpv .dp-chk'); await p.waitForFunction(() => { const b = document.querySelector('#dpv .dp-tour .fig-play'); return b && b.getAttribute('aria-pressed') === 'true'; }, null, { timeout: 5000 }).catch(() => { });
+    check('量化體檢也有動態導覽並自動播放', await p.getAttribute('#dpv .dp-tour .fig-play', 'aria-pressed') === 'true'); await c.close(); }
   await browser.close(); srv.close(); process.exit(summary() ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

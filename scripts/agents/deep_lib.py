@@ -214,7 +214,9 @@ def seal(report, pubs):
 
 # ---------------------------------------------------------------- 報告格式檢查
 ADVICE_KEYS = ('zero', 'part', 'heavy')          # 零持股、部分持股（<30%）、重倉（>50%）
-BLOCK_KINDS = ('p', 'ul', 'h', 'note', 'tbl', 'kv', 'bars')
+FIG_KINDS = ('bars', 'cols', 'stack', 'flow', 'time', 'tiles')   # 圖：橫條、分組直條、組成、流程、時間軸、重點數字（網頁直接顯示，並串成動態導覽）
+BLOCK_KINDS = ('p', 'ul', 'h', 'note', 'tbl', 'kv') + FIG_KINDS   # 文字與長表格在網頁上預設收起（2026-11-30 站主：大量減少文字，文不如表、表不如圖、圖不如影）
+PROSE_MAX, P_MAX, FIG_MIN = 9000, 600, 6     # 內文文字（p＋ul＋note）總字數上限、單段上限、全篇至少幾張圖（其中至少 1 張流程圖）
 REQ_BLOCKS_A = ('past', 'now', 'future', 'dims', 'multi')   # 過去表現、現在定位與商業模式、未來展望與專案進度、十四面向深度解讀、多維度觀點
 # 公開策略代號可以出現在站上，但會員報告不得帶出任何模型條件：下列字樣（模型內部方法名）一律不准出現
 FORBID = re.compile(r'(\b(?:ANFIS|OCSVM|ADWIN|LARS|DTW|ESN|LOESS|GHE)\b|Cornish-Fisher|Nadaraya|Butterworth|Q-learning|赫斯特|回聲狀態|費波納契回撤|TWEXAFEGSMTH|OILPRICEx|AAAFFM|WPSFD49207|CPILFESL|DPCERA3M086SBEA|CUMFNS|W875RX1|T1YFFM|EXJPUSx|TB3SMFFM)')
@@ -240,7 +242,7 @@ def _body(body, where, errs):
             errs.append(w + '：每一塊只能有一個鍵，種類＝' + '／'.join(BLOCK_KINDS)); continue
         k, v = next(iter(b.items()))
         if k in ('p', 'h', 'note'):
-            _txt(v, w + '.' + k, errs, hi=200 if k == 'h' else 6000)
+            _txt(v, w + '.' + k, errs, hi=80 if k == 'h' else P_MAX)
         elif k == 'ul':
             if not isinstance(v, list) or not v: errs.append(w + '.ul：要是非空陣列')
             else: [_txt(t, '%s.ul[%d]' % (w, j), errs) for j, t in enumerate(v)]
@@ -257,10 +259,57 @@ def _body(body, where, errs):
                 else: [_txt(str(c), '%s.tbl.rows[%d]' % (w, j), errs, lo=0, hi=1200) for c in r]
             [_txt(str(c), w + '.tbl.head', errs, hi=60) for c in v['head']]
             if v.get('cap') is not None: _txt(v['cap'], w + '.tbl.cap', errs, hi=200)
-        elif k == 'bars':
-            ok = isinstance(v, dict) and isinstance(v.get('items'), list) and len(v['items']) >= 2 and all(
-                isinstance(r, list) and len(r) == 2 and isinstance(r[0], str) and isinstance(r[1], (int, float)) and math.isfinite(r[1]) for r in v['items'])
-            if not ok: errs.append(w + '.bars：要有 items＝[[名稱, 數值], …]（至少 2 項），可加 title、unit')
+            if v.get('fold') not in (None, True, False): errs.append(w + '.tbl.fold 要是 true 或 false（true＝已經畫成圖的明細表，網頁預設收起）')
+        elif k in FIG_KINDS:
+            _fig(k, v, w + '.' + k, errs)
+
+
+def _num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def _s(x, lo, hi):
+    return isinstance(x, str) and lo <= len(x.strip()) <= hi
+
+
+def _fig(k, v, w, errs):
+    """圖的格式（名稱都要短：圖上放不下長句，長句請寫進 p 或 tbl）。"""
+    if not isinstance(v, dict): errs.append(w + '：要是物件'); return
+    if v.get('tour') not in (None, True, False): errs.append(w + '.tour 要是 true 或 false（true＝這張圖放進動態導覽；全篇都沒標時自動取每章第一張圖與流程圖）')
+    for key, hi in (('title', 60), ('note', 200), ('unit', 12)):
+        if v.get(key): _txt(v[key], w + '.' + key, errs, hi=hi)
+    it = v.get('steps' if k == 'flow' else 'items')
+    lim = {'bars': (2, 14), 'cols': (2, 12), 'stack': (2, 6), 'flow': (2, 8), 'time': (3, 8), 'tiles': (2, 6)}[k]
+    if not isinstance(it, list) or not (lim[0] <= len(it) <= lim[1]) or not all(isinstance(r, list) and r for r in it):
+        errs.append('%s：%s 要是 %d～%d 項的陣列' % (w, 'steps' if k == 'flow' else 'items', lim[0], lim[1])); return
+    ok = True
+    if k == 'bars': ok = all(len(r) == 2 and _s(r[0], 1, 24) and _num(r[1]) for r in it); hint = 'items＝[[名稱（≤24 字）, 數值], …]，可以有負值；可加 title、unit、note'
+    elif k == 'cols':
+        n = len(it[0]); ok = 2 <= n <= 5 and all(len(r) == n and _s(r[0], 1, 14) and all(_num(x) for x in r[1:]) for r in it)
+        se = v.get('series'); ok = ok and (se is None or (isinstance(se, list) and len(se) == n - 1 and all(_s(x, 1, 16) for x in se)))
+        hint = 'items＝[[標籤（≤14 字）, 數值1, 數值2…（1～4 個）], …]，每列個數相同；多個數列時加 series＝[名稱…]；可加 title、unit'
+    elif k == 'stack': ok = all(len(r) == 2 and _s(r[0], 1, 20) and _num(r[1]) and r[1] >= 0 for r in it) and sum(r[1] for r in it if len(r) == 2 and _num(r[1])) > 0; hint = 'items＝[[名稱（≤20 字）, 數值（≥0）], …]，畫成一條 100% 橫條；可加 title、unit'
+    elif k == 'flow': ok = all(1 <= len(r) <= 2 and _s(r[0], 1, 16) and (len(r) == 1 or _s(r[1], 0, 28)) for r in it) and v.get('loop') in (None, True, False); hint = 'steps＝[[步驟名稱（≤16 字）, 一句說明（≤28 字，可省略）], …]；最後一步回到第一步時加 loop:true'
+    elif k == 'time': ok = all(2 <= len(r) <= 3 and _s(r[0], 1, 12) and _s(r[1], 1, 34) and (len(r) == 2 or r[2] in ('+', '0', '-')) for r in it); hint = "items＝[[日期（≤12 字）, 事件（≤34 字）, '+'｜'0'｜'-'（可省略）], …]，依時間先後排"
+    else: ok = all(2 <= len(r) <= 4 and _s(r[0], 1, 16) and _s(str(r[1]), 1, 14) and (len(r) < 3 or r[2] is None or _s(r[2], 0, 24)) and (len(r) < 4 or r[3] in ('+', '0', '-')) for r in it); hint = "items＝[[名稱（≤16 字）, 數字或短語（≤14 字）, 補充（≤24 字，可省略）, '+'｜'0'｜'-'（可省略）], …]"
+    if not ok: errs.append('%s：格式不對，要是 %s' % (w, hint)); return
+    for r in it:
+        for x in r:
+            if isinstance(x, str) and x: _txt(x, w, errs, lo=0, hi=60)
+
+
+def _figs(body):
+    return [next(iter(b)) for b in (body or []) if isinstance(b, dict) and len(b) == 1 and next(iter(b)) in FIG_KINDS]
+
+
+def _prose(body):
+    n = 0
+    for b in body or []:
+        if not isinstance(b, dict) or len(b) != 1: continue
+        k, v = next(iter(b.items()))
+        if k in ('p', 'note') and isinstance(v, str): n += len(v)
+        elif k == 'ul' and isinstance(v, list): n += sum(len(t) for t in v if isinstance(t, str))
+    return n
 
 
 def validate(rep):
@@ -274,6 +323,7 @@ def validate(rep):
     try: datetime.datetime.strptime(rep.get('generated', ''), '%Y-%m-%dT%H:%M:%SZ')
     except Exception: errs.append('generated 要是 UTC 時間 YYYY-MM-DDTHH:MM:SSZ')
     for k, hi in (('name', 60), ('verdict', 400)): _txt(rep.get(k), k, errs, hi=hi)
+    _txt(rep.get('headline'), 'headline（一句話結論，6～48 字；網頁最上面的大字，完整結論 verdict 預設收起）', errs, lo=6, hi=48)
     if rep.get('market') not in ('US', 'TW'): errs.append('market 要是 US 或 TW')
     if rep.get('cur') not in ('USD', 'TWD'): errs.append('cur 要是 USD 或 TWD')
     # 估值假設
@@ -300,6 +350,10 @@ def validate(rep):
         for k in ADVICE_KEYS:
             if not (isinstance(a.get(k), list) and len(a[k]) == 5): errs.append('advice.%s 要有 5 段（依序：%s）' % (k, '、'.join(ZONES)))
             else: [_txt(t, 'advice.%s[%d]' % (k, i), errs, lo=20, hi=900) for i, t in enumerate(a[k])]
+        act = a.get('act')   # 行動矩陣：三類投資人 × 五個區間，每格一個短語（網頁畫成矩陣圖，完整說明收在展開裡）
+        if not (isinstance(act, dict) and all(isinstance(act.get(k), list) and len(act[k]) == 5 and all(_s(t, 2, 10) for t in act[k]) for k in ADVICE_KEYS)):
+            errs.append('advice.act：要有 zero、part、heavy 各 5 個短語（每個 2～10 字，依序：%s），例：["先查證再分批", "分批建立", "小額或等待", "觀望等回檔", "不追價"]' % '、'.join(ZONES))
+        else: [_txt(t, 'advice.act.' + k, errs, hi=10) for k in ADVICE_KEYS for t in act[k]]
     # 內文
     bl = rep.get('blocks')
     if not isinstance(bl, list) or not bl: errs.append('blocks 要是非空陣列')
@@ -308,6 +362,13 @@ def validate(rep):
         for i, b in enumerate(bl):
             if not isinstance(b, dict) or not re.match(r'^[a-z][a-z0-9]{1,15}$', str(b.get('id', ''))): errs.append('blocks[%d].id 要是小寫英數' % i); continue
             ids.append(b['id']); _txt(b.get('h'), 'blocks[%s].h' % b['id'], errs, hi=80); _body(b.get('body'), 'blocks[%s].body' % b['id'], errs)
+            _txt(b.get('key'), 'blocks[%s].key（這一章的一句話重點，6～90 字；顯示在章節標題下，也是動態導覽的字幕）' % b['id'], errs, lo=6, hi=90)
+            if b['id'] in REQ_BLOCKS_A and not _figs(b.get('body')): errs.append('blocks[%s]：必要章節至少要有 1 張圖（%s）；文不如表、表不如圖' % (b['id'], '／'.join(FIG_KINDS)))
+        figs = [k for b in bl if isinstance(b, dict) for k in _figs(b.get('body'))]
+        if len(figs) < FIG_MIN: errs.append('圖太少：全篇只有 %d 張圖，至少要 %d 張（%s）' % (len(figs), FIG_MIN, '／'.join(FIG_KINDS)))
+        if 'flow' not in figs: errs.append('至少要有 1 張流程圖（flow）：商業模式怎麼賺錢、錢怎麼流、事情的因果順序')
+        prose = sum(_prose(b.get('body')) for b in bl if isinstance(b, dict))
+        if prose > PROSE_MAX: errs.append('內文文字太多：p＋ul＋note 共 %d 字，上限 %d 字（把數字改畫成 bars／cols／stack，順序與因果改畫成 flow／time，重點數字改成 tiles）' % (prose, PROSE_MAX))
         if len(set(ids)) != len(ids): errs.append('blocks 的 id 重複')
         for need in REQ_BLOCKS_A:
             if need not in ids: errs.append('缺少必要章節 blocks.id＝%s' % need)
@@ -318,6 +379,8 @@ def validate(rep):
         for i, p in enumerate(pj):
             for k in ('name', 'goal', 'status', 'evidence', 'next'):
                 _txt((p or {}).get(k), 'projects[%d].%s' % (i, k), errs, hi=700)
+            if (p or {}).get('lv') not in ('g', 'a', 'r'): errs.append('projects[%d].lv 要是 g（順利）、a（留意）或 r（受阻）：網頁用燈號顯示' % i)
+            if (p or {}).get('tag') is not None: _txt(p['tag'], 'projects[%d].tag（狀態短語）' % i, errs, hi=14)
     w = rep.get('watch')
     if not (isinstance(w, list) and len(w) >= 3): errs.append('watch：至少 3 個要持續追蹤的領先指標')
     else:

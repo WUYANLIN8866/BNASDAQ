@@ -67,6 +67,7 @@ def main():
         if not plan['new']: print('SKIP 排程裡沒有公司（全部做完或 new_per_run＝0）'); return 0
     with open(a.plan, 'w', encoding='utf-8') as f: json.dump(plan, f, ensure_ascii=False, indent=1)
     print('計畫已寫到 %s：%s' % (a.plan, '整合 ' + '、'.join(c['code'] for c in plan['integrate']) if a.mode == 'duty' else '新做 ' + '、'.join(c['code'] for c in plan['new'])))
+    print('報告格式：圖表優先（站主 2026-11-30：大量減少文字，文不如表、表不如圖、圖不如影）。寫或改報告前先讀 scripts/agents/FORMAT.md；必填 headline、每章 key、advice.act、projects[].lv；圖的種類 bars／cols／stack／flow／time／tiles；不符合時 deep_publish.py 會擋下並說明要補什麼。')
     print('GO')
     return 0
 

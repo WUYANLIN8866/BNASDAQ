@@ -212,7 +212,7 @@
     const toNode = x => { if (x == null || typeof x !== 'string') return x || null; const t = document.createElement('template'); t.innerHTML = x.trim(); return t.content.firstElementChild; };
     const msOf = n => Math.max(35, Math.min(700, Math.round(20000 / n)));
     function text(P) {
-      const b = P.btn, on = !!P.t; b.textContent = on ? '暫停' : (P.orig ? '繼續播放' : '動態走勢'); b.setAttribute('aria-pressed', String(on));
+      const b = P.btn, on = !!P.t; b.textContent = on ? '暫停' : (P.orig ? '繼續播放' : (P.spec.txt || '動態走勢')); b.setAttribute('aria-pressed', String(on));
     }
     function subEl(P) {
       const s = P.spec.sub; if (s === false) return null; if (s) return s;
