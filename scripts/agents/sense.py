@@ -111,7 +111,7 @@ PAT_ALIAS = {'GOOGL': ('GOOGLE', 'WAYMO', 'DEEPMIND', 'VERILY LIFE SCIENCES', 'X
              'V': ('VISA INTERNATIONAL SERVICE ASSOCIATION',), 'MA': ('MASTERCARD INTERNATIONAL',), 'PG': ('PROCTER & GAMBLE',), 'KMB': ('KIMBERLY CLARK WORLDWIDE',), 'CL': ('COLGATE PALMOLIVE',), 'TMO': ('THERMO FISHER SCIENTIFIC', 'LIFE TECHNOLOGIES'), 'BMY': ('BRISTOL MYERS SQUIBB',),
              'SLB': ('SCHLUMBERGER TECHNOLOGY',), 'HAL': ('HALLIBURTON ENERGY SERVICES',), 'XOM': ('EXXONMOBIL TECHNOLOGY AND ENGINEERING', 'EXXONMOBIL CHEMICAL PATENTS'), 'CVX': ('CHEVRON U S A',), 'TXN': ('TEXAS INSTRUMENTS',), 'ON': ('SEMICONDUCTOR COMPONENTS INDUSTRIES',), 'NXPI': ('NXP B V', 'NXP USA'),
              'MRVL': ('MARVELL ASIA PTE',), 'DIS': ('DISNEY ENTERPRISES',), 'CMCSA': ('COMCAST CABLE COMMUNICATIONS',), 'CHTR': ('CHARTER COMMUNICATIONS OPERATING',), 'TMUS': ('T MOBILE USA', 'T MOBILE INNOVATIONS'), 'AAPL': ('APPLE',), 'INTC': ('INTEL',), 'MU': ('MICRON TECHNOLOGY',),
-             'AMAT': ('APPLIED MATERIALS',), 'BA': ('BOEING',), 'CAT': ('CATERPILLAR',), 'NKE': ('NIKE',), 'PFE': ('PFIZER',), 'MDT': ('MEDTRONIC',), 'UBER': ('UBER TECHNOLOGIES',), 'PYPL': ('PAYPAL',), 'ADBE': ('ADOBE',), 'CRM': ('SALESFORCE',),
+             'AMAT': ('APPLIED MATERIALS',), 'TGT': ('TARGET BRANDS',), 'COHR': ('II VI DELAWARE',), 'BKNG': ('BOOKING COM',), 'BA': ('BOEING',), 'CAT': ('CATERPILLAR',), 'NKE': ('NIKE',), 'PFE': ('PFIZER',), 'MDT': ('MEDTRONIC',), 'UBER': ('UBER TECHNOLOGIES',), 'PYPL': ('PAYPAL',), 'ADBE': ('ADOBE',), 'CRM': ('SALESFORCE',),
              '2330': ('TAIWAN SEMICONDUCTOR MANUFACTURING',), '2317': ('HON HAI PRECISION INDUSTRY',), '2454': ('MEDIATEK',), '2308': ('DELTA ELECTRONICS',), '2303': ('UNITED MICROELECTRONICS',),
              '3711': ('ADVANCED SEMICONDUCTOR ENGINEERING', 'SILICONWARE PRECISION INDUSTRIES'), '2382': ('QUANTA COMPUTER',), '2357': ('ASUSTEK COMPUTER',), '3008': ('LARGAN PRECISION',), '2379': ('REALTEK SEMICONDUCTOR',), '3034': ('NOVATEK MICROELECTRONICS',),
              '2409': ('AUO',), '3481': ('INNOLUX',), '2408': ('NANYA TECHNOLOGY',), '2344': ('WINBOND ELECTRONICS',), '2337': ('MACRONIX',), '2353': ('ACER',), '2376': ('GIGA BYTE TECHNOLOGY',), '2377': ('MICRO STAR INTL',), '3231': ('WISTRON',),
@@ -159,7 +159,7 @@ class Universe:
                 for n in names: self.pat[pnorm(n)] = code
         pre = {pnorm(n): c for c, ns in PAT_ALIAS.items() if c in self.by for n in ns}
         for n, c in self.pat.items():
-            if len(n) >= 6 and ' ' not in n: pre.setdefault(n, c)          # 單一個字、夠長的公司名稱才當開頭比對（避免 GENERAL、AMERICAN 這類共同開頭）
+            if len(n) >= 6 and ' ' not in n and c not in AMBIG: pre.setdefault(n, c)          # 單一個字、夠長的公司名稱才當開頭比對（避免 GENERAL、AMERICAN 這類共同開頭）
         self.pat_prefix = sorted(pre.items(), key=lambda x: -len(x[0]))
 
     def mentions(self, code, title):
@@ -189,11 +189,20 @@ class Store:
             except Exception: self.mem[code] = []
         return self.mem[code]
 
-    def add(self, code, ts, ty, title, url, src, mat, eid, seed=False):
-        """加一筆事件；已經有同一個 id（或同一天、同類型、標題相同）就不加。回傳是否為新事件。"""
+    def drop(self, code, eid):
+        ev = self.load(code); keep = [e for e in ev if e[6] != eid]
+        if len(keep) != len(ev): self.mem[code] = keep; self.dirty.add(code)
+
+    def add(self, code, ts, ty, title, url, src, mat, eid, seed=False, replace=False):
+        """加一筆事件；已經有同一個 id（或同一天、同類型、標題相同）就不加。回傳是否為新事件。replace＝同一個 id 已存在時更新它的標題與連結（不算新事件）。"""
         title = re.sub(r'\s+', ' ', html.unescape(str(title or ''))).strip()[:200]
         if not title or not ts: return False
         ev = self.load(code); nt = norm(title)[:40]
+        if replace:
+            for e in ev:
+                if e[6] == eid:
+                    if e[2] != title or e[3] != url: e[2], e[3] = title, (url if str(url).startswith('https://') else ''); self.dirty.add(code)
+                    return False
         for e in ev:
             if e[6] == eid or (ty in ('news', 'ann') and e[1] == ty and abs(e[0] - ts) < 2 * 86400 and norm(e[2])[:40] == nt): return False
             if ty == 'ann' and e[1] == 'ann' and abs(e[0] - ts) < 86400 and (norm(e[2])[:18] in nt or nt[:18] in norm(e[2])): return False
@@ -435,7 +444,7 @@ def eog_week(now=None):
 def src_uspto(U, S, st):
     """USPTO Official Gazette 專利權人索引（每週二）：依公司名稱彙總當週核准的發明專利"""
     tue, wk = eog_week(); key = '%d-%02d' % (tue.year, wk)
-    if st.get('eog') == key: return dict(ok=True, n=0, new=0, note='%s 已處理' % key)
+    if st.get('eog2') == key: return dict(ok=True, n=0, new=0, note='%s 已處理' % key)
     base = 'https://patentsgazette.uspto.gov/week%02d/OG/patentee/' % wk
     found = {}; pages = 0
     for ch in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ':
@@ -453,20 +462,24 @@ def src_uspto(U, S, st):
             if not code: continue
             pats = re.findall(r'<a href="([^"]+)">(\d{7,9})</a>\s*Cl\.(?:&#xa0;|\s)*([A-Z]\d{2}[A-Z])', m.group(3))
             if not pats: continue
-            f = found.setdefault(code, dict(n=0, cls={}, name=name, anchor=m.group(1) or '', page=ch, first=''))
-            f['n'] += len(pats)
-            for href, no, cl in pats:
-                f['cls'][cl] = f['cls'].get(cl, 0) + 1
-                if not f['first']: f['first'] = no
+            f = found.setdefault(code, dict(n=0, cls={}, names={}))
+            f['n'] += len(pats); old = f['names'].get(name) or [0, m.group(1) or '', ch]; old[0] += len(pats); f['names'][name] = old   # 同一家公司可能用好幾個名義（母公司、子公司）登記
+            for href, no, cl in pats: f['cls'][cl] = f['cls'].get(cl, 0) + 1
     if pages < 20: return dict(ok=False, n=pages, new=0, note='只讀到 %d 頁' % pages)
-    new = 0
+    new = 0; done = set()
     ts = dt.datetime(tue.year, tue.month, tue.day, 12, tzinfo=dt.timezone(dt.timedelta(hours=-5))).timestamp()
     for code, f in found.items():
         cls = '、'.join('%s×%d' % kv for kv in sorted(f['cls'].items(), key=lambda kv: -kv[1])[:4])
-        url = base + 'alpha%s_Utility.html%s' % (f['page'], '#' + f['anchor'] if f['anchor'] else '')
+        nm = sorted(f['names'].items(), key=lambda kv: -kv[1][0]); top = nm[0]
+        who = '、'.join('%s %d 件' % (k, v[0]) for k, v in nm[:3]) + ('等 %d 個名義' % len(nm) if len(nm) > 3 else '') if len(nm) > 1 else top[0]
+        url = base + 'alpha%s_Utility.html%s' % (top[1][2], '#' + top[1][1] if top[1][1] else '')
         for c2 in [code] + ([TWIN[code]] if TWIN.get(code) in U.codes else []):
-            new += S.add(c2, ts, 'pat', '美國專利商標局 %s 公報：%s 新獲准 %d 件發明專利（主要分類 %s）' % (tue.strftime('%Y-%m-%d'), f['name'], f['n'], cls), url, 'USPTO Official Gazette', 1, 'p:us:' + key)
-    st['eog'] = key
+            done.add(c2); new += S.add(c2, ts, 'pat', '美國專利商標局 %s 公報：新獲准 %d 件發明專利（%s；主要分類 %s）' % (tue.strftime('%Y-%m-%d'), f['n'], who, cls), url, 'USPTO Official Gazette', 1, 'p:us:' + key, replace=True)
+    try: codes = [x[:-5] for x in os.listdir(os.path.join(S.live, 'ev')) if x.endswith('.json')]
+    except Exception: codes = []
+    for c in codes:                                             # 同一期重跑時，把之前比對錯、這次已不成立的專利事件拿掉
+        if c not in done: S.drop(c, 'p:us:' + key)
+    st['eog2'] = key; st.pop('eog', None)
     return dict(ok=True, n=pages, new=new, note='%s：%d 家公司有新專利' % (key, len(found)))
 
 
