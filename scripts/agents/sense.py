@@ -570,6 +570,10 @@ def main():
         ev.sort(key=lambda e: (-e[5], -e[0]))
         pend[code] = dict(hi=sum(1 for e in ev if e[5] >= 2), mid=sum(1 for e in ev if e[5] == 1), last=max(e[0] for e in ev), tops=[[e[0], e[1], e[2][:80]] for e in ev[:3]])
     n_dirty = len(S.dirty); took = round(time.time() - t0, 1)
+    if only:                                                    # 只跑部分來源時，其他來源沿用上一輪的結果（狀態檔永遠列出全部來源）
+        try: prev = json.load(open(os.path.join(a.live, 'status.json'), encoding='utf-8')).get('src') or {}
+        except Exception: prev = {}
+        res = dict(prev, **res)
     status = dict(schema='bnasdaq-agents-status/1', at=int(NOW), took=took, n=len(U.rows), us=len(U.us), tw=len(U.tw), first=first, new=S.new, changed=n_dirty, pending=len(pend), src=res,
                   every='每小時（GitHub Actions 排程；逾時由 Agent 值班任務補啟動）', runs=int(st.get('runs') or 0) + 1)
     log('這一輪：新事件 %s｜更新 %d 家公司的事件檔｜待整合 %d 家｜%.1f 秒' % (json.dumps(S.new, ensure_ascii=False), n_dirty, len(pend), took))
