@@ -51,6 +51,14 @@
 - 前提：已啟用「會員資產跨裝置同步」與「密碼查看」，管理員已設定寫入權杖；缺任何一項時會員會看到「請聯絡管理員」，後台會寫出缺哪一項。
 - 測試：`scripts/tests/pwchange/`（本機測試站＋模擬 GitHub API，6 支腳本共 155 項；用法見該資料夾的 README）。改到 `assets/auth.js`、`assets/pwchange.js`、`admin.html` 的帳號存檔或 `member.html` 的對話框時請重跑。
 
+### 歷史機率走勢（2026-11-30）
+- 位置：會員專區「下月持有資產＆機率」下方（`member.html` 的 `#phist`）；程式在 `assets/probhist.js`（公開檔、不含策略內容，檔頭有完整說明）。
+- 一個模型一張圖、一格一個交易日：那一格＝「回到那一天」用當天為止的逐日收盤（`data/market_daily.json`）與波動（由 `data/qqq_fhs.json` 往回推）重新模擬出的下月持有機率；
+  已過完的月份的最後一個交易日＝正式判斷。最後一格＝上方卡片的結果（`BN.probhist.live`，開盤期間跟著 QQQ 即時價更新）。資料每天由既有排程更新，所以每天自動多一格。
+- 只畫這個帳號開通的模型；算過的日子用會員主金鑰加密後存在 `localStorage` 的 `bn-ph:<帳號>`，之後每天只補算新的一天。
+- 限制：用到金融環境數列的模型，過去月中的格子是用現在已公布的數值重算（網站沒有逐日存檔）。
+- 測試：`scripts/tests/probhist/`（`t_page.js` 需要用真實規則建的本機測試站，建法見該資料夾 README）。
+
 ## 載入速度（2026-11-06）
 - **字型**：不再向 Google Fonts 載入完整 Noto Sans TC／Noto Serif TC（每頁 1.2–1.8MB），改用 `assets/fonts/` 的本站精簡版（整站約 0.4MB，字形相同）。
   改了網頁文字後：開本機伺服器 → `node scripts/fonts/collect_chars.js http://127.0.0.1:8765/` → `python3 scripts/build_fonts.py`（需要 `pip install fonttools brotli`）。
