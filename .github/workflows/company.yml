@@ -22,11 +22,13 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -q pypdf cryptography
       - run: python3 scripts/fetch_company.py --codes "${{ github.event.inputs.codes }}"
+      - name: Refresh the company list used by the hourly company agents
+        run: python3 scripts/agents/universe.py
       - name: Commit and redeploy the site
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           git config user.name "bnasdaq-bot"; git config user.email "bnasdaq-bot@users.noreply.github.com"
-          git add data/company
+          git add data/company data/agents
           if git diff --cached --quiet; then echo "company data unchanged"; exit 0; fi
           git commit -m "data: company analysis"
           ok=0; for i in 1 2 3 4 5; do if git pull --rebase -X theirs origin main && git push origin HEAD:main; then ok=1; break; fi; sleep $((i*7)); done   # 其他工作流程同時推送時重試

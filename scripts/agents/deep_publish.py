@@ -2,10 +2,11 @@
 """BNASDAQ｜發布一份公司深度分析（AI 深度研究）：檢查格式 → 補上估值快照 → 加密 → 寫進 agents 分支的工作目錄並更新索引。
 
 用法：
-  python3 scripts/agents/deep_publish.py <報告.json> --out <agents 分支的工作目錄> [--repo <網站 repo 根目錄>] [--dry]
+  python3 scripts/agents/deep_publish.py <報告.json> --out <agents 分支的工作目錄> [--repo <網站 repo 根目錄>] [--ack <UNIX 秒>] [--dry]
     <報告.json>：明文報告（schema bnasdaq-deep/1），必須放在 repo 與 --out 以外的地方（明文不得進任何公開分支；放在裡面會被拒絕）
     --out      ：agents 分支 checkout 出來的資料夾；寫 deep/<代號>.enc.json、index.json
     --repo     ：讀公鑰（data/rules-key.json、data/agents-key.json）、殖利率（data/treasury.json）、最新股價（data/fund/<代號>.json）；預設＝這支程式所在的 repo
+    --ack      ：這一版已經把每小時巡檢「這個時間以前」的事件都看過、整合進來了（寫進 ack.json；預設＝現在）。scripts/agents/gate.py 會印出該填的值
     --dry      ：只檢查、印出估值快照，不寫檔
 結束碼：0＝成功；1＝格式檢查沒過（訊息逐條列出，改完報告再跑）；2＝其他錯誤。
 
@@ -13,7 +14,7 @@
   只是「寫報告那一刻」的紀錄，方便之後逆向驗算；網頁顯示時一律用最新股價與殖利率即時重算。
 這個檔不含任何策略規則，也不含任何報告內容。
 """
-import argparse, datetime, json, os, sys
+import argparse, datetime, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import deep_lib as L
 
@@ -26,7 +27,7 @@ def inside(path, root):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('report'); ap.add_argument('--out', required=True); ap.add_argument('--repo', default=REPO); ap.add_argument('--dry', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('report'); ap.add_argument('--out', required=True); ap.add_argument('--repo', default=REPO); ap.add_argument('--ack', type=int, default=0); ap.add_argument('--dry', action='store_true')
     a = ap.parse_args()
     if inside(a.report, a.repo) or inside(a.report, a.out):
         print('✗ 報告明文不可放在網站 repo 或 agents 分支的資料夾裡（公開）；請放在別的地方，例如 /home/claude/deep_work/'); return 2
@@ -70,6 +71,11 @@ def main():
     idx['queue'] = [c for c in idx.get('queue') or [] if c != code]
     idx['updated'] = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'); idx['n'] = len(idx['co'])
     with open(ip, 'w', encoding='utf-8') as f: json.dump(idx, f, ensure_ascii=False, separators=(',', ':'))
+    kp = os.path.join(a.out, 'ack.json')
+    try: ack = json.load(open(kp, encoding='utf-8'))
+    except Exception: ack = {'schema': 'bnasdaq-agents-ack/1', 'co': {}}
+    ack.setdefault('co', {})[code] = max(int(ack['co'].get(code) or 0), int(a.ack or time.time()))
+    with open(kp, 'w', encoding='utf-8') as f: json.dump(ack, f, ensure_ascii=False, separators=(',', ':'))
     print('✓ 已加密寫入 %s（收件人：%s）；索引共 %d 份 AI 深度研究、排程中 %d 家' % (os.path.join('deep', code + '.enc.json'), '、'.join(sorted(env['ek'])), idx['n'], len(idx['queue'])))
     return 0
 

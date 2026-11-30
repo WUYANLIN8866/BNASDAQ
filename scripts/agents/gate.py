@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""BNASDAQ｜公司專屬 AI Agent 的「要不要動腦」檢查：不用 AI，讀每小時巡檢的結果，決定這一輪要處理哪幾家公司。
+
+Claude 排程任務（Agent 的大腦）每次啟動先跑這支：最後一行是 SKIP 就直接結束（幾乎不耗用量），是 GO 才往下做。
+  --mode duty（每小時值班）：已經有 AI 深度研究的公司裡，哪幾家有還沒整合的新事件
+       ・有重大事件（重要度 2：財報、申報、重大訊息、月營收）→ 馬上整合
+       ・只有一般事件（重要度 1：新聞、專利）→ 距離上次整合滿 20 小時才整合（一天最多一次，省用量）
+       ・一輪最多 config.json 的 integrate_per_run 家；重大事件多的排前面
+  --mode line（深度報告產線）：照 index.json 的 queue 取前 new_per_run 家，做新的 AI 深度研究
+  config.json 的 paused＝true 時兩種都 SKIP。
+
+用法：python3 scripts/agents/gate.py --mode duty|line --agents <agents 分支的工作目錄> --live <agents-live 分支的工作目錄> [--plan <輸出的計畫 JSON 路徑>]
+GO 時把計畫寫到 --plan（預設 /tmp/agents_plan.json）：
+  {mode, now, stale_min, integrate: [{code, name, ver, hi, mid, ack_to, events: [[UNIX 秒, 類型, 標題, 連結, 來源, 重要度], …]}], new: [{code, name, market, ack_to}]}
+  ack_to＝發布時要填給 deep_publish.py --ack 的值（整合：這批事件裡最新一筆的時間；新報告：現在）
+這個檔不含任何策略規則。
+"""
+import argparse, json, os, sys, time
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+
+
+def load(p, d):
+    try: return json.load(open(p, encoding='utf-8'))
+    except Exception: return d
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--mode', required=True, choices=('duty', 'line')); ap.add_argument('--agents', required=True); ap.add_argument('--live', required=True)
+    ap.add_argument('--plan', default='/tmp/agents_plan.json'); ap.add_argument('--repo', default=REPO)
+    a = ap.parse_args(); now = int(time.time())
+    cfg = load(os.path.join(a.agents, 'config.json'), {}); idx = load(os.path.join(a.agents, 'index.json'), {}); ack = load(os.path.join(a.agents, 'ack.json'), {}).get('co') or {}
+    st = load(os.path.join(a.live, 'status.json'), {}); co = idx.get('co') or {}
+    names = {r[0]: r for r in load(os.path.join(a.repo, 'data', 'agents', 'universe.json'), {}).get('list') or []}
+    stale = round((now - (st.get('at') or 0)) / 60) if st.get('at') else None
+    bad = [v.get('name', k) for k, v in (st.get('src') or {}).items() if not v.get('ok')]
+    print('巡檢：%s｜上一輪新事件 %s｜來源異常：%s' % ('%d 分鐘前' % stale if stale is not None else '還沒有結果', json.dumps(st.get('new') or {}, ensure_ascii=False), '、'.join(bad) or '無'))
+    print('AI 深度研究 %d 份｜排程中 %d 家｜設定：每輪整合 %s 家、每次新做 %s 份%s' % (len(co), len(idx.get('queue') or []), cfg.get('integrate_per_run', 3), cfg.get('new_per_run', 1), '｜已暫停' if cfg.get('paused') else ''))
+    if cfg.get('paused'): print('SKIP config.json 設為暫停'); return 0
+    plan = dict(mode=a.mode, now=now, stale_min=stale, integrate=[], new=[])
+    if a.mode == 'duty':
+        cand = []
+        for code, meta in co.items():
+            ev = [e for e in (load(os.path.join(a.live, 'ev', code + '.json'), {}).get('ev') or []) if len(e) >= 6 and e[5] >= 1 and e[0] > int(ack.get(code) or 0) and now - e[0] < 7 * 86400]
+            if not ev: continue
+            hi, mid = sum(1 for e in ev if e[5] >= 2), sum(1 for e in ev if e[5] == 1)
+            if not hi and now - int(ack.get(code) or 0) < 20 * 3600: continue           # 只有一般事件：一天最多整合一次
+            ev.sort(key=lambda e: (-e[5], -e[0]))
+            cand.append(dict(code=code, name=(names.get(code) or [0, 0, code])[2], ver=meta[1], hi=hi, mid=mid, ack_to=max(e[0] for e in ev), events=[e[:6] for e in ev[:25]]))
+        cand.sort(key=lambda c: (-c['hi'], -c['mid'], c['ack_to']))
+        plan['integrate'] = cand[:max(0, int(cfg.get('integrate_per_run', 3)))]
+        print('有新事件待整合的公司 %d 家：%s' % (len(cand), '、'.join('%s（重大 %d、一般 %d）' % (c['code'], c['hi'], c['mid']) for c in cand[:12]) or '無'))
+        if not plan['integrate']: print('SKIP 沒有需要整合的新事件'); return 0
+    else:
+        q = [c for c in (idx.get('queue') or []) if c not in co]
+        pin = [str(c).upper() for c in cfg.get('pin') or [] if str(c).upper() not in co and str(c).upper() in names]
+        order = pin + [c for c in q if c not in pin]
+        for code in order[:max(0, int(cfg.get('new_per_run', 1)))]:
+            r = names.get(code) or [code, 'US', code]
+            plan['new'].append(dict(code=code, name=r[2], market='US' if r[1] == 'US' else 'TW', ack_to=now))
+        if not plan['new']: print('SKIP 排程裡沒有公司（全部做完或 new_per_run＝0）'); return 0
+    with open(a.plan, 'w', encoding='utf-8') as f: json.dump(plan, f, ensure_ascii=False, indent=1)
+    print('計畫已寫到 %s：%s' % (a.plan, '整合 ' + '、'.join(c['code'] for c in plan['integrate']) if a.mode == 'duty' else '新做 ' + '、'.join(c['code'] for c in plan['new'])))
+    print('GO')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

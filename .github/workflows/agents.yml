@@ -1,0 +1,64 @@
+name: Company agents hourly scan
+
+# 公司專屬 AI Agent 的每小時巡檢（scripts/agents/sense.py）：全部公司的新聞、重大訊息、SEC 申報、月營收、財報、專利，
+# 寫到 agents-live 分支（ev/<代號>.json、pending.json、status.json、state.json；只留最新一筆 commit，不觸發網站部署）。
+# 這支不用 AI、不耗 Claude 用量。GitHub 自己的排程在這個 repo 實測會晚幾個小時，所以由 Claude 排程任務「公司 AI Agent 每小時值班」
+# 每小時用 workflow_dispatch 準時啟動；這裡的 schedule 只是備援。40 分鐘內已經巡檢過就直接結束（兩邊同時啟動也不會重複跑）。
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '不管上次多久前巡檢過都重跑（填 yes）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write   # 寫 agents-live 分支
+
+concurrency:
+  group: agents-live
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts/agents
+            data/agents
+      - name: Load the agents-live branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git init -q "$RUNNER_TEMP/live"; cd "$RUNNER_TEMP/live"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth=1 origin agents-live 2>/dev/null; then git checkout -q -B agents-live FETCH_HEAD; echo "loaded $(git rev-parse --short HEAD)"; else git checkout -q --orphan agents-live; echo "first run: agents-live does not exist yet"; fi
+      - name: Skip when the last scan is under 40 minutes old
+        id: fresh
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, time
+          try: at = json.load(open(os.path.join(os.environ['RUNNER_TEMP'], 'live', 'status.json')))['at']
+          except Exception: at = 0
+          print('skip=' + ('1' if time.time() - at < 40 * 60 and os.environ.get('FORCE') != 'yes' else '0'))
+          PY
+      - name: Scan every company
+        if: steps.fresh.outputs.skip != '1'
+        run: python3 scripts/agents/sense.py --live "$RUNNER_TEMP/live"
+      - name: Publish (one commit replaces the branch)
+        if: steps.fresh.outputs.skip != '1'
+        run: |
+          cd "$RUNNER_TEMP/live"
+          git add -A
+          tree=$(git write-tree)
+          commit=$(git -c user.name=bnasdaq-bot -c user.email=bnasdaq-bot@users.noreply.github.com commit-tree "$tree" -m "agents: hourly scan $(date -u +%FT%TZ)")
+          git push -q --force origin "$commit:refs/heads/agents-live"
+          echo "published $commit ($(git ls-files | wc -l) files)"
