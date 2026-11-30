@@ -4,7 +4,7 @@
 Claude 排程任務（Agent 的大腦）每次啟動先跑這支：最後一行是 SKIP 就直接結束（幾乎不耗用量），是 GO 才往下做。
   --mode duty（每小時值班）：已經有 AI 深度研究的公司裡，哪幾家有還沒整合的新事件
        ・有重大事件（重要度 2：財報、申報、重大訊息、月營收）→ 馬上整合
-       ・只有一般事件（重要度 1：新聞、專利）→ 距離上次整合滿 20 小時才整合（一天最多一次，省用量）
+       ・只有一般事件（重要度 1：新聞、專利）→ 距離上次整合滿 config.json 的 news_cooldown_hours（預設 6 小時）才整合，省用量
        ・一輪最多 config.json 的 integrate_per_run 家；重大事件多的排前面
   --mode line（深度報告產線）：取前 new_per_run 家做新的 AI 深度研究。順序＝config.json 的 pin 最優先；其餘一份照 queue（市值順位）、一份取 queue 前 60 家裡「巡檢有重大新事件」的那一家，兩種輪流
   config.json 的 paused＝true 時兩種都 SKIP。
@@ -39,12 +39,12 @@ def main():
     if cfg.get('paused'): print('SKIP config.json 設為暫停'); return 0
     plan = dict(mode=a.mode, now=now, stale_min=stale, integrate=[], new=[])
     if a.mode == 'duty':
-        cand = []
+        cand = []; cool = float(cfg.get('news_cooldown_hours', 6)) * 3600
         for code, meta in co.items():
             ev = [e for e in (load(os.path.join(a.live, 'ev', code + '.json'), {}).get('ev') or []) if len(e) >= 6 and e[5] >= 1 and e[0] > int(ack.get(code) or 0) and now - e[0] < 7 * 86400]
             if not ev: continue
             hi, mid = sum(1 for e in ev if e[5] >= 2), sum(1 for e in ev if e[5] == 1)
-            if not hi and now - int(ack.get(code) or 0) < 20 * 3600: continue           # 只有一般事件：一天最多整合一次
+            if not hi and now - int(ack.get(code) or 0) < cool: continue           # 只有一般事件（新聞、專利）：距離上次整合滿 news_cooldown_hours 才整合
             ev.sort(key=lambda e: (-e[5], -e[0]))
             cand.append(dict(code=code, name=(names.get(code) or [0, 0, code])[2], ver=meta[1], hi=hi, mid=mid, ack_to=max(e[0] for e in ev), events=[e[:6] for e in ev[:25]]))
         cand.sort(key=lambda c: (-c['hi'], -c['mid'], c['ack_to']))
