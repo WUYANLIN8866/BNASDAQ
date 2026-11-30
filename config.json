@@ -1,0 +1,8 @@
+{
+ "schema": "bnasdaq-agents-config/1",
+ "paused": false,
+ "integrate_per_run": 3,
+ "new_per_run": 1,
+ "pin": ["NVDA"],
+ "note": "公司專屬 AI Agent 的用量開關（站主可直接改這個檔）：paused＝true 全部暫停；integrate_per_run＝每小時值班最多整合幾家公司的新事件；new_per_run＝深度報告產線每次產出幾份新的 AI 深度研究；pin＝要優先做 AI 深度研究的代號（排在最前面）。"
+}
