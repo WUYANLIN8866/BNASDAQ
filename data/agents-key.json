@@ -1,0 +1,7 @@
+{
+ "schema": "bnasdaq-agents-key/1",
+ "created": "2026-11-30",
+ "alg": "RSA-OAEP-3072-SHA256",
+ "pub": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAlLtGcNKqjGGFCxmT77EeHvBlUdCe2NL6NBstNaJKYOmvTn51VvrBvyClPNY5Rw6BZbOUDw8Q0pps7FXqCwKGNFpO2BHtjIjCM2CIquKDi9PVcMI15Lqab+b1xnlilgRhBKyfPkfu6sYZYqvzPok1tJwTYzVf3bPsyWUKYOU0aystWy9l4jJI3LntrE9iRAFgVOCLMC0poQioAeVhXkcMGvkOHgly826WzyW1NaxpJN4J2wnW+VBHS75Mm8eUeN4S5tNy3eNJA70hcFybcdUHMjV4DtWUAWfDvyNFI1ab6rutd6rHWng4oH0fMxA+YTelcbZTd06kXbasQDppnGwwjdN0zOvajnxkWPkm0+VnGttBVn0RYQSbaUriByH6BxMKVqePYdJpv34iAJEQzdPWMdH8w9MhiwDXUxNNgdcy7c39iM0XL+HmIGFUW3Av05lCE9IitSOaDxB33jfSt3Y2s0hczf6HzfhsDwGMdG4SLLNC5xlUXK4NK2aoTTfNviNJAgMBAAE=",
+ "note": "公司專屬 AI Agent 讀回自己上一版深度報告用的公鑰（私鑰只在站主帳號的 Claude 排程任務提示詞裡，不在任何 repo）；公鑰公開無妨。會員閱讀用的是 data/rules-key.json 那一把。"
+}

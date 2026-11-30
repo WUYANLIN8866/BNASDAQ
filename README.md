@@ -77,6 +77,18 @@
 - 限制：用到金融環境數列的模型，過去月中的格子是用現在已公布的數值重算（網站沒有逐日存檔）。
 - 測試：`scripts/tests/probhist/`（`t_page.js` 需要用真實規則建的本機測試站，建法見該資料夾 README）。
 
+### 公司深度分析與公司專屬 AI Agent（2026-11-30）
+- 站主要求：為每一家有資料的美股、台股公司建立專屬 AI Agent——每小時看新聞／申報／財報／專利，整合進公司深度分析；深度分析**僅開放會員瀏覽、不可下載**。
+- 入口：個股頁（`valuation.html`）標題右邊的「公司深度分析」按鈕（`#code=代號&v=dp`）；會員專區（`member.html`）標題右邊的「深度報告搜尋」（`#deep=代號`）。兩邊都由 `assets/deep.js` 的 `BN.deep.open` 畫出（檔頭有完整說明）。未登入只看到「會員專屬」與登入連結，不會去讀報告檔。
+- 兩層內容：**A＝AI 深度研究**（Agent 寫的報告，加密）；**Q＝量化體檢**（還沒輪到 AI 深度研究的公司：用 `data/fund`、`data/company`、`data/treasury.json` 在瀏覽器即時計算，登入後才顯示）。
+- 價值區間：和「個股目標價試算」同一個公式，用最新股價與殖利率即時重算；每份報告都有「在試算器套用這組假設」連結可以逆向驗算（`#…&ap=`）。
+  A＝報告裡寫明理由的一組假設（買進＝第 5～25 百分位、賣出＝第 75～95 百分位）；Q＝保守假設的第 5～25 百分位當買進區間、樂觀假設（公開試算器的自動參數）的第 75～95 百分位當賣出區間。
+- 加密：報告全文用一次性 AES-256-GCM 金鑰加密，金鑰再用 RSA-OAEP 分別包給「會員規則公鑰」（`data/rules-key.json`，登入的會員解得開）與「Agent 公鑰」（`data/agents-key.json`，Agent 每小時整合時讀回自己的上一版；私鑰只在站主帳號的 Claude 排程任務提示詞裡）。
+  發布端不需要任何秘密：`python3 scripts/agents/deep_publish.py <報告.json> --out <agents 分支的工作目錄>`（先檢查格式 `deep_lib.validate`，再加密、更新索引）。公開 repo 裡只有密文；報告明文不得放進任何公開分支。
+- 資料分支（都不觸發網站部署）：`agents`＝`deep/<代號>.enc.json`（加密報告）、`index.json`（哪些公司已有 AI 深度研究、排程順序）；`agents-live`＝每小時巡檢的結果（`status.json`、`ev/<代號>.json`，都是公開資訊）。網頁經 raw.githubusercontent.com 讀，讀不到時畫面照常顯示量化體檢。
+- 不可下載：這一頁沒有任何下載、匯出；閱讀區不能選取、複製、拖曳、右鍵、列印（列印時整塊隱藏），並鋪上會員帳號浮水印。螢幕截圖技術上擋不住。
+- 測試：`python3 scripts/tests/agents/make_deep_site.py && node scripts/tests/agents/t_deep.js`（66 項：兩個入口的位置、未登入、解密顯示、與 Python 引擎及試算器逐值相符、不可下載、搜尋、手機、登入後返回）；`node scripts/tests/agents/t_engine.js`（瀏覽器引擎與 Python 引擎隨機 300 組逐值比對）。改到 `assets/deep.js`、`scripts/agents/deep_lib.py` 或 `valuation.html` 的試算公式時請重跑。
+
 ## 載入速度（2026-11-06）
 - **字型**：不再向 Google Fonts 載入完整 Noto Sans TC／Noto Serif TC（每頁 1.2–1.8MB），改用 `assets/fonts/` 的本站精簡版（整站約 0.4MB，字形相同）。
   改了網頁文字後：開本機伺服器 → `node scripts/fonts/collect_chars.js http://127.0.0.1:8765/` → `python3 scripts/build_fonts.py`（需要 `pip install fonttools brotli`）。
