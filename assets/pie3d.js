@@ -2,7 +2,7 @@
    BN.charts.pie3d(host, {title, sub, note, slices:[{key, name, w, color, cls, tag, d}], head: 圖例第一欄名稱（預設「項目」）,
      share: 占比欄名稱（預設「占總資產」）, cols: [{head, cell: slice => 文字}] 另加的欄（例：金額、占總資產）,
      value: w => 金額文字（舊寫法，等同加一欄「金額（台幣）」）, label: 圓餅上標百分比的最小占比（預設 0.05）})
-   BN.charts.pie3d.cat(host, {…同上, items:[{key, name, w, d, other}], max: 個別列出的上限（預設 8）, otherName, otherTag: n => 文字})
+   BN.charts.pie3d.cat(host, {…同上, items:[{key, name, w, d, other, color: 自訂顏色（選填）}], keepOrder: 照 items 的順序排（預設依占比由大到小）, max: 個別列出的上限（預設 8）, otherName, otherTag: n => 文字})
      分類圓餅：依 w 由大到小；超過 max 項時第 max+1 名起併成灰色「其他」（d 的數字欄位加總）；other:true 的項目（例：未分類）也併進去。
      配色＝網站 8 色分類色盤（--pc-1～--pc-8，同 dataviz 驗證過的順序）＋「其他」--pc-o；圓餅首尾相接，剛好 7 塊時跳過第 6 色（綠），
      避免第 7 色（紫）接回第 1 色（藍）——色盲模擬下兩色太接近（2026-11-12 以 validate_palette.js 驗證，淺色、深色主題都通過）。
@@ -112,7 +112,9 @@
   function cat(host, o) {
     const max = o.max || 8, { keep, rest } = pick(o.items, max);
     const slots = SLOTS(keep.length);
-    const slices = keep.map((x, i) => ({ key: x.key, name: x.name, w: x.w, d: x.d || {}, tag: x.tag, color: 'var(--pc-' + slots[i] + ')' }));
+    // o.keepOrder：切片照 items 給的順序排（會員自訂順序）；顏色仍依占比名次配，項目自帶 color 時用它
+    const slices = keep.map((x, i) => ({ key: x.key, name: x.name, w: x.w, d: x.d || {}, tag: x.tag, color: x.color || 'var(--pc-' + slots[i] + ')', _o: (o.items || []).indexOf(x) }));
+    if (o.keepOrder) slices.sort((p, q) => p._o - q._o);
     if (rest.length) {
       const d = {};
       rest.forEach(x => Object.entries(x.d || {}).forEach(([k, v]) => { if (typeof v === 'number') d[k] = (d[k] || 0) + v; }));

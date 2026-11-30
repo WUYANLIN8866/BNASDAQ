@@ -51,6 +51,12 @@
 - 前提：已啟用「會員資產跨裝置同步」與「密碼查看」，管理員已設定寫入權杖；缺任何一項時會員會看到「請聯絡管理員」，後台會寫出缺哪一項。
 - 測試：`scripts/tests/pwchange/`（本機測試站＋模擬 GitHub API，6 支腳本共 155 項；用法見該資料夾的 README）。改到 `assets/auth.js`、`assets/pwchange.js`、`admin.html` 的帳號存檔或 `member.html` 的對話框時請重跑。
 
+### 會員持有資產：拖曳排序、圓餅顏色與文字（2026-11-30）
+- 輸入表每一列最左邊的把手可以拖曳（滑鼠、觸控；鍵盤 ↑ ↓）調整順序；排過之後「資產配置」圓餅與持有明細照輸入表的順序，沒排過＝預設依市值由大到小；「恢復預設順序（依市值）」可以改回來。
+- 每一列可以自訂圓餅上的顏色（色票；「自動」＝改回自動配色）與顯示文字（最多 30 字）。只影響「資產配置」圓餅。
+- 資料：每一列多三個選填欄位 `color`、`label`、`m`（排過順序），和原本的欄位一起加密保存與跨裝置同步（`assets/mh-core.js` 的 `canon`）；`BN.charts.pie3d.cat` 多了項目自帶 `color` 與 `keepOrder`。
+- 測試：`scripts/tests/holdings_order/t_order.js`（22 項，用法同 `scripts/tests/pwchange`）。
+
 ### 歷史機率走勢（2026-11-30）
 - 位置：會員專區「下月持有資產＆機率」下方（`member.html` 的 `#phist`）；程式在 `assets/probhist.js`（公開檔、不含策略內容，檔頭有完整說明）。
 - 一個模型一張圖、一格一個交易日：那一格＝「回到那一天」用當天為止的逐日收盤（`data/market_daily.json`）與波動（由 `data/qqq_fhs.json` 往回推）重新模擬出的下月持有機率；

@@ -57,7 +57,11 @@
   const setMeta = (user, m) => { memMeta[user] = m; LS.set('bn-mh-sync:' + user, m); };
   const deviceId = () => { let d = ''; try { d = localStorage.getItem('bn-device') || ''; if (!d) { d = hex(crypto.getRandomValues(new Uint8Array(6))); localStorage.setItem('bn-device', d); } } catch (e) { d = d || 'nostore'; } return d; };
   // 內容比對用的標準寫法：只留有代號或數量的列，欄位一律轉成字串（和會員頁儲存時的篩選一致）
-  C.canon = rows => JSON.stringify((rows || []).map(r => { const o = { code: String(r.code == null ? '' : r.code).trim(), v: String(r.v == null ? '' : r.v).trim(), cost: String(r.cost == null ? '' : r.cost).trim() }; if (r.off) o.off = true; return o; }).filter(o => o.code || +o.v));
+  C.canon = rows => JSON.stringify((rows || []).map(r => { const o = { code: String(r.code == null ? '' : r.code).trim(), v: String(r.v == null ? '' : r.v).trim(), cost: String(r.cost == null ? '' : r.cost).trim() }; if (r.off) o.off = true;
+    // 2026-11-30：圓餅顏色（#rrggbb）、圓餅顯示文字（最多 30 字）、m＝會員拖曳排過順序（圓餅與明細跟著這個順序；沒有 m＝預設依市值）
+    if (typeof r.color === 'string' && /^#[0-9a-f]{6}$/i.test(r.color)) o.color = r.color.toLowerCase();
+    const lb = String(r.label == null ? '' : r.label).trim().slice(0, 30); if (lb) o.label = lb;
+    if (r.m) o.m = 1; return o; }).filter(o => o.code || +o.v));
   const rowsHash = async rows => hex(await sha256('bnasdaq-rows|', enc.encode(C.canon(rows))));
 
   let CFG, repoSeen = false, KEYS = null;

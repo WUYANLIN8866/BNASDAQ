@@ -34,6 +34,11 @@
 .mh-in .tog input:checked+.tr::after{transform:translateX(16px)}
 .mh-in .tog input:focus-visible+.tr{outline:2px solid var(--gold-hi);outline-offset:2px}
 .mh-in tr.off td:not(.c){opacity:.45}
+.mh-in .hd{width:34px;padding-left:4px;padding-right:0}.mh-in .grip{display:inline-flex;align-items:center;justify-content:center;width:30px;height:34px;border:1px solid transparent;border-radius:3px;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
+.mh-in .grip:hover,.mh-in .grip:focus-visible{border-color:var(--line);color:var(--ink);outline:none}.mh-in .grip:active{cursor:grabbing}
+.mh-in tr.drag td{background:var(--band)}.mh-in tr.drag{opacity:.6}.mh-in tr.drop-b td{box-shadow:inset 0 3px 0 var(--gold-hi)}.mh-in tr.drop-a td{box-shadow:inset 0 -3px 0 var(--gold-hi)}
+.mh-in .pc{white-space:nowrap}.mh-in .pc .pcw{display:flex;align-items:center;gap:6px}.mh-in .tbl .pc input[type=color]{width:34px;min-width:34px;height:32px;padding:2px;cursor:pointer;flex:none}.mh-in .tbl .pc input[type=color].auto{opacity:.35}
+.mh-in .tbl .pc input.plabel{min-width:110px}.mh-in .pc .pauto{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);border-radius:2px;font-size:12px;padding:4px 6px;cursor:pointer}.mh-in .pc .pauto[hidden]{display:none}
 /* 更改密碼（assets/pwchange.js）：對話框與狀態列 */
 .pwc-dlg{max-width:520px;width:calc(100% - 32px);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:22px 24px}
 .pwc-dlg::backdrop{background:rgba(0,0,0,.55)}
@@ -49,11 +54,12 @@
 .mh-in .tblwrap{overflow:visible}
 .mh-in .tbl,.mh-in .tbl tbody{display:block}.mh-in .tbl{margin:0 0 6px}
 .mh-in .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.mh-in .tbl tr{display:grid;grid-template-columns:1.15fr 1.25fr 1fr;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.mh-in .tbl tr{display:grid;grid-template-columns:30px 1.15fr 1.25fr 1fr;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2)}
+.mh-in .tbl td.hd{width:auto}.mh-in .tbl td.pc{grid-column:1/-1}.mh-in tr.drop-b,.mh-in tr.drop-a{box-shadow:none}.mh-in tr.drop-b{border-top:3px solid var(--gold-hi)}.mh-in tr.drop-a{border-bottom:3px solid var(--gold-hi)}
 .mh-in .tbl td{display:block;padding:0;border:0;min-width:0;text-align:left}
 .mh-in .tbl tbody tr:hover td{background:transparent}
 .mh-in .tbl td.info{grid-column:1/-1;min-width:0}
-.mh-in .tbl td.c:nth-last-child(2){grid-column:1/3}
+.mh-in .tbl td.c:nth-last-child(2){grid-column:1/4}
 .mh-in .tbl td.c:last-child{text-align:right}
 .mh-in .tog::after{content:"不列入計算";margin-left:8px;font-size:13px;color:var(--ink-2)}
 .mh-in .tbl input{font-size:16px;padding:8px}
@@ -90,9 +96,10 @@
   <details class="mh-fold" id="mh-fold" open><summary><span><b>持有輸入表</b><span class="small" id="mh-sum"></span> <span class="small muted mh-hint">（點這裡收起／展開）</span></span></summary>
   <p class="small">輸入你目前持有的台美股、ETF 與現金，下方會即時做客製化分析。資料一律先加密才儲存；跨裝置同步啟用後，在任何裝置登入這個帳號都會看到同一份（同步狀態見表格下方）。上傳的內容用你的登入密碼導出的金鑰加密，不知道你密碼的人無法解讀。</p>
   <div class="panel mh-in" id="mh">
-    <div class="tblwrap"><table class="tbl"><thead><tr><th class="l">代號</th><th class="l">股數（現金填金額）</th><th class="l">平均成本（選填）</th><th class="l">名稱與價格</th><th class="c">不列入計算</th><th></th></tr></thead><tbody id="mh-rows"></tbody></table></div>
+    <div class="tblwrap"><table class="tbl"><thead><tr><th class="c"><span class="sr-only">拖曳排序</span></th><th class="l">代號</th><th class="l">股數（現金填金額）</th><th class="l">平均成本（選填）</th><th class="l">名稱與價格</th><th class="l">圓餅顏色與文字</th><th class="c">不列入計算</th><th></th></tr></thead><tbody id="mh-rows"></tbody></table></div>
     <datalist id="mh-list"></datalist>
-    <div class="actions"><button type="button" class="btn line" id="mh-add">新增一列</button><button type="button" class="btn line" id="mh-export">匯出備份</button><label class="btn line" for="mh-import">匯入備份</label><input type="file" id="mh-import" accept=".json,application/json" hidden><button type="button" class="btn line" id="mh-clear">清空</button></div>
+    <div class="actions"><button type="button" class="btn line" id="mh-add">新增一列</button><button type="button" class="btn line" id="mh-export">匯出備份</button><label class="btn line" for="mh-import">匯入備份</label><input type="file" id="mh-import" accept=".json,application/json" hidden><button type="button" class="btn line" id="mh-clear">清空</button><button type="button" class="btn line" id="mh-ord" hidden>恢復預設順序（依市值）</button></div>
+    <p class="small muted" style="margin:6px 0 0">拖曳每一列最左邊的 <span aria-hidden="true">⠿</span> 可以調整順序（也可以用鍵盤 ↑ ↓），「資產配置」圓餅與持有明細會跟著排；每一列可以自訂圓餅上的顏色與顯示文字。</p>
     <p class="small" id="mh-saved" role="status" aria-live="polite" style="margin:8px 0 0"></p>
     <div id="mh-note"></div>
   </div>
@@ -209,7 +216,7 @@
   }catch(err){$('#nowbody').innerHTML='<tr><td colspan="4"><span class="msg err">載入失敗：'+esc(err.message||err)+'</span></td></tr>';$('#cards').innerHTML='';$('#prob-head').textContent='';}
 })();
 </script>
-<script src="assets/mh-core.js?v=2841c9a934"></script><script src="assets/pie3d.js?v=2c8d64a690"></script><script src="assets/mh.js?v=e855a2fbf8"></script>
+<script src="assets/mh-core.js?v=ac7dffd1a0"></script><script src="assets/pie3d.js?v=a6490b232d"></script><script src="assets/mh.js?v=caa93a0c3c"></script>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-tools"><div class="tools"><form class="search" role="search"><label class="sr-only" for="q">站內搜尋</label><input id="q" type="search" placeholder="搜尋本站（例：最大回撤）"><button type="submit">搜尋</button></form></div></div>

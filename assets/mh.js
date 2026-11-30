@@ -22,6 +22,10 @@
   let U = null, FX = null, st = { rows: [], saved: '' }, targets = window.BN && BN.memberTargets || null, timer = 0;
   const blank = () => ({ code: '', v: '', cost: '' });
   const filled = r => !!String(r.code || '').trim();
+  // 2026-11-30 站主：會員可以拖曳調整資產順序（圓餅跟著排；沒排過＝預設依市值）、自訂每個資產在圓餅上的顏色與顯示文字。
+  //   每一列多三個選填欄位：color（#rrggbb）、label（顯示文字）、m（1＝排過順序；只要有一列有 m，就照輸入表的順序）——都跟著加密保存與跨裝置同步（mh-core.js 的 canon）。
+  const manual = () => st.rows.some(r => r.m);
+  const okColor = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
 
   // ---------- 加密存取與同步（mh-core.js）----------
   let lastCanon = '[]', localOk = true, syncSt = { state: 'init' }, drawn = false;
@@ -103,14 +107,17 @@
 
   // ---------- 輸入表 ----------
   function drawRows() {
-    $('mh-rows').innerHTML = st.rows.map((r, i) => '<tr data-i="' + i + '"' + (r.off ? ' class="off"' : '') + '><td class="l"><label class="sr-only" for="mc' + i + '">第 ' + (i + 1) + ' 列代號</label><input id="mc' + i + '" class="code" list="mh-list" autocomplete="off" spellcheck="false" placeholder="例：QLD、0050、2330、現金" value="' + esc(r.code) + '"></td>' +
+    $('mh-rows').innerHTML = st.rows.map((r, i) => '<tr data-i="' + i + '"' + (r.off ? ' class="off"' : '') + '><td class="c hd"><button type="button" class="grip" title="拖曳調整順序（鍵盤：↑ ↓）" aria-label="第 ' + (i + 1) + ' 列：拖曳或按上下鍵調整順序">⠿</button></td><td class="l"><label class="sr-only" for="mc' + i + '">第 ' + (i + 1) + ' 列代號</label><input id="mc' + i + '" class="code" list="mh-list" autocomplete="off" spellcheck="false" placeholder="例：QLD、0050、2330、現金" value="' + esc(r.code) + '"></td>' +
       '<td><label class="sr-only" for="mv' + i + '">股數或金額</label><input id="mv' + i + '" class="v" type="number" inputmode="decimal" min="0" step="any" placeholder="股數（現金填金額）" value="' + esc(r.v) + '"></td>' +
       '<td><label class="sr-only" for="mk' + i + '">平均成本</label><input id="mk' + i + '" class="cost" type="number" inputmode="decimal" min="0" step="any" placeholder="平均成本（選填）" value="' + esc(r.cost || '') + '"></td>' +
       '<td class="l info" id="mi' + i + '"></td>' +
+      '<td class="l pc"><div class="pcw"><label class="sr-only" for="mp' + i + '">第 ' + (i + 1) + ' 列圓餅顏色</label><input id="mp' + i + '" type="color" class="pcol' + (okColor(r.color) ? '' : ' auto') + '" title="' + (okColor(r.color) ? '圓餅顏色（自訂）' : '圓餅顏色：目前自動配色，點一下自訂') + '" value="' + (okColor(r.color) ? esc(r.color) : '#888888') + '">' +
+      '<label class="sr-only" for="ml' + i + '">第 ' + (i + 1) + ' 列圓餅顯示文字</label><input id="ml' + i + '" class="plabel" type="text" maxlength="30" autocomplete="off" placeholder="圓餅顯示文字（選填）" value="' + esc(r.label || '') + '">' +
+      '<button type="button" class="pauto" title="顏色改回自動配色"' + (okColor(r.color) ? '' : ' hidden') + '>自動</button></div></td>' +
       '<td class="c"><label class="tog" title="打開後，這一列在下方所有計算都不算（仍會保存）"><input type="checkbox" class="off"' + (r.off ? ' checked' : '') + '><span class="tr" aria-hidden="true"></span><span class="sr-only">第 ' + (i + 1) + ' 列不列入計算</span></label></td>' +
       '<td class="c"><button type="button" class="sm danger del" aria-label="刪除第 ' + (i + 1) + ' 列">刪除</button></td></tr>').join('');
     st.rows.forEach((r, i) => info(i));
-    sumText(); drawn = true;
+    sumText(); drawn = true; const ob = $('mh-ord'); if (ob) ob.hidden = !manual();
   }
   function info(i) {
     const r = st.rows[i], cell = $('mi' + i); if (!cell) return;
@@ -127,6 +134,7 @@
   let seq = 0;   // 只畫最後一次要求的結果（使用者修改與即時報價更新可能同時在算）
   async function redraw() { if (!U) return; const k = ++seq, R = await MH.compute(st.rows); if (k === seq) render(R); }
   async function run() {
+    if (manual()) st.rows.forEach(r => { r.m = 1; });
     await save();
     await redraw();
   }
@@ -141,9 +149,11 @@
     const negNote = neg < -0.0005 ? '反向 ETF 的放空曝險（' + pc(neg) + '）不能畫成圓餅，未列入。' : null;
     const coItems = cos.map(c => ({ key: c.key, name: c.key + ' ' + short(c.name, 20), w: c.w, d: { t: c.w } }));
     if ($('mh-p-alloc')) P.cat($('mh-p-alloc'), {
-      items: lines.map(x => ({ key: x.a.code, name: x.a.kind === 'C' ? x.a.name : x.a.code + ' ' + short(x.a.name, 18), w: x.a.w, d: { v: x.a.value } })),
+      items: lines.map(x => { const r = st.rows[x.a.row] || {}, lb = String(r.label || '').trim();
+        return { key: x.a.code, name: lb || (x.a.kind === 'C' ? x.a.name : x.a.code + ' ' + short(x.a.name, 18)), w: x.a.w, d: { v: x.a.value }, color: okColor(r.color) ? r.color : null }; }),
+      keepOrder: manual(),
       head: '資產', share: '占總資產', cols: [{ head: '市值（台幣）', cell: s => twd(s.d.v) }], otherName: '其他資產', otherTag: k => '含 ' + k + ' 項',
-      sub: '依你輸入的持有計算；超過 8 項時，其餘併入「其他資產」' });
+      sub: '依你輸入的持有計算；' + (manual() ? '順序＝你在輸入表排的順序' : '順序依市值由大到小') + '；超過 8 項時，其餘併入「其他資產」' });
     // 資產全貌：現金＋透視後的每一家公司（以投入的資金計，合計 100%）；前 8 家和「透視」圓餅同一家同一色
     if ($('mh-p-mix')) {
       const M = LT.mix(R, { top: 0, min: 1 }), K = M.cls, col = P.colorsFor(coItems, 8), cw = new Map(R.cos.map(c => [c.key, c.cw || 0]));
@@ -193,7 +203,7 @@
       const pl = a.kind !== 'C' && c > 0 ? (a.px - c) * a.v * (usd ? FX : 1) : null;
       if (pl != null) { cost += c * a.v * (usd ? FX : 1); val += a.value; }
       return { a, c, pl, plp: pl != null ? a.px / c - 1 : null };
-    }).sort((p, q) => q.a.value - p.a.value);
+    }).sort(manual() ? (p, q) => p.a.row - q.a.row : (p, q) => q.a.value - p.a.value);   // 排過順序：照輸入表；否則依市值
     const usdW = R.assets.filter(a => a.cur === 'USD').reduce((t, a) => t + a.w, 0);
     let h = errs + offTxt + '<div class="kv mh-kv">' +
       '<div class="tile"><div class="k">總市值（台幣）</div><div class="v">' + wan(tot) + '</div><div class="s">' + twd(tot) + '</div></div>' +
@@ -227,14 +237,39 @@
     return h + '</tbody></table></div><p class="small">差額＝本月目標多方比例 × 策略部位總額 − 目前多方市值；只是依策略規則的數學換算，不是投資建議。</p>';
   }
 
+  // ---------- 拖曳排序（滑鼠、觸控都用 pointer 事件；鍵盤用 ↑ ↓）----------
+  function move(from, to, focus) {
+    if (from === to || to < 0 || to >= st.rows.length) return;
+    const [r] = st.rows.splice(from, 1); st.rows.splice(to, 0, r); st.rows.forEach(x => { x.m = 1; });
+    drawRows(); if (focus) { const g = $('mh-rows').children[to] && $('mh-rows').children[to].querySelector('.grip'); if (g) g.focus(); }
+    schedule();
+  }
+  function dragInit() {
+    const tb = $('mh-rows'); let d = null;
+    const clear = () => tb.querySelectorAll('.drag,.drop-a,.drop-b').forEach(x => x.classList.remove('drag', 'drop-a', 'drop-b'));
+    tb.addEventListener('pointerdown', e => { const g = e.target.closest('.grip'); if (!g || e.button > 0) return; const tr = g.closest('tr'); d = { from: +tr.dataset.i, to: null, id: e.pointerId }; tr.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (err) { /* 略過 */ } e.preventDefault(); });
+    tb.addEventListener('pointermove', e => { if (!d || e.pointerId !== d.id) return; const trs = [...tb.children]; let to = trs.length;
+      for (let i = 0; i < trs.length; i++) { const r = trs[i].getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { to = i; break; } }
+      d.to = to; trs.forEach(x => x.classList.remove('drop-a', 'drop-b')); if (to < trs.length) trs[to].classList.add('drop-b'); else trs[trs.length - 1].classList.add('drop-a');
+      if (e.clientY < 70) window.scrollBy(0, -14); else if (e.clientY > window.innerHeight - 70) window.scrollBy(0, 14); });
+    const end = e => { if (!d || e.pointerId !== d.id) return; const from = d.from, to = d.to; d = null; clear(); if (e.type === 'pointerup' && to != null) move(from, to > from ? to - 1 : to); };
+    tb.addEventListener('pointerup', end); tb.addEventListener('pointercancel', end);
+    tb.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.grip'); if (!g || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; e.preventDefault(); const i = +g.closest('tr').dataset.i; move(i, e.key === 'ArrowUp' ? i - 1 : i + 1, true); });
+  }
+
   // ---------- 事件 ----------
   function bind() {
     $('mh-rows').addEventListener('input', e => { const tr = e.target.closest('tr'); if (!tr) return; const i = +tr.dataset.i, r = st.rows[i];
       if (e.target.classList.contains('code')) { r.code = e.target.value; const dl = $('mh-list'); dl.innerHTML = suggest(e.target.value).map(([c, u]) => '<option value="' + esc(c) + '">' + esc(u.n + '｜' + (u.k === 'C' ? '現金' : (MK[u.m] || u.m) + (u.k === 'E' ? ' ETF' : ''))) + '</option>').join(''); info(i); }
       else if (e.target.classList.contains('v')) r.v = e.target.value; else if (e.target.classList.contains('cost')) r.cost = e.target.value;
+      else if (e.target.classList.contains('pcol')) { r.color = e.target.value; e.target.classList.remove('auto'); const b = tr.querySelector('.pauto'); if (b) b.hidden = false; }
+      else if (e.target.classList.contains('plabel')) r.label = e.target.value;
       else if (e.target.classList.contains('off')) { r.off = e.target.checked; if (!r.off) delete r.off; tr.classList.toggle('off', !!r.off); info(i); sumText(); }
       schedule(); });
-    $('mh-rows').addEventListener('click', e => { const b = e.target.closest('.del'); if (!b) return; st.rows.splice(+b.closest('tr').dataset.i, 1); if (!st.rows.length) st.rows.push(blank()); drawRows(); schedule(); });
+    $('mh-rows').addEventListener('click', e => { const pa = e.target.closest('.pauto'); if (pa) { const r = st.rows[+pa.closest('tr').dataset.i]; delete r.color; drawRows(); schedule(); return; }
+      const b = e.target.closest('.del'); if (!b) return; st.rows.splice(+b.closest('tr').dataset.i, 1); if (!st.rows.length) st.rows.push(blank()); drawRows(); schedule(); });
+    dragInit();
+    $('mh-ord').addEventListener('click', () => { st.rows.forEach(r => { delete r.m; }); drawRows(); schedule(); });
     $('mh-add').addEventListener('click', () => { st.rows.push(blank()); drawRows(); const c = $('mc' + (st.rows.length - 1)); if (c) c.focus(); });
     $('mh-clear').addEventListener('click', () => { if (!confirm(syncSt.state === 'synced' ? '清空你的持有資產？你所有裝置上的資料都會一起清空（建議先匯出備份）' : '清空這台裝置裡儲存的持有資產？（建議先匯出備份）')) return; st.rows = [blank()]; drawRows(); run(); });
     $('mh-export').addEventListener('click', async () => { const env = await MH.seal(sess, { rows: st.rows.filter(filled), saved: new Date().toISOString() });
