@@ -38,8 +38,10 @@ const { check, summary, SITE, SHOTS } = L;
   check('自訂顏色套到圓餅圖例與切片', /255, 0, 170|#ff00aa/i.test(lg[0].c) && await p.evaluate(() => [...document.querySelectorAll('#mh-p-alloc svg path')].some(x => x.getAttribute('fill') === '#ff00aa')), lg[0]);
   check('自訂文字顯示在圓餅（HTML 會被跳脫）', lg[2].t === '我的核心<b>部位' && !(await p.evaluate(() => document.querySelector('#mh-p-alloc b'))), lg[2]);
   check('沒自訂的維持自動配色', /var\(--pc-/.test(lg[1].c), lg[1]);
+  { const nm = await p.evaluate(() => ({ names: [...document.querySelectorAll('#mh-p-alloc .p3-name')].map(t => t.textContent), leads: document.querySelectorAll('#mh-p-alloc .p3-lead').length, vis: [...document.querySelectorAll('#mh-p-alloc .p3-name')].every(t => { const r = t.getBoundingClientRect(), s = t.ownerSVGElement.getBoundingClientRect(); return r.width > 10 && r.left >= s.left - 1 && r.right <= s.right + 1 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1 && parseFloat(getComputedStyle(t).fontSize) * s.width / 600 >= 11; }), overlap: (() => { const R = [...document.querySelectorAll('#mh-p-alloc .p3-name')].map(t => t.getBoundingClientRect()); return R.some((a, i) => R.some((b, j) => j > i && a.left < b.right && b.left < a.right && a.top < b.bottom - 1 && b.top < a.bottom - 1)); })(), others: document.querySelectorAll('#mh-out .pie3d:not(.p3-named) .p3-name').length }));
+    check('圓餅圖上直接標出每一塊的文字（不用滑鼠靠近）：3 塊 3 個名稱＋引線，含自訂文字，字都在圖內、不重疊、夠大', nm.names.length === 3 && nm.leads === 3 && nm.names.some(t => t.startsWith('我的核心')) && nm.vis && !nm.overlap, nm); }
   check('圓餅 aria 與提示用自訂文字', await p.evaluate(() => document.querySelector('#mh-p-alloc svg').getAttribute('aria-label').includes('我的核心')));
-  await p.locator('#mh-out').scrollIntoViewIfNeeded(); await p.screenshot({ path: SHOTS + 'ho_desktop.png', fullPage: true });
+  await p.locator('#mh-p-alloc').scrollIntoViewIfNeeded(); await p.locator('#mh-p-alloc').screenshot({ path: SHOTS + 'ho_pie.png' });
   // 等同步上傳，換一台裝置登入
   await p.waitForFunction(() => /已同步/.test(document.querySelector('#mh-saved').textContent), null, { timeout: 30000 });
   const c2 = await B.ctx(), q = await B.page(c2, 'dev2'); await B.login(q, 'M_ALL', 'MemberAll#1'); await q.waitForSelector('#mh-p-alloc .p3-tbl', { timeout: 30000 });
@@ -64,12 +66,19 @@ const { check, summary, SITE, SHOTS } = L;
   const c3 = await B.ctx({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true }), m = await B.page(c3, 'mobile'); await B.login(m, 'M_ALL', 'MemberAll#1'); await m.waitForSelector('#mh-p-alloc .p3-tbl', { timeout: 30000 });
   check('手機 390：沒有橫向捲動，每列看得到把手、顏色、文字', await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('#mh-rows tr')].every(tr => ['.grip', '.pcol', '.plabel'].every(s => { const r = tr.querySelector(s).getBoundingClientRect(); return r.width > 20 && r.right <= innerWidth; }))));
   const before = await m.evaluate(() => [...document.querySelectorAll('#mh-rows .code')].map(i => i.value));
+  await m.locator('#mh-rows tr').nth(0).locator('.grip').scrollIntoViewIfNeeded(); await m.evaluate(() => scrollBy(0, -120)); await m.waitForTimeout(300);
   const cdp = await c3.newCDPSession(m); const a = await m.locator('#mh-rows tr').nth(0).locator('.grip').boundingBox(), b2 = await m.locator('#mh-rows tr').nth(1).boundingBox();
   const tp = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
   await tp('touchStart', a.x + 12, a.y + 15); for (let k = 1; k <= 6; k++) await tp('touchMove', a.x + 12, a.y + 15 + (b2.y + b2.height - 4 - a.y - 15) * k / 6); await tp('touchEnd');
   await m.waitForTimeout(900);
   const after = await m.evaluate(() => [...document.querySelectorAll('#mh-rows .code')].map(i => i.value));
   check('手機用手指拖曳：第 1 列移到第 2 列', after[0] === before[1] && after[1] === before[0], { before, after });
+  // 很多項（10 項）時名稱仍不重疊
+  await m.evaluate(() => scrollTo(0, 0));
+  { const codes = ['QQQ', 'SPY', 'AAPL', 'MSFT', 'NVDA', 'TSLA', '0050', '2330']; for (let i = 0; i < codes.length; i++) { await m.click('#mh-add'); const k = await m.evaluate(() => document.querySelectorAll('#mh-rows tr').length - 1); await m.fill('#mc' + k, codes[i]); await m.fill('#mv' + k, String(5 + i * 3)); await m.fill('#ml' + k, '自訂名稱很長很長的資產第' + (i + 1) + '號'); } await m.waitForTimeout(1500);
+    const mm = await m.evaluate(() => { const T = [...document.querySelectorAll('#mh-p-alloc .p3-name')], R = T.map(t => t.getBoundingClientRect()), s = T[0].ownerSVGElement.getBoundingClientRect(); return { n: T.length, ell: T.filter(t => t.textContent.includes('…')).length, inside: R.every(r => r.left >= s.left - 1 && r.right <= s.right + 1 && r.bottom <= s.bottom + 2 && r.top >= s.top - 2), overlap: R.some((a, i) => R.some((b, j) => j > i && a.left < b.right && b.left < a.right && a.top < b.bottom - 1 && b.top < a.bottom - 1)), px: Math.min(...T.map(t => t.getBoundingClientRect().height)), ov: document.documentElement.scrollWidth > innerWidth }; });
+    check('手機、很多項（9 塊）：每一塊都有名稱，太長會截斷加…，不重疊、不超出圖、字高至少 11px、沒有橫向捲動', mm.n === 9 && mm.ell > 0 && mm.inside && !mm.overlap && mm.px >= 11 && !mm.ov, mm);
+    await m.locator('#mh-p-alloc').scrollIntoViewIfNeeded(); await m.locator('#mh-p-alloc .p3-svg').screenshot({ path: SHOTS + 'ho_pie_mobile.png' }); }
   await m.locator('#mh').scrollIntoViewIfNeeded(); await m.screenshot({ path: SHOTS + 'ho_mobile.png' });
   await c3.close();
   check('頁面沒有程式錯誤', B.errors.length === 0, B.errors.slice(0, 5));

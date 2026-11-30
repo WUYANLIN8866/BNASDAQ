@@ -151,7 +151,7 @@
     if ($('mh-p-alloc')) P.cat($('mh-p-alloc'), {
       items: lines.map(x => { const r = st.rows[x.a.row] || {}, lb = String(r.label || '').trim();
         return { key: x.a.code, name: lb || (x.a.kind === 'C' ? x.a.name : x.a.code + ' ' + short(x.a.name, 18)), w: x.a.w, d: { v: x.a.value }, color: okColor(r.color) ? r.color : null }; }),
-      keepOrder: manual(),
+      keepOrder: manual(), names: true,   // 圖上直接標出每一塊的文字（自訂的顯示文字或預設名稱）
       head: '資產', share: '占總資產', cols: [{ head: '市值（台幣）', cell: s => twd(s.d.v) }], otherName: '其他資產', otherTag: k => '含 ' + k + ' 項',
       sub: '依你輸入的持有計算；' + (manual() ? '順序＝你在輸入表排的順序' : '順序依市值由大到小') + '；超過 8 項時，其餘併入「其他資產」' });
     // 資產全貌：現金＋透視後的每一家公司（以投入的資金計，合計 100%）；前 8 家和「透視」圓餅同一家同一色

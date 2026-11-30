@@ -311,7 +311,7 @@
   function mkBtn(kind) { const b = document.createElement('button'); b.type = 'button'; b.className = 'fsbtn fsbtn-' + kind; b.title = '全螢幕'; b.setAttribute('aria-label', '這個區塊全螢幕'); b.appendChild(icon()); return b; }
   function own(el, kind) { for (const c of el.children) if (c.classList && c.classList.contains('fsbtn-' + kind)) return c; return null; }
   // h2 段落＝這個 h2 加上後面一直到下一個 h2 之前的兄弟節點
-  function group(h) { const g = [h]; for (let n = h.nextElementSibling; n && n.tagName !== 'H2'; n = n.nextElementSibling) g.push(n); return g; }
+  function group(h) { const g = [h]; for (let n = h.nextElementSibling; n && n.tagName !== 'H2' && !(n.classList && n.classList.contains('ed-block')); n = n.nextElementSibling) g.push(n); return g; }
   function scan() {
     const main = document.querySelector('main'); if (!main || /(^|\/)login\.html$/.test(location.pathname)) return;
     main.querySelectorAll('section').forEach(s => { if (!own(s, 'sec')) { s.classList.add('fs-host'); s.appendChild(mkBtn('sec')); } });
@@ -366,5 +366,148 @@
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (active && !(document.fullscreenElement || document.webkitFullscreenElement)) leave(true); }));
   function later() { clearTimeout(timer); timer = setTimeout(scan, 150); }
   function start() { scan(); const main = document.querySelector('main'); if (main && window.MutationObserver) new MutationObserver(later).observe(main, { childList: true, subtree: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+// ---- 管理員編輯者模式的「套用」端（2026-11-30 站主）：每一頁載入時讀 data/edits.json，把管理員改過的文字、區塊順序、插入的區塊、主選單順序套上去 ----
+// 編輯畫面在 assets/editor.js（只有管理員登入時才載入）。data/edits.json＝{ schema, updated, nav: [主選單 href 順序], pages: { '頁面檔名'｜'*'（頁首頁尾選單，全站共用）: { text: { 鍵: html }, order: [區塊鍵…], add: [{ id, near, html }] } } }
+//   文字的鍵＝標籤 + 原文雜湊 + 第幾個（原文改了就對不上，那一筆自動不套用，不會蓋錯地方）；只認頁面一載入就在的靜態文字，程式後來畫出來的數字、表格不受影響。
+//   區塊＝同一層的 h2 段落（h2 到下一個 h2 之前）或並排的 <section>；順序用「先在每個區塊原位放記號，再把區塊照新順序放回記號處」，節點只搬不重建，圖表與事件照常。
+//   所有內容套用前都再過一次白名單（clean）：只留文字排版標籤、站內圖片（assets/uploads/）與一般連結，檔案就算被竄改也放不進程式。
+(function () {
+  'use strict';
+  const BN = window.BN = window.BN || {};
+  const PAGE = location.pathname.split('/').pop() || 'index.html', CODE = 'BNASDAQ-26113', LABEL = '會員專屬';
+  const norm = s => String(s == null ? '' : s).split(CODE).join(LABEL).replace(/\s+/g, ' ').trim();
+  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+  const IN = /^(B|STRONG|I|EM|U|BR|SPAN|SMALL|A|SUP|SUB|CODE)$/, BL = /^(H2|H3|H4|P|UL|OL|LI|FIGURE|FIGCAPTION|IMG|DIV|BLOCKQUOTE)$/, DROP = /^(SCRIPT|STYLE|BUTTON|SVG|IFRAME|OBJECT|EMBED|FORM|INPUT|TEXTAREA|SELECT|LINK|META|TEMPLATE|VIDEO|AUDIO|BASE)$/;
+  const okHref = v => { v = String(v || '').trim(); return !/^\s*(javascript|data|vbscript):/i.test(v) && /^(https?:\/\/[^\s"'<>]+|mailto:[^\s"'<>]+|#[\w\-]*|[\w\-./]+(\?[\w\-=&%.]*)?(#[\w\-]*)?)$/i.test(v); };
+  const okImg = v => /^assets\/uploads\/[\w.\-]+\.(png|jpe?g|webp|gif)$/i.test(String(v || ''));
+  function clean(html, block) {
+    const t = document.createElement('template'); t.innerHTML = String(html == null ? '' : html);
+    (function walk(n) {
+      Array.from(n.childNodes).forEach(c => {
+        if (c.nodeType === 8) { c.remove(); return; } if (c.nodeType !== 1) return;
+        const T = c.tagName.toUpperCase();
+        if (DROP.test(T) || (c.classList && c.classList.contains('ed-ui')) || c.namespaceURI !== 'http://www.w3.org/1999/xhtml') { c.remove(); return; }
+        walk(c);
+        if (IN.test(T) || (block && BL.test(T))) {
+          Array.from(c.attributes).forEach(a => { const k = a.name.toLowerCase(), v = a.value; let keep = false;
+            if (k === 'class') keep = /^[\w\- ]{1,80}$/.test(v) && !/(^|\s)(ed-|fs-)/.test(v);
+            else if (k === 'href' && T === 'A') keep = okHref(v);
+            else if (k === 'src' && T === 'IMG') keep = okImg(v);
+            else if (k === 'alt' && T === 'IMG') keep = true;
+            else if (k === 'data-mo' && T === 'SPAN') keep = true;
+            if (!keep) c.removeAttribute(a.name); });
+          if (T === 'A' && /^https?:/i.test(c.getAttribute('href') || '')) { c.setAttribute('target', '_blank'); c.setAttribute('rel', 'noopener'); }
+          if (T === 'IMG') { if (!c.getAttribute('src')) c.remove(); else c.setAttribute('loading', 'lazy'); }
+        } else c.replaceWith.apply(c, Array.from(c.childNodes));
+      });
+    })(t.content);
+    return t.innerHTML;
+  }
+  // 可以改的文字：頁面上的「文字段落」——裡面沒有別的段落、沒有程式會填的東西
+  const SEL = 'h1,h2,h3,h4,h5,p,li,dt,dd,figcaption,summary,blockquote,th,td,label,a.btn,a.more,.eyebrow', BAD = '[id],[data-site],[data-asof],[data-mo-val],[data-acct],[data-hlogin],[data-theme-label],input,select,textarea,button:not(.ed-ui):not(.fsbtn),svg,img,canvas,table,ul,ol,form';
+  function scopeOf(el) { return el.closest('.nav,header.brand,footer') ? '*' : PAGE; }
+  function cands(doc) {
+    const out = [];
+    doc.querySelectorAll(SEL).forEach(el => {
+      if (!el.closest('body') || el.closest('script,style,svg,.fig,.tip,dialog,[data-noedit],.ed-ui,.ed-block,[hidden]')) return;
+      if (el.matches('[data-site],[data-asof],[data-mo-val],[data-acct],[data-hlogin],[data-theme-label]') || (el.id && !/^H[1-5]$/.test(el.tagName))) return;
+      if (Array.from(el.querySelectorAll(BAD)).some(x => !x.closest('.fsbtn,.ed-ui')) || el.querySelector(SEL)) return;   // 全螢幕按鈕、編輯工具是後來加的，不算
+      if (!norm(el.textContent)) return;
+      out.push(el);
+    });
+    return out;
+  }
+  // → [{ el, key, scope }]；key＝標籤:原文雜湊:第幾個
+  function keyed(doc) {
+    const seen = {}, out = [];
+    cands(doc).forEach(el => { const sc = doc === document ? scopeOf(el) : (el.closest('.nav,header.brand,footer') ? '*' : PAGE), b = el.tagName.toLowerCase() + ':' + hash(norm(el.textContent)), n = seen[sc + b] = (seen[sc + b] || 0) + 1; out.push({ el, key: b + ':' + n, scope: sc }); });
+    return out;
+  }
+  // 區塊：{ key, kind: 'h'（h2 段落）｜'s'（section）｜'x'（插入的）, parent, nodes: [節點…] }
+  function blocks(doc) {
+    doc = doc || document; const main = doc.querySelector('main'), out = [], used = {}; if (!main) return out;
+    const uniq = k => { let n = used[k] = (used[k] || 0) + 1; return n > 1 ? k + '~' + n : k; };
+    const first = el => { const h = el.querySelector('h1,h2,h3,h4'); return h ? norm(h.textContent) : ''; };
+    [main].concat(Array.from(main.querySelectorAll('*'))).forEach(P => {
+      if (P.closest('.fig,.ed-block,svg,table,dialog')) return;
+      const kids = Array.from(P.children), hs = kids.filter(c => c.tagName === 'H2'), ss = kids.filter(c => c.tagName === 'SECTION' && !c.classList.contains('ed-block'));
+      if (hs.length >= 2) {
+        let cur = null;
+        kids.forEach(c => {
+          if (c.classList.contains('ed-block')) { out.push({ key: 'x:' + c.getAttribute('data-ed'), kind: 'x', parent: P, nodes: [c] }); cur = null; return; }
+          if (c.tagName === 'H2') { cur = { key: uniq('h:' + (c.id || hash(norm(c.getAttribute('data-ed-o') || c.textContent)))), kind: 'h', parent: P, nodes: [c] }; out.push(cur); return; }
+          if (cur && !(c.classList.contains('ed-ui'))) cur.nodes.push(c);
+        });
+      } else if (ss.length >= 2) {
+        kids.forEach((c, i) => {
+          if (c.classList.contains('ed-block')) out.push({ key: 'x:' + c.getAttribute('data-ed'), kind: 'x', parent: P, nodes: [c] });
+          else if (c.tagName === 'SECTION') out.push({ key: uniq('s:' + (c.id || c.getAttribute('data-ed-o') || hash(first(c) || String(i)))), kind: 's', parent: P, nodes: [c] });
+        });
+      }
+    });
+    return out;
+  }
+  // 把同一個 parent 的區塊照 keys 的順序重排（keys 沒列到的，跟在它原本前一個區塊後面）
+  function reorder(list, keys) {
+    const pos = k => keys.indexOf(k), known = list.filter(b => pos(b.key) >= 0).sort((a, b) => pos(a.key) - pos(b.key)), res = known.slice();
+    list.forEach((b, i) => { if (pos(b.key) >= 0) return; const prev = i > 0 ? list[i - 1] : null, at = prev ? res.indexOf(prev) + 1 : 0; res.splice(at, 0, b); });
+    if (res.every((b, i) => b === list[i])) return false;
+    const marks = list.map(b => { const m = document.createComment('ed'); b.nodes[0].parentNode.insertBefore(m, b.nodes[0]); return m; });
+    const frags = res.map(b => { const f = document.createDocumentFragment(); b.nodes.forEach(n => f.appendChild(n)); return f; });
+    marks.forEach((m, i) => { m.parentNode.insertBefore(frags[i], m); m.remove(); });
+    return true;
+  }
+  function mkBlock(a, near) {
+    const s = document.createElement('section'); s.className = 'ed-block'; s.setAttribute('data-ed', a.id);
+    const inner = clean(a.html, true);
+    if (near && near.tagName === 'SECTION' && near.classList.contains('band')) { s.className = 'ed-block band'; const w = document.createElement('div'); w.className = 'wrap'; w.innerHTML = inner; s.appendChild(w); } else s.innerHTML = inner;
+    s.querySelectorAll('img').forEach(im => im.addEventListener('error', () => { try { const m = JSON.parse(sessionStorage.getItem('bn-ed-img') || '{}'), u = m[im.getAttribute('src')]; if (u && im.src !== u) im.src = u; } catch (e) { } }, { once: true }));   // 剛發布、網站還在部署時：管理員這台先用上傳時留下的預覽
+    return s;
+  }
+  const ST = { keys: null, orig: new Map(), applied: false, doc: null };
+  function snapshot() { if (ST.keys) return; ST.keys = keyed(document); ST.keys.forEach(k => ST.orig.set(k.el, k)); blocks().forEach(b => { if (b.kind === 'h') b.nodes[0].setAttribute('data-ed-o', norm(b.nodes[0].textContent)); else if (b.kind === 's' && !b.nodes[0].id) b.nodes[0].setAttribute('data-ed-o', b.key.slice(2)); }); }
+  function navApply(order) {
+    if (!Array.isArray(order) || !order.length) return;
+    document.querySelectorAll('.nav ul').forEach(ul => {
+      const lis = Array.from(ul.children), href = li => { const a = li.querySelector('a'); return a && !a.hasAttribute('data-acct') ? a.getAttribute('href') : null; };
+      const pos = li => { const h = href(li); if (h == null) return 1e6; const i = order.indexOf(h); return i < 0 ? 1e5 : i; };
+      lis.map((li, i) => ({ li, i, p: pos(li) })).sort((a, b) => a.p - b.p || a.i - b.i).forEach(x => ul.appendChild(x.li));
+    });
+  }
+  function apply(E) {
+    if (ST.applied || !E || typeof E !== 'object') return; ST.applied = true; ST.doc = E;
+    snapshot();
+    try { navApply(E.nav); } catch (e) { }
+    const pages = E.pages || {};
+    try { ST.keys.forEach(k => { const pg = pages[k.scope], h = pg && pg.text && pg.text[k.key]; if (typeof h === 'string') { k.el.innerHTML = clean(h); k.el.setAttribute('data-ed-t', '1'); } }); } catch (e) { }
+    const pg = pages[PAGE]; if (!pg) return;
+    try {
+      const B0 = blocks();
+      (pg.add || []).forEach(a => { if (!a || !/^[\w\-]{4,40}$/.test(a.id || '') || document.querySelector('[data-ed="' + a.id + '"]')) return;
+        const nb = B0.find(b => b.key === a.near) || null, par = a.before ? B0.find(b => b.key === a.before) : null;
+        if (par) par.nodes[0].parentNode.insertBefore(mkBlock(a, par.nodes[0]), par.nodes[0]);
+        else if (nb) { const last = nb.nodes[nb.nodes.length - 1]; last.parentNode.insertBefore(mkBlock(a, nb.nodes[0]), last.nextSibling); } });
+      if (Array.isArray(pg.order) && pg.order.length) { const B = blocks(), parents = []; B.forEach(b => { if (parents.indexOf(b.parent) < 0) parents.push(b.parent); }); parents.forEach(P => reorder(B.filter(b => b.parent === P), pg.order)); }
+    } catch (e) { }
+  }
+  const newer = (a, b) => !b || (a && String(a.updated || '') > String(b.updated || ''));
+  function start() {
+    snapshot();
+    let cached = null, local = null;
+    try { cached = JSON.parse(localStorage.getItem('bn-edits-cache') || 'null'); } catch (e) { }
+    try { local = JSON.parse(localStorage.getItem('bn-edits-local') || 'null'); } catch (e) { }   // 管理員剛發布、網站還沒部署完：這台先看得到
+    const first = newer(local, cached) ? local : cached;
+    if (first) apply(first);
+    fetch('data/edits.json').then(r => r.ok ? r.json() : null).then(j => {
+      if (!j) return; try { localStorage.setItem('bn-edits-cache', JSON.stringify(j)); if (local && !newer(local, j)) localStorage.removeItem('bn-edits-local'); } catch (e) { }
+      if (!ST.applied) apply(newer(local, j) ? local : j);
+    }).catch(() => { }).then(() => { BN.edits.ready = true; document.dispatchEvent(new CustomEvent('bn:edits')); });
+    // 管理員登入：載入編輯工具
+    try { const s = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); if (s && s.role === 'admin' && !/(^|\/)login\.html$/.test(location.pathname)) { const sc = document.createElement('script'); sc.src = 'assets/editor.js?v=' + (BN.edits.v || '1'); document.body.appendChild(sc); } } catch (e) { }
+  }
+  BN.edits = { PAGE, CODE, LABEL, norm, hash, clean, keyed, blocks, reorder, mkBlock, navApply, okImg, state: ST, ready: false, v: '20261130a' };   // v＝editor.js 的版本（改了 editor.js 就換，免得瀏覽器用到舊檔）
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -1,6 +1,7 @@
 /* BNASDAQ｜立體圓餅圖（內嵌 SVG，無外部函式庫）
    BN.charts.pie3d(host, {title, sub, note, slices:[{key, name, w, color, cls, tag, d}], head: 圖例第一欄名稱（預設「項目」）,
      share: 占比欄名稱（預設「占總資產」）, cols: [{head, cell: slice => 文字}] 另加的欄（例：金額、占總資產）,
+     names: true＝圖上直接用引線標出每一塊的名稱（不用等滑鼠靠近）,
      value: w => 金額文字（舊寫法，等同加一欄「金額（台幣）」）, label: 圓餅上標百分比的最小占比（預設 0.05）})
    BN.charts.pie3d.cat(host, {…同上, items:[{key, name, w, d, other, color: 自訂顏色（選填）}], keepOrder: 照 items 的順序排（預設依占比由大到小）, max: 個別列出的上限（預設 8）, otherName, otherTag: n => 文字})
      分類圓餅：依 w 由大到小；超過 max 項時第 max+1 名起併成灰色「其他」（d 的數字欄位加總）；other:true 的項目（例：未分類）也併進去。
@@ -28,10 +29,11 @@
     if (!host) return;
     const S = (o.slices || []).filter(s => s.w > 0);
     const tot = S.reduce((t, s) => t + s.w, 0) || 1;
-    const fig = document.createElement('div'); fig.className = 'fig pie3d';   // 同 charts.js 的圖框：標題、副標、圖、註
+    const fig = document.createElement('div'); fig.className = 'fig pie3d' + (o.names ? ' p3-named' : '');   // 同 charts.js 的圖框：標題、副標、圖、註
     fig.innerHTML = (o.title ? '<p class="ftitle">' + esc(o.title) + '</p>' : '') + (o.sub ? '<p class="fsub">' + esc(o.sub) + '</p>' : '') + '<div class="p3-wrap"><div class="p3-svg"></div><div class="p3-leg tblwrap"></div></div>' + (o.note ? '<p class="fnote">' + esc(o.note) + '</p>' : '');
     host.innerHTML = ''; host.appendChild(fig);
-    const W = 440, H = 290, cx = W / 2, cy = 124, rx = 196, ry = 104, dep = 28;
+    // o.names（2026-11-30 站主：圖上直接顯示每一塊的文字，不用等滑鼠靠近）：圓餅縮小、左右留白，每一塊用引線拉出名稱（小到沒標百分比的那幾塊，名稱後面補上百分比）
+    const NM = !!o.names, W = NM ? 600 : 440, H = NM ? 320 : 290, cx = W / 2, cy = NM ? 132 : 124, rx = NM ? 138 : 196, ry = NM ? 76 : 104, dep = NM ? 24 : 28;
     const svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': (o.title || '圓餅圖') + '：' + S.slice(0, 8).map(s => s.name + ' ' + pctTxt(s.w / tot)).join('、') }, fig.querySelector('.p3-svg'));
     const P = (a, dy) => [cx + rx * Math.cos(a), cy + ry * Math.sin(a) + (dy || 0)];
     const f2 = v => v.toFixed(2);
@@ -40,7 +42,7 @@
     // o.sweep（0～1）：動態走勢的一格，只畫到 12 點鐘方向順時針轉過的角度；還沒轉到的切片不畫，轉到一半的切片畫一半、不標百分比
     const cut = o.sweep == null ? null : -Math.PI / 2 + 2 * Math.PI * Math.max(0, Math.min(1, o.sweep));
     const parts = cut == null ? parts0 : parts0.filter(p => p.a0 < cut - 1e-9).map(p => p.a1 <= cut + 1e-9 ? p : Object.assign({}, p, { a1: cut, mid: (p.a0 + cut) / 2, part: true }));
-    const gWall = el('g', {}, svg), gTop = el('g', {}, svg), gLbl = el('g', { 'pointer-events': 'none' }, svg);
+    const gWall = el('g', {}, svg), gTop = el('g', {}, svg), gLbl = el('g', { 'pointer-events': 'none' }, svg), gName = el('g', { 'pointer-events': 'none', class: 'p3-names' }, svg);
     const G = parts.map(p => {
       const g = { wall: el('g', {}, gWall), top: el('g', {}, gTop), lbl: el('g', {}, gLbl) };
       // 側面：朝向讀者的半圈（0～π）與本切片角度的交集
@@ -66,6 +68,22 @@
       }
       return g;
     });
+    if (NM) {
+      // 字的大小跟著畫面寬度調（手機上圖被縮小，字要相對放大才看得清楚）；名稱太長就截斷加「…」
+      const sw = svg.getBoundingClientRect().width || Math.min(640, (host.clientWidth || 600) - 40), fs = Math.max(12.5, Math.min(22, 12.5 * W / Math.max(sw, 200))), lh = fs * 1.32, lim = cx - rx - 30;
+      const wOf = t => { let w = 0; for (const ch of t) w += ch.charCodeAt(0) > 0x2e80 ? fs : fs * 0.58; return w; };
+      const fit = (t, max) => { if (wOf(t) <= max) return t; let out = ''; for (const ch of t) { if (wOf(out + ch + '…') > max) break; out += ch; } return out + '…'; };
+      const minP = o.label == null ? 0.05 : o.label;
+      const L = parts.filter(p => !p.part).map(p => { const c = Math.cos(p.mid), sn = Math.sin(p.mid), low = sn > 0 ? dep : 0, right = c >= 0;
+        return { p, right, ax: cx + (rx + 3) * c, ay: cy + (ry + 3) * sn + low * Math.max(0, sn), y: cy + (ry + 22) * sn + low, txt: p.s.name + (p.s.w / tot < minP ? ' ' + pctTxt(p.s.w / tot) : '') }; });
+      [true, false].forEach(side => { const a = L.filter(x => x.right === side).sort((p, q) => p.y - q.y);
+        for (let i = 1; i < a.length; i++) if (a[i].y < a[i - 1].y + lh) a[i].y = a[i - 1].y + lh;   // 由上往下推開
+        const over = a.length ? a[a.length - 1].y - (H - 8) : 0; if (over > 0) { a[a.length - 1].y -= over; for (let i = a.length - 2; i >= 0; i--) if (a[i].y > a[i + 1].y - lh) a[i].y = a[i + 1].y - lh; }   // 超出底部就往上推
+        a.forEach(x => { const tx = side ? cx + rx + 26 : cx - rx - 26, ex = side ? tx - 5 : tx + 5, y = Math.max(fs, x.y);
+          el('path', { d: 'M' + f2(x.ax) + ' ' + f2(x.ay) + 'L' + f2(side ? Math.max(x.ax + 6, ex - 12) : Math.min(x.ax - 6, ex + 12)) + ' ' + f2(y - fs * 0.32) + 'L' + f2(ex) + ' ' + f2(y - fs * 0.32), class: 'p3-lead' }, gName);
+          el('circle', { cx: f2(x.ax), cy: f2(x.ay), r: '2', fill: x.p.s.color, class: 'p3-leaddot' }, gName);
+          const t = el('text', { x: f2(tx), y: f2(y), 'text-anchor': side ? 'start' : 'end', 'font-size': fs.toFixed(1), class: 'p3-name' }, gName); t.textContent = fit(x.txt, lim); }); });
+    }
     // 圖例＝完整數字表
     const cols = (o.cols || []).slice();
     if (typeof o.value === 'function') cols.push({ head: '金額（台幣）', cell: s => o.value(s.w) });

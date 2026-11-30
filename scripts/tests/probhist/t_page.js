@@ -22,6 +22,16 @@ const { check, summary, BASE, SITE, SHOTS } = L;
   check('是折線圖：每個模型的線數＝持有種類數（3、2、2、2），沒有長條', I.map(x => x.lines).join() === '3,2,2,2' && await p.evaluate(() => !document.querySelector('#ph rect.ph-qld,#ph rect.ph-shv,#ph rect.ph-half')), I.map(x => x.lines));
   const A = await p.evaluate(() => { const f = document.querySelector('#ph .ph-fig'), a = document.querySelector('#ph .ph-all'); return { first: f === a, title: a && a.querySelector('.ftitle').textContent, lines: a ? a.querySelectorAll('path.ph-line').length : 0, cols: a ? a.querySelectorAll('.ph-hit').length : 0, leg: a ? a.querySelector('.ph-leg').textContent : '', colors: a ? new Set([...a.querySelectorAll('path.ph-line')].map(x => x.style.stroke)).size : 0, full: a ? a.getBoundingClientRect().width >= document.querySelector('.ph-list').getBoundingClientRect().width - 2 : false, play: !!(a && a.querySelector('.fig-play')) }; });
   check('最上方是所有模型的總圖：9 條線（3＋2＋2＋2）、4 種模型顏色、每個交易日一格、佔滿整排', A.first && A.lines === 9 && A.colors === 4 && A.cols === nDays && A.full && A.play, A);
+  { const q = () => p.evaluate(() => ({ lines: document.querySelectorAll('.ph-all path.ph-line').length, colors: new Set([...document.querySelectorAll('.ph-all path.ph-line')].map(x => x.style.stroke)).size, boxes: document.querySelectorAll('.ph-all input[type=checkbox]').length, one: document.querySelectorAll('.ph-one').length }));
+    const b0 = await q(); await p.locator('.ph-all input[data-m="BNASDAQ-26110"]').uncheck(); const b1 = await q();
+    check('總圖可以勾選模型：4 個模型＋3 種資產共 7 個勾選框；取消 BNASDAQ-26110 → 少 3 條線、剩 3 種顏色，下面個別模型的圖不受影響', b0.boxes === 7 && b0.lines === 9 && b1.lines === 6 && b1.colors === 3 && b1.one === 4, { b0, b1 });
+    await p.locator('.ph-all .ph-hit').last().hover(); const tH = await p.evaluate(() => document.querySelector('.tip').innerText); await p.mouse.move(5, 5);
+    check('取消勾選的模型也不出現在提示框', !tH.includes('BNASDAQ-26110') && tH.includes('BNASDAQ-26113'), tH);
+    await p.locator('.ph-all input[data-w="shv"]').uncheck(); const b2 = await q(); check('取消「100% SHV」→ 只剩 QLD 的 3 條線', b2.lines === 3, b2);
+    await p.reload(); await p.waitForSelector('#cards .card'); await done(p); const b3 = await q(); check('重新整理後記得勾選狀態', b3.lines === 3 && !(await p.locator('.ph-all input[data-m="BNASDAQ-26110"]').isChecked()), b3);
+    await p.locator('.ph-all .ph-allbtn[data-all="0"]').click(); const b4 = await q(); await p.locator('.ph-all .ph-allbtn[data-all="1"]').click(); await p.locator('.ph-all input[data-w="shv"]').check(); const b5 = await q();
+    check('全不選 → 0 條線；全選＋勾回 SHV → 9 條線', b4.lines === 0 && b5.lines === 9, { b4, b5 }); }
+  const A2 = await p.evaluate(() => document.querySelector('#ph .ph-all').textContent); A.leg = A2;
   check('總圖圖例列出四個模型與三種線型', ['BNASDAQ-26110', 'BNASDAQ-26111', 'BNASDAQ-26112', 'BNASDAQ-26113', '100% QLD', '100% SHV', '50% QLD'].every(k => A.leg.includes(k)), A.leg);
   { const hit = p.locator('.ph-all .ph-hit').last(); await hit.scrollIntoViewIfNeeded(); await hit.hover(); const tA = await p.evaluate(() => document.querySelector('.tip').innerText.replace(/\s+/g, ' '));
     const okA = cmp => cmp.every(c => c.ps.every(s => { const m = s.match(/^(.*?) ?([\d.]+%)$/); return m && tA.includes(m[1].trim() + ' ' + m[2]); }) && tA.includes(c.id));

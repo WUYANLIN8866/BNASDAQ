@@ -862,3 +862,34 @@ line.ph-now { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; opacit
 .ph-ct tr.ph-xr th, .ph-ct tr.ph-xr td { border-top: 2px solid var(--line); } .ph-ct tfoot th, .ph-ct tfoot td { border-top: 1px solid var(--line); }
 .ph-ct tbody td { cursor: crosshair; }
 @media (max-width: 640px) { .ph-ct .ph-cn { max-width: 150px; min-width: 120px; } }
+
+/* ---- 管理員編輯者模式（assets/editor.js；套用端在 site.js 的 BN.edits）---- */
+.ed-block { margin: 30px 0; } .ed-block.band { margin: 0; } .ed-block figure { margin: 16px 0; } .ed-block img { max-width: 100%; height: auto; display: block; } .ed-block figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.ed-top { position: fixed; z-index: 9000; right: 14px; bottom: 14px; font-family: var(--sans); font-size: 13.5px; }
+.ed-top.open { left: 0; right: 0; bottom: 0; background: var(--head, #0b0b0c); color: #f2f0eb; padding: 8px 14px; box-shadow: 0 -2px 12px rgba(0, 0, 0, .25); }
+.ed-top .ed-go { background: var(--head, #0b0b0c); color: #f2f0eb; border: 1px solid #5a5a5a; border-radius: 20px; padding: 8px 14px; cursor: pointer; font: inherit; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
+.ed-top .ed-go[hidden], .ed-top .ed-panel[hidden] { display: none; }
+.ed-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; } .ed-panel .ed-msg { flex: 1 1 260px; color: #cfcbc2; } .ed-panel .ed-msg.err { color: #ff9c8f; } .ed-panel .ed-msg.ok { color: #8fe0b9; } .ed-panel .ed-n { color: #e3c68f; }
+.ed-acts { display: inline-flex; gap: 8px; margin-left: auto; } .ed-acts button { font: inherit; padding: 6px 12px; border-radius: 3px; border: 1px solid #6a6a6a; background: transparent; color: #f2f0eb; cursor: pointer; }
+.ed-acts .ed-save { background: #e3c68f; color: #111; border-color: #e3c68f; font-weight: 600; } .ed-acts button:disabled { opacity: .45; cursor: default; }
+html.ed-on body { padding-bottom: 64px; } html.ed-on .fsbtn { display: none !important; }
+html.ed-on .ed-t { outline: 1px dashed rgba(42, 120, 214, .55); outline-offset: 2px; cursor: text; min-width: 1em; } html.ed-on .ed-t:hover { outline-style: solid; } html.ed-on .ed-t:focus { outline: 2px solid #2a78d6; background: rgba(42, 120, 214, .07); }
+html.ed-on .ed-t.ed-changed, html.ed-on [data-ed-t].ed-t { outline-color: #c98500; }
+.ed-host { position: relative; } html.ed-on .ed-block { outline: 1px dashed #c98500; outline-offset: 4px; }
+.ed-bar { position: absolute; z-index: 50; left: 0; top: -30px; display: inline-flex; gap: 2px; background: #111; border-radius: 4px; padding: 2px; font: 400 12px/1.2 var(--sans); letter-spacing: 0; white-space: nowrap; user-select: none; -webkit-user-select: none; }
+section.ed-host > .ed-bar { top: 4px; left: 4px; } section.ed-block.ed-host > .ed-bar { top: -32px; left: 0; } html.ed-on .ed-block { margin-top: 44px; }
+.ed-bar button { font: inherit; color: #fff; background: transparent; border: 0; border-radius: 3px; padding: 4px 7px; cursor: pointer; } .ed-bar button:hover:not(:disabled) { background: #3a3a3a; } .ed-bar button:disabled { opacity: .35; cursor: default; }
+.ed-bar .ed-grip { cursor: grab; touch-action: none; font-size: 15px; padding: 2px 7px; } .ed-bar .ed-del { color: #ff9c8f; }
+.ed-dragging { opacity: .45; } .ed-line { position: fixed; z-index: 9001; height: 4px; background: #2a78d6; border-radius: 2px; display: none; pointer-events: none; }
+html.ed-on .nav ul > li { cursor: grab; touch-action: none; } html.ed-on .nav ul > li a { outline: 1px dashed rgba(227, 198, 143, .7); outline-offset: -3px; } .ed-navdrag { opacity: .55; }
+html.ed-on .nav ul { display: flex; }
+.ed-dlg { border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 22px 24px; width: min(560px, calc(100vw - 28px)); } .ed-dlg::backdrop { background: rgba(0, 0, 0, .45); }
+.ed-dlg h3 { margin: 0 0 12px; } .ed-dlg textarea, .ed-dlg input[type=text] { width: 100%; font: inherit; padding: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); } .ed-dlg .ed-dmsg { color: var(--bad, #b3261e); min-height: 1.2em; font-size: 13.5px; }
+@media (max-width: 640px) { .ed-bar { font-size: 11.5px; } .ed-acts { margin-left: 0; } }
+@media print { .ed-ui { display: none !important; } }
+
+/* 圓餅圖上直接標出每一塊的名稱（BN.charts.pie3d 的 names） */
+.p3-name { fill: var(--ink); font-weight: 500; } .p3-lead { fill: none; stroke: var(--muted); stroke-width: 1; } .p3-leaddot { stroke: var(--paper); stroke-width: .8; }
+.pie3d.p3-named .p3-wrap { grid-template-columns: 1fr; } .pie3d.p3-named .p3-svg svg { max-width: 640px; }
+.ph-pick label { display: inline-flex; align-items: center; gap: 2px; cursor: pointer; color: var(--ink-2); padding: 3px 0; } .ph-pick input { width: 16px; height: 16px; margin: 0 6px 0 0; accent-color: var(--ink); cursor: pointer; }
+.ph-pick .ph-pk { color: var(--ink-2); font-weight: 600; } .ph-allbtn { font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); border-radius: 2px; cursor: pointer; }
