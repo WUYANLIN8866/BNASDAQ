@@ -104,7 +104,7 @@
       '.dp-print{display:none}.dp-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:2px;font-size:14px;z-index:99;box-shadow:0 6px 22px rgba(0,0,0,.3)}' +
       '.dp-bar svg{width:100%;height:auto;display:block}@media (max-width:640px){.dp-bar{overflow-x:auto;-webkit-overflow-scrolling:touch}.dp-bar svg{min-width:600px}}' +   // 手機：區間圖縮到看不清楚，改成可以左右滑
 
-      '.dp-key{font:600 16.5px/1.65 var(--sans);margin:0 0 12px;padding:9px 14px;border-left:4px solid var(--gold);background:var(--band-2);color:var(--ink);max-width:none}.dp-more{margin:8px 0 14px;border:1px solid var(--line);background:var(--paper)}.dp-more>summary{padding:9px 14px;font-size:14px;font-weight:400;line-height:1.6;color:var(--ink-2)}.dp-more>summary:hover,.dp-more>summary b{color:var(--ink)}.dp-more>div{padding:4px 16px 12px;border-top:1px dashed var(--line)}.dp .dp-more>div p,.dp .dp-more>div li{font-size:14.5px;line-height:1.8}.dp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:10px 0 14px}.dp-tiles>div{border:1px solid var(--line);border-left:4px solid var(--gold);padding:10px 12px;background:var(--paper)}.dp-tiles>div.p{border-left-color:var(--good)}.dp-tiles>div.m{border-left-color:var(--bad)}.dp-tiles span{display:block;font-size:12.5px;color:var(--ink-2)}.dp-tiles b{display:block;font-size:21px;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}.dp-tiles>div.p b{color:var(--good)}.dp-tiles>div.m b{color:var(--bad)}.dp-tiles small{display:block;font-size:12px;color:var(--ink-2)}.dp-pj{list-style:none;margin:6px 0 0;padding:0;display:block}.dp .dp-sec .dp-pj>li{border-bottom:1px solid var(--line-2);margin:0;font-size:15px;line-height:1.6}.dp-pj summary{justify-content:flex-start;gap:10px;align-items:center;padding:10px 4px;font-weight:400}.dp-pj summary b{flex:1;min-width:0;font-weight:600}.dp-pj .tag{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--ink-2);white-space:nowrap}.dp-pj details>div{padding:0 4px 12px 25px}.dp .dp-sec .dp-pj details>div p{font-size:14px;line-height:1.75;margin:0 0 6px}.dp-pj .nums{color:var(--ink-2);font-variant-numeric:tabular-nums}.dp-tour{border-color:var(--gold);margin:14px 0 10px}.dp-verdict .dp-more{margin-bottom:0}.dp-ev small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.dp-ev li.op small{white-space:normal}' +
+      '.dp-key{font:600 16.5px/1.65 var(--sans);margin:0 0 12px;padding:9px 14px;border-left:4px solid var(--gold);background:var(--band-2);color:var(--ink);max-width:none}.dp-more{margin:8px 0 14px;border:1px solid var(--line);background:var(--paper)}.dp-more>summary{padding:9px 14px;font-size:14px;font-weight:400;line-height:1.6;color:var(--ink-2)}.dp-more>summary:hover,.dp-more>summary b{color:var(--ink)}.dp-more>div{padding:4px 16px 12px;border-top:1px dashed var(--line)}.dp .dp-more>div p,.dp .dp-more>div li{font-size:14.5px;line-height:1.8}.dp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:10px 0 14px}.dp-tiles>div{border:1px solid var(--line);border-left:4px solid var(--gold);padding:10px 12px;background:var(--paper)}.dp-tiles>div.p{border-left-color:var(--good)}.dp-tiles>div.m{border-left-color:var(--bad)}.dp-tiles span{display:block;font-size:12.5px;color:var(--ink-2)}.dp-tiles b{display:block;font-size:21px;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}.dp-tiles>div.p b{color:var(--good)}.dp-tiles>div.m b{color:var(--bad)}.dp-tiles small{display:block;font-size:12px;color:var(--ink-2)}.dp-pj{list-style:none;margin:6px 0 0;padding:0;display:block}.dp .dp-sec .dp-pj>li{border-bottom:1px solid var(--line-2);margin:0;font-size:15px;line-height:1.6}.dp-pj summary{justify-content:flex-start;gap:10px;align-items:center;padding:10px 4px;font-weight:400}.dp-pj summary b{flex:1;min-width:0;font-weight:600}.dp-pj .tag{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--ink-2);white-space:nowrap}.dp-pj details>div{padding:0 4px 12px 25px}.dp .dp-sec .dp-pj details>div p{font-size:14px;line-height:1.75;margin:0 0 6px}.dp-pj .nums{color:var(--ink-2);font-variant-numeric:tabular-nums}.dp-tour{border-color:var(--gold);margin:14px 0 10px}.dp-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}.dp-g2>.fig:last-child:nth-child(odd){grid-column:1/-1}@media (max-width:1099px){.dp-g2{display:block}}.dp-verdict .dp-more{margin-bottom:0}.dp-ev small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.dp-ev li.op small{white-space:normal}' +
       '@media print{.dp,.dp-reader{display:none!important}.dp-print{display:block!important;padding:30px;font-size:16px}}';
     document.head.appendChild(s);
   }
@@ -156,14 +156,17 @@
     if (lines && out.length > lines) { out.length = lines; out[lines - 1] = out[lines - 1].replace(/.$/, '…'); }
     return out;
   }
+  function wrapB(s, max, lines) {   // 斷行後把各行調成差不多長（避免最後一行只剩一兩個字）
+    const a = wrap(s, max, lines); if (a.length < 2) return a; const b = wrap(s, Math.min(max, tw(s) / a.length + 1.05), lines); return b.length === a.length ? b : a;
+  }
   const fv = v => v == null || !isFinite(v) ? '—' : (v < 0 ? '−' : '') + (Math.abs(v) >= 1000 ? Math.round(Math.abs(v)).toLocaleString('en-US') : String(+Math.abs(v).toFixed(2)));
   const T = (x, y, s, sz, o) => '<text x="' + (+x).toFixed(1) + '" y="' + (+y).toFixed(1) + '" font-size="' + sz + '"' + (o && o.a ? ' text-anchor="' + o.a + '"' : '') + (o && o.w ? ' font-weight="' + o.w + '"' : '') + ' style="fill:' + ((o && o.f) || 'var(--ink)') + '">' + esc(s) + '</text>';
   const TL = (x, y, lines, sz, o) => lines.map((l, i) => T(x, y + i * sz * 1.32, l, sz, o)).join('');
   const PAL = ['var(--gold)', 'var(--pc-1)', 'var(--good)', 'var(--warn)', 'var(--bad)', 'var(--muted)'];
   const stage = (f, SG) => f == null ? null : { k: Math.floor(f / SG), t: E3((f % SG + 1) / SG) };
 
-  function gBars(b) {   // 橫條圖：{title, unit, items:[[名稱, 數值], …]}（可以有負值）
-    const it = b.items || [], W = 760, bh = 30, u = b.unit || '', L = Math.min(270, Math.max(90, Math.max(...it.map(r => tw(r[0]))) * 13.6 + 18)), Rr = 104, H = 8 + it.length * bh, SG = 8;
+  function gBars(b, W0) {   // 橫條圖：{title, unit, items:[[名稱, 數值], …]}（可以有負值）
+    const it = b.items || [], W = W0 || 760, bh = 30, u = b.unit || '', L = Math.min(270, Math.max(90, Math.max(...it.map(r => tw(r[0]))) * 13.6 + 18)), Rr = 104, H = 8 + it.length * bh, SG = 8;
     const mn = Math.min(0, ...it.map(r => r[1])), mx = Math.max(0, ...it.map(r => r[1])), pl = mn < 0 ? 60 : 0, x = v => L + pl + (W - L - Rr - pl) * (v - mn) / ((mx - mn) || 1);
     const svg = f => { const fr = stage(f, SG); let s = mn < 0 ? '<line x1="' + x(0).toFixed(1) + '" x2="' + x(0).toFixed(1) + '" y1="2" y2="' + (H - 2) + '" stroke="var(--line)"/>' : '';
       it.forEach((r, i) => { const y = 4 + i * bh, g = fr && i === fr.k ? fr.t : 1; s += T(L - 8, y + bh / 2 + 4.5, r[0], 13, { a: 'end', f: 'var(--ink-2)' }); if (fr && i > fr.k) return;
@@ -172,8 +175,8 @@
       return s; };
     return { W, H, n: it.length * SG, ms: 45, svg, label: f => '逐一畫出（第 ' + (Math.floor(f / SG) + 1) + '／' + it.length + ' 項：' + it[Math.floor(f / SG)][0] + '）', aria: (b.title || '橫條圖') + '：' + it.map(r => r[0] + ' ' + fv(r[1]) + u).join('、') };
   }
-  function gCols(v) {   // 分組直條圖：{title, unit, series:[數列名稱…], items:[[標籤, 數值1, 數值2…], …]}
-    const it = v.items || [], ns = Math.max(1, ...it.map(r => r.length - 1)), ser = v.series || [], W = 760, H = 300, L = 14, R = 14, top = 46, bot = 46, u = v.unit || '', SG = 8;
+  function gCols(v, W0) {   // 分組直條圖：{title, unit, series:[數列名稱…], items:[[標籤, 數值1, 數值2…], …]}
+    const it = v.items || [], ns = Math.max(1, ...it.map(r => r.length - 1)), ser = v.series || [], W = W0 || 760, H = 300, L = 14, R = 14, top = 46, bot = 46, u = v.unit || '', SG = 8;
     const all = [].concat(...it.map(r => r.slice(1))), mn = Math.min(0, ...all), mx = Math.max(0, ...all), y = val => top + (H - top - bot) * (1 - (val - mn) / ((mx - mn) || 1)), gw = (W - L - R) / it.length, bw = Math.min(70, gw * 0.8 / ns);
     const svg = f => { const fr = stage(f, SG); let s = '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="var(--line)"/>' + (u ? T(W - R, 19, '單位：' + u, 12.5, { a: 'end', f: 'var(--ink-2)' }) : '');
       let lx = L + 2; ser.forEach((n, j) => { s += '<rect x="' + lx.toFixed(1) + '" y="8" width="13" height="13" rx="2" style="fill:' + PAL[j % PAL.length] + '"/>' + T(lx + 19, 19.5, n, 13, { f: 'var(--ink-2)' }); lx += 19 + tw(n) * 13.6 + 22; });
@@ -184,8 +187,8 @@
       return s; };
     return { W, H, n: it.length * SG, ms: 45, svg, label: f => '逐一畫出（第 ' + (Math.floor(f / SG) + 1) + '／' + it.length + ' 組：' + it[Math.floor(f / SG)][0] + '）', aria: (v.title || '直條圖') + '：' + it.map(r => r[0] + ' ' + r.slice(1).map((x, j) => (ser[j] ? ser[j] + ' ' : '') + fv(x) + u).join('、')).join('；') };
   }
-  function gStack(v) {   // 組成圖（一條 100% 橫條）：{title, unit, items:[[名稱, 數值], …]}
-    const pal = v.pal || PAL, it = (v.items || []).map((r, i) => [r[0], r[1], pal[i % pal.length]]).filter(r => r[1] > 0), W = 760, L = 14, R = 14, tot = it.reduce((a, r) => a + r[1], 0) || 1, u = v.unit || '', per = 2, H = 66 + Math.ceil(it.length / per) * 25 + 4, SG = 8, pct = r => (r[1] / tot * 100).toFixed(r[1] / tot < 0.1 ? 1 : 0) + '%';
+  function gStack(v, W0) {   // 組成圖（一條 100% 橫條）：{title, unit, items:[[名稱, 數值], …]}
+    const pal = v.pal || PAL, it = (v.items || []).map((r, i) => [r[0], r[1], pal[i % pal.length]]).filter(r => r[1] > 0), W = W0 || 760, L = 14, R = 14, tot = it.reduce((a, r) => a + r[1], 0) || 1, u = v.unit || '', per = 2, H = 66 + Math.ceil(it.length / per) * 25 + 4, SG = 8, pct = r => (r[1] / tot * 100).toFixed(r[1] / tot < 0.1 ? 1 : 0) + '%';
     const svg = f => { const fr = stage(f, SG); let s = '', x = L;
       it.forEach((r, i) => { const w = (W - L - R) * r[1] / tot, g = fr ? (i < fr.k ? 1 : i === fr.k ? fr.t : 0) : 1;
         if (g > 0) { s += '<rect x="' + x.toFixed(1) + '" y="10" width="' + Math.max(1, w * g - 1.5).toFixed(1) + '" height="38" style="fill:' + r[2] + '"/>'; if (g >= 1 && w > 48) s += T(x + w / 2, 34, pct(r), 14, { a: 'middle', w: 700, f: 'var(--paper)' }); }
@@ -197,7 +200,7 @@
   function gFlow(v) {   // 流程圖：{title, steps:[[名稱, 說明], …], loop:true＝最後一步回到第一步}；超過 4 步排成兩列（第二列由右往左）
     const st = v.steps || [], n = st.length, per = n <= 4 ? n : Math.ceil(n / 2), rows = Math.ceil(n / per), W = 820, gap = 34, bw = (W - 8 - gap * (per - 1)) / per, bh = 96, rg = 36, H = rows * bh + (rows - 1) * rg + 12 + (v.loop ? 44 : 6), SG = 8;
     const pos = i => { const r = Math.floor(i / per), c = i % per, cc = r % 2 ? per - 1 - c : c; return { x: 4 + cc * (bw + gap), y: 12 + r * (bh + rg), r }; };
-    const box = (i, op) => { const p = pos(i), s = st[i], t1 = wrap(s[0], (bw - 22) / 14.8, 2), t2 = s[1] ? wrap(s[1], (bw - 20) / 12.8, 2) : [], th = t1.length * 19 + (t2.length ? 4 + t2.length * 16.5 : 0), ty = p.y + (bh - th) / 2 + 15;
+    const box = (i, op) => { const p = pos(i), s = st[i], t1 = wrapB(s[0], (bw - 22) / 14.8, 2), t2 = s[1] ? wrapB(s[1], (bw - 20) / 12.8, 2) : [], th = t1.length * 19 + (t2.length ? 4 + t2.length * 16.5 : 0), ty = p.y + (bh - th) / 2 + 15;
       return '<g opacity="' + op.toFixed(2) + '"><rect x="' + p.x.toFixed(1) + '" y="' + p.y + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="4" style="fill:var(--paper);stroke:var(--gold)" stroke-width="1.6"/>' +
         '<circle cx="' + (p.x + 17).toFixed(1) + '" cy="' + p.y + '" r="11" style="fill:var(--gold)"/>' + T(p.x + 17, p.y + 4.5, i + 1, 12.5, { a: 'middle', w: 700, f: 'var(--paper)' }) +
         TL(p.x + bw / 2, ty, t1, 14.5, { a: 'middle', w: 700 }) + TL(p.x + bw / 2, ty + t1.length * 19 + 3, t2, 12.5, { a: 'middle', f: 'var(--ink-2)' }) + '</g>'; };
@@ -221,7 +224,7 @@
     const it = v.items || [], n = it.length, W = 820, H = 232, L = 78, R = 78, my = 120, SG = 8, xs = i => n === 1 ? W / 2 : L + (W - L - R) * i / (n - 1), cpl = Math.max(5, Math.min(11, (W - L - R) / Math.max(1, n - 1) * 1.86 / 13)), col = { '+': 'var(--good)', '-': 'var(--bad)' };
     const svg = f => { const fr = stage(f, SG), xe = fr ? xs(Math.max(0, fr.k - 1)) + (xs(fr.k) - xs(Math.max(0, fr.k - 1))) * fr.t : xs(n - 1);
       let s = '<line x1="' + xs(0).toFixed(1) + '" x2="' + xe.toFixed(1) + '" y1="' + my + '" y2="' + my + '" stroke="var(--ink-2)" stroke-width="2"/>';
-      it.forEach((r, i) => { if (fr && i > fr.k) return; const op = fr && i === fr.k ? fr.t : 1, x = xs(i), c = col[r[2]] || 'var(--muted)', tc = col[r[2]] || 'var(--ink-2)', lines = wrap(r[1], cpl, 3), up = i % 2 === 0;
+      it.forEach((r, i) => { if (fr && i > fr.k) return; const op = fr && i === fr.k ? fr.t : 1, x = xs(i), c = col[r[2]] || 'var(--muted)', tc = col[r[2]] || 'var(--ink-2)', lines = wrapB(r[1], cpl, 3), up = i % 2 === 0;
         s += '<g opacity="' + op.toFixed(2) + '"><line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + (up ? my - 14 : my + 14) + '" y2="' + my + '" stroke="' + c + '" stroke-width="1.5"/><circle cx="' + x.toFixed(1) + '" cy="' + my + '" r="6.5" style="fill:' + c + ';stroke:var(--paper)" stroke-width="2"/>';
         if (up) { const y0 = my - 22 - (lines.length - 1) * 16.5; s += T(x, y0 - 18, r[0], 12.5, { a: 'middle', w: 700, f: tc }) + TL(x, y0, lines, 12.5, { a: 'middle' }); }
         else s += T(x, my + 31, r[0], 12.5, { a: 'middle', w: 700, f: tc }) + TL(x, my + 49, lines, 12.5, { a: 'middle' });
@@ -247,7 +250,7 @@
       WHO.forEach((w, r) => { const y = hh + r * rh; s += T(6, y + 27, w[3].split(' ')[0], 14.5, { w: 700 }) + T(6, y + 45, r === 0 ? '觀望、有意願' : r === 1 ? '占總資產 <30%' : '占總資產 >50%', 11.5, { f: 'var(--ink-2)' }); });
       for (let i = 0; i < 5 && i <= k; i++) { const op = i === k ? t : 1, x = L + i * cwd, on = zi === i;
         s += '<g opacity="' + op.toFixed(2) + '"><rect x="' + (x + 2).toFixed(1) + '" y="2" width="' + (cwd - 4).toFixed(1) + '" height="' + (hh - 6) + '" style="fill:' + zc[i] + '"/>' + T(x + cwd / 2, 22, ZN[i], 13.5, { a: 'middle', w: 700 }) + T(x + cwd / 2, 39, zRange(Z, i), 11.5, { a: 'middle', f: 'var(--ink-2)' });
-        WHO.forEach((w, r) => { const y = hh + r * rh, lines = wrap((act[w[0]] || [])[i] || '—', (cwd - 14) / 13.8, 2);
+        WHO.forEach((w, r) => { const y = hh + r * rh, lines = wrapB((act[w[0]] || [])[i] || '—', (cwd - 14) / 13.8, 2);
           s += '<rect x="' + (x + 2).toFixed(1) + '" y="' + (y + 2) + '" width="' + (cwd - 4).toFixed(1) + '" height="' + (rh - 4) + '" style="fill:var(--paper);stroke:var(--line)"/>' + TL(x + cwd / 2, y + (lines.length > 1 ? 26 : 35), lines, 13.5, { a: 'middle', w: on ? 700 : 400 }); });
         s += '</g>'; }
       if (zi != null && k >= 5) { const x = L + zi * cwd; s += '<g opacity="' + t.toFixed(2) + '"><rect x="' + (x + 1).toFixed(1) + '" y="1" width="' + (cwd - 2).toFixed(1) + '" height="' + (hh + rh * 3) + '" fill="none" stroke="var(--gold)" stroke-width="3.5"/>' + T(Math.max(L + 70, Math.min(W - 70, x + cwd / 2)), H - 7, '▲ 目前股價在這一欄', 12.5, { a: 'middle', w: 700 }) + '</g>'; }
@@ -410,11 +413,14 @@
     return '<div class="tblwrap"><table class="tbl">' + (v.cap ? '<caption>' + esc(v.cap) + '</caption>' : '') + '<thead><tr>' + v.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + v.rows.map(r => '<tr>' + r.map((c, i) => '<td' + cls(c, i) + '>' + rich(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'; }
   const shortTbl = v => v.rows.length <= 10 && v.rows.every(r => r.every(c => String(c).length <= 26));
   function bodyHTML(body) {
-    const out = []; let buf = [], n = 0, ph = null, bt = null;
-    const flush = () => { if (buf.length) out.push(more(bt ? '<b>' + esc(bt) + '</b>' : '展開文字說明（約 ' + n + ' 字）', buf.join(''))); buf = []; n = 0; bt = null; };
+    const out = []; let buf = [], n = 0, ph = null, bt = null, grp = [];   // grp＝連續的橫條／直條／組成圖：寬螢幕並排成兩欄，頁面不會被拉得太長
+    const half = (k, v) => k !== 'bars' || Math.max(...v.items.map(r => tw(r[0]))) <= 10 ? 560 : 0;   // 並排時用較窄的畫布，字才不會縮得太小（名稱很長的橫條圖維持原寬）
+    const gflush = () => { if (grp.length) out.push(grp.length > 1 ? '<div class="dp-g2">' + grp.map(([k, v], i) => figHTML(FIGK[k](v, grp.length % 2 && i === grp.length - 1 ? 0 : half(k, v)), v.title, v.note)).join('') + '</div>' : figHTML(FIGK[grp[0][0]](grp[0][1]), grp[0][1].title, grp[0][1].note)); grp = []; };
+    const flush = () => { gflush(); if (buf.length) out.push(more(bt ? '<b>' + esc(bt) + '</b>' : '展開文字說明（約 ' + n + ' 字）', buf.join(''))); buf = []; n = 0; bt = null; };
     const show = html => { flush(); if (ph) { out.push('<h4>' + esc(ph) + '</h4>'); ph = null; } out.push(html); };
     (body || []).forEach(b => { const k = Object.keys(b)[0], v = b[k];
       if (k === 'h') { flush(); if (ph) out.push('<h4>' + esc(ph) + '</h4>'); ph = v; return; }
+      if (k === 'bars' || k === 'cols' || k === 'stack') { if (buf.length || ph) show(''); grp.push([k, v]); return; }
       if (FIGK[k]) return show(k === 'tiles' ? tilesHTML(v) : figHTML(FIGK[k](v), v.title, v.note));
       if (k === 'note' && v.length <= 90) return show('<div class="note"><p>' + rich(v) + '</p></div>');
       if (k === 'p' && v.length <= 70) return show('<p>' + rich(v) + '</p>');   // 一兩句話的短段落照常顯示
