@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=a588b2a7cd">
+<link rel="stylesheet" href="assets/site.css?v=39ec46d7bf">
 <link rel="preload" href="assets/fonts/bn-sans-400.woff2?v=8ddfbd585e" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/bn-serif-600.woff2?v=8f7f593d6d" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/bn-sans-400-s123.woff2?v=322c389431" as="font" type="font/woff2" crossorigin>
 <style>
 .pbar{display:flex;height:22px;border:1px solid var(--line);margin:8px 0 6px;overflow:hidden;background:var(--band-1,transparent)}
@@ -116,7 +116,7 @@
   <div id="ph"></div>
 </div>
 </div></div></div>
-<script src="assets/site.js?v=5bebdf10db"></script><script src="assets/auth.js?v=10e63b39b4"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/lt-engine.js?v=a1a4449e1d"></script><script src="assets/liveq.js?v=ff877a6074"></script><script src="assets/probhist.js?v=7ba28697b7"></script>
+<script src="assets/site.js?v=5bebdf10db"></script><script src="assets/auth.js?v=10e63b39b4"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/lt-engine.js?v=a1a4449e1d"></script><script src="assets/liveq.js?v=ff877a6074"></script><script src="assets/probhist.js?v=654a05c9bb"></script>
 <script>
 (async function(){
   const sess=BN.auth.require(); if(!sess) return;
@@ -190,7 +190,7 @@
           +'<div class="next"><div class="small">用'+pxTxt+'當作 '+esc(cc.m)+' 月底收盤 → '+esc(nextM)+' 持有</div><div class="hold" style="font-size:20px">'+T(pv)+'</div>'
           +'<div class="small">翻轉價位：'+(parts.length?parts.join('；')+'（±40% 範圍內）':'±40% 範圍內結論不變')+'</div></div></div>';};
       const det={n:1,probs:Object.fromEntries(VIS.map(s=>[s.id,s.levels.map(w=>({w,p:w===Lk.provisional.w[s.id]?1:0}))]))};
-      if(left===0){$('#cards').innerHTML=VIS.map(st=>card(st,det)).join('');nowRows(Lk,det,fin,cc.m);if(BN.probhist)BN.probhist.live(det,mk,lv,true);return;}
+      if(left===0){$('#cards').innerHTML=VIS.map(st=>card(st,det)).join('');nowRows(Lk,det,fin,cc.m);if(BN.probhist)BN.probhist.live(det,mk,lv,true,sess.role==='admin'&&Lk.provisional?Lk.provisional.detail:null);return;}
       // 機率模擬：價格和上次模擬差不到 1%、且 15 分鐘內算過，就沿用上次的結果（標明起算價）
       const px=cc.c, reuse=lastF&&lastF.asof===mk.asof&&Math.abs(px/lastF.from-1)<0.01&&Date.now()-lastF.at<15*60e3;   // 換了交易日（剩下的天數不同）一定重算
       const fHead=F=>'下個月＝<b>'+esc(nextM)+'</b>。'+esc(cc.m)+' 還有 <b>'+F.days+'</b> 個交易日。模擬方法：QQQ 自 '+esc(F.poolFrom)+' 起 '+F.poolN.toLocaleString('en-US')+' 個交易日的報酬與日內高低，依目前波動（EWMA λ＝'+F.lambda+'，日波動 '+(F.sigma*100).toFixed(2)+'%）重抽樣，從 '+esc(F.fromTxt)+' '+F.from.toFixed(2)+' 模擬到月底 '+F.n.toLocaleString('en-US')+' 次，再用規則判斷每一次的月底結果。月底收盤 90% 落在 '+F.price.p5.toFixed(2)+'～'+F.price.p95.toFixed(2)+'（中位數 '+F.price.p50.toFixed(2)+'）。這是估計，不是保證；同一份資料每次結果相同。'+(F!==lastF||px===F.from?'':'（價格和模擬起算價相差不到 1%，15 分鐘內沿用這次模擬；上面「用…當作月底收盤」與翻轉價位是用最新價格算的）');
@@ -198,7 +198,7 @@
       if(reuse){$('#prob-head').innerHTML=fHead(lastF);return;}
       setTimeout(async()=>{try{const fhs=await fhsP; if(my!==seq)return; const F=rules.forecast(mk,fhs,{n:10000,preps:Object.fromEntries(VIS.map(st=>[st.id,Lk.preps[st.id]]))});   // 只模擬開通的模型（每條路徑的價格與模型無關，結果和全部一起算相同）
         if(my!==seq)return; F.from=px; F.fromTxt=lv&&lv.ph!=='close'?'即時價':'最新收盤'; F.at=Date.now(); F.asof=mk.asof; lastF=F;
-        $('#cards').innerHTML=VIS.map(st=>card(st,F)).join('');nowRows(Lk,F,fin,cc.m);if(BN.probhist)BN.probhist.live(F,mk,lv,false);
+        $('#cards').innerHTML=VIS.map(st=>card(st,F)).join('');nowRows(Lk,F,fin,cc.m);if(BN.probhist)BN.probhist.live(F,mk,lv,false,sess.role==='admin'&&Lk.provisional?Lk.provisional.detail:null);
         $('#prob-head').innerHTML=fHead(F);
       }catch(e){$('#prob-head').innerHTML='<span class="msg err">機率計算失敗：'+esc(e.message||e)+'</span>';}},30);
     }

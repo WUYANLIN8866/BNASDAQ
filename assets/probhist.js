@@ -1,5 +1,6 @@
-/* BNASDAQ｜會員專區「歷史機率走勢」（2026-11-30 站主）：一個模型一張圖，每一格＝一個交易日，
-   那一格＝「那一天收盤後，下個月持有各種資產的機率」；最後一格是今天（開盤期間＝即時價，和上方卡片同一份計算）。
+/* BNASDAQ｜會員專區「歷史機率走勢」（2026-11-30 站主）：最上方一張所有模型的總圖＋一個模型一張折線圖，每一個點＝一個交易日，
+   那一點＝「那一天收盤後，下個月持有各種資產的機率」；
+   管理員（確認是本人）看到的個別模型圖改成「每個條件的每日判斷狀態」表（一列一個條件、一欄一個交易日）；會員不顯示任何判斷條件，維持機率折線圖。最後一格是今天（開盤期間＝即時價，和上方卡片同一份計算）。
    公開檔，不含任何策略內容：只呼叫登入後解密的會員規則（rules.series／prepCurrent／forecast／evaluate／tradingDaysLeft）。
    做法（每一天都「回到那一天」重算一次，和當天會員專區看到的算法相同）：
      逐日收盤＝data/market_daily.json（基準月之後的每個交易日）＋ market.json 本月逐日
@@ -13,7 +14,7 @@
 (function () {
   'use strict';
   const BN = window.BN = window.BN || {};
-  const N_HIST = 4000, MAXD = 120, VER = 1;
+  const N_HIST = 4000, MAXD = 120, VER = 2;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ymAdd = (m, k) => { const t = +m.slice(0, 4) * 12 + (+m.slice(5, 7)) - 1 + k; return String(Math.floor(t / 12)).padStart(4, '0') + '-' + String(t % 12 + 1).padStart(2, '0'); };
 
@@ -55,28 +56,36 @@
     return { mk, fhs: { lambda: fhs.lambda, scale: fhs.scale, from: fhs.from, asof: r.d, sig_next: Math.sqrt(r.vNext), z: cut(fhs.z), zh: cut(fhs.zh), zo: cut(fhs.zo) } };
   }
   // 那一天的機率：{ 模型代號: [[持有比例, 機率]…] }；fin＝那一格是正式判斷
-  function point(rules, market, R, t, fhs, ids, n) {
+  // withCond（只有管理員）：另外回傳 k＝{ 模型代號: { votes, of, w, rows: [[條件名稱, 目前數值, 是否成立]…] } }——把那一天的收盤當作月底收盤時，每個條件成不成立
+  const condOf = e => e ? { votes: e.votes, of: e.of, w: e.w, rows: (e.rows || []).map(r => [String(r[0]), String(r[1] == null ? '' : r[1]), r[2] ? 1 : 0]) } : null;
+  function point(rules, market, R, t, fhs, ids, n, withCond) {
     const r = R[t], m = r.d.slice(0, 7), left = rules.tradingDaysLeft(r.d, m), out = { d: r.d, c: r.c, m, p: {}, fin: false, n: n };
     const st = rules.STRATEGIES.filter(s => ids.indexOf(s.id) >= 0);
     if (left === 0 && market.current && m < market.current.m) {   // 已經過完的月份的最後一個交易日：正式判斷
       const S = rules.series(market), i = S.M.indexOf(m);
-      if (i >= 0) { const e = rules.evaluate(S, i); st.forEach(s => { if (e.w[s.id] != null) out.p[s.id] = s.levels.map(w => [w, w === e.w[s.id] ? 1 : 0]); }); out.fin = true; out.n = 1; return out; }
+      if (i >= 0) { const e = rules.evaluate(S, i); st.forEach(s => { if (e.w[s.id] != null) out.p[s.id] = s.levels.map(w => [w, w === e.w[s.id] ? 1 : 0]); }); out.fin = true; out.n = 1;
+        if (withCond) { out.k = {}; let prov = null;   // 正式判斷的條件明細；定案紀錄沒有逐項明細的模型，改用「回到那一天」重算的明細（成立數與持有仍以正式判斷為準）
+          st.forEach(s => { const d = e.detail[s.id]; if (!d) return; let k = condOf(d);
+            if (!k.rows.length) { if (!prov) { const A = asOf(market, R, t, fhs), S2 = rules.series(A.mk); prov = rules.provisional(S2, A.mk.current.U, A.mk.current, rules.prepCurrent(S2, A.mk.current)); } const d2 = prov.detail[s.id]; if (d2) k.rows = condOf(d2).rows; }
+            out.k[s.id] = k; }); }
+        return out; }
     }
     const A = asOf(market, R, t, fhs), S = rules.series(A.mk), all = rules.prepCurrent(S, A.mk.current), preps = {};
     st.forEach(s => { if (all[s.id]) preps[s.id] = all[s.id]; });
     const F = rules.forecast(A.mk, A.fhs, { n: left === 0 ? 1 : n, preps });
     st.forEach(s => { if (preps[s.id]) out.p[s.id] = F.probs[s.id].map(x => [x.w, x.p]); });
+    if (withCond) { const pv = rules.provisional(S, A.mk.current.U, A.mk.current, preps); out.k = {}; st.forEach(s => { if (pv.detail[s.id]) out.k[s.id] = condOf(pv.detail[s.id]); }); }
     if (left === 0) { out.fin = true; out.n = 1; }
     return out;
   }
-  BN.probhist = { core: { rows, asOf, point, N_HIST } };
+  BN.probhist = { core: { rows, asOf, point, condOf, N_HIST } };
   if (typeof document === 'undefined') return;
 
   // ---------- 畫面 ----------
   const cls = w => w >= 1 ? 'qld' : w <= 0 ? 'shv' : 'half', pc = x => (x * 100).toFixed(1) + '%';
   let S = null;   // { host, head, rules, market, VIS, sess, R, fhs, pts: Map(d → point), live, todo, T }
   const enc = new TextEncoder(), dec = new TextDecoder();
-  const ckey = () => 'bn-ph:' + S.sess.user, cver = () => [VER, N_HIST, S.rules.built, (S.rules.spec && S.rules.spec.b_ver) || ''].join('|');
+  const ckey = () => 'bn-ph:' + S.sess.user, cver = () => [VER, N_HIST, S.rules.built, (S.rules.spec && S.rules.spec.b_ver) || '', S.admin ? 'k' : ''].join('|');
   async function loadCache() {
     try { const e = JSON.parse(localStorage.getItem(ckey()) || 'null'); if (!e) return;
       const o = JSON.parse(dec.decode(await BN.auth.aesDec(BN.auth.b64.dec(S.sess.ck), e.iv, e.ct)));
@@ -90,7 +99,7 @@
     } catch (e) { /* 這台不能存（無痕模式）：下次重算 */ }
   }
   const ids = () => S.VIS.map(s => s.id);
-  const have = d => { const pt = S.pts.get(d); return !!pt && ids().every(id => pt.p[id] || pt.miss); };
+  const have = d => { const pt = S.pts.get(d); return !!pt && ids().every(id => pt.p[id] || pt.miss) && (!S.admin || !!pt.k || pt.miss); };
   // 要畫的格子：逐日收盤（最多 MAXD 天）＋今天的即時那一格
   function cols() {
     const L = S.live, out = S.R.slice(-MAXD).map(r => ({ d: r.d, c: r.c, m: r.d.slice(0, 7), pt: S.pts.get(r.d) || null }));
@@ -100,57 +109,113 @@
     return out;
   }
   const md = d => +d.slice(5, 7) + '/' + +d.slice(8, 10);
-  function svgFor(st, C, upto) {
-    const nar = !!(S && S.host && S.host.clientWidth && S.host.clientWidth < 560), W = nar ? 400 : 720, H = nar ? 232 : 236, pl = nar ? 38 : 44, pr = nar ? 4 : 10, pt = 12, pb = 40,   // 手機：座標範圍縮小，字才夠大
-      n = C.length, iw = W - pl - pr, ih = H - pt - pb, step = iw / Math.max(n, 1), bw = Math.max(1, step * (n > 60 ? 0.92 : 0.84));
-    const lv = st.levels.slice().sort((a, b) => b - a);   // 由下往上：QLD、（半倉）、SHV
-    let h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(st.id) + ' 歷史機率走勢，共 ' + n + ' 個交易日">';
-    [0, 0.5, 1].forEach(g => { const y = pt + ih * (1 - g); h += '<line class="ph-grid" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="ph-ax" x="' + (pl - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + (g * 100) + '%</text>'; });
-    C.forEach((c, i) => {
-      const x = pl + i * step + (step - bw) / 2, p = c.pt && c.pt.p[st.id];
-      if (upto != null && i >= upto) return;
-      if (!p) { h += '<rect class="ph-wait" x="' + x.toFixed(2) + '" y="' + pt + '" width="' + bw.toFixed(2) + '" height="' + ih + '"/>'; return; }
-      let y = pt + ih;
-      lv.forEach(w => { const q = (p.find(a => a[0] === w) || [w, 0])[1]; if (q <= 0) return; const hh = ih * q; y -= hh; h += '<rect class="ph-' + cls(w) + '" x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + bw.toFixed(2) + '" height="' + hh.toFixed(2) + '"/>'; });
-      if (c.now) h += '<rect class="ph-now" x="' + (x - 1).toFixed(2) + '" y="' + (pt - 1) + '" width="' + (bw + 2).toFixed(2) + '" height="' + (ih + 2) + '"/>';
-    });
-    // 月份：分隔線＋月份名稱（那個月的格子＝判斷下個月的持有）
+  // ---- 折線圖（2026-11-30 站主：改折線圖，最上方加一張所有模型的總圖）----
+  // L＝[{ cl: 線的 class, color: 線色（總圖用）, dash, val: c => 0～1 或 null }]；每一個交易日一個點
+  const COLS = ['var(--s-fund)', 'var(--s-sat)', 'var(--s-sat2)', 'var(--s-sat3)', 'var(--pc-5)', 'var(--pc-6)', 'var(--pc-7)', 'var(--pc-8)'];
+  const DASH = w => w >= 1 ? '' : w <= 0 ? '6 4' : '2 3';   // 總圖：實線＝100% QLD、虛線＝100% SHV、點線＝半倉
+  const pOf = (c, id, w) => { const p = c.pt && c.pt.p[id]; if (!p) return null; const a = p.find(x => x[0] === w); return a ? a[1] : 0; };
+  function geo(n, big) {
+    const nar = !!(S && S.host && S.host.clientWidth && S.host.clientWidth < 560), W = nar ? 400 : big ? 1100 : 720, H = nar ? (big ? 270 : 232) : big ? 330 : 236, pl = nar ? 38 : 44, pr = nar ? 8 : 14, pt = 12, pb = 40;   // 手機：座標範圍縮小，字才夠大
+    const iw = W - pl - pr, ih = H - pt - pb, step = iw / Math.max(n, 1);
+    return { W, H, pl, pr, pt, pb, iw, ih, step, x: i => pl + (i + 0.5) * step, y: v => pt + ih * (1 - v) };
+  }
+  function lineSvg(label, C, L, upto, big) {
+    const n = C.length, G = geo(n, big), m = upto == null ? n : Math.min(upto, n), f = v => v.toFixed(1);
+    let h = '<svg viewBox="0 0 ' + G.W + ' ' + G.H + '" role="img" aria-label="' + esc(label) + '，共 ' + n + ' 個交易日">';
+    [0, 0.5, 1].forEach(g => { h += '<line class="ph-grid" x1="' + G.pl + '" x2="' + (G.W - G.pr) + '" y1="' + f(G.y(g)) + '" y2="' + f(G.y(g)) + '"/><text class="ph-ax" x="' + (G.pl - 6) + '" y="' + f(G.y(g) + 4) + '" text-anchor="end">' + (g * 100) + '%</text>'; });
+    // 月份：分隔線＋月份名稱（那個月的點＝判斷下個月的持有）
     let a = 0;
     for (let i = 1; i <= n; i++) if (i === n || C[i].m !== C[a].m) {
-      const x0 = pl + a * step, x1 = pl + i * step, m = C[a].m;
-      if (a > 0) h += '<line class="ph-sep" x1="' + x0.toFixed(1) + '" x2="' + x0.toFixed(1) + '" y1="' + pt + '" y2="' + (H - 6) + '"/>';
-      if (x1 - x0 > 96) h += '<text class="ph-ax" x="' + ((x0 + x1) / 2).toFixed(1) + '" y="' + (H - 22) + '" text-anchor="middle">' + (+m.slice(5, 7)) + ' 月的每個交易日</text><text class="ph-ax ph-ax2" x="' + ((x0 + x1) / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">→ ' + esc(ymAdd(m, 1)) + ' 持有機率</text>';
+      const x0 = G.pl + a * G.step, x1 = G.pl + i * G.step, mm = C[a].m;
+      if (a > 0) h += '<line class="ph-sep" x1="' + f(x0) + '" x2="' + f(x0) + '" y1="' + G.pt + '" y2="' + (G.H - 6) + '"/>';
+      if (x1 - x0 > 96) h += '<text class="ph-ax" x="' + f((x0 + x1) / 2) + '" y="' + (G.H - 22) + '" text-anchor="middle">' + (+mm.slice(5, 7)) + ' 月的每個交易日</text><text class="ph-ax ph-ax2" x="' + f((x0 + x1) / 2) + '" y="' + (G.H - 8) + '" text-anchor="middle">→ ' + esc(ymAdd(mm, 1)) + ' 持有機率</text>';
       a = i;
     }
-    C.forEach((c, i) => { h += '<rect class="ph-hit" data-i="' + i + '" x="' + (pl + i * step).toFixed(2) + '" y="' + pt + '" width="' + step.toFixed(2) + '" height="' + ih + '" tabindex="-1"/>'; });
+    const iNow = C.findIndex(c => c.now);
+    if (iNow >= 0 && iNow < m) h += '<line class="ph-now" x1="' + f(G.x(iNow)) + '" x2="' + f(G.x(iNow)) + '" y1="' + (G.pt - 2) + '" y2="' + (G.pt + G.ih + 2) + '"/>';
+    const dots = n <= 70;
+    L.forEach(ln => {
+      let d = '', pen = false, pts = '';
+      for (let i = 0; i < m; i++) { const v = ln.val(C[i]); if (v == null) { pen = false; continue; } const x = f(G.x(i)), y = f(G.y(v)); d += (pen ? 'L' : 'M') + x + ' ' + y; pen = true;
+        if (dots || C[i].now) pts += '<circle class="ph-pt' + (C[i].now ? ' ph-ptnow' : '') + ' ' + (ln.cl || '') + '" cx="' + x + '" cy="' + y + '" r="' + (C[i].now ? 3.6 : big ? 1.9 : 2.2) + '"' + (ln.color ? ' style="fill:' + ln.color + '"' : '') + '/>'; }
+      if (d) h += '<path class="ph-line ' + (ln.cl || '') + '" d="' + d + '"' + (ln.color ? ' style="stroke:' + ln.color + '"' : '') + (ln.dash ? ' stroke-dasharray="' + ln.dash + '"' : '') + '/>';
+      h += pts;
+    });
+    C.forEach((c, i) => { h += '<rect class="ph-hit" data-i="' + i + '" x="' + (G.pl + i * G.step).toFixed(2) + '" y="' + G.pt + '" width="' + G.step.toFixed(2) + '" height="' + G.ih + '" tabindex="-1"/>'; });
     return h + '</svg>';
   }
+  const linesOf = st => st.levels.slice().sort((a, b) => b - a).map(w => ({ cl: 'ph-l-' + cls(w), val: c => pOf(c, st.id, w) }));
+  const linesAll = () => { const L = []; S.VIS.forEach((st, k) => st.levels.slice().sort((a, b) => b - a).forEach(w => L.push({ color: COLS[S.colorOf ? S.colorOf(st, k) : k % COLS.length], dash: DASH(w), val: c => pOf(c, st.id, w) }))); return L; };
+  const tipHead = c => '<b>' + esc(c.d) + (c.now ? (c.live ? '（今天，即時價）' : '（最新）') : '') + '</b><br>QQQ ' + (c.live ? '即時 ' : '收盤 ') + (+c.c).toFixed(2) + '<br>' + esc(ymAdd(c.m, 1)) + ' 持有：';
   function tipOf(st, c) {
     const T = S.rules.holdingText, p = c.pt && c.pt.p[st.id];
-    let h = '<b>' + esc(c.d) + (c.now ? (c.live ? '（今天，即時價）' : '（最新）') : '') + '</b><br>QQQ ' + (c.live ? '即時 ' : '收盤 ') + (+c.c).toFixed(2) + '<br>' + esc(ymAdd(c.m, 1)) + ' 持有：';
+    let h = tipHead(c);
     if (!p) return h + '計算中…';
     h += (c.pt.fin ? '<b>正式判斷</b>' : '模擬 ' + (c.pt.n || 0).toLocaleString('en-US') + ' 次');
     st.levels.forEach(w => { const q = (p.find(a => a[0] === w) || [w, 0])[1]; h += '<br><span class="ph-dot ph-' + cls(w) + '"></span>' + esc(T(w)) + ' <b>' + pc(q) + '</b>'; });
     return h;
   }
+  function tipAll(c) {
+    const T = S.rules.holdingText; let h = tipHead(c) + (c.pt ? (c.pt.fin ? '<b>正式判斷</b>' : '模擬 ' + (c.pt.n || 0).toLocaleString('en-US') + ' 次') : '計算中…');
+    S.VIS.forEach((st, k) => { const p = c.pt && c.pt.p[st.id]; h += '<br><span class="ph-dot" style="background:' + COLS[S.colorOf ? S.colorOf(st, k) : k % COLS.length] + '"></span><b>' + esc(st.id) + '</b>　' + (p ? st.levels.slice().sort((a, b) => b - a).map(w => esc(T(w)) + ' ' + pc((p.find(a => a[0] === w) || [w, 0])[1])).join('｜') : '計算中…'); });
+    return h;
+  }
+  // 管理員：一個模型一張「每個條件的每日判斷狀態」表（2026-11-30 站主）：一列一個條件、一欄一個交易日；藍＝成立、灰＝不成立
+  function condHtml(st, C, upto) {
+    const T = S.rules.holdingText, n = C.length, m = upto == null ? n : Math.min(upto, n), kOf = c => c.pt && c.pt.k && c.pt.k[st.id];
+    let names = []; for (let i = n - 1; i >= 0 && !names.length; i--) { const k = kOf(C[i]); if (k && k.rows.length) names = k.rows.map(r => r[0]); }
+    const of = (() => { for (let i = n - 1; i >= 0; i--) { const k = kOf(C[i]); if (k) return k.of; } return names.length; })();
+    let h = '<div class="ph-cw"><table class="ph-ct"><thead><tr><th class="ph-cn">條件＼交易日</th>';
+    let a = 0; for (let i = 1; i <= n; i++) if (i === n || C[i].m !== C[a].m) { h += '<th class="ph-cm" colspan="' + (i - a) + '">' + (+C[a].m.slice(5, 7)) + ' 月' + (i - a >= 5 ? '（→ ' + esc(ymAdd(C[a].m, 1)) + ' 持有）' : '') + '</th>'; a = i; }
+    h += '</tr><tr><th class="ph-cn"></th>' + C.map((c, i) => '<th class="ph-cd' + (c.now ? ' now' : '') + (i && C[i - 1].m !== c.m ? ' ms' : '') + '">' + (+c.d.slice(8, 10)) + '</th>').join('') + '</tr></thead><tbody>';
+    const cell = (i, j, x, cl) => '<td class="' + cl + (C[i].now ? ' now' : '') + (i && C[i - 1].m !== C[i].m ? ' ms' : '') + '" data-i="' + i + '" data-j="' + j + '">' + x + '</td>';
+    names.forEach((nm, j) => {
+      h += '<tr' + (j === of ? ' class="ph-xr"' : '') + '><th class="ph-cn" title="' + esc(nm) + '">' + esc(nm) + (j >= of ? ' <small>（不計分）</small>' : '') + '</th>';
+      for (let i = 0; i < n; i++) { const k = kOf(C[i]), r = k && k.rows[j]; h += i >= m ? cell(i, j, '', 'ph-c0') : !r ? cell(i, j, '', 'ph-cq') : cell(i, j, '<span class="sr-only">' + (r[2] ? '成立' : '不成立') + '</span>', r[2] ? 'ph-on' : 'ph-off'); }
+      h += '</tr>';
+    });
+    h += '</tbody><tfoot><tr><th class="ph-cn">成立項數（共 ' + of + ' 項計分）</th>' + C.map((c, i) => { const k = kOf(c); return cell(i, -1, i >= m || !k || k.votes == null ? '' : k.votes, 'ph-cv'); }).join('') + '</tr>'
+      + '<tr><th class="ph-cn">把當天收盤當月底 → 下月持有</th>' + C.map((c, i) => { const k = kOf(c); return cell(i, -2, '', i >= m || !k ? 'ph-c0' : 'ph-h ph-' + cls(k.w)); }).join('') + '</tr></tfoot></table></div>';
+    return h;
+  }
+  function tipCond(st, c, j) {
+    const T = S.rules.holdingText, k = c.pt && c.pt.k && c.pt.k[st.id]; let h = '<b>' + esc(c.d) + (c.now ? (c.live ? '（今天，即時價）' : '（最新）') : '') + '</b>　QQQ ' + (+c.c).toFixed(2);
+    if (!k) return h + '<br>計算中…';
+    if (j >= 0 && k.rows[j]) h += '<br>' + esc(k.rows[j][0]) + '<br>數值 ' + esc(k.rows[j][1]) + ' → <b>' + (k.rows[j][2] ? '成立' : '不成立') + '</b>';
+    return h + '<br>成立 ' + (k.votes == null ? '—' : k.votes) + '／' + k.of + ' 項 → ' + esc(ymAdd(c.m, 1)) + ' ' + esc(T(k.w)) + (c.pt.fin ? '（正式判斷）' : '（把這一天的' + (c.live ? '即時價' : '收盤') + '當月底）');
+  }
   function draw() {
     if (!S || !S.host || !S.fhs) return; const C = cols(), T = S.rules.holdingText, done = S.R.slice(-MAXD).filter(r => have(r.d)).length, tot = Math.min(S.R.length, MAXD);
     if (!C.length) { S.host.innerHTML = '<p class="small">目前沒有可用的逐日資料，暫時無法畫出歷史走勢。</p>'; S.head.textContent = ''; return; }
     const last = C[C.length - 1];
-    S.head.innerHTML = '一個模型一張圖，<b>每一格是一個交易日</b>（' + esc(C[0].d) + '～' + esc(last.d) + '，共 ' + C.length + ' 格）：那一天收盤後，下個月持有各種資產的機率。最後一格是'
-      + (last.live ? '今天的<b>即時</b>機率（和上方卡片同一份計算，開盤期間跟著 QQQ 即時價更新）' : '最新一個交易日') + '；每個月最後一個交易日那一格是正式判斷。每天自動多一格。'
+    S.head.innerHTML = '最上方是<b>所有模型的總圖</b>' + (S.admin ? '，下面一個模型一張表：<b>每個條件的每日判斷狀態</b>（把當天的價格當作月底收盤，那個條件成不成立；只有管理員看得到）' : '，下面一個模型一張折線圖') + '；<b>每一格是一個交易日</b>（' + esc(C[0].d) + '～' + esc(last.d) + '，共 ' + C.length + ' 格）：那一天收盤後，下個月持有各種資產的機率。最後一個點是'
+      + (last.live ? '今天的<b>即時</b>機率（和上方卡片同一份計算，開盤期間跟著 QQQ 即時價更新）' : '最新一個交易日') + '；每個月最後一個交易日那一點是正式判斷。每天自動多一個點。'
       + (done < tot ? ' <span class="ph-prog">過去的日子計算中 ' + done + '／' + tot + '…</span>' : '');
     if (S.host.querySelector('.fig') && BN.play && [...S.host.querySelectorAll('.fig')].some(f => BN.play.busy(f))) return;   // 正在播放動態走勢：播完再重畫
-    S.host.innerHTML = '<div class="ph-list">' + S.VIS.map((st, k) => {
+    const lv = [...new Set([].concat.apply([], S.VIS.map(st => st.levels)))].sort((a, b) => b - a);
+    const all = S.VIS.length < 2 ? '' : '<div class="fig ph-fig ph-all" data-k="all"><p class="ftitle">所有模型的機率走勢</p><p class="fsub">顏色＝模型、線型＝持有的資產；同一個模型的各條線合計 100%</p>'
+      + lineSvg('所有模型的歷史機率走勢', C, linesAll(), null, true)
+      + '<p class="ph-leg">' + S.VIS.map((st, k) => '<span><span class="ph-dot" style="background:' + COLS[S.colorOf ? S.colorOf(st, k) : k % COLS.length] + '"></span>' + esc(st.id) + '</span>').join('')
+      + lv.map(w => '<span><svg class="ph-ls" viewBox="0 0 30 8" aria-hidden="true"><line x1="1" x2="29" y1="4" y2="4"' + (DASH(w) ? ' stroke-dasharray="' + DASH(w) + '"' : '') + '/></svg>' + esc(T(w)) + '</span>').join('') + '<span><span class="ph-dot ph-nowdot"></span>今天</span></p></div>';
+    S.host.innerHTML = '<div class="ph-list">' + all + S.VIS.map((st, k) => {
       const p = last.pt && last.pt.p[st.id], best = p ? p.slice().sort((a, b) => b[1] - a[1])[0] : null;
-      return '<div class="fig ph-fig" data-k="' + k + '"><p class="ftitle">' + esc(st.id) + '</p><p class="fsub">' + (best ? '最新（' + esc(last.d) + (last.live ? ' 即時' : '') + '）：' + esc(ymAdd(last.m, 1)) + ' 最可能 ' + esc(T(best[0])) + '（' + pc(best[1]) + '）' : '計算中…') + '</p>'
-        + svgFor(st, C) + '<p class="ph-leg">' + st.levels.slice().sort((a, b) => b - a).map(w => '<span><span class="ph-dot ph-' + cls(w) + '"></span>' + esc(T(w)) + '</span>').join('') + '<span><span class="ph-dot ph-nowdot"></span>今天' + '</span></p></div>';
-    }).join('') + '</div><p class="small">說明：每一格都是「回到那一天」用當天為止的價格與波動重新模擬（過去的日子每天 ' + N_HIST.toLocaleString('en-US') + ' 次，抽樣誤差最多約 ±0.8 個百分點；今天那一格和上方卡片相同）。用到金融環境數列的模型，過去月中的格子是用現在已公布的數值重算，可能和當天畫面略有不同；月底那一格是正式判斷。這是估計，不是保證。</p>';
+      if (S.admin) { const kk = last.pt && last.pt.k && last.pt.k[st.id];
+        return '<div class="fig ph-fig ph-one ph-condfig" data-k="' + k + '"><p class="ftitle">' + esc(st.id) + '｜每個條件的每日判斷狀態</p><p class="fsub">' + (kk ? '最新（' + esc(last.d) + (last.live ? ' 即時' : '') + '）：成立 ' + (kk.votes == null ? '—' : kk.votes) + '／' + kk.of + ' 項 → ' + esc(ymAdd(last.m, 1)) + ' ' + esc(T(kk.w)) : '計算中…') + (best ? '；模擬機率最可能 ' + esc(T(best[0])) + '（' + pc(best[1]) + '）' : '') + '</p>'
+          + condHtml(st, C) + '<p class="ph-leg"><span><span class="ph-dot ph-on"></span>成立</span><span><span class="ph-dot ph-off"></span>不成立</span>' + st.levels.slice().sort((a, b) => b - a).map(w => '<span><span class="ph-dot ph-' + cls(w) + '"></span>' + esc(T(w)) + '</span>').join('') + '<span><span class="ph-dot ph-nowdot"></span>今天</span><span>只有管理員看得到這張表</span></p></div>'; }
+      return '<div class="fig ph-fig ph-one" data-k="' + k + '"><p class="ftitle">' + esc(st.id) + '</p><p class="fsub">' + (best ? '最新（' + esc(last.d) + (last.live ? ' 即時' : '') + '）：' + esc(ymAdd(last.m, 1)) + ' 最可能 ' + esc(T(best[0])) + '（' + pc(best[1]) + '）' : '計算中…') + '</p>'
+        + lineSvg(st.id + ' 歷史機率走勢', C, linesOf(st)) + '<p class="ph-leg">' + st.levels.slice().sort((a, b) => b - a).map(w => '<span><span class="ph-dot ph-' + cls(w) + '"></span>' + esc(T(w)) + '</span>').join('') + '<span><span class="ph-dot ph-nowdot"></span>今天' + '</span></p></div>';
+    }).join('') + '</div><p class="small">說明：每一個點都是「回到那一天」用當天為止的價格與波動重新模擬（過去的日子每天 ' + N_HIST.toLocaleString('en-US') + ' 次，抽樣誤差最多約 ±0.8 個百分點；今天那一點和上方卡片相同）。用到金融環境數列的模型，過去月中的點是用現在已公布的數值重算，可能和當天畫面略有不同；月底那一點是正式判斷。這是估計，不是保證。</p>';
     S.host.querySelectorAll('.ph-fig').forEach(fig => {
-      const st = S.VIS[+fig.dataset.k], svg = fig.querySelector('svg');
-      const show = e => { const r = e.target.closest && e.target.closest('.ph-hit'); if (!r || !BN.tip) return; const pt = e.touches ? e.touches[0] : e; BN.tip.show(tipOf(st, C[+r.dataset.i]), pt.clientX, pt.clientY); };
+      const isAll = fig.dataset.k === 'all', st = isAll ? null : S.VIS[+fig.dataset.k], svg = fig.querySelector('svg'), ct = fig.querySelector('.ph-cw');
+      if (ct) {   // 條件狀態表
+        const showC = e => { const td = e.target.closest && e.target.closest('td[data-i]'); if (!td || !BN.tip) return; const pt = e.touches ? e.touches[0] : e; BN.tip.show(tipCond(st, C[+td.dataset.i], +td.dataset.j), pt.clientX, pt.clientY); };
+        fig.addEventListener('mousemove', showC); fig.addEventListener('touchstart', showC, { passive: true }); fig.addEventListener('mouseleave', () => BN.tip && BN.tip.hide());
+        if (BN.play && C.length >= 2) { try { BN.play.attach(fig, { n: C.length, target: () => fig.querySelector('.ph-cw'), frame: i => condHtml(st, C, i + 1), label: i => C[i].d + '（第 ' + (i + 1) + '／' + C.length + ' 個交易日）' }); } catch (e) { /* 播放功能出錯不影響原表 */ } }
+        return;
+      }
+      const show = e => { const r = e.target.closest && e.target.closest('.ph-hit'); if (!r || !BN.tip) return; const pt = e.touches ? e.touches[0] : e; BN.tip.show(isAll ? tipAll(C[+r.dataset.i]) : tipOf(st, C[+r.dataset.i]), pt.clientX, pt.clientY); };
       fig.addEventListener('mousemove', show); fig.addEventListener('touchstart', show, { passive: true }); fig.addEventListener('mouseleave', () => BN.tip && BN.tip.hide());
-      if (BN.play && C.length >= 2) { try { BN.play.attach(fig, { n: C.length, target: svg, frame: i => svgFor(st, C, i + 1), label: i => C[i].d + '（第 ' + (i + 1) + '／' + C.length + ' 個交易日）' }); } catch (e) { /* 播放功能出錯不影響原圖 */ } }
+      if (BN.play && C.length >= 2) { try { BN.play.attach(fig, { n: C.length, target: svg, frame: i => isAll ? lineSvg('', C, linesAll(), i + 1, true) : lineSvg('', C, linesOf(st), i + 1), label: i => C[i].d + '（第 ' + (i + 1) + '／' + C.length + ' 個交易日）' }); } catch (e) { /* 播放功能出錯不影響原圖 */ } }
     });
   }
   // 過去的日子：由新到舊，一次算一天（不卡住畫面），每算完幾天重畫一次並存檔
@@ -159,11 +224,21 @@
     const t = (() => { for (let i = S.R.length - 1, k = 0; i >= 0 && k < MAXD; i--, k++) if (!have(S.R[i].d)) return i; return -1; })();
     if (t < 0) { saveCache(); draw(); return; }
     if (document.hidden) { S.T = setTimeout(work, 2000); return; }
-    try { const pt = BN.probhist.core.point(S.rules, S.market, S.R, t, S.fhs, ids(), N_HIST); ids().forEach(id => { if (!pt.p[id]) pt.miss = true; }); S.pts.set(S.R[t].d, pt); }
+    try { const pt = BN.probhist.core.point(S.rules, S.market, S.R, t, S.fhs, ids(), N_HIST, !!S.admin); ids().forEach(id => { if (!pt.p[id]) pt.miss = true; }); S.pts.set(S.R[t].d, pt); }
     catch (e) { S.pts.set(S.R[t].d, { d: S.R[t].d, c: S.R[t].c, m: S.R[t].d.slice(0, 7), p: {}, miss: true, n: 0 }); }
     S.todo = (S.todo || 0) + 1;
     if (S.todo % 4 === 0) { draw(); saveCache(); }
     S.T = setTimeout(() => { if (S === my) work(); }, 20);
+  }
+  // 管理員本人才看得到每個條件（2026-11-22 站主：只有管理員可以看到模型的判斷條件）：和每日市場分析的管理員專區同一套核對——
+  // 帳號檔裡是管理員，而且這次登入的個人金鑰解得開「查看密碼」的私鑰；會員把瀏覽器裡的身分改成管理員過不了這一關
+  async function isAdmin(s) {
+    try { if (!s || s.role !== 'admin') return false;
+      const db = await BN.auth.fetchAccounts(), rec = (db.accounts || []).find(a => a.user === s.user);
+      if (!rec || rec.role !== 'admin' || rec.active === false) return false;
+      const v = db.view; if (!v || !v.priv) return true; if (v.owner !== s.user || !s.uk) return false;
+      await BN.auth.aesDec(BN.auth.b64.dec(s.uk), v.priv.iv, v.priv.ct); return true;
+    } catch (e) { return false; }
   }
   // 會員專區呼叫：o＝{ host, head, rules, market, VIS, sess }
   BN.probhist.mount = async function (o) {
@@ -176,16 +251,19 @@
       const get = p => fetch(p + '?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); });
       const [daily, fhs] = await Promise.all([get('data/market_daily.json'), get('data/qqq_fhs.json')]);
       S.fhs = fhs; S.R = rows(o.market, daily, fhs);
+      try { const reg = await BN.auth.strategies(), ix = { fund: 0, sat: 1, sat2: 2, sat3: 3 }; S.colorOf = (st, k) => { const r = reg.find(x => x.code === st.id); return r && ix[r.role] != null ? ix[r.role] : 4 + k % 4; }; } catch (e) { /* 讀不到登記：照順序配色 */ }
       // 已有的那些日子的機率，只留這個帳號看得到的模型
+      S.admin = await isAdmin(o.sess);
       await loadCache(); S.pts.forEach(pt => { for (const id in pt.p) if (ids().indexOf(id) < 0) delete pt.p[id]; });
       draw(); S.T = setTimeout(work, 400);
     } catch (e) { o.host.innerHTML = '<p class="msg err">歷史機率走勢載入失敗：' + esc(e.message || e) + '</p>'; o.head.textContent = ''; }
   };
   // 上方卡片每次算出新的機率就呼叫：F＝rules.forecast 的結果（或正式判斷），mk＝當時用的市場資料，lv＝即時報價（沒有就是最新收盤）
-  BN.probhist.live = function (F, mk, lv, fin) {
+  BN.probhist.live = function (F, mk, lv, fin, detail) {
     if (!mk || !mk.current || !F) return;
     const p = {}; for (const id in F.probs) p[id] = F.probs[id].map(x => [x.w, x.p]);
     const L = { d: mk.asof, c: mk.current.c, m: mk.current.m, p, n: F.n, fin: !!fin, live: !!(lv && lv.ph !== 'close') };
+    if (detail) { L.k = {}; for (const id in detail) L.k[id] = condOf(detail[id]); }   // 只有管理員的畫面會用到
     if (S && S.host) { S.live = L; draw(); } else S = { live: L };
   };
 })();

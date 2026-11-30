@@ -827,7 +827,8 @@ html.fs-on h2.fs-keep, html.fs-on .panel.fs-keep { margin-top: 58px; }
 
 /* ---- 會員專區：歷史機率走勢（assets/probhist.js）：一個模型一張圖，一格一個交易日 ---- */
 .ph-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
-@media (max-width: 1100px) { .ph-list { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .ph-list { grid-template-columns: minmax(0, 1fr); } }
+.ph-list > .fig { min-width: 0; }
 .ph-list .fig { margin: 12px 0 14px; }
 .ph-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 :root { --ph-half: #b8975a; }
@@ -839,3 +840,25 @@ html.fs-on h2.fs-keep, html.fs-on .panel.fs-keep { margin-top: 58px; }
 .ph-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
 .ph-dot { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; } .ph-nowdot { box-sizing: border-box; border: 1.6px solid var(--ink); }
 .ph-prog { color: var(--muted); white-space: nowrap; }
+.ph-all { grid-column: 1 / -1; }
+.ph-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; } .ph-all .ph-line { stroke-width: 1.8; }
+.ph-l-qld { stroke: var(--s-qld); } .ph-l-half { stroke: var(--ph-half); } .ph-l-shv { stroke: var(--s-shv); }
+circle.ph-l-qld { fill: var(--s-qld); stroke: none; } circle.ph-l-half { fill: var(--ph-half); stroke: none; } circle.ph-l-shv { fill: var(--s-shv); stroke: none; }
+.ph-pt { stroke: none; } .ph-ptnow { stroke: var(--paper) !important; stroke-width: 1.4; }
+line.ph-now { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; opacity: .7; }
+.ph-fig svg.ph-ls { display: inline-block; width: 30px; height: 8px; vertical-align: middle; margin-right: 5px; overflow: visible; } .ph-ls line { stroke: var(--ink-2); stroke-width: 2; }
+/* 管理員：每個條件的每日判斷狀態表 */
+.ph-condfig { grid-column: 1 / -1; }
+.ph-cw { overflow-x: auto; -webkit-overflow-scrolling: touch; position: relative; }
+.ph-ct { border-collapse: separate; border-spacing: 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.ph-ct th, .ph-ct td { padding: 0; height: 20px; min-width: 18px; text-align: center; border-right: 1px solid var(--paper); border-bottom: 1px solid var(--paper); }
+.ph-ct .ph-cn { position: sticky; left: 0; z-index: 1; background: var(--paper); text-align: left; font-weight: 400; color: var(--ink-2); padding: 0 10px 0 2px; max-width: 300px; min-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-ct .ph-cn small { color: var(--muted); }
+.ph-ct thead th { font-weight: 400; color: var(--muted); } .ph-ct .ph-cm { text-align: left; padding-left: 4px; border-left: 1px dashed var(--muted); white-space: nowrap; }
+.ph-ct td.ph-on, .ph-dot.ph-on { background: var(--sig-on); } .ph-ct td.ph-off, .ph-dot.ph-off { background: var(--sig-off); opacity: .55; }
+.ph-ct td.ph-cq { background: var(--line); opacity: .5; } .ph-ct td.ph-c0 { background: transparent; }
+.ph-ct td.ph-cv { color: var(--ink); font-weight: 600; font-size: 11px; } .ph-ct td.ph-h { opacity: 1; }
+.ph-ct .ms { border-left: 1px dashed var(--muted); } .ph-ct .now { box-shadow: inset 2px 0 0 var(--ink), inset -2px 0 0 var(--ink); } .ph-ct th.ph-cd.now { color: var(--ink); font-weight: 700; box-shadow: inset 2px 0 0 var(--ink), inset -2px 0 0 var(--ink), inset 0 2px 0 var(--ink); }
+.ph-ct tr.ph-xr th, .ph-ct tr.ph-xr td { border-top: 2px solid var(--line); } .ph-ct tfoot th, .ph-ct tfoot td { border-top: 1px solid var(--line); }
+.ph-ct tbody td { cursor: crosshair; }
+@media (max-width: 640px) { .ph-ct .ph-cn { max-width: 150px; min-width: 120px; } }
