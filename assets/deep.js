@@ -233,12 +233,12 @@
     return { W, H, n: n * SG, ms: 60, svg, label: f => { const k = Math.floor(f / SG); return it[k][0] + '：' + it[k][1]; }, aria: (v.title || '時間軸') + '：' + it.map(r => r[0] + ' ' + r[1]).join('；') };
   }
   function gTiles(v) {   // 重點數字（動態導覽用的 SVG 版；頁面上用 tilesHTML）
-    const it = v.items || [], n = it.length, per = n <= 4 ? Math.max(1, n) : 3, W = 820, gap = 12, wd = (W - gap * (per - 1)) / per, th = 98, H = Math.ceil(n / per) * (th + gap) - gap, SG = 9, col = { '+': 'var(--good)', '-': 'var(--bad)' };
+    const it = v.items || [], n = it.length, per = n <= 3 ? Math.max(1, n) : n === 4 ? 2 : 3, rows = Math.ceil(n / per), W = 820, gap = 14, wd = (W - gap * (per - 1)) / per, th = rows === 1 ? 168 : 130, H = rows * (th + gap) - gap, SG = 9, big = rows === 1 ? 42 : 34, col = { '+': 'var(--good)', '-': 'var(--bad)' };
     const cnt = (s, t) => { const m = /^([^\d]*?)(\d[\d,]*\.?\d*)([\s\S]*)$/.exec(String(s)); if (!m || t >= 1) return String(s); const d = (m[2].split('.')[1] || '').length, x = parseFloat(m[2].replace(/,/g, '')) * t; return m[1] + (m[2].indexOf(',') >= 0 ? Math.round(x).toLocaleString('en-US') : x.toFixed(d)) + m[3]; };
     const svg = f => { const fr = stage(f, SG); let s = '';
-      it.forEach((r, i) => { if (fr && i > fr.k) return; const t = fr && i === fr.k ? fr.t : 1, x = (i % per) * (wd + gap), y = Math.floor(i / per) * (th + gap), val = String(r[1]), sz = Math.max(13, Math.min(27, (wd - 30) / Math.max(1, tw(val)) / 1.02));
-        s += '<g opacity="' + Math.min(1, t * 2).toFixed(2) + '"><rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + wd.toFixed(1) + '" height="' + th + '" style="fill:var(--paper);stroke:var(--line)"/><rect x="' + x.toFixed(1) + '" y="' + y + '" width="4" height="' + th + '" style="fill:' + (col[r[3]] || 'var(--gold)') + '"/>' +
-          T(x + 16, y + 25, wrap(r[0], (wd - 28) / 12.6, 1)[0], 12.5, { f: 'var(--ink-2)' }) + T(x + 16, y + 60, cnt(val, t), sz.toFixed(1), { w: 700, f: col[r[3]] || 'var(--ink)' }) + (r[2] ? T(x + 16, y + 82, wrap(r[2], (wd - 28) / 12.2, 1)[0], 12, { f: 'var(--ink-2)' }) : '') + '</g>'; });
+      it.forEach((r, i) => { if (fr && i > fr.k) return; const t = fr && i === fr.k ? fr.t : 1, x = (i % per) * (wd + gap), y = Math.floor(i / per) * (th + gap), val = String(r[1]), sz = Math.max(14, Math.min(big, (wd - 40) / Math.max(1, tw(val)) / 1.02));
+        s += '<g opacity="' + Math.min(1, t * 2).toFixed(2) + '"><rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + wd.toFixed(1) + '" height="' + th + '" style="fill:var(--paper);stroke:var(--line)"/><rect x="' + x.toFixed(1) + '" y="' + y + '" width="5" height="' + th + '" style="fill:' + (col[r[3]] || 'var(--gold)') + '"/>' +
+          T(x + 20, y + 32, wrap(r[0], (wd - 36) / 15.4, 1)[0], 15, { f: 'var(--ink-2)' }) + T(x + 20, y + th * 0.5 + sz * 0.36 + 6, cnt(val, t), sz.toFixed(1), { w: 700, f: col[r[3]] || 'var(--ink)' }) + (r[2] ? T(x + 20, y + th - 20, wrap(r[2], (wd - 36) / 14, 1)[0], 13.5, { f: 'var(--ink-2)' }) : '') + '</g>'; });
       return s; };
     return { W, H, n: n * SG, ms: 55, svg, label: f => it[Math.floor(f / SG)][0], aria: it.map(r => r[0] + ' ' + r[1]).join('、') };
   }
@@ -282,9 +282,9 @@
     const sc = scenes.filter(s => s && s.G && s.G.n >= 1); if (!sc.length || !BN.play) return '';
     const W = 820, H = 470, HOLD = 30, tot = sc.reduce((a, s) => a + s.G.n + HOLD, 0), AW = W - 44, AH = H - 128;
     const at = f => { let i = 0; while (i < sc.length - 1 && f >= sc[i].G.n + HOLD) { f -= sc[i].G.n + HOLD; i++; } return { i, f }; };
-    const frame = (f, extra) => { const p = f == null ? { i: 0, f: null } : at(f), s = sc[p.i], G = s.G, inf = p.f == null || p.f >= G.n ? null : p.f, k = Math.min(AW / G.W, AH / G.H, 1.25), w = G.W * k, h = G.H * k, cap = wrap(s.cap, 39, 2);
+    const frame = (f, extra) => { const p = f == null ? { i: 0, f: null } : at(f), s = sc[p.i], G = s.G, inf = p.f == null || p.f >= G.n ? null : p.f, k = Math.min(AW / G.W, AH / G.H, 1.25), w = G.W * k, h = G.H * k, cap = wrapB(s.cap, 39, 2);
       let o = '<svg' + (extra || '') + ' viewBox="0 0 ' + W + ' ' + H + '"><rect width="' + W + '" height="' + H + '" style="fill:var(--band-2)"/>' + T(22, 28, name + ' 動態導覽', 12.5, { f: 'var(--ink-2)' }) + T(W - 22, 28, (p.i + 1) + '／' + sc.length, 12.5, { a: 'end', f: 'var(--ink-2)' }) +
-        TL(22, cap.length > 1 ? 54 : 64, cap, 19.5, { w: 700 }) + '<g transform="translate(' + ((W - w) / 2).toFixed(1) + ',' + (98 + (AH - h) / 2).toFixed(1) + ') scale(' + k.toFixed(4) + ')">' + G.svg(inf) + '</g>';
+        TL(22, cap.length > 1 ? 54 : 64, cap, 19.5, { w: 700 }) + '<g transform="translate(' + ((W - w) / 2).toFixed(1) + ',' + (98 + Math.min((AH - h) / 2, 40)).toFixed(1) + ') scale(' + k.toFixed(4) + ')">' + G.svg(inf) + '</g>';
       sc.forEach((x, i) => { const bw = (W - 44 - 6 * (sc.length - 1)) / sc.length; o += '<rect x="' + (22 + i * (bw + 6)).toFixed(1) + '" y="' + (H - 14) + '" width="' + bw.toFixed(1) + '" height="4" rx="2" style="fill:' + (f != null && i <= p.i ? 'var(--gold)' : 'var(--line)') + '"/>'; });
       return o + '</svg>'; };
     const pk = BN.play.reg({ n: tot, ms: 55, txt: '▶ 播放動態導覽', frame: f => frame(f), label: f => { const p = at(f); return '第 ' + (p.i + 1) + '／' + sc.length + ' 幕：' + sc[p.i].cap; } });
