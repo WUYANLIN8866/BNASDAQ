@@ -861,6 +861,7 @@ line.ph-now { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; opacit
 .ph-ct .ms { border-left: 1px dashed var(--muted); } .ph-ct .now { box-shadow: inset 2px 0 0 var(--ink), inset -2px 0 0 var(--ink); } .ph-ct th.ph-cd.now { color: var(--ink); font-weight: 700; box-shadow: inset 2px 0 0 var(--ink), inset -2px 0 0 var(--ink), inset 0 2px 0 var(--ink); }
 .ph-ct tr.ph-xr th, .ph-ct tr.ph-xr td { border-top: 2px solid var(--line); } .ph-ct tfoot th, .ph-ct tfoot td { border-top: 1px solid var(--line); }
 .ph-ct tbody td { cursor: crosshair; }
+.ph-ct .ph-cx { text-align: left; padding: 0 10px; white-space: nowrap; color: var(--ink-2); font-size: 12px; cursor: default; border-left: 1px solid var(--line); } .ph-ct thead .ph-cx { color: var(--muted); vertical-align: bottom; } .ph-ct td.ph-cxn { color: var(--ink); }
 @media (max-width: 640px) { .ph-ct .ph-cn { max-width: 150px; min-width: 120px; } }
 
 /* ---- 管理員編輯者模式（assets/editor.js；套用端在 site.js 的 BN.edits）---- */

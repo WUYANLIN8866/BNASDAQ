@@ -275,7 +275,9 @@
     const fixedOf = label => { const t = tpOf(label), r = t && relOf(t.rel); if (!r || !closeMs) return false; const nx = nxOf(r); return !!nx && nx > closeMs && !waiting(t); };
     // 本月未定案（2026-11-25 站主）：官方公布時間介於現在和月底判斷時間之間的官方數據；已公布但網站還沒抓到的也算
     const pendOf = label => { const t = tpOf(label), r = t && relOf(t.rel); if (!r || !closeMs) return false; const nx = nxOf(r); return (!!nx && nx <= closeMs) || !!waiting(t); };
-    return { official: fin, price: fin, macro, macroOf, fixedOf, pendOf, custom: '無（不會自動更新）' };
+    // 2026-11-30 站主：歷史機率走勢的條件表右邊要有「更新頻率」「下次更新」，時間和管理後台同步——同一個條件名稱對到的官方公布（名稱、機關、是不是推定時間）
+    const infoOf = label => { const t = tpOf(label), r = t && relOf(t.rel); return r ? { name: r.name || '', agency: r.agency || '', approx: !!r.approx } : null; };
+    return { official: fin, price: fin, macro, macroOf, fixedOf, pendOf, infoOf, custom: '無（不會自動更新）' };
   }
 
   BN.sigpie = { html, bind, how, next, foldAll, side, plainRows };

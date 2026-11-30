@@ -171,17 +171,23 @@
     const T = S.rules.holdingText, n = C.length, m = upto == null ? n : Math.min(upto, n), kOf = c => c.pt && c.pt.k && c.pt.k[st.id];
     let names = []; for (let i = n - 1; i >= 0 && !names.length; i--) { const k = kOf(C[i]); if (k && k.rows.length) names = k.rows.map(r => r[0]); }
     const of = (() => { for (let i = n - 1; i >= 0; i--) { const k = kOf(C[i]); if (k) return k.of; } return names.length; })();
+    // 2026-11-30 站主：「每個條件的圖表右邊新增顯示更新頻率及下次更新時間，這個時間要跟我管理後台的資訊同步」。
+    //   S.nx＝BN.sigpie.next 的結果（和 admin.html 訊號明細的「下次更新」同一支函式、同一份 release-calendar／daily-topics／macro-status）；讀不到就不加這兩欄
+    const X = S.nx || null, xOf = nm => { if (!X) return null; const mac = X.isMacro(nm), inf = mac && X.N.infoOf ? X.N.infoOf(nm) : null;
+      return mac ? ['每月一次' + (inf && inf.name ? '｜' + inf.name : '｜官方公布'), (X.N.macroOf && X.N.macroOf(nm)) || X.N.macro || X.N.price || '—'] : ['每個交易日｜跟著 QQQ 價格', X.N.price || '—']; };
+    const xh = X ? '<th class="ph-cx" rowspan="2">更新頻率</th><th class="ph-cx" rowspan="2">下次更新（同管理後台）</th>' : '', xf = X ? '<td class="ph-cx"></td><td class="ph-cx"></td>' : '';
     let h = '<div class="ph-cw"><table class="ph-ct"><thead><tr><th class="ph-cn">條件＼交易日</th>';
     let a = 0; for (let i = 1; i <= n; i++) if (i === n || C[i].m !== C[a].m) { h += '<th class="ph-cm" colspan="' + (i - a) + '">' + (+C[a].m.slice(5, 7)) + ' 月' + (i - a >= 5 ? '（→ ' + esc(ymAdd(C[a].m, 1)) + ' 持有）' : '') + '</th>'; a = i; }
-    h += '</tr><tr><th class="ph-cn"></th>' + C.map((c, i) => '<th class="ph-cd' + (c.now ? ' now' : '') + (i && C[i - 1].m !== c.m ? ' ms' : '') + '">' + (+c.d.slice(8, 10)) + '</th>').join('') + '</tr></thead><tbody>';
+    h += xh + '</tr><tr><th class="ph-cn"></th>' + C.map((c, i) => '<th class="ph-cd' + (c.now ? ' now' : '') + (i && C[i - 1].m !== c.m ? ' ms' : '') + '">' + (+c.d.slice(8, 10)) + '</th>').join('') + '</tr></thead><tbody>';
     const cell = (i, j, x, cl) => '<td class="' + cl + (C[i].now ? ' now' : '') + (i && C[i - 1].m !== C[i].m ? ' ms' : '') + '" data-i="' + i + '" data-j="' + j + '">' + x + '</td>';
     names.forEach((nm, j) => {
       h += '<tr' + (j === of ? ' class="ph-xr"' : '') + '><th class="ph-cn" title="' + esc(nm) + '">' + esc(nm) + (j >= of ? ' <small>（不計分）</small>' : '') + '</th>';
       for (let i = 0; i < n; i++) { const k = kOf(C[i]), r = k && k.rows[j]; h += i >= m ? cell(i, j, '', 'ph-c0') : !r ? cell(i, j, '', 'ph-cq') : cell(i, j, '<span class="sr-only">' + (r[2] ? '成立' : '不成立') + '</span>', r[2] ? 'ph-on' : 'ph-off'); }
+      const x = xOf(nm); if (x) h += '<td class="ph-cx" title="' + esc(x[0]) + '">' + esc(x[0]) + '</td><td class="ph-cx ph-cxn" title="' + esc(x[1]) + '">' + esc(x[1]) + '</td>';
       h += '</tr>';
     });
-    h += '</tbody><tfoot><tr><th class="ph-cn">成立項數（共 ' + of + ' 項計分）</th>' + C.map((c, i) => { const k = kOf(c); return cell(i, -1, i >= m || !k || k.votes == null ? '' : k.votes, 'ph-cv'); }).join('') + '</tr>'
-      + '<tr><th class="ph-cn">把當天收盤當月底 → 下月持有</th>' + C.map((c, i) => { const k = kOf(c); return cell(i, -2, '', i >= m || !k ? 'ph-c0' : 'ph-h ph-' + cls(k.w)); }).join('') + '</tr></tfoot></table></div>';
+    h += '</tbody><tfoot><tr><th class="ph-cn">成立項數（共 ' + of + ' 項計分）</th>' + C.map((c, i) => { const k = kOf(c); return cell(i, -1, i >= m || !k || k.votes == null ? '' : k.votes, 'ph-cv'); }).join('') + xf + '</tr>'
+      + '<tr><th class="ph-cn">把當天收盤當月底 → 下月持有</th>' + C.map((c, i) => { const k = kOf(c); return cell(i, -2, '', i >= m || !k ? 'ph-c0' : 'ph-h ph-' + cls(k.w)); }).join('') + xf + '</tr></tfoot></table></div>';
     return h;
   }
   function tipCond(st, c, j) {
@@ -251,9 +257,25 @@
       await BN.auth.aesDec(BN.auth.b64.dec(s.uk), v.priv.iv, v.priv.ct); return true;
     } catch (e) { return false; }
   }
+  // 條件表右邊的「更新頻率／下次更新」（只有管理員）：資料和算法都和管理後台訊號明細相同；開著的時候每 2 分鐘重讀一次（官方公布後網站抓到了沒），每分鐘重算一次文字
+  async function loadNext(my) {
+    if (!my.admin || !BN.sigpie || !BN.sigpie.next) return;
+    const get = p => fetch(p + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const [tj, cal, st] = await Promise.all([get('data/daily-topics.json'), get('data/release-calendar.json'), get('data/macro-status.json')]);
+    if (S !== my) return;
+    if (!tj || !Array.isArray(tj.topics)) { if (!my.nxSrc) my.nx = null; return; }   // 分類表讀不到就分不出哪些是官方數據：不顯示這兩欄（有舊的就沿用），不亂標
+    const topics = tj.topics, re = topics.filter(x => x && x.rule).map(x => { try { return new RegExp(x.rule); } catch (e) { return null; } }).filter(Boolean);
+    my.nxSrc = { cal, topics, status: st, re };
+    calcNext(my);
+  }
+  function calcNext(my) {
+    const o = my.nxSrc; if (!o) return;
+    try { const N = BN.sigpie.next(my.rules, my.market, { cal: o.cal, topics: o.topics, status: o.status }); my.nx = { N, isMacro: l => o.re.some(r => r.test(l)) }; } catch (e) { my.nx = null; }
+  }
   // 會員專區呼叫：o＝{ host, head, rules, market, VIS, sess }
   BN.probhist.mount = async function (o) {
     if (S && S.T) clearTimeout(S.T);
+    if (S && S.NT) clearInterval(S.NT);
     const keep = S && S.live;
     S = Object.assign({ pts: new Map(), live: keep || null, R: [] }, o);
     if (!o.VIS.length) { o.host.innerHTML = ''; o.head.textContent = '—'; return; }
@@ -267,6 +289,10 @@
       S.admin = await isAdmin(o.sess); uiLoad();
       await loadCache(); S.pts.forEach(pt => { for (const id in pt.p) if (ids().indexOf(id) < 0) delete pt.p[id]; });
       draw(); S.T = setTimeout(work, 400);
+      if (S.admin) { const my = S; let tick = 0;
+        loadNext(my).then(() => { if (S === my) draw(); });
+        my.NT = setInterval(() => { if (S !== my) { clearInterval(my.NT); return; } if (document.hidden) return;
+          if (++tick % 2 === 0) loadNext(my).then(() => { if (S === my) draw(); }); else { calcNext(my); draw(); } }, 60000); }
     } catch (e) { o.host.innerHTML = '<p class="msg err">歷史機率走勢載入失敗：' + esc(e.message || e) + '</p>'; o.head.textContent = ''; }
   };
   // 上方卡片每次算出新的機率就呼叫：F＝rules.forecast 的結果（或正式判斷），mk＝當時用的市場資料，lv＝即時報價（沒有就是最新收盤）
