@@ -8,7 +8,7 @@
   4) 已經有 AI 深度研究的公司（index.json 的 co）不在 queue 裡
 範圍＝data/company/*.json 全部公司（底線開頭的不是公司）。
 
-用法：python3 scripts/agents/queue.py --out <agents 分支的工作目錄> [--repo <網站 repo>]
+用法：python3 scripts/agents/research_queue.py --out <agents 分支的工作目錄> [--repo <網站 repo>]
 這個檔不含任何策略規則。
 """
 import argparse, datetime, glob, json, os, sys
