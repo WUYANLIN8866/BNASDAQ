@@ -6,12 +6,12 @@ Claude 排程任務（Agent 的大腦）每次啟動先跑這支：最後一行�
        ・有重大事件（重要度 2：財報、申報、重大訊息、月營收）→ 馬上整合
        ・只有一般事件（重要度 1：新聞、專利）→ 距離上次整合滿 20 小時才整合（一天最多一次，省用量）
        ・一輪最多 config.json 的 integrate_per_run 家；重大事件多的排前面
-  --mode line（深度報告產線）：照 index.json 的 queue 取前 new_per_run 家，做新的 AI 深度研究
+  --mode line（深度報告產線）：取前 new_per_run 家做新的 AI 深度研究。順序＝config.json 的 pin 最優先；其餘一份照 queue（市值順位）、一份取 queue 前 60 家裡「巡檢有重大新事件」的那一家，兩種輪流
   config.json 的 paused＝true 時兩種都 SKIP。
 
 用法：python3 scripts/agents/gate.py --mode duty|line --agents <agents 分支的工作目錄> --live <agents-live 分支的工作目錄> [--plan <輸出的計畫 JSON 路徑>]
 GO 時把計畫寫到 --plan（預設 /tmp/agents_plan.json）：
-  {mode, now, stale_min, integrate: [{code, name, ver, hi, mid, ack_to, events: [[UNIX 秒, 類型, 標題, 連結, 來源, 重要度], …]}], new: [{code, name, market, ack_to}]}
+  {mode, now, stale_min, integrate: [{code, name, ver, hi, mid, ack_to, events: [[UNIX 秒, 類型, 標題, 連結, 來源, 重要度], …]}], new: [{code, name, market, ack_to, hot, events}]}
   ack_to＝發布時要填給 deep_publish.py --ack 的值（整合：這批事件裡最新一筆的時間；新報告：現在）
 這個檔不含任何策略規則。
 """
@@ -54,10 +54,16 @@ def main():
     else:
         q = [c for c in (idx.get('queue') or []) if c not in co]
         pin = [str(c).upper() for c in cfg.get('pin') or [] if str(c).upper() not in co and str(c).upper() in names]
-        order = pin + [c for c in q if c not in pin]
+        pend = load(os.path.join(a.live, 'pending.json'), {}).get('co') or {}
+        head = [c for c in q if c not in pin][:60]; hot = [c for c in head if (pend.get(c) or {}).get('hi')]          # 前 60 順位裡有重大新事件的公司先做（「有新消息、還沒有報告 → 直接做一份」），小型股不會因此插隊到大型股前面
+        rest = [c for c in q if c not in pin]
+        if len(co) % 2 == 0 and hot: order = pin + hot[:1] + [c for c in rest if c != hot[0]]      # 一份照事件、一份照市值順位，輪流（用已完成的份數決定輪到誰，不必另外記狀態）
+        else: order = pin + rest
+        print('排在最前面：%s｜其中因為有重大新事件而提前：%s' % ('、'.join(order[:8]), '、'.join(hot[:8]) or '無'))
         for code in order[:max(0, int(cfg.get('new_per_run', 1)))]:
             r = names.get(code) or [code, 'US', code]
-            plan['new'].append(dict(code=code, name=r[2], market='US' if r[1] == 'US' else 'TW', ack_to=now))
+            plan['new'].append(dict(code=code, name=r[2], market='US' if r[1] == 'US' else 'TW', ack_to=now, hot=code in hot,
+                                    events=[e[:6] for e in (load(os.path.join(a.live, 'ev', code + '.json'), {}).get('ev') or [])[:40]]))
         if not plan['new']: print('SKIP 排程裡沒有公司（全部做完或 new_per_run＝0）'); return 0
     with open(a.plan, 'w', encoding='utf-8') as f: json.dump(plan, f, ensure_ascii=False, indent=1)
     print('計畫已寫到 %s：%s' % (a.plan, '整合 ' + '、'.join(c['code'] for c in plan['integrate']) if a.mode == 'duty' else '新做 ' + '、'.join(c['code'] for c in plan['new'])))
