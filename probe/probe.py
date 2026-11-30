@@ -31,39 +31,11 @@ def lst(j):
     if isinstance(j, list): print('list', len(j)); print(json.dumps(j[:2], ensure_ascii=False)[:900]); 
     else: print('dict keys', list(j.keys())[:20]); print(json.dumps(j, ensure_ascii=False)[:900])
 
+
 import re
-T = int(time.time())
-def text_only(b): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', b))
-st, ct, b, dt = get('https://www.sec.gov/files/company_tickers.json', UA_SEC); print('SEC 403 body:', st, text_only(b.decode('utf-8', 'replace'))[:700])
-for ua in ('BNASDAQ Research admin@bnasdaq.com', 'Mozilla/5.0 (compatible; BNASDAQ/1.0; +https://bnasdaq.com)', UA_B):
-    st, ct, b, dt = get('https://data.sec.gov/submissions/CIK0001045810.json', ua, {'Host': 'data.sec.gov'}); print('SEC ua test', ua[:40], '->', st, len(b))
-show('SEC rss press', 'https://www.sec.gov/news/pressreleases.rss', UA_SEC, n=300)
-show('Nasdaq sec-filings NVDA', 'https://api.nasdaq.com/api/company/NVDA/sec-filings?limit=8&sortColumn=filed&sortOrder=desc&IsQuoteMedia=true', UA_B, {'Accept': 'application/json'}, n=1800)
-show('Nasdaq earnings calendar', 'https://api.nasdaq.com/api/calendar/earnings?date=2026-11-24', UA_B, {'Accept': 'application/json'}, n=1200)
-show('Nasdaq press releases NVDA', 'https://api.nasdaq.com/api/news/topic/press_release?q=symbol:nvda|assetclass:stocks&limit=5&offset=0', UA_B, {'Accept': 'application/json'}, n=900)
-show('Nasdaq earnings-date NVDA', 'https://api.nasdaq.com/api/analyst/NVDA/earnings-date', UA_B, {'Accept': 'application/json'}, n=600)
-def cn(j):
-    d = (j.get('items') or {}); data = d.get('data') or []
-    print('total', d.get('total'), 'n', len(data)); [print(json.dumps({k: a.get(k) for k in ('newsId', 'title', 'publishAt', 'market', 'categoryName')}, ensure_ascii=False)[:420]) for a in data[:3]]
-for cat in ('announcement', 'tw_announcement', 'anue_live', 'tw_stock_announcement', 'tw_bull', 'tw_macro', 'us_stock', 'eu_asia_stock', 'tech', 'all'):
-    show('cnyes ' + cat, 'https://api.cnyes.com/media/api/v1/newslist/category/%s?limit=30&startAt=%d&endAt=%d' % (cat, T - 6 * 3600, T), UA_Y, js=cn, n=200)
-show('Yahoo RSS 2330.TW', 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=2330.TW&region=TW&lang=zh-Hant-TW', UA_Y, n=1200)
-show('Yahoo RSS item sample NVDA', 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=NVDA&region=US&lang=en-US', UA_Y, n=2600)
-st, ct, b, dt = get('https://patentsgazette.uspto.gov/'); t = b.decode('utf-8', 'replace'); print('eOG root links:', sorted(set(re.findall(r'href="([^"]*(?:week\d+|patentee|OG)[^"]*)"', t)))[:40])
-st, ct, b, dt = get('https://patentsgazette.uspto.gov/week47/OG/TOC.htm'); t = b.decode('utf-8', 'replace'); print('TOC links sample:', sorted(set(re.findall(r'href="([^"#]+)"', t)))[:40])
-for u in ('https://patentsgazette.uspto.gov/week47/OG/patentee/alphaN.htm', 'https://patentsgazette.uspto.gov/week47/OG/patentee/index.html', 'https://patentsgazette.uspto.gov/week47/OG/index.html', 'https://patentsgazette.uspto.gov/week47/', 'https://patentsgazette.uspto.gov/week47/OG/patentee/alphaN_Utility.html', 'https://patentsgazette.uspto.gov/week47/OG/patentee/alpha_N_Utility.htm', 'https://patentsgazette.uspto.gov/week47/OG/geographical/index.html'):
-    st, ct, b, dt = get(u); t = b.decode('utf-8', 'replace'); print(u, '->', st, len(b), sorted(set(re.findall(r'href="([^"#]+)"', t)))[:25] if st == 200 else '')
-import urllib.parse
-def gp(q): return 'https://patents.google.com/xhr/query?url=' + urllib.parse.quote(q, safe='') + '&exp='
-def gpshow(j):
-    r = j.get('results') or {}; print('total', r.get('total_num_results'), 'pages', r.get('total_num_pages'))
-    for c in (r.get('cluster') or [])[:1]:
-        for x in (c.get('result') or [])[:6]:
-            p = x.get('patent') or {}; print(json.dumps({k: p.get(k) for k in ('publication_number', 'title', 'assignee', 'publication_date', 'filing_date', 'grant_date', 'priority_date')}, ensure_ascii=False)[:330])
-show('GP TSMC en after', gp('assignee=Taiwan Semiconductor Manufacturing&after=publication:20261101&sort=new'), UA_B, js=gpshow)
-show('GP TSMC zh TW', gp('assignee=台灣積體電路製造股份有限公司&country=TW&after=publication:20261001&sort=new'), UA_B, js=gpshow)
-show('GP NVDA granted only', gp('assignee=NVIDIA&after=publication:20261101&status=GRANT&sort=new&num=10'), UA_B, js=gpshow)
-show('GP MediaTek zh', gp('assignee=聯發科技股份有限公司&after=publication:20261101&sort=new&num=10'), UA_B, js=gpshow)
-show('TPEx 綜合損益 一般業', 'https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_ci', js=lst, n=300)
-show('TIPO twpat', 'https://twpat.tipo.gov.tw/', n=200)
-show('TIPO gpss', 'https://gpss.tipo.gov.tw/', n=200)
+st, ct, b, dt = get('https://patentsgazette.uspto.gov/week47/OG/issue_home.html'); t = b.decode('utf-8', 'replace'); print('issue_home', st, len(b)); print(sorted(set(re.findall(r'href="([^"#]+)"', t)))[:80]); print(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))[:600])
+st, ct, b, dt = get('https://patentsgazette.uspto.gov/week47/OG/patentee/alphaN_Utility.html'); t = b.decode('utf-8', 'replace'); i = t.find('NVIDIA'); print('alphaN', st, len(b), 'idx', i); print(t[:1500]); print('.....'); print(t[max(0, i - 1500):i + 2500])
+for u in ('https://patentsgazette.uspto.gov/week47/OG/patentee/alphaT_Utility.html', 'https://patentsgazette.uspto.gov/week47/OG/patentee/alphaA_Design.html', 'https://patentsgazette.uspto.gov/week47/OG/patentee/alpha0_Utility.html', 'https://patentsgazette.uspto.gov/week47/OG/patentee/alphaOther_Utility.html', 'https://patentsgazette.uspto.gov/week48/OG/issue_home.html', 'https://patentsgazette.uspto.gov/week47/OG/patentee/alphaN_Plant.html', 'https://patentsgazette.uspto.gov/week47/OG/patentee/alphaN_Reissue.html'):
+    st, ct, b, dt = get(u); print(u, '->', st, len(b))
+st, ct, b, dt = get('https://patentsgazette.uspto.gov/week47/OG/patentee/alphaT_Utility.html'); t = b.decode('utf-8', 'replace'); i = t.find('Taiwan Semiconductor'); print('TSMC idx', i); print(t[max(0, i - 300):i + 1200])
+st, ct, b, dt = get('https://api.cnyes.com/media/api/v1/newslist/category/announcement?limit=5', UA_Y); j = json.loads(b); print(json.dumps((j['items']['data'] or [])[0], ensure_ascii=False)[:1500])
