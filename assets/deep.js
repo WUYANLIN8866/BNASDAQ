@@ -102,7 +102,7 @@
       '.dp-lock{max-width:640px;margin:10px auto 30px;text-align:center;border:1px solid var(--line);border-top:3px solid var(--gold);padding:34px 26px;background:var(--paper)}.dp-lock svg{width:38px;height:38px;color:var(--gold)}.dp-lock h3{font:600 22px var(--serif);margin:10px 0 8px;letter-spacing:0;color:var(--ink)}.dp-lock p{font-size:15px;color:var(--ink-2);margin:0 auto 14px;max-width:46ch}' +
       '.dp-lock ul{text-align:left;display:inline-block;margin:0 0 18px;font-size:14.5px;color:var(--ink-2)}' +
       '.dp-print{display:none}.dp-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:2px;font-size:14px;z-index:99;box-shadow:0 6px 22px rgba(0,0,0,.3)}' +
-      '.dp-bar svg{width:100%;height:auto;display:block}@media (max-width:640px){.dp-bar{overflow-x:auto;-webkit-overflow-scrolling:touch}.dp-bar svg{min-width:600px}}' +   // 手機：區間圖縮到看不清楚，改成可以左右滑
+      '.dp-bar svg{width:100%;height:auto;display:block}@media (max-width:640px){.dp-bar{overflow-x:auto;-webkit-overflow-scrolling:touch}.dp-bar svg{min-width:600px}.dp-bar.nw svg{min-width:0}.dp-bar.nw{overflow-x:visible}}' +   // 手機：區間圖縮到看不清楚，改成可以左右滑
 
       '.dp-key{font:600 16.5px/1.65 var(--sans);margin:0 0 12px;padding:9px 14px;border-left:4px solid var(--gold);background:var(--band-2);color:var(--ink);max-width:none}.dp-more{margin:8px 0 14px;border:1px solid var(--line);background:var(--paper)}.dp-more>summary{padding:9px 14px;font-size:14px;font-weight:400;line-height:1.6;color:var(--ink-2)}.dp-more>summary:hover,.dp-more>summary b{color:var(--ink)}.dp-more>div{padding:4px 16px 12px;border-top:1px dashed var(--line)}.dp .dp-more>div p,.dp .dp-more>div li{font-size:14.5px;line-height:1.8}.dp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:10px 0 14px}.dp-tiles>div{border:1px solid var(--line);border-left:4px solid var(--gold);padding:10px 12px;background:var(--paper)}.dp-tiles>div.p{border-left-color:var(--good)}.dp-tiles>div.m{border-left-color:var(--bad)}.dp-tiles span{display:block;font-size:12.5px;color:var(--ink-2)}.dp-tiles b{display:block;font-size:21px;line-height:1.35;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}.dp-tiles>div.p b{color:var(--good)}.dp-tiles>div.m b{color:var(--bad)}.dp-tiles small{display:block;font-size:12px;color:var(--ink-2)}.dp-pj{list-style:none;margin:6px 0 0;padding:0;display:block}.dp .dp-sec .dp-pj>li{border-bottom:1px solid var(--line-2);margin:0;font-size:15px;line-height:1.6}.dp-pj summary{justify-content:flex-start;gap:10px;align-items:center;padding:10px 4px;font-weight:400}.dp-pj summary b{flex:1;min-width:0;font-weight:600}.dp-pj .tag{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--ink-2);white-space:nowrap}.dp-pj details>div{padding:0 4px 12px 25px}.dp .dp-sec .dp-pj details>div p{font-size:14px;line-height:1.75;margin:0 0 6px}.dp-pj .nums{color:var(--ink-2);font-variant-numeric:tabular-nums}.dp-tour{border-color:var(--gold);margin:14px 0 10px}.dp-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}.dp-g2>.fig:last-child:nth-child(odd){grid-column:1/-1}@media (max-width:1099px){.dp-g2{display:block}}.dp-verdict .dp-more{margin-bottom:0}.dp-ev small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.dp-ev li.op small{white-space:normal}' +
       '@media print{.dp,.dp-reader{display:none!important}.dp-print{display:block!important;padding:30px;font-size:16px}}';
@@ -146,6 +146,7 @@
   }
   // ---------------------------------------------------------------- 圖形庫（2026-11-30 19:54 站主：報告大量減少文字，文不如表、表不如圖、圖不如影）
   // 每一種圖回傳 G＝{W, H, n, ms, svg(f), label(f), aria}：svg(null)＝完成圖（不含外層 <svg>），svg(f)＝動態走勢的第 f 格。
+  let NAR = false;   // 窄螢幕（手機直式）：圖改用直式版面與較窄的畫布，不必左右滑；draw() 每次重畫時依容器寬度設定
   const E3 = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
   const cw = ch => ch.charCodeAt(0) > 0x2e7f ? 1 : 0.56;   // 以一個中文字的寬度為 1
   const tw = s => { let w = 0; for (const ch of String(s)) w += cw(ch); return w; };
@@ -165,18 +166,18 @@
   const PAL = ['var(--gold)', 'var(--pc-1)', 'var(--good)', 'var(--warn)', 'var(--bad)', 'var(--muted)'];
   const stage = (f, SG) => f == null ? null : { k: Math.floor(f / SG), t: E3((f % SG + 1) / SG) };
 
-  function gBars(b, W0) {   // 橫條圖：{title, unit, items:[[名稱, 數值], …]}（可以有負值）
-    const it = b.items || [], W = W0 || 760, bh = 30, u = b.unit || '', L = Math.min(270, Math.max(90, Math.max(...it.map(r => tw(r[0]))) * 13.6 + 18)), Rr = 104, H = 8 + it.length * bh, SG = 8;
-    const mn = Math.min(0, ...it.map(r => r[1])), mx = Math.max(0, ...it.map(r => r[1])), pl = mn < 0 ? 60 : 0, x = v => L + pl + (W - L - Rr - pl) * (v - mn) / ((mx - mn) || 1);
+  function gBars(b, W0) {   // 橫條圖：{title, unit, items:[[名稱, 數值], …]}（可以有負值）；窄螢幕時名稱放在橫條上方
+    const it = b.items || [], up = NAR && !W0, W = W0 || (up ? 430 : 760), bh = up ? 48 : 30, u = b.unit || '', L = up ? 6 : Math.min(270, Math.max(90, Math.max(...it.map(r => tw(r[0]))) * 13.6 + 18)), Rr = up ? 92 : 104, H = 8 + it.length * bh, SG = 8;
+    const mn = Math.min(0, ...it.map(r => r[1])), mx = Math.max(0, ...it.map(r => r[1])), pl = mn < 0 ? 60 : 0, x = v => L + pl + (W - L - Rr - pl) * (v - mn) / ((mx - mn) || 1), by = up ? 21 : 5, bht = up ? 18 : bh - 10, ty = up ? 35 : bh / 2 + 4.5;
     const svg = f => { const fr = stage(f, SG); let s = mn < 0 ? '<line x1="' + x(0).toFixed(1) + '" x2="' + x(0).toFixed(1) + '" y1="2" y2="' + (H - 2) + '" stroke="var(--line)"/>' : '';
-      it.forEach((r, i) => { const y = 4 + i * bh, g = fr && i === fr.k ? fr.t : 1; s += T(L - 8, y + bh / 2 + 4.5, r[0], 13, { a: 'end', f: 'var(--ink-2)' }); if (fr && i > fr.k) return;
-        const x0 = x(0), x1 = x0 + (x(r[1]) - x0) * g; s += '<rect x="' + Math.min(x0, x1).toFixed(1) + '" y="' + (y + 5) + '" width="' + Math.max(1.5, Math.abs(x1 - x0)).toFixed(1) + '" height="' + (bh - 10) + '" rx="2" style="fill:' + (r[1] < 0 ? 'var(--bad)' : 'var(--gold)') + '"/>';
-        if (g >= 1) s += r[1] < 0 ? T(x1 - 6, y + bh / 2 + 4.5, fv(r[1]) + u, 13, { a: 'end', w: 600 }) : T(x1 + 6, y + bh / 2 + 4.5, fv(r[1]) + u, 13, { w: 600 }); });
+      it.forEach((r, i) => { const y = 4 + i * bh, g = fr && i === fr.k ? fr.t : 1; s += up ? T(L, y + 15, wrap(r[0], (W - 12) / 13.2, 1)[0], 13, { f: 'var(--ink-2)' }) : T(L - 8, y + ty, r[0], 13, { a: 'end', f: 'var(--ink-2)' }); if (fr && i > fr.k) return;
+        const x0 = x(0), x1 = x0 + (x(r[1]) - x0) * g; s += '<rect x="' + Math.min(x0, x1).toFixed(1) + '" y="' + (y + by) + '" width="' + Math.max(1.5, Math.abs(x1 - x0)).toFixed(1) + '" height="' + bht + '" rx="2" style="fill:' + (r[1] < 0 ? 'var(--bad)' : 'var(--gold)') + '"/>';
+        if (g >= 1) s += r[1] < 0 ? T(x1 - 6, y + ty, fv(r[1]) + u, 13, { a: 'end', w: 600 }) : T(x1 + 6, y + ty, fv(r[1]) + u, 13, { w: 600 }); });
       return s; };
     return { W, H, n: it.length * SG, ms: 45, svg, label: f => '逐一畫出（第 ' + (Math.floor(f / SG) + 1) + '／' + it.length + ' 項：' + it[Math.floor(f / SG)][0] + '）', aria: (b.title || '橫條圖') + '：' + it.map(r => r[0] + ' ' + fv(r[1]) + u).join('、') };
   }
   function gCols(v, W0) {   // 分組直條圖：{title, unit, series:[數列名稱…], items:[[標籤, 數值1, 數值2…], …]}
-    const it = v.items || [], ns = Math.max(1, ...it.map(r => r.length - 1)), ser = v.series || [], W = W0 || 760, H = 300, L = 14, R = 14, top = 46, bot = 46, u = v.unit || '', SG = 8;
+    const it = v.items || [], ns = Math.max(1, ...it.map(r => r.length - 1)), ser = v.series || [], W = W0 || (NAR ? 430 : 760), H = 300, L = 14, R = 14, top = 46, bot = 46, u = v.unit || '', SG = 8;
     const all = [].concat(...it.map(r => r.slice(1))), mn = Math.min(0, ...all), mx = Math.max(0, ...all), y = val => top + (H - top - bot) * (1 - (val - mn) / ((mx - mn) || 1)), gw = (W - L - R) / it.length, bw = Math.min(70, gw * 0.8 / ns);
     const svg = f => { const fr = stage(f, SG); let s = '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(0).toFixed(1) + '" y2="' + y(0).toFixed(1) + '" stroke="var(--line)"/>' + (u ? T(W - R, 19, '單位：' + u, 12.5, { a: 'end', f: 'var(--ink-2)' }) : '');
       let lx = L + 2; ser.forEach((n, j) => { s += '<rect x="' + lx.toFixed(1) + '" y="8" width="13" height="13" rx="2" style="fill:' + PAL[j % PAL.length] + '"/>' + T(lx + 19, 19.5, n, 13, { f: 'var(--ink-2)' }); lx += 19 + tw(n) * 13.6 + 22; });
@@ -188,7 +189,7 @@
     return { W, H, n: it.length * SG, ms: 45, svg, label: f => '逐一畫出（第 ' + (Math.floor(f / SG) + 1) + '／' + it.length + ' 組：' + it[Math.floor(f / SG)][0] + '）', aria: (v.title || '直條圖') + '：' + it.map(r => r[0] + ' ' + r.slice(1).map((x, j) => (ser[j] ? ser[j] + ' ' : '') + fv(x) + u).join('、')).join('；') };
   }
   function gStack(v, W0) {   // 組成圖（一條 100% 橫條）：{title, unit, items:[[名稱, 數值], …]}
-    const pal = v.pal || PAL, it = (v.items || []).map((r, i) => [r[0], r[1], pal[i % pal.length]]).filter(r => r[1] > 0), W = W0 || 760, L = 14, R = 14, tot = it.reduce((a, r) => a + r[1], 0) || 1, u = v.unit || '', per = 2, H = 66 + Math.ceil(it.length / per) * 25 + 4, SG = 8, pct = r => (r[1] / tot * 100).toFixed(r[1] / tot < 0.1 ? 1 : 0) + '%';
+    const pal = v.pal || PAL, it = (v.items || []).map((r, i) => [r[0], r[1], pal[i % pal.length]]).filter(r => r[1] > 0), W = W0 || (NAR ? 430 : 760), L = 14, R = 14, tot = it.reduce((a, r) => a + r[1], 0) || 1, u = v.unit || '', per = W < 500 ? 1 : 2, H = 66 + Math.ceil(it.length / per) * 25 + 4, SG = 8, pct = r => (r[1] / tot * 100).toFixed(r[1] / tot < 0.1 ? 1 : 0) + '%';
     const svg = f => { const fr = stage(f, SG); let s = '', x = L;
       it.forEach((r, i) => { const w = (W - L - R) * r[1] / tot, g = fr ? (i < fr.k ? 1 : i === fr.k ? fr.t : 0) : 1;
         if (g > 0) { s += '<rect x="' + x.toFixed(1) + '" y="10" width="' + Math.max(1, w * g - 1.5).toFixed(1) + '" height="38" style="fill:' + r[2] + '"/>'; if (g >= 1 && w > 48) s += T(x + w / 2, 34, pct(r), 14, { a: 'middle', w: 700, f: 'var(--paper)' }); }
@@ -198,7 +199,7 @@
     return { W, H, n: it.length * SG, ms: 45, svg, label: f => '逐段畫出（第 ' + (Math.floor(f / SG) + 1) + '／' + it.length + ' 段：' + it[Math.floor(f / SG)][0] + '）', aria: (v.title || '組成圖') + '：' + it.map(r => r[0] + ' ' + fv(r[1]) + u + '（' + pct(r) + '）').join('、') };
   }
   function gFlow(v) {   // 流程圖：{title, steps:[[名稱, 說明], …], loop:true＝最後一步回到第一步}；超過 4 步排成兩列（第二列由右往左）
-    const st = v.steps || [], n = st.length, per = n <= 4 ? n : Math.ceil(n / 2), rows = Math.ceil(n / per), W = 820, gap = 34, bw = (W - 8 - gap * (per - 1)) / per, bh = 96, rg = 36, H = rows * bh + (rows - 1) * rg + 12 + (v.loop ? 44 : 6), SG = 8;
+    const st = v.steps || [], n = st.length, per = NAR ? Math.min(2, n) : n <= 4 ? n : Math.ceil(n / 2), rows = Math.ceil(n / per), W = NAR ? 430 : 820, gap = NAR ? 28 : 34, bw = (W - 8 - gap * (per - 1)) / per, bh = 96, rg = 36, H = rows * bh + (rows - 1) * rg + 12 + (v.loop ? 44 : 6), SG = 8;
     const pos = i => { const r = Math.floor(i / per), c = i % per, cc = r % 2 ? per - 1 - c : c; return { x: 4 + cc * (bw + gap), y: 12 + r * (bh + rg), r }; };
     const box = (i, op) => { const p = pos(i), s = st[i], t1 = wrapB(s[0], (bw - 22) / 14.8, 2), t2 = s[1] ? wrapB(s[1], (bw - 20) / 12.8, 2) : [], th = t1.length * 19 + (t2.length ? 4 + t2.length * 16.5 : 0), ty = p.y + (bh - th) / 2 + 15;
       return '<g opacity="' + op.toFixed(2) + '"><rect x="' + p.x.toFixed(1) + '" y="' + p.y + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="4" style="fill:var(--paper);stroke:var(--gold)" stroke-width="1.6"/>' +
@@ -222,6 +223,12 @@
   }
   function gTime(v) {   // 時間軸：{title, items:[[日期, 事件, '+'｜'0'｜'-'], …]}（3～8 項，上下交錯）
     const it = v.items || [], n = it.length, W = 820, H = 232, L = 78, R = 78, my = 120, SG = 8, xs = i => n === 1 ? W / 2 : L + (W - L - R) * i / (n - 1), cpl = Math.max(5, Math.min(11, (W - L - R) / Math.max(1, n - 1) * 1.86 / 13)), col = { '+': 'var(--good)', '-': 'var(--bad)' };
+    if (NAR) { const VW = 430, rh = 56, lx = 98, y0 = 26;
+      const vsvg = f => { const fr = stage(f, SG), ye = fr ? y0 + rh * (Math.max(0, fr.k - 1) + (fr.k ? fr.t : 0)) : y0 + rh * (n - 1); let s = '<line x1="' + lx + '" x2="' + lx + '" y1="' + y0 + '" y2="' + ye.toFixed(1) + '" stroke="var(--ink-2)" stroke-width="2"/>';
+        it.forEach((r, i) => { if (fr && i > fr.k) return; const op = fr && i === fr.k ? fr.t : 1, y = y0 + i * rh, c = col[r[2]] || 'var(--muted)', tc = col[r[2]] || 'var(--ink-2)', lines = wrapB(r[1], (VW - lx - 22) / 13.4, 2);
+          s += '<g opacity="' + op.toFixed(2) + '"><circle cx="' + lx + '" cy="' + y + '" r="6.5" style="fill:' + c + ';stroke:var(--paper)" stroke-width="2"/>' + T(lx - 14, y + 4.5, r[0], 12.5, { a: 'end', w: 700, f: tc }) + TL(lx + 16, y + (lines.length > 1 ? -4 : 4.5), lines, 13) + '</g>'; });
+        return s; };
+      return { W: VW, H: y0 + rh * (n - 1) + 34, n: n * SG, ms: 60, svg: vsvg, label: f => { const k = Math.floor(f / SG); return it[k][0] + '：' + it[k][1]; }, aria: (v.title || '時間軸') + '：' + it.map(r => r[0] + ' ' + r[1]).join('；') }; }
     const svg = f => { const fr = stage(f, SG), xe = fr ? xs(Math.max(0, fr.k - 1)) + (xs(fr.k) - xs(Math.max(0, fr.k - 1))) * fr.t : xs(n - 1);
       let s = '<line x1="' + xs(0).toFixed(1) + '" x2="' + xe.toFixed(1) + '" y1="' + my + '" y2="' + my + '" stroke="var(--ink-2)" stroke-width="2"/>';
       it.forEach((r, i) => { if (fr && i > fr.k) return; const op = fr && i === fr.k ? fr.t : 1, x = xs(i), c = col[r[2]] || 'var(--muted)', tc = col[r[2]] || 'var(--ink-2)', lines = wrapB(r[1], cpl, 3), up = i % 2 === 0;
@@ -233,7 +240,7 @@
     return { W, H, n: n * SG, ms: 60, svg, label: f => { const k = Math.floor(f / SG); return it[k][0] + '：' + it[k][1]; }, aria: (v.title || '時間軸') + '：' + it.map(r => r[0] + ' ' + r[1]).join('；') };
   }
   function gTiles(v) {   // 重點數字（動態導覽用的 SVG 版；頁面上用 tilesHTML）
-    const it = v.items || [], n = it.length, per = n <= 3 ? Math.max(1, n) : n === 4 ? 2 : 3, rows = Math.ceil(n / per), W = 820, gap = 14, wd = (W - gap * (per - 1)) / per, th = rows === 1 ? 168 : 130, H = rows * (th + gap) - gap, SG = 9, big = rows === 1 ? 42 : 34, col = { '+': 'var(--good)', '-': 'var(--bad)' };
+    const it = v.items || [], n = it.length, per = NAR ? (n <= 3 ? 1 : 2) : n <= 3 ? Math.max(1, n) : n === 4 ? 2 : 3, rows = Math.ceil(n / per), W = NAR ? 430 : 820, gap = NAR ? 10 : 14, wd = (W - gap * (per - 1)) / per, th = NAR ? 108 : rows === 1 ? 168 : 130, H = rows * (th + gap) - gap, SG = 9, big = NAR ? (per === 1 ? 34 : 24) : rows === 1 ? 42 : 34, col = { '+': 'var(--good)', '-': 'var(--bad)' };
     const cnt = (s, t) => { const m = /^([^\d]*?)(\d[\d,]*\.?\d*)([\s\S]*)$/.exec(String(s)); if (!m || t >= 1) return String(s); const d = (m[2].split('.')[1] || '').length, x = parseFloat(m[2].replace(/,/g, '')) * t; return m[1] + (m[2].indexOf(',') >= 0 ? Math.round(x).toLocaleString('en-US') : x.toFixed(d)) + m[3]; };
     const svg = f => { const fr = stage(f, SG); let s = '';
       it.forEach((r, i) => { if (fr && i > fr.k) return; const t = fr && i === fr.k ? fr.t : 1, x = (i % per) * (wd + gap), y = Math.floor(i / per) * (th + gap), val = String(r[1]), sz = Math.max(14, Math.min(big, (wd - 40) / Math.max(1, tw(val)) / 1.02));
@@ -246,6 +253,17 @@
   const zRange = (Z, i) => !Z ? '' : i === 0 ? '低於 ' + fp(Z.buyLo) : i === 1 ? fp(Z.buyLo) + '～' + fp(Z.buyHi) : i === 2 ? fp(Z.buyHi) + '～' + fp(Z.sellLo) : i === 3 ? fp(Z.sellLo) + '～' + fp(Z.sellHi) : '高於 ' + fp(Z.sellHi);
   function gMatrix(act, zi, Z) {   // 行動矩陣：三類投資人 × 五個價值區間；金框＝目前股價所在的區間
     const W = 820, L = 132, cwd = (W - L) / 5, hh = 54, rh = 60, H = hh + rh * 3 + 26, SG = 6, zc = ['rgba(31,122,58,.34)', 'rgba(31,122,58,.16)', 'rgba(183,121,31,.18)', 'rgba(179,38,30,.16)', 'rgba(179,38,30,.34)'];
+    const lab = f => { const k = Math.floor(f / SG); return k < 5 ? '由低到高列出五個區間（' + ZN[k] + '）' : zi != null ? '目前股價落在「' + ZN[zi] + '」' : '五個區間的做法'; }, aria = '三類投資人在五個價值區間的做法：' + WHO.map(w => w[1] + '：' + ZN.map((z, i) => z + ' ' + ((act[w[0]] || [])[i] || '—')).join('、')).join('；');
+    if (NAR) { const VW = 430, VL = 106, cw3 = (VW - VL) / 3, vh = 46, vr = 60;
+      const vsvg = f => { const k = f == null ? 5 : Math.floor(f / SG), t = f == null ? 1 : E3((f % SG + 1) / SG); let s = '';
+        WHO.forEach((w, c) => { const x = VL + c * cw3; s += T(x + cw3 / 2, 19, w[3].split(' ')[0], 13.5, { a: 'middle', w: 700 }) + T(x + cw3 / 2, 36, c === 0 ? '觀望中' : c === 1 ? '占總資產 <30%' : '占總資產 >50%', 10.5, { a: 'middle', f: 'var(--ink-2)' }); });
+        for (let i = 0; i < 5 && i <= k; i++) { const y = vh + i * vr;
+          s += '<g opacity="' + (i === k ? t : 1).toFixed(2) + '"><rect x="2" y="' + (y + 2) + '" width="' + (VL - 4) + '" height="' + (vr - 4) + '" style="fill:' + zc[i] + '"/>' + T(VL / 2, y + 26, ZN[i], 13, { a: 'middle', w: 700 }) + T(VL / 2, y + 43, zRange(Z, i), 10.5, { a: 'middle', f: 'var(--ink-2)' });
+          WHO.forEach((w, c) => { const x = VL + c * cw3, lines = wrapB((act[w[0]] || [])[i] || '—', (cw3 - 10) / 13.2, 2); s += '<rect x="' + (x + 2).toFixed(1) + '" y="' + (y + 2) + '" width="' + (cw3 - 4).toFixed(1) + '" height="' + (vr - 4) + '" style="fill:var(--paper);stroke:var(--line)"/>' + TL(x + cw3 / 2, y + (lines.length > 1 ? 27 : 36), lines, 13, { a: 'middle', w: zi === i ? 700 : 400 }); });
+          s += '</g>'; }
+        if (zi != null && k >= 5) s += '<rect x="1.5" y="' + (vh + zi * vr + 1) + '" width="' + (VW - 3) + '" height="' + (vr - 2) + '" fill="none" stroke="var(--gold)" stroke-width="3.5" opacity="' + t.toFixed(2) + '"/>';
+        return s; };
+      return { W: VW, H: vh + vr * 5 + 4, n: 6 * SG, ms: 60, svg: vsvg, label: lab, aria }; }
     const svg = f => { const k = f == null ? 5 : Math.floor(f / SG), t = f == null ? 1 : E3((f % SG + 1) / SG); let s = '';
       WHO.forEach((w, r) => { const y = hh + r * rh; s += T(6, y + 27, w[3].split(' ')[0], 14.5, { w: 700 }) + T(6, y + 45, r === 0 ? '觀望、有意願' : r === 1 ? '占總資產 <30%' : '占總資產 >50%', 11.5, { f: 'var(--ink-2)' }); });
       for (let i = 0; i < 5 && i <= k; i++) { const op = i === k ? t : 1, x = L + i * cwd, on = zi === i;
@@ -270,7 +288,7 @@
   const figSvg = (G, f, extra) => '<svg' + (extra || '') + ' viewBox="0 0 ' + G.W + ' ' + G.H + '">' + G.svg(f) + '</svg>';
   function figHTML(G, title, note, cls) {
     const pk = BN.play && G.n >= 2 ? BN.play.reg({ n: G.n, ms: G.ms, frame: f => figSvg(G, f), label: G.label }) : '';
-    return '<div class="fig dp-bar' + (cls ? ' ' + cls : '') + '">' + (title ? '<p class="ftitle">' + esc(title) + '</p>' : '') + figSvg(G, null, pk + ' role="img" aria-label="' + esc(G.aria || title || '') + '"') + (note ? '<p class="fnote">' + rich(note) + '</p>' : '') + '</div>';
+    return '<div class="fig dp-bar' + (G.W <= 500 ? ' nw' : '') + (cls ? ' ' + cls : '') + '">' + (title ? '<p class="ftitle">' + esc(title) + '</p>' : '') + figSvg(G, null, pk + ' role="img" aria-label="' + esc(G.aria || title || '') + '"') + (note ? '<p class="fnote">' + rich(note) + '</p>' : '') + '</div>';
   }
   const barsFig = b => figHTML(gBars(b), b.title, b.note);
   const tilesHTML = v => '<div class="dp-tiles">' + (v.items || []).map(r => '<div' + (r[3] === '+' ? ' class="p"' : r[3] === '-' ? ' class="m"' : '') + '><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b>' + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</div>').join('') + '</div>';
@@ -280,15 +298,15 @@
   // 動態導覽：把整份報告的圖串成一支短片（每一幕＝一句重點＋一張會動的圖）；海報＝第一幕的完成圖
   function tourFig(name, scenes) {
     const sc = scenes.filter(s => s && s.G && s.G.n >= 1); if (!sc.length || !BN.play) return '';
-    const W = 820, H = 470, HOLD = 30, tot = sc.reduce((a, s) => a + s.G.n + HOLD, 0), AW = W - 44, AH = H - 128;
+    const N = NAR, W = N ? 430 : 820, H = N ? 620 : 470, PX = N ? 12 : 22, FY = N ? 126 : 98, HOLD = 30, tot = sc.reduce((a, s) => a + s.G.n + HOLD, 0), AW = W - PX * 2, AH = H - FY - 30;
     const at = f => { let i = 0; while (i < sc.length - 1 && f >= sc[i].G.n + HOLD) { f -= sc[i].G.n + HOLD; i++; } return { i, f }; };
-    const frame = (f, extra) => { const p = f == null ? { i: 0, f: null } : at(f), s = sc[p.i], G = s.G, inf = p.f == null || p.f >= G.n ? null : p.f, k = Math.min(AW / G.W, AH / G.H, 1.25), w = G.W * k, h = G.H * k, cap = wrapB(s.cap, 39, 2);
-      let o = '<svg' + (extra || '') + ' viewBox="0 0 ' + W + ' ' + H + '"><rect width="' + W + '" height="' + H + '" style="fill:var(--band-2)"/>' + T(22, 28, name + ' 動態導覽', 12.5, { f: 'var(--ink-2)' }) + T(W - 22, 28, (p.i + 1) + '／' + sc.length, 12.5, { a: 'end', f: 'var(--ink-2)' }) +
-        TL(22, cap.length > 1 ? 54 : 64, cap, 19.5, { w: 700 }) + '<g transform="translate(' + ((W - w) / 2).toFixed(1) + ',' + (98 + Math.min((AH - h) / 2, 40)).toFixed(1) + ') scale(' + k.toFixed(4) + ')">' + G.svg(inf) + '</g>';
-      sc.forEach((x, i) => { const bw = (W - 44 - 6 * (sc.length - 1)) / sc.length; o += '<rect x="' + (22 + i * (bw + 6)).toFixed(1) + '" y="' + (H - 14) + '" width="' + bw.toFixed(1) + '" height="4" rx="2" style="fill:' + (f != null && i <= p.i ? 'var(--gold)' : 'var(--line)') + '"/>'; });
+    const frame = (f, extra) => { const p = f == null ? { i: 0, f: null } : at(f), s = sc[p.i], G = s.G, inf = p.f == null || p.f >= G.n ? null : p.f, k = Math.min(AW / G.W, AH / G.H, 1.25), w = G.W * k, h = G.H * k, cap = wrapB(s.cap, N ? 21.5 : 39, N ? 3 : 2);
+      let o = '<svg' + (extra || '') + ' viewBox="0 0 ' + W + ' ' + H + '"><rect width="' + W + '" height="' + H + '" style="fill:var(--band-2)"/>' + T(PX, 26, name + ' 動態導覽', 12.5, { f: 'var(--ink-2)' }) + T(W - PX, 26, (p.i + 1) + '／' + sc.length, 12.5, { a: 'end', f: 'var(--ink-2)' }) +
+        TL(PX, N ? 52 : cap.length > 1 ? 54 : 64, cap, N ? 17.5 : 19.5, { w: 700 }) + '<g transform="translate(' + ((W - w) / 2).toFixed(1) + ',' + (FY + Math.min((AH - h) / 2, 40)).toFixed(1) + ') scale(' + k.toFixed(4) + ')">' + G.svg(inf) + '</g>';
+      sc.forEach((x, i) => { const bw = (W - PX * 2 - 6 * (sc.length - 1)) / sc.length; o += '<rect x="' + (PX + i * (bw + 6)).toFixed(1) + '" y="' + (H - 14) + '" width="' + bw.toFixed(1) + '" height="4" rx="2" style="fill:' + (f != null && i <= p.i ? 'var(--gold)' : 'var(--line)') + '"/>'; });
       return o + '</svg>'; };
     const pk = BN.play.reg({ n: tot, ms: 55, txt: '▶ 播放動態導覽', frame: f => frame(f), label: f => { const p = at(f); return '第 ' + (p.i + 1) + '／' + sc.length + ' 幕：' + sc[p.i].cap; } });
-    return '<div class="fig dp-bar dp-tour"><p class="ftitle">動態導覽：' + sc.length + ' 幕看完這份報告（約 ' + Math.round(tot * 55 / 1000) + ' 秒）</p>' + frame(null, pk + ' role="img" aria-label="' + esc(name + ' 動態導覽：' + sc.map(s => s.cap).join('；')) + '"') + '</div>';
+    return '<div class="fig dp-bar dp-tour' + (N ? ' nw' : '') + '"><p class="ftitle">動態導覽：' + sc.length + ' 幕看完這份報告（約 ' + Math.round(tot * 55 / 1000) + ' 秒）</p>' + frame(null, pk + ' role="img" aria-label="' + esc(name + ' 動態導覽：' + sc.map(s => s.cap).join('；')) + '"') + '</div>';
   }
 
   // ---------------------------------------------------------------- 資料
@@ -465,6 +483,7 @@
   }
   function draw(c) {
     const { host, code, name, mk, cur, D, F, TSY, ST, EV, REP, Peers, sess } = c, pn = priceNow(code, mk, F, D), P = pn ? pn.p : null; c.lastP = P;
+    NAR = (host.clientWidth || window.innerWidth || 1280) < 640;
     const R = { dd5: (D.p5y || []).length > 6 ? maxDD(D.p5y.map(x => x[1])) : null };
     let Z = null, zi = null, LQ = null, q = null;
     if (REP && REP.val) { q = bands(REP.val, TSY); if (q) Z = { buyLo: q.p5, buyHi: q.p25, sellLo: q.p75, sellHi: q.p95 }; }

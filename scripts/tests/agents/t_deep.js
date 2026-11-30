@@ -133,6 +133,10 @@ const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 0.006 : tol) + Mat
   console.log('【8】版面與登出');
   { const m = await ctx({ viewport: { width: 390, height: 800 }, isMobile: true, colorScheme: 'dark' }), q = await page(m, 'mobile'); await login(q, 'M_DEF');
     await q.goto(BASE + 'valuation.html#code=NVDA&v=dp'); await q.waitForSelector('#dpv .dp-verdict'); check('手機：個股頁深度分析沒有橫向溢出', await overflow(q) <= 1, await overflow(q)); await q.screenshot({ path: SHOTS + '8_mobile_A.png', fullPage: true });
+    { const mv = await q.evaluate(() => { const vb = s => { const e = document.querySelector(s); return e ? e.getAttribute('viewBox') : null; }, wide = [...document.querySelectorAll('#dpv .dp-bar.nw svg')].filter(e => e.getBoundingClientRect().width > e.parentElement.clientWidth + 1).length;
+        return { tour: vb('#dpv .dp-tour svg'), mx: vb('#dp-adv .dp-bar svg'), mxTxt: (document.querySelector('#dp-adv .dp-bar svg') || {}).textContent || '', nw: document.querySelectorAll('#dpv .dp-bar.nw').length, all: document.querySelectorAll('#dpv .dp-bar').length, wide, flow: vb('#dp-b-now .dp-bar.nw svg') }; });
+      check('手機：動態導覽用直式畫布', mv.tour === '0 0 430 620', mv.tour); check('手機：行動矩陣轉成直式（區間在左、三類投資人在上）', /^0 0 430 /.test(mv.mx || '') && /占總資產 <30%/.test(mv.mxTxt) && /目前|測零三/.test(mv.mxTxt), mv.mx);
+      check('手機：圖改用窄畫布、不必左右滑（只剩區間帶可以滑）', mv.nw >= mv.all - 1 && mv.wide === 0, mv); }
     await q.goto(BASE + 'valuation.html#code=2330&v=dp'); await q.waitForSelector('#dpv .dp-chk'); check('手機：量化體檢沒有橫向溢出', await overflow(q) <= 1, await overflow(q));
     await q.goto(BASE + 'member.html#deep=2330'); await q.waitForSelector('#deepBody .dp-chk'); check('手機：會員專區沒有橫向溢出', await overflow(q) <= 1, await overflow(q)); await q.screenshot({ path: SHOTS + '8_mobile_member.png' }); await m.close();
     await p.goto(BASE + 'valuation.html#code=NVDA&v=dp'); await p.waitForSelector('#dpv .dp-verdict'); await p.evaluate(() => sessionStorage.removeItem('bn-session')); await p.click('.snav a[data-v="rt"]'); await p.click('#dpBtn'); await p.waitForSelector('#dpv .dp-lock');
