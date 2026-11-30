@@ -456,8 +456,8 @@ def src_uspto(U, S, st):
             m = re.search(r'ISSUED ON THE (\d+)\w* DAY OF (\w+), (\d{4})', t)
             if not m or int(m.group(1)) != tue.day or int(m.group(3)) != tue.year: return dict(ok=True, n=0, new=0, note='%s 這一期還沒出刊' % key)
         pages += 1
-        for m in re.finditer(r'<div class="list_item1">(?:<a name="([^"]*)">)?(.*?): See--(?:</a>)?</div>(.*?)(?=<div class="list_item1">|</body>)', t, re.S):
-            name = re.sub(r'<[^>]+>', '', m.group(2)).strip()
+        for m in re.finditer(r'<div class="list_item1">(?:<a name="([^"]*)">)?([^<]*?): See--(?:</a>)?</div>(.*?)(?=<div class="list_item1">|</body>)', t, re.S):
+            name = html.unescape(m.group(2)).strip()        # 名稱不可跨標籤：索引裡另有一種「姓名＋發明名稱＋專利號」的條目，沒有 See--，不能被併進下一個名稱
             org = re.search(r'\b(INC|INCORPORATED|CORP|CORPORATION|LLC|LTD|CO|COMPANY|LIMITED|GMBH|AG|PLC|L\.P|LP|B\.V|N\.V|S\.A|KK|UNIVERSITY|INSTITUTE)\b', name.upper())
             if ',' in name and not org: continue      # 「姓, 名」＝發明人
             code = U.patentee(name)
