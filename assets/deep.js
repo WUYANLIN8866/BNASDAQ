@@ -1,8 +1,8 @@
 /* BNASDAQ｜公司深度分析（會員專屬；2026-11-30 站主：「為每一家有資料的美股台股公司建立一個專屬 AI Agent」「公司深度分析僅開放會員瀏覽」「不可下載」）
    入口：個股頁（valuation.html）標題右邊的「公司深度分析」按鈕；會員專區（member.html）標題右邊的「深度報告搜尋」。兩邊都呼叫 BN.deep.open(容器, {code, name})。
    版面（2026-11-30 19:54 站主：「報告請大量減少文字，多使用圖表及流程說明；文不如表、表不如圖、圖不如影」）：
-     一句話結論＋四個數字＋動態導覽（打開後自動播一次，把整份報告的圖串成一支短片）→ 每一章先放一句重點與圖（橫條、直條、組成、流程、時間軸、重點數字），
-     長段文字與長表格一律收進「展開」。報告格式見 scripts/agents/FORMAT.md，由 scripts/agents/deep_lib.py 的 validate() 把關。
+     一句話結論＋四個數字＋區間帶 → 每一章先放一句重點與圖（橫條、直條、組成、流程、時間軸、重點數字），
+     長段文字與長表格一律收進「展開」。2026-11-30 21:02 站主再指示「不要影片 圖片 圖表 說明 就好」：動態導覽（自動播放的短片）預設關閉（TOUR＝false）。報告格式見 scripts/agents/FORMAT.md，由 scripts/agents/deep_lib.py 的 validate() 把關。
    兩層內容：
      A＝AI 深度研究：每家公司的專屬 Agent 寫的報告。全文加密後放在 agents 分支的 deep/<代號>.enc.json
         （一次性 AES-256-GCM 金鑰，再用會員規則公鑰 RSA-OAEP 包裝；私鑰以會員主金鑰加密在 data/rules-key.json，所以只有登入的會員解得開；公開 repo 裡只有密文）。
@@ -146,6 +146,7 @@
   }
   // ---------------------------------------------------------------- 圖形庫（2026-11-30 19:54 站主：報告大量減少文字，文不如表、表不如圖、圖不如影）
   // 每一種圖回傳 G＝{W, H, n, ms, svg(f), label(f), aria}：svg(null)＝完成圖（不含外層 <svg>），svg(f)＝動態走勢的第 f 格。
+  const TOUR = false;   // 動態導覽（把整份報告的圖串成自動播放的短片）預設關閉：2026-11-30 21:02 站主「不要影片 圖片 圖表 說明 就好」。程式保留，網址加 ?tour=1（例：valuation.html?tour=1#code=NVDA&v=dp）可以打開來看。
   let NAR = false;   // 窄螢幕（手機直式）：圖改用直式版面與較窄的畫布，不必左右滑；draw() 每次重畫時依容器寬度設定
   const E3 = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
   const cw = ch => ch.charCodeAt(0) > 0x2e7f ? 1 : 0.56;   // 以一個中文字的寬度為 1
@@ -484,6 +485,7 @@
   function draw(c) {
     const { host, code, name, mk, cur, D, F, TSY, ST, EV, REP, Peers, sess } = c, pn = priceNow(code, mk, F, D), P = pn ? pn.p : null; c.lastP = P;
     NAR = (host.clientWidth || window.innerWidth || 1280) < 640;
+    const tourOn = TOUR || c.o.tour === true || /[?&]tour=1(?:&|$)/.test(location.search);
     const R = { dd5: (D.p5y || []).length > 6 ? maxDD(D.p5y.map(x => x[1])) : null };
     let Z = null, zi = null, LQ = null, q = null;
     if (REP && REP.val) { q = bands(REP.val, TSY); if (q) Z = { buyLo: q.p5, buyHi: q.p25, sellLo: q.p75, sellHi: q.p95 }; }
@@ -496,7 +498,7 @@
       '<span>上次巡檢 <b>' + (ST && ST.at ? tpe(ST.at) : '尚未開始') + '</b>（台北）</span><span>近 7 天新事件 <b>' + nEv + '</b> 則</span>' +
       '<span class="dp-tier">' + (REP ? 'AI 深度研究 第 ' + REP.ver + ' 版｜' + esc(String(REP.generated).slice(0, 10)) : '量化體檢' + (pos >= 0 ? '｜AI 深度研究排第 ' + (pos + 1) + ' 順位' : '｜AI 深度研究排程中')) + '</span></div>';
     if (c.repErr) h += '<p class="msg err">AI 深度研究報告暫時讀不到（' + esc(c.repErr) + '），先顯示量化體檢；重新整理可再試一次。</p>';
-    // --- 結論：一句話＋四個數字＋動態導覽（完整結論收在展開裡）---
+    // --- 結論：一句話＋四個數字＋區間帶（完整結論收在展開裡；動態導覽預設關閉）---
     const vq = Z && zi != null ? name + ' 目前股價 ' + fp(P) + ' ' + cur + '，落在量化估值的「' + ZN[zi] + '」：' + ['連保守假設算出的下緣都跌破，市場正在反映獲利會明顯衰退。', '用保守假設算仍低於合理價。', '沒有明顯折價，也沒有明顯溢價。', '用樂觀假設算也偏貴。', '已高於樂觀假設算出的上緣。'][zi] : name + ' 近四季沒有正的每股盈餘（或查無 EPS），本益比法不適用，以下只提供體檢與風險試算。';
     const head = REP ? (REP.headline || String(REP.verdict).split('。')[0] + '。') : vq;
     h += '<div class="panel dp-verdict"><p class="small" style="margin:0">' + (REP ? 'Agent 結論' : '量化結論（自動產生，尚未經 AI 逐項研究）') + '</p><p class="big">' + rich(head) + '</p>';
@@ -512,7 +514,7 @@
         scenes.push({ cap: (first && b.key) || x[k].title || b.key || b.h, G: FIGK[k](x[k]) }); first = false; }); }); }
     else if (ck && ck.length) { const cn = lv => ck.filter(x => x.lv === lv).length; scenes.push({ cap: '量化體檢 ' + ck.length + ' 項：' + cn('g') + ' 項正面、' + cn('w') + ' 項留意、' + cn('b') + ' 項警訊', G: lightsG(ck) }); }
     if (adv && adv.act && Z) scenes.push({ cap: '三類投資人：' + (zi != null ? '股價在「' + ZN[zi] + '」時各自怎麼做' : '五個區間各自怎麼做'), G: gMatrix(adv.act, zi, Z) });
-    h += tourFig(name, scenes);
+    h += tourOn ? tourFig(name, scenes) : Z && P > 0 ? zoneFig(Z, P, zi, cur) : '';   // 預設：最上面放區間帶（圖），不放影片
     if (REP && REP.headline) h += more('完整結論', '<p>' + rich(REP.verdict) + '</p>');
     h += '</div>';
     // --- 價值區間（可逆向驗算）：區間帶＋計算流程＋重點數字；逐項假設收在展開裡 ---
@@ -521,7 +523,7 @@
       const ap = v => encodeURIComponent(btoa(JSON.stringify({ eps: +(+v.eps).toFixed(4), gLo: v.gLo, gHi: v.gHi, nLo: v.nLo, nHi: v.nHi, peLo: +(+v.peLo).toFixed(2), peHi: +(+v.peHi).toFixed(2), erp: v.erp == null ? 4 : v.erp })));
       const lnk = (v, t) => '<a href="valuation.html#code=' + encodeURIComponent(code) + '&v=an&ap=' + ap(v) + '" data-dp-ap="' + ap(v) + '">' + t + '</a>';
       const formula = '<p>公式和「個股目標價試算」相同：合理價＝EPS ×（1＋成長率）<sup>年數</sup> × 出場本益比 ÷（1＋折現率）<sup>年數</sup>；折現率＝最接近年數的美國公債殖利率＋股市風險溢價。成長率與出場本益比各取 11 點、年數每年一點，全部情境排序後取百分位。</p>';
-      h += '<div class="dp-sec" id="dp-val"><h3>價值區間怎麼算的（可逆向驗算）</h3>' + (P > 0 ? zoneFig(Z, P, zi, cur) : '');
+      h += '<div class="dp-sec" id="dp-val"><h3>價值區間怎麼算的（可逆向驗算）</h3>' + (tourOn && P > 0 ? zoneFig(Z, P, zi, cur) : '');
       if (V) { const erp = V.erp == null ? 4 : V.erp;
         h += figHTML(gFlow({ steps: [['每股盈餘（EPS）', fp(V.eps) + ' ' + cur], ['成長 ' + V.nLo + '～' + V.nHi + ' 年', '每年 ' + V.gLo + '%～' + V.gHi + '%'], ['乘上出場本益比', V.peLo + '～' + V.peHi + ' 倍'], ['折現回今天', '每年 ' + (q.rM.r * 100).toFixed(2) + '%'], [q.n.toLocaleString() + ' 種情境排序', '取第 5、25、75、95 百分位']] }), '計算流程：五步算出價值區間') +
           tilesHTML({ items: [['價值買進區間', fp(q.p5) + '～' + fp(q.p25), '第 5～25 百分位', '+'], ['合理價中位數', fp(q.p50), '第 50 百分位'], ['價值賣出區間', fp(q.p75) + '～' + fp(q.p95), '第 75～95 百分位', '-']].concat(P > 0 ? [['股價隱含的每年成長', sg(impliedG(P, q)), '市場目前押的成長率']] : []) }) +

@@ -74,11 +74,9 @@ const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 0.006 : tol) + Mat
     check('每一章標題下有一句話重點', vz.key === 5, vz.key); check('直條圖：圖例與單位', /營收/.test(vz.cols) && /淨利/.test(vz.cols) && /單位：億/.test(vz.cols), vz.cols);
     check('流程圖：步驟、編號與循環箭頭', /測試步驟一/.test(vz.flow) && /測試步驟三/.test(vz.flow) && /循環/.test(vz.flow) && vz.dash === 1, vz.flow); check('組成圖有三段', vz.stack >= 6, vz.stack); check('時間軸有四個事件點', vz.dots === 4, vz.dots);
     check('橫條圖：負值畫成紅色', vz.neg === 1, vz.neg); check('重點數字方塊（含正負色）', vz.tiles === 3 && vz.tone === 2, vz); check('長段落與長表格預設收起（短句照常顯示）', vz.more.length === 1 && !vz.more[0].open && vz.more[0].len > 150 && /展開文字說明（約 \d+ 字）/.test(vz.more[0].sum), vz.more);
-    check('動態導覽：標題、播放鈕；系統要求減少動態時不自動播', /動態導覽：\d+ 幕/.test(vz.tour) && /播放動態導覽/.test(vz.btn) && vz.pressed === 'false', vz); check('專案進度：燈號、標籤、預設收起', vz.pj.length >= 2 && / g$/.test(vz.pj[0].lv) && / w$/.test(vz.pj[1].lv) && vz.pj.every(x => x.tag === '測試標籤' && !x.open) && /順利/.test(vz.pjTiles), vz.pj);
+    check('預設沒有動態導覽（站主：不要影片），最上面的圖是區間帶', vz.tour === '' && await p.locator('#dpv .dp-tour').count() === 0 && /目前股價落在哪一段/.test(await p.textContent('#dpv .dp-verdict .ftitle')) && /計算流程/.test(await p.locator('#dp-val .ftitle').first().textContent()), vz.tour); check('專案進度：燈號、標籤、預設收起', vz.pj.length >= 2 && / g$/.test(vz.pj[0].lv) && / w$/.test(vz.pj[1].lv) && vz.pj.every(x => x.tag === '測試標籤' && !x.open) && /順利/.test(vz.pjTiles), vz.pj);
     check('追蹤指標收成清單、來源與限制預設收起', vz.watch >= 3 && vz.src.length === 2 && vz.src.every(x => !x), vz);
     await p.click('#dp-b-dims details.dp-more summary'); check('按一下展開文字', await p.locator('#dp-b-dims details.dp-more > div').first().isVisible());
-    { const tb = p.locator('#dpv .dp-tour .fig-play'), t0 = await p.locator('#dpv .dp-tour svg').innerHTML(); await tb.click(); await p.waitForTimeout(6600); const t1 = await p.locator('#dpv .dp-tour svg').textContent(), sub = await p.textContent('#dpv .dp-tour .fsub');
-      check('動態導覽：播放中換到下一幕並顯示字幕', /2／\d+/.test(t1) && /第 2／\d+ 幕/.test(sub), { sub }); await tb.click(); check('動態導覽：可以暫停', await tb.getAttribute('aria-pressed') === 'false' && /繼續播放/.test(await tb.textContent())); }
   }
   // ---------- 3. 不可下載 ----------
   console.log('【3】不可下載');
@@ -104,7 +102,7 @@ const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 0.006 : tol) + Mat
     const k = await p.$$eval('#dpv .dp-kpis div', ds => ds.map(d => d.textContent)), buy = k[1].match(/([\d.,]+)～([\d.,]+)/), sell = k[2].match(/([\d.,]+)～([\d.,]+)/), tol = code === 'AAPL' ? 0.006 : 0.51;
     check(code + '：價值買進／賣出區間＝Python 引擎', near(num(buy[1]), E.buyLo, tol) && near(num(buy[2]), E.buyHi, tol) && near(num(sell[1]), E.sellLo, tol) && near(num(sell[2]), E.sellHi, tol), { buy, sell, E });
     const n = await p.locator('#dpv .dp-chk > li').count(); check(code + '：體檢項目 ≥ 8 項', n >= 8, n); check(code + '：標示量化體檢與排程順位', /量化體檢/.test(t) && /AI 深度研究排第 \d+ 順位/.test(t));
-    check(code + '：三類投資人齊全（矩陣＋三段展開）', await p.locator('#dpv details.dp-who').count() === 3 && await p.locator('#dp-adv .dp-bar svg').count() >= 1 && /燈號/.test(await p.textContent('#dp-chk .ftitle')) && await p.locator('#dpv .dp-tour').count() === 1); }
+    check(code + '：三類投資人齊全（矩陣＋三段展開）', await p.locator('#dpv details.dp-who').count() === 3 && await p.locator('#dp-adv .dp-bar svg').count() >= 1 && /燈號/.test(await p.textContent('#dp-chk .ftitle')) && await p.locator('#dpv .dp-tour').count() === 0); }
   { const t = await p.textContent('#dp-ev'); check('2317 沒有事件檔時顯示沒有新事件', /沒有抓到這家公司的新事件/.test(t)); await p.goto(BASE + 'valuation.html#code=2330&v=dp'); await p.waitForSelector('#dpv .dp-ev li');
     check('2330：狀態列只算近 7 天的事件（1 則）', /近 7 天新事件 1 則/.test((await p.textContent('#dpv .dp-top')).replace(/\s+/g, ' ')));
     await p.screenshot({ path: SHOTS + '5_member_Q_full.png', fullPage: true }); }
@@ -135,8 +133,9 @@ const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 0.006 : tol) + Mat
     await q.goto(BASE + 'valuation.html#code=NVDA&v=dp'); await q.waitForSelector('#dpv .dp-verdict'); check('手機：個股頁深度分析沒有橫向溢出', await overflow(q) <= 1, await overflow(q)); await q.screenshot({ path: SHOTS + '8_mobile_A.png', fullPage: true });
     { const mv = await q.evaluate(() => { const vb = s => { const e = document.querySelector(s); return e ? e.getAttribute('viewBox') : null; }, wide = [...document.querySelectorAll('#dpv .dp-bar.nw svg')].filter(e => e.getBoundingClientRect().width > e.parentElement.clientWidth + 1).length;
         return { tour: vb('#dpv .dp-tour svg'), mx: vb('#dp-adv .dp-bar svg'), mxTxt: (document.querySelector('#dp-adv .dp-bar svg') || {}).textContent || '', nw: document.querySelectorAll('#dpv .dp-bar.nw').length, all: document.querySelectorAll('#dpv .dp-bar').length, wide, flow: vb('#dp-b-now .dp-bar.nw svg') }; });
-      check('手機：動態導覽用直式畫布', mv.tour === '0 0 430 620', mv.tour); check('手機：行動矩陣轉成直式（區間在左、三類投資人在上）', /^0 0 430 /.test(mv.mx || '') && /占總資產 <30%/.test(mv.mxTxt) && /目前|測零三/.test(mv.mxTxt), mv.mx);
+      check('手機：預設沒有動態導覽', mv.tour === null, mv.tour); check('手機：行動矩陣轉成直式（區間在左、三類投資人在上）', /^0 0 430 /.test(mv.mx || '') && /占總資產 <30%/.test(mv.mxTxt) && /目前|測零三/.test(mv.mxTxt), mv.mx);
       check('手機：圖改用窄畫布、不必左右滑（只剩區間帶可以滑）', mv.nw >= mv.all - 1 && mv.wide === 0, mv); }
+    await q.goto(BASE + 'valuation.html?tour=1#code=NVDA&v=dp'); await q.waitForSelector('#dpv .dp-tour svg'); check('手機：網址加 tour=1 時動態導覽用直式畫布', await q.getAttribute('#dpv .dp-tour svg', 'viewBox') === '0 0 430 620');
     await q.goto(BASE + 'valuation.html#code=2330&v=dp'); await q.waitForSelector('#dpv .dp-chk'); check('手機：量化體檢沒有橫向溢出', await overflow(q) <= 1, await overflow(q));
     await q.goto(BASE + 'member.html#deep=2330'); await q.waitForSelector('#deepBody .dp-chk'); check('手機：會員專區沒有橫向溢出', await overflow(q) <= 1, await overflow(q)); await q.screenshot({ path: SHOTS + '8_mobile_member.png' }); await m.close();
     await p.goto(BASE + 'valuation.html#code=NVDA&v=dp'); await p.waitForSelector('#dpv .dp-verdict'); await p.evaluate(() => sessionStorage.removeItem('bn-session')); await p.click('.snav a[data-v="rt"]'); await p.click('#dpBtn'); await p.waitForSelector('#dpv .dp-lock');
@@ -147,12 +146,14 @@ const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 0.006 : tol) + Mat
     check('未登入點登入 → 登入後自動回到那一檔的深度分析', /NVDA/.test(await q.textContent('.pagehead h1')) && /結論句/.test(await q.textContent('#dpv'))); await c2.close(); }
   check('全程沒有頁面錯誤', errors.length === 0, errors);
   // ---------- 動態導覽自動播放（一般設定：打開報告就自動播一次） ----------
-  console.log('【動態導覽】自動播放');
-  { const c = await ctx({ reducedMotion: 'no-preference' }), p = await page(c, 'tour'); await login(p, 'M_DEF'); await p.goto(BASE + 'valuation.html#code=NVDA&v=dp'); await p.waitForSelector('#dpv .dp-tour .fig-play');
+  console.log('【動態導覽】預設關閉；網址加 ?tour=1 才出現');
+  { const c = await ctx({ reducedMotion: 'no-preference' }), p = await page(c, 'tour'); await login(p, 'M_DEF'); await p.goto(BASE + 'valuation.html?tour=1#code=NVDA&v=dp'); await p.waitForSelector('#dpv .dp-tour .fig-play');
     await p.waitForFunction(() => document.querySelector('#dpv .dp-tour .fig-play').getAttribute('aria-pressed') === 'true', null, { timeout: 5000 }).catch(() => { });
-    check('打開報告後自動播放動態導覽', await p.getAttribute('#dpv .dp-tour .fig-play', 'aria-pressed') === 'true'); await p.waitForTimeout(1500); await p.screenshot({ path: SHOTS + '9_tour_playing.png' });
+    check('網址加 tour=1：出現動態導覽並自動播放', await p.getAttribute('#dpv .dp-tour .fig-play', 'aria-pressed') === 'true'); await p.waitForTimeout(1500); await p.screenshot({ path: SHOTS + '9_tour_playing.png' });
     await p.click('#dpv .dp-tour .fig-play'); check('自動播放可以按暫停', await p.getAttribute('#dpv .dp-tour .fig-play', 'aria-pressed') === 'false');
-    await p.goto(BASE + 'valuation.html#code=2330&v=dp'); await p.waitForSelector('#dpv .dp-chk'); await p.waitForFunction(() => { const b = document.querySelector('#dpv .dp-tour .fig-play'); return b && b.getAttribute('aria-pressed') === 'true'; }, null, { timeout: 5000 }).catch(() => { });
-    check('量化體檢也有動態導覽並自動播放', await p.getAttribute('#dpv .dp-tour .fig-play', 'aria-pressed') === 'true'); await c.close(); }
+    { const tb = p.locator('#dpv .dp-tour .fig-play'); await tb.click(); await p.waitForTimeout(6600); const t1 = await p.locator('#dpv .dp-tour svg').textContent(), sub = await p.textContent('#dpv .dp-tour .fsub');
+      check('動態導覽：播放中換到下一幕並顯示字幕', /2／\d+/.test(t1) && /第 2／\d+ 幕/.test(sub), { sub }); await tb.click(); check('動態導覽：可以暫停', await tb.getAttribute('aria-pressed') === 'false' && /繼續播放/.test(await tb.textContent())); }
+    await p.goto(BASE + 'valuation.html?tour=1#code=2330&v=dp'); await p.waitForSelector('#dpv .dp-chk'); await p.waitForFunction(() => { const b = document.querySelector('#dpv .dp-tour .fig-play'); return b && b.getAttribute('aria-pressed') === 'true'; }, null, { timeout: 5000 }).catch(() => { });
+    check('量化體檢加 tour=1 也有動態導覽', await p.getAttribute('#dpv .dp-tour .fig-play', 'aria-pressed') === 'true'); await c.close(); }
   await browser.close(); srv.close(); process.exit(summary() ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });
