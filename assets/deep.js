@@ -90,6 +90,7 @@
       '.dp-toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}.dp-toc a{padding:4px 12px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;text-decoration:none;color:var(--ink-2);background:var(--paper)}.dp-toc a:hover{border-color:var(--gold-hi);color:var(--ink)}' +
       '.dp-sec{margin:0 0 26px}.dp-sec>h3{font:600 clamp(19px,2vw,23px) var(--serif);letter-spacing:0;color:var(--ink);margin:0 0 10px;padding-top:14px;border-top:2px solid var(--ink)}.dp-sec h4{font:700 15.5px var(--sans);margin:18px 0 6px;color:var(--ink)}.dp-sec p,.dp-sec li{font-size:15.5px;line-height:1.85;max-width:none}.dp-sec ul{padding-left:1.3em;margin:6px 0 12px}' +
       '.dp-sec .tbl td,.dp-sec .tbl th{text-align:left;font-size:14px;line-height:1.65}.dp-sec .tbl td.n,.dp-sec .tbl th.n{text-align:right;white-space:nowrap}' +
+      '.dp .dp-sec .tbl td:not(.n){white-space:normal;overflow-wrap:break-word}.dp .dp-sec .tbl td.w{min-width:min(21em,62vw)}' +
       '.dp-sec .tbl td:first-child,.dp-sec .tbl th:first-child{min-width:7.5em}.dp-sec .tbl td{min-width:5.5em}@media (max-width:640px){.dp-sec .tbl td.n,.dp-sec .tbl th.n{white-space:normal}.dp-kpis{grid-template-columns:1fr 1fr}.dp-top{font-size:12.5px}.dp-tier{margin-left:0}}' +
       '.dp-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin:8px 0}.dp-chk>div{border:1px solid var(--line);padding:12px 14px;background:var(--paper)}.dp-chk h4{margin:0 0 4px;font:700 15px var(--sans);display:flex;align-items:center;gap:8px}.dp-chk p{font-size:14px;line-height:1.7;margin:0}.dp-chk .nums{font-size:12.5px;color:var(--ink-2);margin-top:6px;font-variant-numeric:tabular-nums}' +
       '.dp-li{width:11px;height:11px;border-radius:50%;flex:none;background:var(--muted)}.dp-li.g{background:var(--good)}.dp-li.w{background:var(--warn)}.dp-li.b{background:var(--bad)}' +
@@ -98,7 +99,8 @@
       '.dp-lock{max-width:640px;margin:10px auto 30px;text-align:center;border:1px solid var(--line);border-top:3px solid var(--gold);padding:34px 26px;background:var(--paper)}.dp-lock svg{width:38px;height:38px;color:var(--gold)}.dp-lock h3{font:600 22px var(--serif);margin:10px 0 8px;letter-spacing:0;color:var(--ink)}.dp-lock p{font-size:15px;color:var(--ink-2);margin:0 auto 14px;max-width:46ch}' +
       '.dp-lock ul{text-align:left;display:inline-block;margin:0 0 18px;font-size:14.5px;color:var(--ink-2)}' +
       '.dp-print{display:none}.dp-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:2px;font-size:14px;z-index:99;box-shadow:0 6px 22px rgba(0,0,0,.3)}' +
-      '.dp-bar svg{width:100%;height:auto;display:block}' +
+      '.dp-bar svg{width:100%;height:auto;display:block}@media (max-width:640px){.dp-bar{overflow-x:auto;-webkit-overflow-scrolling:touch}.dp-bar svg{min-width:600px}}' +   // 手機：區間圖縮到看不清楚，改成可以左右滑
+
       '@media print{.dp,.dp-reader{display:none!important}.dp-print{display:block!important;padding:30px;font-size:16px}}';
     document.head.appendChild(s);
   }
@@ -154,7 +156,8 @@
   function priceNow(code, mk, F, D) {   // 最新價：即時快照（BN.liveq）→ 基本面檔的最新收盤 → 公司分析檔的最後一筆
     const q = BN.liveq && BN.liveq.get(code, mk === 'TW' ? 'TW' : 'US');
     if (q && q.p > 0) return { p: q.p, tag: q.ses + ' ' + (BN.liveq.tag ? BN.liveq.tag(q) : ''), live: q.ph !== 'close' };
-    if (F && F.price > 0) return { p: +F.price, tag: (F.updated || '') + ' 收盤' };
+    if (F && F.price > 0) { const lp = D && D.p1y && D.p1y.length ? D.p1y[D.p1y.length - 1] : null, day = lp && lp[1] > 0 && Math.abs(lp[1] / F.price - 1) < 0.005 ? lp[0] : null;   // 收盤日用日線最後一筆的日期（基本面檔的 updated 是抓資料的日子，可能是假日）
+      return { p: +F.price, tag: day ? day + ' 收盤' : '最新收盤，資料更新 ' + (F.updated || '') }; }
     const m = D && D.m; if (m && m.last_px > 0) return { p: m.last_px, tag: String(D.updated || '').slice(0, 10) + ' 資料日' };
     return null;
   }
@@ -268,8 +271,8 @@
       if (k === 'note') return '<div class="note"><p>' + rich(v) + '</p></div>';
       if (k === 'ul') return '<ul>' + v.map(t => '<li>' + rich(t) + '</li>').join('') + '</ul>';
       if (k === 'kv') return '<div class="tblwrap"><table class="tbl"><tbody>' + v.map(r => '<tr><td style="width:28%"><b>' + esc(r[0]) + '</b></td><td>' + rich(r[1]) + '</td></tr>').join('') + '</tbody></table></div>';
-      if (k === 'tbl') { const num = c => /^[\s+\-−–~～]*[\d$]/.test(String(c)) && String(c).length < 22; return '<div class="tblwrap"><table class="tbl">' + (v.cap ? '<caption>' + esc(v.cap) + '</caption>' : '') + '<thead><tr>' + v.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
-        v.rows.map(r => '<tr>' + r.map((c, i) => '<td' + (i && num(c) ? ' class="n"' : '') + '>' + rich(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'; }
+      if (k === 'tbl') { const num = c => /^[\s+\-−–~～約]*\$?\d[\d,.\s%～~$BMKx×倍億萬件年天+\-−–]*$/.test(String(c)) && String(c).length < 22, cls = (c, i) => i && num(c) ? ' class="n"' : String(c).length > 40 ? ' class="w"' : '';   // 純數字的格子靠右不換行；長文字的格子給較寬的欄並自動換行 return '<div class="tblwrap"><table class="tbl">' + (v.cap ? '<caption>' + esc(v.cap) + '</caption>' : '') + '<thead><tr>' + v.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' +
+        v.rows.map(r => '<tr>' + r.map((c, i) => '<td' + cls(c, i) + '>' + rich(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'; }
       if (k === 'bars') return barsFig(v);
       return ''; }).join('');
   }
@@ -321,9 +324,9 @@
     const verdict = REP ? REP.verdict : Z && zi != null ? name + ' 目前股價 ' + fp(P) + ' ' + cur + '，落在量化估值的「' + ZN[zi] + '」：' + ['連保守假設算出的下緣都跌破，市場正在反映獲利會明顯衰退。', '用保守假設算仍低於合理價。', '沒有明顯折價，也沒有明顯溢價。', '用樂觀假設算也偏貴。', '已高於樂觀假設算出的上緣。'][zi] : name + ' 近四季沒有正的每股盈餘（或查無 EPS），本益比法不適用，以下只提供體檢與風險試算。';
     h += '<div class="panel dp-verdict"><p class="small" style="margin:0">' + (REP ? 'Agent 結論' : '量化結論（自動產生，尚未經 AI 逐項研究）') + '</p><p class="big">' + rich(verdict) + '</p>';
     if (Z && P > 0) {
-      const up = Z.buyHi / P - 1;
+      const up = Z.buyHi / P - 1, near = x => Math.abs(x) < 0.005 ? '不到 1%' : sg(x, 0);   // 剛好在交界時不要顯示「+0%」
       h += '<div class="dp-kpis"><div><span>目前股價（' + esc(pn.tag) + '）</span><b>' + fp(P) + ' ' + esc(cur) + '</b></div><div><span>價值買進區間</span><b>' + fp(Z.buyLo) + '～' + fp(Z.buyHi) + '</b></div><div><span>價值賣出區間</span><b>' + fp(Z.sellLo) + '～' + fp(Z.sellHi) + '</b></div>' +
-        '<div><span>' + (zi <= 1 ? '離合理區下緣' : zi === 2 ? '離價值買進區間上緣' : '高於價值賣出區間下緣') + '</span><b>' + (zi <= 2 ? sg(up, 0) : sg(P / Z.sellLo - 1, 0)) + '</b></div></div>' + zoneFig(Z, P, zi, cur);
+        '<div><span>' + (zi <= 1 ? '離合理區下緣' : zi === 2 ? '離價值買進區間上緣' : '高於價值賣出區間下緣') + '</span><b>' + near(zi <= 2 ? up : P / Z.sellLo - 1) + '</b></div></div>' + zoneFig(Z, P, zi, cur);
     } else if (Z) h += '<p class="small">讀不到最新股價，暫時無法標示目前落在哪一段。</p>';
     h += '</div>';
     // --- 假設（可逆向驗算）---
