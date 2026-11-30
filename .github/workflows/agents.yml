@@ -13,6 +13,10 @@ on:
         description: '不管上次多久前巡檢過都重跑（填 yes）'
         required: false
         default: ''
+      only:
+        description: '只跑指定來源（逗號分隔：cnyes,tw_ann,tw_rev,tw_q,us_earn,us_filings,yahoo,site_news,uspto,tw_pat；留空＝全部）'
+        required: false
+        default: ''
 
 permissions:
   contents: write   # 寫 agents-live 分支
@@ -43,16 +47,19 @@ jobs:
         id: fresh
         env:
           FORCE: ${{ inputs.force }}
+          ONLY: ${{ inputs.only }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, time
           try: at = json.load(open(os.path.join(os.environ['RUNNER_TEMP'], 'live', 'status.json')))['at']
           except Exception: at = 0
-          print('skip=' + ('1' if time.time() - at < 40 * 60 and os.environ.get('FORCE') != 'yes' else '0'))
+          print('skip=' + ('1' if time.time() - at < 40 * 60 and os.environ.get('FORCE') != 'yes' and not os.environ.get('ONLY') else '0'))
           PY
       - name: Scan every company
         if: steps.fresh.outputs.skip != '1'
-        run: python3 scripts/agents/sense.py --live "$RUNNER_TEMP/live"
+        env:
+          ONLY: ${{ inputs.only }}
+        run: python3 scripts/agents/sense.py --live "$RUNNER_TEMP/live" ${ONLY:+--only "$ONLY"}
       - name: Publish (one commit replaces the branch)
         if: steps.fresh.outputs.skip != '1'
         run: |
