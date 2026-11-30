@@ -67,6 +67,15 @@
 - 資料：每一列多三個選填欄位 `color`、`label`、`m`（排過順序），和原本的欄位一起加密保存與跨裝置同步（`assets/mh-core.js` 的 `canon`）；`BN.charts.pie3d.cat` 多了項目自帶 `color` 與 `keepOrder`。
 - 測試：`scripts/tests/holdings_order/t_order.js`（22 項，用法同 `scripts/tests/pwchange`）。
 
+### 會員持有資產：分析區塊沒有內容時（2026-11-30）
+- 起因：站主回報「壞掉了」——列入計算的持有裡沒有可以拆到公司的部位、也沒有策略商品時，透視只寫「沒有可拆解的股票部位」、產業分布只有「—」、策略比較只寫「沒有策略使用的商品…不計算差額」，看起來像壞掉。
+- 透視：改成逐類說明原因（還沒有成分股資料的 ETF／債券、短期票券或商品型 ETF／現金／反向 ETF）；有圓餅但有 ETF 沒拆進去時，在圓餅下面寫明是哪幾檔、占多少。
+- 產業分布：沒有股票曝險時整塊不顯示，那一排整個給策略比較（`.mh-two.mh-solo`）。
+- 策略比較：沒有策略商品（QLD／00670L／SHV）時，列出各模型本月目標，並用「試算金額」（預設＝總市值，可以改；只留在這一頁、不儲存）算出多方／避險應有的金額與約略股數。有策略商品時照舊顯示差額表。
+- 資料：`009800 中信NASDAQ`（和 QQQ 追蹤同一指數）、`BOXX`（短期票券型，不持有股票）補上拆解資料——`scripts/fetch_lookthrough.py` 的 `SAME_INDEX`、`CASH_LIKE`；`assets/lt-engine.js` 的 `LT.kindOf` 把「短期票券型」歸在債券。「資產全貌」圖例不再顯示內部代碼 `_bond`，改列 ETF 代號與占比。
+- 手機：`.mh-two>div{min-width:0}`——欄內的寬表格在自己的 `.tblwrap` 左右捲動，不再把整頁撐寬（原本有策略差額表時，手機整頁會被縮小）。
+- 測試：`scripts/tests/holdings_empty/t_empty.js`（22 項，用法同 `scripts/tests/pwchange`）。改到 `assets/mh.js` 的 `render`、`strategy`、`noLook`、`noStrat` 時請重跑，並同時跑 `scripts/tests/holdings_order/t_order.js`。
+
 ### 歷史機率走勢（2026-11-30）
 - 位置：會員專區「下月持有資產＆機率」下方（`member.html` 的 `#phist`）；程式在 `assets/probhist.js`（公開檔、不含策略內容，檔頭有完整說明）。
 - 最上方一張「所有模型的機率走勢」總圖（折線；顏色＝模型、線型＝持有的資產），下面一個模型一張：會員看機率折線圖；**確認是本人的管理員**看「每個條件的每日判斷狀態」表（一列一個條件、一欄一個交易日，藍＝成立、灰＝不成立；判斷條件只給管理員看，核對方式同每日市場分析的管理員專區）。

@@ -879,7 +879,10 @@ def run_tw(U, only_codes, report):
 
 # 同指數的 ETF：直接用另一檔的成分股（倍數 1）
 SAME_INDEX = {'006208': ('0050', '富邦台 50 與 0050 追蹤同一指數（臺灣 50 指數）'), '00662': ('QQQ', '富邦 NASDAQ 與 QQQ 追蹤同一指數（那斯達克 100）'),
+              '009800': ('QQQ', '中信 NASDAQ 與 QQQ 追蹤同一指數（那斯達克 100；證交所 ETF 資訊「標的指數：美國納斯達克100指數」）'),   # 2026-11-30：會員專區輸入 009800 拆不出公司
               'IVV': None, 'VOO': None}
+# 現金型 ETF：名稱看不出來、發行商也沒有可以直接抓的持股檔，已查證不持有股票 → 寫成非股票（前端歸在債券／短期票券那一類）
+CASH_LIKE = {'BOXX': '短期票券型 ETF（以指數選擇權的箱型價差合成 1～3 個月國庫券報酬，依發行商公開說明判定）：不持有股票'}
 
 
 def run_derived(U, report):
@@ -893,6 +896,10 @@ def run_derived(U, report):
             report['derived_missing'][c] = base; continue
         write_json(os.path.join(ETF_DIR, c + '.json'), dict(code=c, name=U[c][1], base=base, lev=lev, note=note, src='以 %s 成分股 × %s 推算' % (base, lev)))
         report['derived'][c] = [base, lev]
+    for c, src in CASH_LIKE.items():
+        if c in U and not have(c):
+            write_json(os.path.join(ETF_DIR, c + '.json'), dict(code=c, name=U[c][1], asof='', src=src, eq=0, n=0, h=[], guess=1))
+            report['bond_guess'].append(c)
     for c, v in U.items():
         if v[3] != 'E' or have(c):
             continue

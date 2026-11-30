@@ -88,6 +88,7 @@ assert(m.slices.find(x => x.key === 'SHV').short === true && m.slices.find(x => 
 assert(m.slices.map(x => x.cls).join(',') === 'stock,bond,bond,cash,cash,commodity,undec', '切片順序：股票→債券→現金→商品→未拆解');
 assert(LT.kindOf({ code: 'TLT', name: 'iShares 20+ Year Treasury Bond ETF', src: 'iShares 每日持股（無股票持股：債券、商品或現金型）' }) === 'bond', '發行商字串不誤判為商品');
 assert(LT.kindOf({ code: '00635U', name: '期元大S&P黃金', src: '' }) === 'commodity' && LT.kindOf({ code: 'VIXY', name: 'ProShares VIX Short-Term Futures', src: '' }) === 'other', '期貨與其他');
+assert(LT.kindOf({ code: 'BOXX', name: 'EA Series Trust Alpha Architect 1-3 Month Box ETF', src: '短期票券型 ETF（以指數選擇權的箱型價差合成 1～3 個月國庫券報酬，依發行商公開說明判定）：不持有股票' }) === 'bond' && LT.isShort({ name: 'EA Series Trust Alpha Architect 1-3 Month Box ETF' }) && LT.kindOf({ code: 'BOXX', name: 'EA Series Trust Alpha Architect 1-3 Month Box ETF', src: '' }) === 'other', '短期票券型（BOXX）歸在債券、標為短天期；沒有來源字串時不亂猜');
 // 19) 小額合併：占比低於門檻的公司併入「其他股票」，合計仍 100%
 m = LT.mix(LT.compute([{ code: 'SPY', v: 100 }], { mode: 'pct', U, E, fx: 32, alias }), { top: 1, min: 0.02 });
 near(msum(m), 1, '全貌合計（合併）'); assert(m.slices.filter(x => x.cls === 'stock').length === 2, '前 1 大＋其他股票');

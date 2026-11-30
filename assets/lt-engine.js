@@ -152,11 +152,11 @@
   };
 
   /** 不持有股票的 ETF 分類：commodity（商品、期貨、加密資產）、bond（債券）、other；先看名稱與代號（台股 B 尾碼＝債券、U 尾碼＝期貨），
-      發行商資料只寫「債券、商品或現金型」時不足以判斷，只採用「依名稱或代號判定」的來源字串 */
+      發行商資料只寫「債券、商品或現金型」時不足以判斷，只採用「依名稱或代號判定」的來源字串；「短期票券型」（例：BOXX，管線的 CASH_LIKE 表）歸在債券 */
   LT.kindOf = function (a) {
     const nm = String(a.name || ''), src = String(a.src || ''), c = String(a.code || '');
     if (/^商品/.test(src) || /^\d{4,5}U$/.test(c) || /Gold|Silver|Platinum|Palladium|Crude|\bOil\b|Natural Gas|Commodit|Precious|Bitcoin|\bEther\b|Ethereum|Crypto|Copper|Agricultur|黃金|白銀|原油|期貨|比特幣|以太幣|商品/i.test(nm)) return 'commodity';
-    if (/^債券型/.test(src) || /^\d{4,5}B$/.test(c) || /債|Bond|Treasury|Treas\b|T-?Bill|Govt|Government|Municipal|\bMuni\b|Aggregate|Corporate|Credit|Fixed Income|TIPS|Floating Rate|Mortgage|\bMBS\b|Duration/i.test(nm)) return 'bond';
+    if (/^(債券型|短期票券型)/.test(src) || /^\d{4,5}B$/.test(c) || /債|Bond|Treasury|Treas\b|T-?Bill|Govt|Government|Municipal|\bMuni\b|Aggregate|Corporate|Credit|Fixed Income|TIPS|Floating Rate|Mortgage|\bMBS\b|Duration/i.test(nm)) return 'bond';
     return 'other';
   };
   /** 短天期公債（類現金）：例 SHV、SGOV、BIL */

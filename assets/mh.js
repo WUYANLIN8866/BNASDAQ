@@ -3,7 +3,11 @@
    每一列有「不列入計算」開關：打開的列仍加密保存，但下方所有計算（含每日市場分析）都略過它。
    輸入表可收起（<details>），收合狀態記在這個瀏覽器。計算交給 assets/lt-engine.js（股數模式），每一步都可手算。
    跨裝置同步（2026-11-16）：站方啟用後，每次修改先加密存在這台裝置，再用個人金鑰加密上傳；在任何裝置登入同一個帳號都看到同一份。
-   同步規則、金鑰與檔案格式都在 mh-core.js；這裡只負責畫面：同步狀態一行字、兩邊都改過時的提示與還原。 */
+   同步規則、金鑰與檔案格式都在 mh-core.js；這裡只負責畫面：同步狀態一行字、兩邊都改過時的提示與還原。
+   分析區塊沒有內容時（2026-11-30 站主：空的區塊不該只顯示一句「沒有」）：
+     透視——逐類說明為什麼拆不出公司（還沒有成分股資料的 ETF、債券／票券型 ETF、現金、反向 ETF）；有圓餅時另外列出沒拆進去的 ETF
+     產業分布——沒有股票曝險就整塊不顯示，那一排留給策略比較
+     策略比較——持有裡沒有策略商品（QLD／00670L／SHV）時，改列各模型本月目標，並用一筆金額（預設＝總市值，可以改）試算應該持有多少 */
 (function () {
   'use strict';
   const root = document.getElementById('mh'); if (!root || !window.BN || !BN.auth || !BN.lt || !BN.mh) return;
@@ -165,8 +169,11 @@
       if (neW > 1e-9) {
         const only = [...new Set(ne.map(x => x.cls))];
         const nm = only.length === 1 && only[0] === 'etfcash' ? 'ETF 內現金等非股票' : only.length === 1 && only[0] === 'bond' ? '債券' : '債券與其他非股票';
-        slices.push({ key: '_ne', name: nm, w: neW, color: 'var(--pc-bond)',
-          tag: ne.length === 1 && ne[0].cls === 'etfcash' ? '股票型 ETF 中不屬於任何公司的部分' : ne.map(x => (x.codes ? x.name + '（' + x.codes.join('、') + '）' : x.cls === 'bond' ? x.key : x.name) + ' ' + pc(x.w)).join('、') });
+        // 這一片裡有哪些：逐檔列出代號與占比（未拆解、反向另外註明），再加上股票型 ETF 裡不屬於任何公司的部分
+        // （2026-11-30 修正：債券 ETF 併成一片時，這裡曾顯示內部代碼「_bond」而不是 ETF 代號）
+        const by = new Map(); R.assets.forEach(a => { const k = a.status === 'none' ? '（未拆解）' : a.status === 'lt' && a.lev < 0 ? '（反向）' : a.status === 'nonEq' ? '' : null; if (k == null) return; const o = by.get(a.code) || { k, w: 0 }; o.w += a.w; by.set(a.code, o); });
+        const tags = [...by].map(([c, o]) => c + o.k + ' ' + pc(o.w)); if (K.etfcash > 1e-9) tags.push((tags.length ? 'ETF 內現金等 ' : '股票型 ETF 中不屬於任何公司的部分 ') + pc(K.etfcash));
+        slices.push({ key: '_ne', name: nm, w: neW, color: 'var(--pc-bond)', tag: only.length === 1 && only[0] === 'etfcash' ? '股票型 ETF 中不屬於任何公司的部分' : tags.join('、') });
       }
       P($('mh-p-mix'), { slices, head: '資產', share: '占總資產', cols: R.total ? [{ head: '金額（台幣）', cell: s => twd(s.w * R.total) }] : [],
         sub: '以投入的資金計，合計 100%：現金加上 ETF 拆開後的各公司；前 8 家和「透視」圓餅同一家同一色',
@@ -216,18 +223,61 @@
       '</tbody></table></div>';
     // 左：配置＋透視；右：資產全貌；下一排：產業、策略對照。每一區都是 3D 圓餅（out.innerHTML 之後由 pies() 畫）
     const hasCo = R.cos.some(c => c.w > 0), hasSec = R.sectors.some(s => s[1] > 0);
-    h += '<div class="mh-two"><div><h3>資產配置</h3><div id="mh-p-alloc"></div><h3>透視：實際持有的公司</h3>' + (hasCo ? '<div id="mh-p-top"></div>' : '<p class="small">沒有可拆解的股票部位。</p>') + '</div>';
+    h += '<div class="mh-two"><div><h3>資產配置</h3><div id="mh-p-alloc"></div><h3>透視：實際持有的公司</h3>' + (hasCo ? '<div id="mh-p-top"></div>' + undecNote(R) : noLook(R)) + '</div>';
     h += '<div><h3>資產全貌：現金＋透視後的公司</h3><div id="mh-p-mix"></div></div></div>';
-    h += '<div class="mh-two"><div><h3>產業分布（股票曝險）</h3>' + (hasSec ? '<div id="mh-p-sec"></div>' : '<p class="small">—</p>') + '</div>';
+    // 沒有股票曝險時不留一個只有標題的「產業分布」（原因已寫在上面的「透視」）：這一排整個給策略比較
+    h += '<div class="mh-two' + (hasSec ? '' : ' mh-solo') + '">' + (hasSec ? '<div><h3>產業分布（股票曝險）</h3><div id="mh-p-sec"></div></div>' : '');
     h += '<div><h3>' + (targets && targets.list && targets.list.length ? '和 ' + targets.list.map(t => esc(t.id)).join('、') + ' 本月目標比較' : '和策略本月目標比較') + '</h3>' + strategy(R) + '</div></div>';
     const lv = R.assets.filter(a => { const u = U.get(a.code) || {}; return u.live && u.live.ph !== 'close'; }).length;
     h += '<p class="small">說明：價格用最新的即時成交（台股盤中、美股盤中與盤前盤後，每 30～60 秒自動更新' + (lv ? '；目前 ' + lv + ' 檔是即時價' : '') + '），沒有即時成交時用各來源中日期最新的收盤（證交所／櫃買中心、Yahoo Finance、熱力圖、投資組合透視價格檔），日期與時間列在價格下方；美元兌台幣 ' + (FX ? nf(FX, 3) : '—') + '（' + esc(MH.fxWhen()) + '）；ETF 依發行商公布的持股拆解，槓桿 ETF 依倍數放大。以上為依你輸入的數字所做的計算，不構成投資建議。</p>';
-    out.innerHTML = h;
+    const ae = document.activeElement, typing = ae && ae.id === 'mh-wi-amt' ? { v: ae.value, a: ae.selectionStart, b: ae.selectionEnd } : null;
+    lastR = R; out.innerHTML = h;
+    if (typing) { const el = $('mh-wi-amt'); if (el) { el.value = typing.v; el.focus(); try { el.setSelectionRange(typing.a, typing.b); } catch (e) { /* 略過 */ } } }
     pies(R, lines);
+  }
+  // ---------- 分析區塊沒有內容時的說明與試算 ----------
+  const uniqA = list => { const seen = new Set(); return list.filter(a => !seen.has(a.code) && seen.add(a.code)); };
+  const aName = a => a.kind === 'C' ? a.name : a.market === 'US' ? a.code : a.code + ' ' + a.name;
+  const aList = list => uniqA(list).map(a => '<b>' + esc(aName(a)) + '</b>').join('、');
+  // 透視沒有圓餅：逐類寫出原因（每一類只在有的時候才出現）
+  function noLook(R) {
+    const A = R.assets, un = A.filter(a => a.status === 'none'), ne = A.filter(a => a.status === 'nonEq'), ca = A.filter(a => a.status === 'cash'), inv = A.filter(a => a.status === 'lt' && a.lev < 0);
+    const li = [];
+    if (un.length) li.push(aList(un) + '：' + (uniqA(un).length > 1 ? '這幾檔' : '這檔') + ' ETF 還沒有成分股資料，暫時拆不出裡面的公司（市值照算，在「資產全貌」列為未拆解 ETF）。');
+    if (ne.length) li.push(aList(ne) + '：債券、短期票券或商品型 ETF，裡面沒有股票。');
+    if (ca.length) li.push(aList(ca) + '：現金不拆解。');
+    if (inv.length) li.push(aList(inv) + '：反向 ETF 是放空曝險，不能畫成圓餅。');
+    if (!li.length) return '<p class="small">目前列入計算的持有拆不出任何一家公司。</p>';
+    return '<div class="mh-why"><p><b>目前列入計算的持有，都拆不出公司</b>，所以這裡沒有圓餅，也沒有產業分布：</p><ul>' + li.map(x => '<li>' + x + '</li>').join('') + '</ul><p>加入股票或股票型 ETF（例：QLD、00670L、0050、2330）後，這裡會拆到每一家公司。</p></div>';
+  }
+  // 透視有圓餅，但有 ETF 沒拆進去：在圓餅下面講清楚是哪幾檔
+  function undecNote(R) {
+    const un = R.assets.filter(a => a.status === 'none'); if (!un.length) return '';
+    return '<p class="small mh-undec">另有 ' + uniqA(un).length + ' 檔 ETF 還沒有成分股資料，沒有拆進上面的圓餅：' + aList(un) + '（合計占總資產 ' + pc(un.reduce((t, a) => t + a.w, 0)) + '）。</p>';
+  }
+  // 策略比較沒有策略商品：各模型本月目標＋用一筆金額試算（wiAmt＝會員輸入的金額；沒輸入就跟著總市值。只留在這一頁，不儲存）
+  let wiAmt = null, lastR = null;
+  const wiNum = v => { const x = parseFloat(String(v == null ? '' : v).replace(/[,，\s]/g, '')); return x > 0 && isFinite(x) ? x : null; };
+  const wiBase = R => wiAmt > 0 ? wiAmt : Math.round(R.total || 0);
+  const wiSay = R => '＝' + wan(wiBase(R)) + ' 元（' + (wiAmt > 0 ? '你輸入的金額；清空就改回總市值' : '預設＝你的總市值；可以改成要放進策略的金額') + '）';
+  function wiBody(R) {
+    const B = wiBase(R), q = U.get('QLD'), t = U.get('00670L'), qpx = q && q.p > 0 && FX > 0 ? q.p * FX : null, tpx = t && t.p > 0 ? t.p : null;
+    return targets.list.map(x => { const lv = x.w * B, hv = B - lv;
+      const sh = lv >= 1 ? [qpx ? '約 ' + nf(lv / qpx) + ' 股 QLD' : '', tpx ? '約 ' + nf(lv / tpx) + ' 股 00670L' : ''].filter(Boolean).map((t, i) => '<br><small>' + (i ? '或' : '') + t + '</small>').join('') : '';   // 一行一種商品，手機上欄位才不會太寬
+      return '<tr><td class="l"><b>' + esc(x.id) + '</b></td><td class="l">' + esc(x.text) + '</td><td>' + twd(lv) + sh + '</td><td>' + twd(hv) + '</td></tr>'; }).join('');
+  }
+  function noStrat(R) {
+    const why = '你目前列入計算的持有裡，沒有策略使用的商品（多方：QLD 或台股 00670L；避險：SHV），所以沒有「差額」可以算。';
+    if (!targets) return '<div class="mh-why"><p>' + why + '會員規則載入後，這裡會列出各模型本月目標。</p></div>';
+    if (!targets.list || !targets.list.length) return '<p class="small">這個帳號目前沒有開通任何模型，所以不計算和策略目標的差額。</p>';
+    return '<div class="mh-why"><p>' + why + '下面改用一筆金額試算：照各模型 ' + esc(targets.month) + ' 的目標，應該持有多少。</p></div>' +
+      '<p class="mh-wi"><label for="mh-wi-amt">試算金額（元）</label><input id="mh-wi-amt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="' + (wiAmt > 0 ? esc(wiAmt) : '') + '" placeholder="' + Math.round(R.total || 0) + '"><span class="small" id="mh-wi-say">' + wiSay(R) + '</span></p>' +
+      '<div class="tblwrap"><table class="tbl"><thead><tr><th class="l">策略</th><th class="l">本月目標</th><th>多方應有</th><th>避險應有</th></tr></thead><tbody id="mh-wi-body">' + wiBody(R) + '</tbody></table></div>' +
+      '<p class="small">試算＝本月目標的多方比例 × 試算金額；多方用 QLD（美股）或 00670L（台股），避險用 SHV。只是依策略規則的數學換算，不是投資建議。把策略部位用 QLD、00670L 或 SHV 輸入到上方的表，這裡就會改成和你實際持有的差額。</p>';
   }
   function strategy(R) {
     const { L, H, lv, hv, sl } = stratParts(R);
-    if (!sl) return '<p class="small">你的持有中沒有策略使用的商品（多方 QLD 或台股 00670L、避險 SHV），所以不計算差額。</p>';
+    if (!sl) return noStrat(R);
     if (!targets) return '<div id="mh-p-strat"></div><p class="small">策略部位（' + [...L, ...H].map(a => a.code).join('、') + '）共 ' + twd(sl) + '，其中多方 ' + pc(lv / sl) + '。會員規則載入後，這裡會算出和本月目標的差額。</p>';
     if (!targets.list || !targets.list.length) return '<p class="small">這個帳號目前沒有開通任何模型，所以不計算和策略目標的差額。</p>';
     const ref = L.find(a => a.code === 'QLD') || L[0] || null, refPx = ref ? ref.px * (ref.cur === 'USD' ? FX : 1) : (U.get('QLD') && U.get('QLD').p ? U.get('QLD').p * FX : null), refCode = ref ? ref.code : 'QLD';
@@ -278,6 +328,9 @@
       try { const o = await MH.open(sess, JSON.parse(await f.text())); st.rows = o.rows && o.rows.length ? o.rows : st.rows; drawRows(); await run(); }
       catch (err) { alert('匯入失敗：' + (err.message || err)); } e.target.value = ''; });
     document.addEventListener('bn:targets', e => { targets = e.detail; run(); });
+    // 策略比較的「試算金額」：只改那張表與旁邊的說明，不整塊重畫（打字時不會跳掉）
+    $('mh-out').addEventListener('input', e => { if (e.target.id !== 'mh-wi-amt' || !lastR) return; wiAmt = wiNum(e.target.value);
+      const b = $('mh-wi-body'), sy = $('mh-wi-say'); if (b) b.innerHTML = wiBody(lastR); if (sy) sy.textContent = wiSay(lastR); });
     $('mh-saved').addEventListener('click', e => {
       if (e.target.id === 'mh-retry') MH.syncNow();
       // 改版前登入的 session 沒有個人金鑰：登入頁看到已登入會直接轉回來，所以要先登出再去登入頁
