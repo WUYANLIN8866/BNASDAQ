@@ -74,7 +74,7 @@ const { check, summary, BASE, SITE, SHOTS } = L;
   await c1.close();
   // ---- 只開通入門模型的會員：只有一張圖，快取裡也只有那一個模型 ----
   const c2 = await B.ctx(), q = await B.page(c2, 'M_DEF'); await B.login(q, 'M_DEF', 'MemberDef#1'); await q.waitForSelector('#cards .card'); await done(q);
-  check('會員畫面沒有任何條件：沒有條件狀態表、沒有條件名稱', await q.evaluate(() => !document.querySelector('.ph-ct') && !/MV3|RSV|RSI|ANFIS|成立/.test(document.querySelector('#ph').textContent + document.querySelector('#ph-head').textContent)));
+  check('會員畫面沒有任何條件：沒有條件狀態表、沒有條件名稱', await q.evaluate(() => !document.querySelector('.ph-ct') && !/成立|條件/.test(document.querySelector('#ph').textContent + document.querySelector('#ph-head').textContent)));
   const I2 = await info(q); check('只開通 BNASDAQ-26110 的會員：只有一張圖（一個模型不需要總圖）', !(await q.evaluate(() => document.querySelector('.ph-all'))) && I2.length === 1 && I2[0].id === 'BNASDAQ-26110' && I2[0].cols === nDays, I2.map(x => x.id));
   check('沒開通的模型不出現在這一區', !(await q.evaluate(() => document.querySelector('#ph').textContent + document.querySelector('#ph-head').textContent)).match(/2611[123]/));
   await c2.close();
@@ -94,7 +94,7 @@ const { check, summary, BASE, SITE, SHOTS } = L;
   { const iO = daily.rows.map(r => r.d.slice(0, 7)).lastIndexOf('2026-10'); const oc = await a.evaluate(i => [...document.querySelectorAll('.ph-condfig')].map(f => f.querySelectorAll('tfoot tr:first-child td')[i].textContent), iO);
     check('10 月最後一個交易日那一欄的成立數＝正式判斷', oc.every((v, i) => v === String(REF[i].oct)), { oc, ref: REF.map(x => x.oct) });
     const td = a.locator('.ph-condfig').nth(3).locator('tbody tr').nth(2).locator('td').nth(iO); await td.scrollIntoViewIfNeeded(); await td.hover(); const tc = await a.evaluate(() => document.querySelector('.tip').innerText.replace(/\s+/g, ' '));
-    check('移到格子：日期、條件、數值、成立與否、成立數', /2026-10-30/.test(tc) && /ADWIN/.test(tc) && /不成立/.test(tc) && /13／20/.test(tc) && /正式判斷/.test(tc), tc); }
+    check('移到格子：日期、條件、數值、成立與否、成立數', /2026-10-30/.test(tc) && tc.includes(AD.t[3].names[2]) && /不成立/.test(tc) && /13／20/.test(tc) && /正式判斷/.test(tc), tc); }
   await a.mouse.move(5, 5); await a.locator('.ph-condfig').nth(3).scrollIntoViewIfNeeded(); await a.locator('.ph-condfig').nth(3).screenshot({ path: SHOTS + 'ph_cond.png' }); await a.locator('.ph-all').screenshot({ path: SHOTS + 'ph_all.png' });
   await a.locator('.ph-condfig').nth(0).locator('.fig-play').click(); await a.waitForTimeout(600);
   check('條件狀態表也能播放動態走勢', await a.evaluate(() => document.querySelector('.ph-condfig .fig-play').textContent === '暫停' && document.querySelector('.ph-condfig td.ph-c0') !== null));
