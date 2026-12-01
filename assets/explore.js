@@ -550,7 +550,7 @@
   //   已經排好下一段（等待中的列寫著「接手第 N 台…」）→ 第 N 台；還沒排 → 依派工規則推估＝其他台之中剩下最多沒算的那一台；都沒有 → 0（顯示「已準備其他運算」）
   function helpOf(n) {
     const st = ((DATA && DATA.stages) || []).filter(s => s && s.machine != null), mine = st.filter(s => String(s.machine) === String(n));
-    const run = mine.find(s => s.status === '進行中'); if (!run || !isNum(run.pct) || run.pct < NEXT_PCT) return null;
+    const run = mine.find(s => s.status === '進行中'); if (!run) return null;
     const re = /接手第\s*(\d+)\s*台/, w = mine.find(s => s !== run && s.status === '等待中' && re.test(String(s.name || '')));
     if (w) {   // 先用範圍判斷（等待中那一段緊接在誰正在算的那一段後面，就是輔助誰；說明文字寫的台號可能是舊的），判斷不出來才用說明文字
       let cur = w;
@@ -574,7 +574,8 @@
       if (c.want === 'run' && status !== '進行中') out.push(Date.now() < eta ? `已送出繼續・預計 ${hmS(eta)} 後更新` : '已送出繼續・等待該台回報');
       if (c.want === 'pause') out.push(seen ? (Date.now() < eta ? `已送出暫停・預計 ${hmS(eta)} 後更新` : '已送出暫停・等待該台停止') : `已手動暫停（${hmS(at)}）`);
     }
-    if (status === '進行中') { const h = helpOf(n); if (h != null) out.push(h ? `即將輔助第 ${h} 台運算` : '已準備其他運算'); }
+    if (status === '進行中' && isNum(pctV) && pctV > NEXT_PCT) { const h = helpOf(n);   // 站主：只有畫面上的進度大於 95% 才顯示
+       if (h != null) out.push(h ? `即將輔助第 ${h} 台運算` : '已準備其他運算'); }
     return out.map(t => `<span class="xp-ctl-n">${esc(t)}</span>`).join('');
   }
   function ctlWire(host) {
