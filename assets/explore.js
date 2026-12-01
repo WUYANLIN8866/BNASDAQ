@@ -328,10 +328,16 @@
       : `<text class="xp-c1" x="0" y="3" text-anchor="middle" font-size="17" data-v="${m.pct}">${esc(pct(m.pct, 1))}</text><text class="xp-c2" x="0" y="18" text-anchor="middle" font-size="11">進度</text>`;
     return s + '</svg>';
   }
+  // 管理員：進行中／暫停的標籤是按鈕（進行中 → 暫停；暫停 → 繼續運算）；其他人看到的是一般標籤
+  function svBadge(m) {
+    if (!ctlAdmin() || (m.status !== '進行中' && m.status !== '暫停')) return badgeOf(m.status);
+    const want = m.status === '進行中' ? 'pause' : 'run';
+    return `<button type="button" class="badge xp-ctl xp-${want === 'pause' ? 'run' : 'pause'}" data-n="${m.n}" data-want="${want}" title="${want === 'pause' ? '按一下：暫停這一台' : '按一下：讓這一台繼續運算'}">${esc(m.status)}</button>`;
+  }
   function svCard(m, k) {
     const row = (dt, dd) => `<dt>${dt}</dt><dd>${dd}</dd>`;
     // 版面：台號＋狀態 → 進度環 → 數字 → 範圍與說明（放最後，各張卡片的進度環才會對齊）
-    return `<li class="xp-sv" style="--sv:${SV_RING[m.status] || 'var(--pc-o)'}" data-n="${m.n}"><div class="xp-sv-h"><b>第 ${m.n} 台</b>${badgeOf(m.status)}</div>`
+    return `<li class="xp-sv" style="--sv:${SV_RING[m.status] || 'var(--pc-o)'}" data-n="${m.n}"><div class="xp-sv-h"><b>第 ${m.n} 台</b><span class="xp-sv-st">${svBadge(m)}${ctlNote(m.n, m.status, m.pct, m.rep)}</span></div>`
       + svRing(m, k)
       + '<dl>' + row('已算', m.done == null ? '—' : full(m.done) + ' 種') + row('分到', m.total == null ? '—' : full(m.total) + ' 種')
       + row('已回測', m.tested == null ? '—' : full(m.tested) + ' 組') + row('本段最佳', m.best == null ? '—' : pct(m.best))
@@ -382,7 +388,7 @@
       + (M.length ? `<ol class="xp-srv-grid">${cards}</ol>` : '<p class="fnote">本階段沒有分配到各台的分段，所以沒有各台的進度環；台數和頂部那一行同一套算法。</p>')
       + '<p class="fnote">圓餅與進度環的數字和下方「各階段進度」表中本輪的各列是同一份資料；顏色同表上的狀態標籤（藍＝進行中、黃＝暫停、灰藍＝等待中、綠＝完成、淺灰＝待命）。</p></div>';
     if ($('xp-srv-count')) $('xp-srv-count').textContent = `（${C.run}／${C.total} 台運算中${P ? '・本輪 ' + pct(P.pct, 1) : ''}）`;
-    const fig = host.querySelector('.fig');
+    const fig = host.querySelector('.fig'); ctlWire(host);
     if (window.BN && BN.tip) fig.querySelectorAll('[data-tip]').forEach(el => {
       const show = ev => BN.tip.show(esc(el.getAttribute('data-tip')).replace(/\n/g, '<br>'), ev.clientX, ev.clientY);
       el.addEventListener('mousemove', show); el.addEventListener('mouseleave', BN.tip.hide); el.addEventListener('blur', BN.tip.hide);
@@ -498,6 +504,67 @@
     return { cls: 'live', text: b ? '正常運算中' : '運算進行中' };
   }
 
+
+  // 2026-12-02 站主：「我要可以直接用滑鼠點擊 暫停 後就自動繼續運算」「點擊 運算中 後就自動暫停運算」「按下後要顯示幾點幾分後更新」
+  //   「當百分比到 95% 後在 進行中 下方新增顯示 已準備其他運算」。
+  // 網頁不能直接對 AI Server 講話：管理員按狀態標籤 → 用管理後台的 PAT 把指令寫進 srvctl 分支的 cmd.json →
+  //   第 1 台每個循環讀指令（繼續＝叫醒那一台；暫停＝寫 w<k>_ctl 讓那一台停手）。CTL_ETA＝預計幾分鐘後看得到狀態改變。
+  const CTL_BRANCH = 'srvctl', CTL_FILE = 'cmd.json', CTL_ETA = 5 * 60000, NEXT_PCT = 0.95;
+  let CTL = { cmds: {} }, CTL_BUSY = false;
+  const ctlOf = n => (CTL.cmds || {})[String(n)] || null;
+  const ctlAdmin = () => { try { const x = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); return x && x.role === 'admin' ? x : null; } catch (e) { return null; } };
+  const hmS = ms => { const z = new Date(ms + 8 * 36e5), p = v => String(v).padStart(2, '0'); return p(z.getUTCHours()) + ':' + p(z.getUTCMinutes()); };
+  const ctlMerge = j => {   // 遠端＋這台瀏覽器剛按下的（遠端副本可能慢幾分鐘）：每台取比較新的那一筆
+    const out = {}, put = (k, c) => { if (c && (c.want === 'run' || c.want === 'pause') && isFinite(Date.parse(c.at)) && (!out[k] || Date.parse(c.at) > Date.parse(out[k].at))) out[k] = c; };
+    Object.keys((j && j.cmds) || {}).forEach(k => put(k, j.cmds[k]));
+    try { const l = JSON.parse(localStorage.getItem('bn-srvctl') || '{}'); Object.keys(l).forEach(k => put(k, l[k])); } catch (e) {}
+    return { cmds: out };
+  };
+  async function ctlLoad() {
+    if (LOCAL) { CTL = ctlMerge(null); return; }
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${CTL_BRANCH}/${CTL_FILE}?t=${Math.floor(Date.now() / 60000)}`, { cache: 'no-cache' });
+      CTL = ctlMerge(r.ok ? await r.json() : null);
+    } catch (e) { CTL = ctlMerge(null); }
+  }
+  async function ctlSend(n, want) {
+    const sess = ctlAdmin(); if (!sess || !window.BN || !BN.auth) throw new Error('只有管理員登入後可以操作');
+    const pat = await BN.auth.loadPAT(sess); if (!pat) throw new Error('管理後台還沒設定寫入權杖（PAT）');
+    const url = `https://api.github.com/repos/${REPO}/contents/${CTL_FILE}`, H = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + pat, 'Content-Type': 'application/json' };
+    const cmd = { want, at: new Date().toISOString(), by: sess.user || 'admin' };
+    for (let i = 0; i < 3; i++) {
+      const g = await fetch(url + '?ref=' + CTL_BRANCH + '&t=' + Date.now(), { headers: H, cache: 'no-store' });
+      if (!g.ok) throw new Error('讀不到指令檔（' + g.status + '）');
+      const cur = await g.json(); let j = {};
+      try { j = JSON.parse(decodeURIComponent(escape(atob(String(cur.content || '').replace(/\s/g, ''))))); } catch (e) {}
+      j.v = 1; j.cmds = j.cmds || {}; j.cmds[String(n)] = cmd; j.updated = cmd.at;
+      const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: `srvctl: 第 ${n} 台 → ${want === 'run' ? '繼續運算' : '暫停'}`, branch: CTL_BRANCH, sha: cur.sha, content: btoa(unescape(encodeURIComponent(JSON.stringify(j, null, 1)))) }) });
+      if (r.ok) { try { const l = JSON.parse(localStorage.getItem('bn-srvctl') || '{}'); l[String(n)] = cmd; localStorage.setItem('bn-srvctl', JSON.stringify(l)); } catch (e) {} CTL = ctlMerge(j); return cmd; }
+      if (r.status !== 409 && r.status !== 422) throw new Error('指令寫入失敗（' + r.status + '）');
+    }
+    throw new Error('指令寫入失敗（同時有人在寫，請再按一次）');
+  }
+  // 狀態標籤下面那一行：已送出的指令（幾點幾分後更新）、已手動暫停、進度 ≥95% 的「已準備其他運算」
+  function ctlNote(n, status, pctV, upd) {
+    const c = ctlOf(n), out = [];
+    if (c) {
+      const at = Date.parse(c.at), eta = at + CTL_ETA, seen = isFinite(repMs(upd)) && repMs(upd) > at + 60000;
+      if (c.want === 'run' && status !== '進行中') out.push(Date.now() < eta ? `已送出繼續・預計 ${hmS(eta)} 後更新` : '已送出繼續・等待該台回報');
+      if (c.want === 'pause') out.push(seen ? (Date.now() < eta ? `已送出暫停・預計 ${hmS(eta)} 後更新` : '已送出暫停・等待該台停止') : `已手動暫停（${hmS(at)}）`);
+    }
+    if (status === '進行中' && isNum(pctV) && pctV >= NEXT_PCT) out.push('已準備其他運算');
+    return out.map(t => `<span class="xp-ctl-n">${esc(t)}</span>`).join('');
+  }
+  function ctlWire(host) {
+    if (host.dataset.ctl) return; host.dataset.ctl = '1';
+    host.addEventListener('click', async ev => {
+      const b = ev.target.closest && ev.target.closest('button.xp-ctl'); if (!b || CTL_BUSY) return;
+      const n = b.dataset.n, want = b.dataset.want; CTL_BUSY = true; b.disabled = true; b.textContent = '送出中…';
+      try { await ctlSend(n, want); } catch (e) { alert('第 ' + n + ' 台：' + (e && e.message || e)); }
+      CTL_BUSY = false; if (DATA) { liveFix(DATA); lastKey = ''; render(); }
+    });
+  }
+
   // 2026-12-02：各台列的「最後回報」在瀏覽器端判斷——現在時間減該台 updated_at 超過 10 分鐘 → 暫停（發布停了也會變黃）
   const agoTxt = t => { const m = Math.max(0, Math.round((Date.now() - repMs(t)) / 60000)); return m < 1 ? '不到 1 分鐘前' : m + ' 分鐘前'; };
   function liveFix(d) {
@@ -507,7 +574,8 @@
       if (!s.reported_at) s.reported_at = s.updated_at;
       if (s._st0 === undefined) s._st0 = s.status;
       const ns = (s._st0 === '進行中' && isFinite(repMs(s.updated_at)) && (Date.now() - repMs(s.updated_at)) / 60000 > 10) ? '暫停' : s._st0;
-      if (ns !== s.status) { s.status = ns; ch = true; }
+      const c = ctlOf(s.machine), ns2 = (c && c.want === 'pause' && (ns === '進行中' || ns === '暫停')) ? '暫停' : ns;
+      if (ns2 !== s.status) { s.status = ns2; ch = true; }
     });
     return ch;
   }
@@ -604,7 +672,7 @@
     renderSrv(d, ST); fold('xp-srv-box');   // 2026-12-02 Server Status：和下面這張表用同一份列
     const badge = s => `<span class="badge xp-${s === '完成' ? 'done' : s === '進行中' ? 'run' : s === '暫停' ? 'pause' : 'wait'}">${esc(s)}</span>`;
     $('xp-stages').innerHTML = '<thead><tr><th class="l">階段</th><th class="l">狀態</th><th>進度</th><th>已回測組數</th><th>階段最佳年化</th></tr></thead><tbody>' +
-      ST.map(s => `<tr><td class="l">${esc(s.name)}</td><td class="l">${badge(s.status)}${s.reported_at && hm(s.reported_at) ? `<span class="xp-rep">最後回報 ${esc(hm(s.reported_at))}（${agoTxt(s.reported_at)}）</span>` : ''}</td><td>${pct(s.pct, 1)}<div class="xp-mini"><i style="width:${Math.min(100, (s.pct || 0) * 100).toFixed(1)}%"></i></div></td><td>${full(s.tested)}</td><td>${s.best == null ? '—' : pct(s.best)}</td></tr>`).join('') + '</tbody>';
+      ST.map(s => `<tr><td class="l">${esc(s.name)}</td><td class="l">${badge(s.status)}${s.machine != null ? ctlNote(s.machine, s.status, s.pct, s.updated_at) : ''}${s.reported_at && hm(s.reported_at) ? `<span class="xp-rep">最後回報 ${esc(hm(s.reported_at))}（${agoTxt(s.reported_at)}）</span>` : ''}</td><td>${pct(s.pct, 1)}<div class="xp-mini"><i style="width:${Math.min(100, (s.pct || 0) * 100).toFixed(1)}%"></i></div></td><td>${full(s.tested)}</td><td>${s.best == null ? '—' : pct(s.best)}</td></tr>`).join('') + '</tbody>';
     // candidates that passed gate 1 (return above the bar): result of each of the 5 gates and why a gate failed.
     // Only gate results and their figures are published; methods, parameters and rules stay private. -- 2026-11-13
     const C = Array.isArray(d.cands) ? d.cands : [];
@@ -685,12 +753,13 @@
     if (LOADING) return;   // 上一次還沒讀完（網路慢）就不重疊
     LOADING = true;
     try {
-      const d = await load();
+      const d = await load(); await ctlLoad();
       LAST_READ = Date.now();
       const ts = x => Date.parse(x.generated_at || x.updated_at);
       if (d && DATA && ts(d) < ts(DATA)) { $('xp-err').hidden = true; }   // 這次只讀到比畫面上還舊的副本（例如 raw 的快取）：維持畫面上的數字，不倒退
       else if (d) { DATA = applyBase(applyBar(applyMono(d))); liveFix(DATA); render(); $('xp-err').hidden = true; }
       else if (!DATA) { $('xp-err').hidden = false; }
+      if (DATA && liveFix(DATA)) { lastKey = ''; render(); }
       srvMeta();
     } finally { LOADING = false; }
   }
