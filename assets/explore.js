@@ -546,6 +546,17 @@
     }
     throw new Error('指令寫入失敗（同時有人在寫，請再按一次）');
   }
+  // 2026-12-02 站主：「已準備其他運算 要改成 即將輔助第??台運算」。那一台正在算的那一段進度 ≥95% 時：
+  //   已經排好下一段（等待中的列寫著「接手第 N 台…」）→ 第 N 台；還沒排 → 依派工規則推估＝其他台之中剩下最多沒算的那一台；都沒有 → 0（顯示「已準備其他運算」）
+  function helpOf(n) {
+    const st = ((DATA && DATA.stages) || []).filter(s => s && s.machine != null), mine = st.filter(s => String(s.machine) === String(n));
+    const run = mine.find(s => s.status === '進行中'); if (!run || !isNum(run.pct) || run.pct < NEXT_PCT) return null;
+    const re = /接手第\s*(\d+)\s*台/, w = mine.find(s => s !== run && s.status === '等待中' && re.test(String(s.name || '')));
+    if (w) return +re.exec(String(w.name))[1];
+    let best = 0, left = 0;
+    st.forEach(s => { if (String(s.machine) === String(n) || s.status !== '進行中' || !isNum(s.total) || !isNum(s.done) || s.pct >= NEXT_PCT) return; if (s.total - s.done > left) { left = s.total - s.done; best = +s.machine; } });
+    return best;
+  }
   // 狀態標籤下面那一行：已送出的指令（幾點幾分後更新）、已手動暫停、進度 ≥95% 的「已準備其他運算」
   function ctlNote(n, status, pctV, upd) {
     const c = ctlOf(n), out = [];
@@ -554,7 +565,7 @@
       if (c.want === 'run' && status !== '進行中') out.push(Date.now() < eta ? `已送出繼續・預計 ${hmS(eta)} 後更新` : '已送出繼續・等待該台回報');
       if (c.want === 'pause') out.push(seen ? (Date.now() < eta ? `已送出暫停・預計 ${hmS(eta)} 後更新` : '已送出暫停・等待該台停止') : `已手動暫停（${hmS(at)}）`);
     }
-    if (status === '進行中' && isNum(pctV) && pctV >= NEXT_PCT) out.push('已準備其他運算');
+    if (status === '進行中') { const h = helpOf(n); if (h != null) out.push(h ? `即將輔助第 ${h} 台運算` : '已準備其他運算'); }
     return out.map(t => `<span class="xp-ctl-n">${esc(t)}</span>`).join('');
   }
   function ctlWire(host) {
