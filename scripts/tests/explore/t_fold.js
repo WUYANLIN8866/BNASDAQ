@@ -73,7 +73,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const b = await page.evaluate(() => { const b = document.querySelector('.side.toc .toc-fold'), ul = document.querySelector('.side.toc > ul'), h = document.querySelector('.side.toc > h3'); return { txt: b.textContent, exp: b.getAttribute('aria-expanded'), ul: ul.offsetHeight, h: h.offsetHeight, key: localStorage.getItem('bn-toc:' + (location.pathname.split('/').pop())) }; });
     await page.reload({ waitUntil: 'load' }); await page.waitForSelector('.side.toc .toc-fold', { timeout: 10000 }).catch(() => {});
     const c = await page.evaluate(() => ({ off: document.querySelector('.side.toc').classList.contains('toc-off'), ul: document.querySelector('.side.toc > ul').offsetHeight }));
-    await page.click('.side.toc > h3'); await sleep(150);
+    await page.click('.side.toc > h3', { position: { x: 12, y: 10 } });   // 點標題文字（左邊）；標題列右側是兩顆按鈕 await sleep(150);
     const e = await page.evaluate(() => ({ off: document.querySelector('.side.toc').classList.contains('toc-off'), key: localStorage.getItem('bn-toc:' + (location.pathname.split('/').pop())) }));
     if (!(a.btn && a.txt === '收合' && a.exp === 'true' && a.ul > 0 && b.txt === '展開' && b.exp === 'false' && b.ul === 0 && b.h > 0 && b.key === 'closed' && c.off && c.ul === 0 && !e.off && e.key === null)) bad.push({ p, a, b, c, e });
   }
@@ -90,15 +90,55 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check('② 每頁各自記住：研究與回測收合，常見問題仍展開', other === false, other);
   // 管理員編輯者模式（html.ed-on）：點標題是改字，不收合
   await page.evaluate(() => document.documentElement.classList.add('ed-on'));
-  await page.click('.side.toc > h3'); await sleep(150);
+  await page.click('.side.toc > h3', { position: { x: 12, y: 10 } });   // 點標題文字（左邊）；標題列右側是兩顆按鈕 await sleep(150);
   const ed = await page.evaluate(() => document.querySelector('.side.toc').classList.contains('toc-off'));
   check('② 編輯者模式時點標題不會收合（收合鈕照樣可用）', ed === false, ed);
+  // ---- ③ 寬度收合（2026-12-02 02:54 站主：「本頁內容 可收合 也要可以寬度的收合」）----
+  await page.evaluate(() => document.documentElement.classList.remove('ed-on'));
+  await page.goto(U('explore.html')); await page.waitForSelector('#xp-srv .xp-sv');
+  const W0 = await page.evaluate(() => ({ main: Math.round(document.querySelector('.cols > div').getBoundingClientRect().width), aside: Math.round(document.querySelector('.cols > aside').getBoundingClientRect().width), cols: getComputedStyle(document.querySelector('#xp-srv .xp-srv-grid')).gridTemplateColumns.split(' ').length }));
+  await page.click('.side.toc .toc-wide'); await sleep(700);
+  const W1 = await page.evaluate(() => ({ main: Math.round(document.querySelector('.cols > div').getBoundingClientRect().width), aside: Math.round(document.querySelector('.cols > aside').getBoundingClientRect().width),
+    rail: document.querySelector('.side-rail').checkVisibility(), toc: document.querySelector('.side.toc').checkVisibility(), rel: [...document.querySelectorAll('.cols > aside > .side')].some(x => x.checkVisibility()),
+    key: localStorage.getItem('bn-tocw:explore.html'), cols: getComputedStyle(document.querySelector('#xp-srv .xp-srv-grid')).gridTemplateColumns.split(' ').length, focus: document.activeElement && document.activeElement.className }));
+  check('③ 桌機按「收起側欄」：右側欄縮成 40px 的直條、主內容變寬（多 290px 以上）、記住', W1.aside === 40 && W1.main - W0.main >= 290 && W1.rail && !W1.toc && !W1.rel && W1.key === 'rail' && W1.focus === 'side-rail', { W0, W1 });
+  check('③ 主內容變寬後 Server Status 一排放得下更多台', W1.cols > W0.cols, [W0.cols, W1.cols]);
+  await page.reload(); await page.waitForSelector('.side-rail', { state: 'attached' }); await sleep(300);
+  const W2 = await page.evaluate(() => ({ railed: document.querySelector('.cols').classList.contains('cols-railed'), aside: Math.round(document.querySelector('.cols > aside').getBoundingClientRect().width) }));
+  check('③ 重新整理後仍是收起的側欄', W2.railed && W2.aside === 40, W2);
+  await page.goto(U('research.html')); await page.waitForSelector('.side.toc .toc-wide');
+  const other2 = await page.evaluate(() => document.querySelector('.cols').classList.contains('cols-railed'));
+  check('③ 每頁各自記住：探索頁收起側欄，研究與回測仍是展開', other2 === false, other2);
+  await page.goto(U('explore.html')); await page.waitForSelector('.side-rail');
+  await page.click('.side-rail'); await sleep(700);
+  const W3 = await page.evaluate(() => ({ railed: document.querySelector('.cols').classList.contains('cols-railed'), aside: Math.round(document.querySelector('.cols > aside').getBoundingClientRect().width), toc: document.querySelector('.side.toc').checkVisibility(), key: localStorage.getItem('bn-tocw:explore.html') }));
+  check('③ 點細邊展開：側欄回到 300px、本頁內容看得到、不再記成收起', !W3.railed && W3.aside === 300 && W3.toc && W3.key === null, W3);
+  // 上下收合與寬度收合互不影響
+  await page.click('.side.toc .toc-fold'); await sleep(150); await page.click('.side.toc .toc-wide'); await sleep(500); await page.click('.side-rail'); await sleep(500);
+  const W4 = await page.evaluate(() => ({ off: document.querySelector('.side.toc').classList.contains('toc-off'), railed: document.querySelector('.cols').classList.contains('cols-railed') }));
+  check('③ 先上下收合再收起側欄，展開側欄後仍維持上下收合（兩種收合各自記住）', W4.off && !W4.railed, W4);
+  await page.click('.side.toc .toc-fold'); await sleep(150);
+  // 12 頁都有「收起側欄」，而且收起後主內容都變寬
+  const badW = [];
+  for (const p of pages.filter(x => !skipped.includes(x))) {
+    await page.goto(U(p), { waitUntil: 'load' }); await page.waitForSelector('.side.toc .toc-wide', { timeout: 10000 }).catch(() => {});
+    const a0 = await page.evaluate(() => { const m = document.querySelector('.cols > div, .cols > main, .cols > :first-child'); return m ? Math.round(m.getBoundingClientRect().width) : 0; });
+    const ok = await page.$('.side.toc .toc-wide'); if (!ok) { badW.push([p, 'no button']); continue; }
+    await page.click('.side.toc .toc-wide'); await sleep(500);
+    const a1 = await page.evaluate(() => { const m = document.querySelector('.cols > :first-child'); return { w: Math.round(m.getBoundingClientRect().width), sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }; });
+    if (!(a1.w - a0 >= 290 && a1.sw <= a1.cw)) badW.push([p, a0, a1]);
+    await page.click('.side-rail'); await sleep(300);
+  }
+  check('③ 12 頁都能收起側欄：主內容變寬 290px 以上、沒有橫向溢出，再展開回來', badW.length === 0, badW.slice(0, 3));
   // 手機：目錄在頁面下方，同樣可以收合
   const m = await browser.newContext({ viewport: { width: 390, height: 844 } }); await m.route(/fonts\.googleapis|fonts\.gstatic|api\.github\.com|raw\.githubusercontent/, r => r.abort());
   const mp = await m.newPage(); await mp.goto(U('explore.html')); await mp.waitForSelector('.side.toc .toc-fold');
   await mp.click('.side.toc .toc-fold'); await sleep(150);
-  const mm = await mp.evaluate(() => ({ off: document.querySelector('.side.toc').classList.contains('toc-off'), ul: document.querySelector('.side.toc > ul').offsetHeight, w: document.documentElement.scrollWidth }));
-  check('② 手機：可以收合、頁面沒有被撐寬', mm.off && mm.ul === 0 && mm.w <= 390, mm);
+  const mm = await mp.evaluate(() => ({ off: document.querySelector('.side.toc').classList.contains('toc-off'), ul: document.querySelector('.side.toc > ul').offsetHeight, w: document.documentElement.scrollWidth, wide: document.querySelector('.side.toc .toc-wide').checkVisibility() }));
+  check('② 手機：可以收合、頁面沒有被撐寬；單欄版面不顯示「收起側欄」', mm.off && mm.ul === 0 && mm.w <= 390 && mm.wide === false, mm);
+  await mp.evaluate(() => localStorage.setItem('bn-tocw:explore.html', 'rail')); await mp.reload(); await mp.waitForSelector('.side.toc .toc-fold');
+  const mr = await mp.evaluate(() => ({ toc: document.querySelector('.side.toc').checkVisibility(), rail: document.querySelector('.side-rail').checkVisibility() }));
+  check('② 手機：就算在桌機收起過側欄，手機上側欄內容照常顯示（不會只剩細邊）', mr.toc && !mr.rail, mr);
   await m.close();
 
   check('整個測試過程沒有 JavaScript 錯誤', errors.length === 0, errors.slice(0, 5));

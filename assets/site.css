@@ -339,7 +339,25 @@ html.ed-on .side.toc-fold-on > h3 { cursor: text; }
 .toc-off .toc-fold::after { transform: translateY(-.2em) rotate(45deg); }
 .side.toc-off > ul { display: none; }
 .side.toc-off > h3 { margin-bottom: 0; }
-@media print { .toc-fold { display: none; } .side.toc-off > ul { display: block; } }
+/* 寬度收合（2026-12-02 02:54 站主）：桌機兩欄時整個右側欄縮成一條直的「本頁內容」細邊，主內容變寬；手機單欄時沒有這個功能 */
+.side.toc-wide-on > h3 { padding-right: 178px; }
+.toc-wide { position: absolute; top: 15px; right: 92px; font: inherit; font-size: 12.5px; line-height: 1.6; padding: 1px 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.toc-wide:hover, .toc-wide:focus-visible { border-color: var(--gold); color: var(--ink); }
+.toc-wide::after { content: ""; display: inline-block; width: .42em; height: .42em; margin-left: 6px; border-right: 1.5px solid currentColor; border-top: 1.5px solid currentColor; transform: translateY(-.05em) rotate(45deg); }
+.side-rail { display: none; }
+@media (min-width: 981px) {
+  .cols { transition: grid-template-columns .25s ease, gap .25s ease; }
+  .cols.cols-railed { grid-template-columns: minmax(0, 1fr) 40px; gap: 18px; }
+  .cols.cols-railed > aside > :not(.side-rail) { display: none !important; }
+  .cols.cols-railed > aside > .side-rail { display: flex; }
+}
+@media (max-width: 980px) { .toc-wide { display: none; } .side.toc-wide-on > h3 { padding-right: 76px; } }
+@media (prefers-reduced-motion: reduce) { .cols { transition: none; } }
+.side-rail { flex-direction: column; align-items: center; gap: 10px; width: 40px; padding: 14px 0 12px; border: 1px solid var(--line); border-top: 2px solid var(--gold-hi); background: var(--paper); color: var(--ink-2); font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.side-rail:hover, .side-rail:focus-visible { color: var(--ink); border-color: var(--gold); }
+.side-rail::before { content: ""; width: .5em; height: .5em; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-left: .2em; }
+.side-rail-t { writing-mode: vertical-rl; letter-spacing: .3em; }
+@media print { .toc-fold, .toc-wide, .side-rail { display: none !important; } .side.toc-off > ul { display: block; } .cols.cols-railed > aside > :not(.side-rail) { display: block !important; } }
 
 /* ---------- sections ---------- */
 .band { padding: 64px 0; }

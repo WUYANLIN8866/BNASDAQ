@@ -372,9 +372,11 @@
 // ---- 「本頁內容」目錄可以收合（2026-12-02 站主：「每個功能的 本頁內容 也要可以收合」）----
 // 每一頁右側（手機在頁面下方）的 .side.toc：標題列右邊一顆「收合／展開」，點標題列也可以；收合時只留標題列。
 // 每一頁各自記住（localStorage bn-toc:<頁面檔名>＝closed）。標題文字本身不動，管理員編輯者模式（html.ed-on）時點標題是改字、不收合。
+// 2026-12-02 02:54 站主：「本頁內容 可收合 也要可以寬度的收合」→ 桌機（兩欄版面，寬度 > 980px）多一顆「收起側欄」：整個右側欄縮成一條
+// 直的「本頁內容」細邊、主內容變寬；點細邊展開。每頁各自記住（bn-tocw:<頁面檔名>＝rail）。手機本來就是單欄，不顯示這顆、也不會縮。
 (function () {
   'use strict';
-  const PAGE = location.pathname.split('/').pop() || 'index.html', KEY = 'bn-toc:' + PAGE;
+  const PAGE = location.pathname.split('/').pop() || 'index.html', KEY = 'bn-toc:' + PAGE, KEYW = 'bn-tocw:' + PAGE;
   function wire() {
     document.querySelectorAll('.side.toc').forEach((box, i) => {
       if (box.querySelector(':scope > .toc-fold')) return;
@@ -392,6 +394,23 @@
       b.addEventListener('click', flip);
       h.addEventListener('click', () => { if (!document.documentElement.classList.contains('ed-on')) flip(); });
       box.classList.add('toc-fold-on'); box.insertBefore(b, h);
+      // 寬度收合：只有放在兩欄版面右側欄（.cols > aside）裡的目錄才有
+      const aside = box.parentElement && box.parentElement.matches('.cols > aside') ? box.parentElement : null;
+      if (!aside || aside.querySelector(':scope > .side-rail')) return;
+      const cols = aside.parentElement;
+      const w = document.createElement('button'); w.type = 'button'; w.className = 'toc-wide'; w.textContent = '收起側欄';
+      w.title = '把右側欄收到最右邊，主內容變寬'; w.setAttribute('aria-label', w.title);
+      const rail = document.createElement('button'); rail.type = 'button'; rail.className = 'side-rail';
+      rail.innerHTML = '<span class="side-rail-t">本頁內容</span>'; rail.title = '展開右側欄（本頁內容）'; rail.setAttribute('aria-label', rail.title);
+      const setW = (on, save) => {
+        cols.classList.toggle('cols-railed', on); rail.setAttribute('aria-expanded', 'false'); w.setAttribute('aria-expanded', String(!on));
+        if (save) { try { if (on) localStorage.setItem(KEYW, 'rail'); else localStorage.removeItem(KEYW); } catch (e) { } window.dispatchEvent(new Event('resize')); }
+      };
+      let railed = false; try { railed = localStorage.getItem(KEYW) === 'rail'; } catch (e) { }
+      setW(railed, false);
+      w.addEventListener('click', () => { setW(true, true); try { rail.focus({ preventScroll: true }); } catch (e) { } });
+      rail.addEventListener('click', () => { setW(false, true); try { w.focus({ preventScroll: true }); } catch (e) { } });
+      box.classList.add('toc-wide-on'); box.insertBefore(w, b); aside.insertBefore(rail, aside.firstChild);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
