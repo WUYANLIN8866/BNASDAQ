@@ -528,7 +528,9 @@
     } catch (e) { CTL = ctlMerge(null); }
   }
   async function ctlSend(n, want) {
-    const sess = ctlAdmin(); if (!sess || !window.BN || !BN.auth) throw new Error('只有管理員登入後可以操作');
+    const sess = ctlAdmin(); if (!sess) throw new Error('只有管理員登入後可以操作');
+    if (!window.BN || !BN.auth) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'assets/auth.js?v=10e63b39b4'; sc.onload = ok; sc.onerror = () => no(new Error('登入模組載入失敗，請重新整理再試')); document.body.appendChild(sc); });   // 這一頁平常不載入登入模組，按下時才載
+    if (!BN.auth || !BN.auth.loadPAT) throw new Error('登入模組載入失敗，請重新整理再試');
     const pat = await BN.auth.loadPAT(sess); if (!pat) throw new Error('管理後台還沒設定寫入權杖（PAT）');
     const url = `https://api.github.com/repos/${REPO}/contents/${CTL_FILE}`, H = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + pat, 'Content-Type': 'application/json' };
     const cmd = { want, at: new Date().toISOString(), by: sess.user || 'admin' };
