@@ -585,7 +585,7 @@
     if (c) {
       const at = Date.parse(c.at), eta = at + CTL_ETA, seen = isFinite(repMs(upd)) && repMs(upd) > at + 60000;
       if (c.want === 'run' && status !== '進行中') out.push(Date.now() < eta ? `已送出繼續・預計 ${hmS(eta)} 後更新` : '已送出繼續・等待該台回報');
-      if (c.want === 'pause') out.push(seen ? (Date.now() < eta ? `已送出暫停・預計 ${hmS(eta)} 後更新` : '已送出暫停・等待該台停止') : `已手動暫停（${hmS(at)}）`);
+      if (c.want === 'pause') out.push(Date.now() < eta ? `已送出暫停・預計 ${hmS(eta)} 後更新` : seen ? '已送出暫停・等待該台停止' : `已手動暫停（${hmS(at)}）`);   // 預計時間內先顯示幾點幾分後更新；之後該台還在回報＝還沒停，沒再回報＝已停
     }
     if (status === '進行中' && isNum(pctV) && pctV > NEXT_PCT) { const h = helpOf(n);   // 站主：只有畫面上的進度大於 95% 才顯示
        if (h != null) out.push(h ? `即將輔助第 ${h} 台運算` : '已準備其他運算'); }
