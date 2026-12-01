@@ -108,9 +108,56 @@
     return '已換月：' + M + ' 最後一個交易日（' + md(info.last) + '）美股還沒收盤（' + cl + ' 收盤），所以本月持有「待定案」——先用' + px + '當作 ' + M + ' 月底收盤推算，收盤後自動定案。'
       + (info.missing > 0 ? '（網站資料還差 ' + info.missing + ' 個交易日）' : '');
   }
+  // 網站重新部署後，開著的頁面還在跑舊程式（2026-12-01 站主回報「管理後台沒更新」：那一頁是部署前載入的）。
+  //   每 10 分鐘讀一次這一頁的 HTML，和這一頁實際載入的程式比對：帶版本號（?v=，scripts/stamp_assets.py）的 script／樣式表、
+  //   內嵌 script 的內容；HTML 其他部分和這一頁開啟後第一次讀到的不同也算；1 分鐘後再讀一次確認 → 網站已更新
+  //   → 左下角提示，提示出現後至少 2 分鐘、而且 2 分鐘沒有操作才自動重新整理（頁面在背景時，回到頁面就重新整理）；
+  //   編輯者模式或對話框開著時只提示、不自動重新整理。同一版已經重新整理過一次還是舊的（快取）就不再重整，避免一直重新整理。
+  function fresh() {
+    if (fresh.on || typeof document === 'undefined' || !document.scripts || typeof DOMParser === 'undefined') return; fresh.on = true;
+    const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
+    const V = /^assets\/[^"?]+\?v=[0-9a-f]+$/;
+    // 一份文件用到的程式：版本號 script、版本號樣式表、每一段內嵌 script 的內容雜湊
+    const sig = d => [...new Set([
+      ...[...d.querySelectorAll('script[src]')].map(x => x.getAttribute('src') || '').filter(x => V.test(x)),
+      ...[...d.querySelectorAll('link[rel="stylesheet"][href]')].map(x => x.getAttribute('href') || '').filter(x => V.test(x)),
+      ...[...d.querySelectorAll('script:not([src])')].map(x => (x.textContent || '').trim()).filter(Boolean).map(t => 'inline:' + hash(t))])].sort();
+    // HTML 寫的每一項，這一頁都有＝程式是新的；頁面自己後來加進來的 script（編輯者模式、預先載入規則）不算
+    const has = list => { const d = new Set(sig(document)); return list.every(x => d.has(x)); };
+    if (!sig(document).some(x => V.test(x))) return;
+    let act = Date.now(), base = '', stale = null, last = 0, shown = 0, pend = '', qAt = -1e15;
+    ['pointerdown', 'keydown', 'input', 'scroll'].forEach(ev => addEventListener(ev, () => { act = Date.now(); }, { passive: true, capture: true }));
+    const busy = () => document.documentElement.classList.contains('ed-on') || !!document.querySelector('dialog[open]');
+    const go = () => { try { sessionStorage.setItem('bn-fresh', JSON.stringify(stale)); } catch (e) { /* 略過 */ } location.reload(); };
+    const read = async () => { const r = await fetch(location.pathname + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); const h = await r.text(); return { v: sig(new DOMParser().parseFromString(h, 'text/html')), h: hash(h) }; };
+    const tried = () => { try { return JSON.parse(sessionStorage.getItem('bn-fresh') || 'null'); } catch (e) { return null; } };
+    const tick = async () => {
+      if (stale) { if (!busy() && (document.hidden || Date.now() - Math.max(act, shown) > 120e3)) go(); return; }
+      if (document.hidden || Date.now() - last < 10 * 6e4) return; last = Date.now();
+      try {
+        const g = await read(); if (!g.v.some(x => V.test(x))) return;
+        if (!base) base = g.h;
+        if (has(g.v) && g.h === base) { pend = ''; return; }
+        const k = hash(g.v.join('|')) + '#' + g.h, t = tried();
+        if (t && t.k === k) return;                  // 這一版已經重新整理過一次（拿到的還是舊的）→ 不再重整
+        // 1 分鐘後再讀一次，兩次一樣才算更新（每次讀都不一樣的內容，例如中間的伺服器每次塞不同的 script，不算更新、也不會改成每分鐘讀）
+        if (k !== pend) { pend = k; if (Date.now() - qAt > 10 * 6e4) { qAt = Date.now(); last = Date.now() - 10 * 6e4 + 60e3; } return; }   // 1 分鐘確認：每 10 分鐘最多一次
+        stale = { k, v: g.v }; shown = Date.now();
+        const box = document.createElement('p'); box.className = 'msg ok'; box.id = 'bn-fresh'; box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:9999;max-width:min(560px,calc(100% - 24px));margin:0;box-shadow:0 4px 18px rgba(0,0,0,.25);background:linear-gradient(rgba(31,122,58,.07),rgba(31,122,58,.07)),var(--paper,#fff)';   // 不透明：不要和底下的字疊在一起
+        box.innerHTML = '網站已更新到新版：2 分鐘沒有操作會自動重新整理。 <button type="button" class="btn line">立刻重新整理</button>';
+        box.querySelector('button').addEventListener('click', go); document.body.appendChild(box);
+      } catch (e) { /* 下一次再試 */ }
+    };
+    { const t = tried(); if (t && Array.isArray(t.v) && has(t.v)) try { sessionStorage.removeItem('bn-fresh'); } catch (e) { /* 略過 */ } }   // 已經是新版
+    last = Date.now() - 10 * 6e4 + 5000;   // 開啟 5 秒後先讀一次
+    setInterval(tick, 30000); setTimeout(tick, 5500);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (stale && !busy()) go(); else tick(); } });
+  }
   // 下一個「台北每月 1 日 00:00」
   const nextStart = t => { const z = new Date(t + 8 * 36e5); return Date.UTC(z.getUTCFullYear(), z.getUTCMonth() + 1, 1) - 8 * 36e5; };
   function watch(fn, every) {
+    fresh();
     const fire = () => { try { fn(); } catch (e) { /* 下一次再試 */ } };
     let tm = 0;
     const arm = () => { clearTimeout(tm); const t = clock(), ms = nextStart(t) - t + 1000; if (ms < 20 * 864e5) tm = setTimeout(() => { fire(); setTimeout(arm, 5000); }, Math.max(1000, ms)); else tm = setTimeout(arm, 10 * 864e5); };

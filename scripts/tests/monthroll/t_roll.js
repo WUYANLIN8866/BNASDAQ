@@ -103,6 +103,44 @@ const TPE = s => new Date(s + '+08:00');
   check('每日市場分析的管理員專區：2026-12 持有、推算 2027-01', dh.includes('2026-12 持有') && dh.includes('推算 2027-01 持有'), dh);
   await c3.close();
 
+  // ---------- 5. 網站重新部署後，開著的頁面自動換成新版（2026-12-01 站主回報「管理後台沒更新」）----------
+  { const c5 = await B.ctx(), a5 = await B.page(c5, 'ADMIN_fresh'), adm = SITE + '/admin.html', html0 = fs.readFileSync(adm, 'utf8');
+    await a5.clock.install({ time: TPE('2026-12-01T20:30:00') });
+    await B.login(a5, 'ADMIN_T', 'AdminTest#2026x'); await a5.goto(BASE + 'admin.html');
+    await a5.waitForFunction(() => /正式訊號：/.test((document.querySelector('#sig-cur-t') || {}).textContent || ''), null, { timeout: 120000 });
+    await a5.evaluate(() => { window.__old = 1; }); await a5.clock.fastForward(8000);
+    check('還沒更新時沒有「網站已更新」提示', await a5.evaluate(() => !document.querySelector('#bn-fresh')));
+    // fastForward 一次只觸發到期的計時器一次；讀 HTML 是非同步的，所以每跳一次就等一下（真實時間）
+    const ff = async ms => { await a5.clock.fastForward(ms); await a5.waitForTimeout(2000); };
+    // (a) 中間的伺服器每次回應都塞一段不同的 script（例如 CDN 的請求編號）：不是網站更新，不能提示
+    const reads = []; let n = 0;
+    const isRead = u => /\/admin\.html\?t=/.test(String(u));
+    await c5.route(isRead, async r => { reads.push(Date.now()); const b = fs.readFileSync(adm, 'utf8').replace('</head>', '<script>window.__ray="' + (++n) + '-' + Math.random() + '"</script></head>'); await r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: b }); });
+    for (const ms of [10 * 60e3 + 31000, 61000, 10 * 60e3, 10 * 60e3]) await ff(ms);
+    check('每次讀到的 HTML 都不一樣（伺服器亂塞 script）：30 分鐘內不提示、也不會改成每分鐘讀（讀 3～5 次）', await a5.evaluate(() => !document.querySelector('#bn-fresh') && !!window.__old) && n >= 3 && n <= 5, n);
+    await c5.unroute(isRead);
+    // (b) 真的重新部署：內嵌程式有改、版本號沒變
+    check('測試前提：admin.html 有內嵌 script', /<script>/.test(html0));
+    fs.writeFileSync(adm, html0.replace('<script>', '<script>/* 模擬重新部署：內嵌程式有改、版本號沒變 */'));
+    await ff(10 * 60e3 + 31000);
+    check('第一次讀到新版：先不提示（1 分鐘後再讀一次確認）', await a5.evaluate(() => !document.querySelector('#bn-fresh')));
+    await ff(61000);
+    await a5.waitForFunction(() => !!document.querySelector('#bn-fresh'), null, { timeout: 20000 }).catch(() => {});
+    check('約 11 分鐘內確認網站已更新：左下角提示', await a5.evaluate(() => !!document.querySelector('#bn-fresh') && /網站已更新到新版/.test(document.querySelector('#bn-fresh').textContent)));
+    await a5.clock.fastForward(60000); await a5.waitForTimeout(1500);
+    check('提示出現 1 分鐘：還沒自動重新整理（至少留 2 分鐘）', await a5.evaluate(() => !!window.__old && !!document.querySelector('#bn-fresh')));
+    await a5.screenshot({ path: SHOTS + 'roll_5_fresh.png', fullPage: false });
+    await a5.evaluate(() => document.documentElement.classList.add('ed-on')); await ff(150000);
+    check('編輯者模式開著：只提示、不自動重新整理（避免沒儲存的修改不見）', await a5.evaluate(() => !!window.__old && !!document.querySelector('#bn-fresh')));
+    await a5.evaluate(() => document.documentElement.classList.remove('ed-on'));
+    await a5.clock.fastForward(31000); await a5.waitForFunction(() => !window.__old, null, { timeout: 30000 }).catch(() => {});
+    check('2 分鐘沒有操作 → 自動重新整理成新版（舊頁面的變數不見了）', await a5.evaluate(() => !window.__old && !document.querySelector('#bn-fresh')));
+    await a5.waitForFunction(() => /正式訊號：/.test((document.querySelector('#sig-cur-t') || {}).textContent || ''), null, { timeout: 120000 }).catch(() => {});
+    await a5.evaluate(() => { window.__new = 1; });
+    for (const ms of [8000, 11 * 60e3, 11 * 60e3, 3 * 60e3]) { await a5.clock.fastForward(ms); await a5.waitForTimeout(2500); }
+    check('重新整理後不會一直重整（同一版：20 多分鐘內沒有再提示、沒有再重新整理）', await a5.evaluate(() => !!window.__new && !document.querySelector('#bn-fresh')));
+    fs.writeFileSync(adm, html0); await c5.close(); }
+
   const errs = B.errors.filter(e => !/raw\.githubusercontent|ERR_|Failed to load/.test(e.text));
   check('頁面程式錯誤 0', errs.length === 0, errs.slice(0, 5));
   fs.writeFileSync(mkPath, mk0);
