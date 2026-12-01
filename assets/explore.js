@@ -479,7 +479,7 @@
     if (d.status === 'found') return { cls: 'found', text: '找到通過全部門檻的候選，正在做最終驗證' };
     if (d.status === 'done') return { cls: 'done', text: '本輪搜尋已完成' };
     if (d.status === 'paused') return { cls: 'paused', text: '運算暫停中，恢復後本頁自動更新' };
-    if (age > STALE_MIN) return { cls: 'stale', text: '暫時未收到新進度' };
+    if (age > STALE_MIN) return { cls: 'stale', text: '資料同步延遲（不代表機器停了）' };
     // 2026-11-13 daily usage budget: 'quiet' = today's quota used up -> AI Servers keep computing but stop reporting
     const b = d.budget;
     if (b && b.mode === 'quiet') {
@@ -573,7 +573,7 @@
       if (!s || !s.updated_at || s.machine == null) return;
       if (!s.reported_at) s.reported_at = s.updated_at;
       if (s._st0 === undefined) s._st0 = s.status;
-      const ns = (s._st0 === '進行中' && isFinite(repMs(s.updated_at)) && (Date.now() - repMs(s.updated_at)) / 60000 > 10) ? '暫停' : s._st0;
+      const ns = (s._st0 === '進行中' && s.paused === true) ? '暫停' : s._st0;   // 2026-12-02：暫停只看發布端寫的 paused（發布當下重讀看板、超過 15 分鐘沒回報才為 true），前端不再用瀏覽器時間猜
       const c = ctlOf(s.machine), ns2 = (c && c.want === 'pause' && (ns === '進行中' || ns === '暫停')) ? '暫停' : ns;
       if (ns2 !== s.status) { s.status = ns2; ch = true; }
     });
@@ -585,7 +585,8 @@
     const st = statusInfo(d), age = Math.max(0, Math.round(ageMin(d.updated_at)));
     $('xp-status').className = 'xp-status ' + st.cls;
     const gen = d.generated_at ? Math.round((Date.now() - Date.parse(d.generated_at)) / 60000) : 0;
-    const gap = gen > 3 ? `<span class="xp-meta" style="background:#eee;color:#555;padding:2px 8px;border-radius:3px">資料發布中斷 ${gen} 分鐘，各台數字可能落後</span>` : '';
+    const lag = Math.max(gen, d.board_read_lag_min || 0);
+    const gap = lag > 3 ? `<span class="xp-meta" style="background:#eee;color:#555;padding:2px 8px;border-radius:3px">資料同步延遲 ${Math.round(lag)} 分鐘（各台仍在算，只是這頁數字還沒更新）</span>` : '';
     $('xp-status').innerHTML = `<span class="xp-dot" aria-hidden="true"></span><b>${esc(st.text)}</b>` + gap +
       `<span class="xp-meta">${!d.machines_total && d.machines > 1 ? d.machines + ' 台 AI Server 同時運算・' : ''}最後更新 ${tpe(d.updated_at)}（台北時間）・${age < 1 ? '不到 1 分鐘前' : age + ' 分鐘前'}・本頁每 1 分鐘自動更新</span>`;
   }
