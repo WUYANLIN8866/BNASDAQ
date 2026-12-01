@@ -372,7 +372,7 @@
   function svCard(m, k) {
     const row = (dt, dd) => `<dt>${dt}</dt><dd>${dd}</dd>`;
     // 版面：台號＋狀態 → 進度環 → 數字 → 範圍與說明（放最後，各張卡片的進度環才會對齊）
-    return `<li class="xp-sv" style="--sv:${SV_RING[m.status] || 'var(--pc-o)'}" data-n="${m.n}"><div class="xp-sv-h"><b>第 ${m.n} 台</b><span class="xp-sv-st">${svBadge(m)}${ctlNote(m.n, m.status, m.pct, m.rep)}${hpNote(m.n)}</span></div>`
+    return `<li class="xp-sv" style="--sv:${SV_RING[m.status] || 'var(--pc-o)'}" data-n="${m.n}"><div class="xp-sv-h"><b>第 ${m.n} 台</b><span class="xp-sv-st">${svBadge(m)}${ctlNote(m.n, m.status, m.pct, m.rep)}${hpNote(m)}</span></div>`
       + (HP_OPEN === m.n && ctlAdmin() ? hpPick(m) : '')
       + svRing(m, k)
       + '<dl>' + row('已算', m.done == null ? '—' : full(m.done) + ' 種') + row('分到', m.total == null ? '—' : full(m.total) + ' 種')
@@ -403,18 +403,27 @@
     const btns = cand.map(c => `<button type="button" class="xp-ctl xp-hp-b" data-n="${m.n}" data-want="help" data-target="${c.n}"${c.ok ? '' : ' disabled'}>第 ${c.n} 台${c.left != null ? `・剩 ${wan(c.left)} 萬種` : ''}${c.eta != null ? `・約 ${Math.max(1, Math.round(c.eta))} 分` : ''}${c.ok ? '' : '（還不能被切）'}</button>`).join('');
     return `<div class="xp-hp-pick"><p>選一台要分擔的 server（第 ${m.n} 台接手它的尾段）：</p>${btns || '<p>目前沒有正在運算的 server</p>'}<button type="button" class="xp-hp-x" data-n="${m.n}">取消</button></div>`;
   }
-  // 指派後的說明：送出後倒數秒數（主控約 1 分鐘內處理、該台下一次回報時開始，合計約 6 分鐘）→ 主控回覆「已指派」或不能指派的原因（15 分鐘內顯示）
-  const HP_ETA = 6 * 60000, HP_SHOW = 15 * 60000;
-  function hpNote(n) {
-    const q = (CTL.helps || {})[String(n)] || null, res = ((DATA && DATA.helps) || {})[String(n)] || null;
+  // 指派後的說明（2026-12-02 06:45 站主「為何這麼久」：原本倒數的是開始運算的時間，看起來像主控很慢）——分兩段倒數：
+  //   1) 送出後：主控處理中・約 N 秒（主控每分鐘讀一次指令檔，90 秒內會回覆）
+  //   2) 主控同意後：預計 N 秒後開始（那一台下一次回報時領到工作；各台約每 5 分鐘回報一次，從它上次回報算 5.5 分鐘）
+  //   主控不同意：顯示原因。結果顯示 15 分鐘。
+  const HP_MGR = 90 * 1000, HP_REP = 330 * 1000, HP_SHOW = 15 * 60000;
+  const cdSpan = eta => `<span class="xp-cd" data-eta="${eta}">${Math.max(1, Math.ceil((eta - Date.now()) / 1000))}</span>`;
+  function hpNote(m) {
+    const n = m.n, q = (CTL.helps || {})[String(n)] || null, res = ((DATA && DATA.helps) || {})[String(n)] || null;
     const qa = q ? Date.parse(q.at) : NaN, ra = res ? Date.parse(res.at) : NaN, rd = res ? Date.parse(res.done_at || res.at) : NaN;
     let t = '';
     if (q && !(ra >= qa)) {
-      if (Date.now() - qa > HP_SHOW + HP_ETA) return '';
-      const left = Math.ceil((qa + HP_ETA - Date.now()) / 1000);
-      t = left > 0 ? `已送出：接手第 ${esc(q.target)} 台的尾段・預計 <span class="xp-cd" data-eta="${qa + HP_ETA}">${left}</span> 秒後開始` : `已送出：接手第 ${esc(q.target)} 台的尾段・等待主控處理`;
+      if (Date.now() - qa > HP_SHOW) return '';
+      const eta = qa + HP_MGR;
+      t = Date.now() < eta ? `已送出：接手第 ${esc(q.target)} 台的尾段・主控處理中（約 ${cdSpan(eta)} 秒）` : `已送出：接手第 ${esc(q.target)} 台的尾段・等待主控處理`;
     } else if (res && Date.now() - rd < HP_SHOW) {
-      t = res.ok ? esc(`已指派：接手第 ${res.target} 台的尾段（第 ${nf.format(res.start + 1)}～${nf.format(res.end)} 種）`) : esc(`無法接手第 ${res.target} 台：${res.reason || '主控判斷不划算'}`);
+      if (!res.ok) t = esc(`無法接手第 ${res.target} 台：${res.reason || '主控判斷不划算'}`);
+      else if (m.status === '進行中') t = esc(`已接手第 ${res.target} 台的尾段（第 ${nf.format(res.start + 1)}～${nf.format(res.end)} 種）`);
+      else {
+        const rep = repMs(m.rep), eta = Math.max(isFinite(rep) ? rep + HP_REP : rd + HP_REP, rd + 60000);
+        t = esc(`已指派：接手第 ${res.target} 台的尾段（第 ${nf.format(res.start + 1)}～${nf.format(res.end)} 種）`) + '・' + (Date.now() < eta ? `預計 ${cdSpan(eta)} 秒後開始` : '等待該台回報後開始');
+      }
     }
     return t ? `<span class="xp-ctl-n">${t}</span>` : '';
   }
@@ -647,7 +656,8 @@
     const c = ctlOf(n), out = [];
     if (c) {
       const at = Date.parse(c.at), eta = at + CTL_ETA, seen = isFinite(repMs(upd)) && repMs(upd) > at + 60000;
-      if (c.want === 'run' && status !== '進行中') out.push(Date.now() < eta ? `已送出繼續・預計 ${hmS(eta)} 後更新` : '已送出繼續・等待該台回報');
+      // 2026-12-02 06:45：「繼續」的說明只在送出後 15 分鐘內顯示（之後那台早已處理過；做完的台不該一直掛著「等待該台回報」）
+      if (c.want === 'run' && status !== '進行中' && status !== '完成' && Date.now() - at < 15 * 60000) out.push(Date.now() < eta ? `已送出繼續・預計 ${hmS(eta)} 後更新` : '已送出繼續・等待該台回報');
       if (c.want === 'pause') out.push(Date.now() < eta ? `已送出暫停・預計 ${hmS(eta)} 後更新` : seen ? '已送出暫停・等待該台停止' : `已手動暫停（${hmS(at)}）`);   // 預計時間內先顯示幾點幾分後更新；之後該台還在回報＝還沒停，沒再回報＝已停
     }
     if (status === '進行中' && isNum(pctV) && pctV > NEXT_PCT) { const h = helpOf(n);   // 站主：只有畫面上的進度大於 95% 才顯示
