@@ -552,7 +552,16 @@
     const st = ((DATA && DATA.stages) || []).filter(s => s && s.machine != null), mine = st.filter(s => String(s.machine) === String(n));
     const run = mine.find(s => s.status === '進行中'); if (!run || !isNum(run.pct) || run.pct < NEXT_PCT) return null;
     const re = /接手第\s*(\d+)\s*台/, w = mine.find(s => s !== run && s.status === '等待中' && re.test(String(s.name || '')));
-    if (w) return +re.exec(String(w.name))[1];
+    if (w) {   // 先用範圍判斷（等待中那一段緊接在誰正在算的那一段後面，就是輔助誰；說明文字寫的台號可能是舊的），判斷不出來才用說明文字
+      let cur = w;
+      for (let i = 0; i < 12 && cur; i++) {
+        const g = rangeOf(cur), prev = g && st.find(x => x !== cur && String(x.machine) !== String(n) && (rangeOf(x) || [])[1] + 1 === g[0]);
+        if (prev && prev.status === '進行中') return +prev.machine;
+        cur = prev || (g && st.find(x => x !== cur && String(x.machine) === String(n) && x.status === '等待中' && (rangeOf(x) || [])[1] + 1 === g[0])) || null;
+        if (!prev && !cur) break;
+      }
+      return +re.exec(String(w.name))[1];
+    }
     let best = 0, left = 0;
     st.forEach(s => { if (String(s.machine) === String(n) || s.status !== '進行中' || !isNum(s.total) || !isNum(s.done) || s.pct >= NEXT_PCT) return; if (s.total - s.done > left) { left = s.total - s.done; best = +s.machine; } });
     return best;
