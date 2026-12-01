@@ -334,6 +334,14 @@
     const want = m.status === '進行中' ? 'pause' : 'run';
     return `<button type="button" class="badge xp-ctl xp-${want === 'pause' ? 'run' : 'pause'}" data-n="${m.n}" data-want="${want}" title="${want === 'pause' ? '按一下：暫停這一台' : '按一下：讓這一台繼續運算'}">${esc(m.status)}</button>`;
   }
+  // 最後回報超過 5 分鐘：管理員看到「強制回報」按鈕；按過之後改顯示預計幾點幾分更新（該台有新回報就消失）
+  function repBtn(m) {
+    if (m.status !== '進行中' && m.status !== '暫停') return '';
+    const ms = repMs(m.rep); if (!isFinite(ms) || (Date.now() - ms) / 60000 <= REP_MIN) return '';
+    const c = repOf(m.n), at = c ? Date.parse(c.at) : NaN;
+    if (c && at > ms) return `<p class="xp-rep-n">${esc(Date.now() < at + CTL_ETA ? `已送出強制回報・預計 ${hmS(at + CTL_ETA)} 後更新` : '已送出強制回報・等待該台回報')}</p>`;
+    return ctlAdmin() ? `<p class="xp-rep-n"><button type="button" class="xp-ctl xp-rep-b" data-n="${m.n}" data-want="report" title="叫這一台立刻回報一次進度">強制回報</button></p>` : '';
+  }
   function svCard(m, k) {
     const row = (dt, dd) => `<dt>${dt}</dt><dd>${dd}</dd>`;
     // 版面：台號＋狀態 → 進度環 → 數字 → 範圍與說明（放最後，各張卡片的進度環才會對齊）
@@ -341,7 +349,7 @@
       + svRing(m, k)
       + '<dl>' + row('已算', m.done == null ? '—' : full(m.done) + ' 種') + row('分到', m.total == null ? '—' : full(m.total) + ' 種')
       + row('已回測', m.tested == null ? '—' : full(m.tested) + ' 組') + row('本段最佳', m.best == null ? '—' : pct(m.best))
-      + (m.rep && hm(m.rep) ? row('最後回報', esc(hm(m.rep)) + '（' + agoTxt(m.rep) + '）') : '') + '</dl>'
+      + (m.rep && hm(m.rep) ? row('最後回報', esc(hm(m.rep)) + '（' + agoTxt(m.rep) + '）') : '') + '</dl>' + repBtn(m)
       + (m.ranges.length || m.notes.length ? '<p class="xp-sv-r">' + m.ranges.map(([a, b]) => `第 ${nf.format(a)}～${nf.format(b)} 種`).concat(m.notes.map(esc)).join('<br>') + '</p>' : '')
       + '</li>';
   }
@@ -510,7 +518,9 @@
   // 網頁不能直接對 AI Server 講話：管理員按狀態標籤 → 用管理後台的 PAT 把指令寫進 srvctl 分支的 cmd.json →
   //   第 1 台每個循環讀指令（繼續＝叫醒那一台；暫停＝寫 w<k>_ctl 讓那一台停手）。CTL_ETA＝預計幾分鐘後看得到狀態改變。
   const CTL_BRANCH = 'srvctl', CTL_FILE = 'cmd.json', CTL_ETA = 5 * 60000, NEXT_PCT = 0.95;
-  let CTL = { cmds: {} }, CTL_BUSY = false;
+  let CTL = { cmds: {}, reps: {} }, CTL_BUSY = false;
+  const REP_MIN = 5;   // 站主：最後回報超過 5 分鐘就顯示「強制回報」按鈕
+  const repOf = n => (CTL.reps || {})[String(n)] || null;
   const ctlOf = n => (CTL.cmds || {})[String(n)] || null;
   const ctlAdmin = () => { try { const x = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); return x && x.role === 'admin' ? x : null; } catch (e) { return null; } };
   const hmS = ms => { const z = new Date(ms + 8 * 36e5), p = v => String(v).padStart(2, '0'); return p(z.getUTCHours()) + ':' + p(z.getUTCMinutes()); };
@@ -518,7 +528,10 @@
     const out = {}, put = (k, c) => { if (c && (c.want === 'run' || c.want === 'pause') && isFinite(Date.parse(c.at)) && (!out[k] || Date.parse(c.at) > Date.parse(out[k].at))) out[k] = c; };
     Object.keys((j && j.cmds) || {}).forEach(k => put(k, j.cmds[k]));
     try { const l = JSON.parse(localStorage.getItem('bn-srvctl') || '{}'); Object.keys(l).forEach(k => put(k, l[k])); } catch (e) {}
-    return { cmds: out };
+    const reps = {}, putR = (k, c) => { if (c && isFinite(Date.parse(c.at)) && (!reps[k] || Date.parse(c.at) > Date.parse(reps[k].at))) reps[k] = c; };
+    Object.keys((j && j.reps) || {}).forEach(k => putR(k, j.reps[k]));
+    try { const l = JSON.parse(localStorage.getItem('bn-srvrep') || '{}'); Object.keys(l).forEach(k => putR(k, l[k])); } catch (e) {}
+    return { cmds: out, reps };
   };
   async function ctlLoad() {
     if (LOCAL) { CTL = ctlMerge(null); return; }
@@ -539,9 +552,9 @@
       if (!g.ok) throw new Error('讀不到指令檔（' + g.status + '）');
       const cur = await g.json(); let j = {};
       try { j = JSON.parse(decodeURIComponent(escape(atob(String(cur.content || '').replace(/\s/g, ''))))); } catch (e) {}
-      j.v = 1; j.cmds = j.cmds || {}; j.cmds[String(n)] = cmd; j.updated = cmd.at;
-      const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: `srvctl: 第 ${n} 台 → ${want === 'run' ? '繼續運算' : '暫停'}`, branch: CTL_BRANCH, sha: cur.sha, content: btoa(unescape(encodeURIComponent(JSON.stringify(j, null, 1)))) }) });
-      if (r.ok) { try { const l = JSON.parse(localStorage.getItem('bn-srvctl') || '{}'); l[String(n)] = cmd; localStorage.setItem('bn-srvctl', JSON.stringify(l)); } catch (e) {} CTL = ctlMerge(j); return cmd; }
+      j.v = 1; j.cmds = j.cmds || {}; j.reps = j.reps || {}; if (want === 'report') j.reps[String(n)] = { at: cmd.at, by: cmd.by }; else j.cmds[String(n)] = cmd; j.updated = cmd.at;
+      const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: `srvctl: 第 ${n} 台 → ${want === 'run' ? '繼續運算' : want === 'report' ? '強制回報' : '暫停'}`, branch: CTL_BRANCH, sha: cur.sha, content: btoa(unescape(encodeURIComponent(JSON.stringify(j, null, 1)))) }) });
+      if (r.ok) { try { const key = want === 'report' ? 'bn-srvrep' : 'bn-srvctl', l = JSON.parse(localStorage.getItem(key) || '{}'); l[String(n)] = cmd; localStorage.setItem(key, JSON.stringify(l)); } catch (e) {} CTL = ctlMerge(j); return cmd; }
       if (r.status !== 409 && r.status !== 422) throw new Error('指令寫入失敗（' + r.status + '）');
     }
     throw new Error('指令寫入失敗（同時有人在寫，請再按一次）');
