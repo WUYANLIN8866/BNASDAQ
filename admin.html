@@ -206,7 +206,7 @@
   window.BN=window.BN||{};window.BN.adminFold={reveal,all};
 })();
 </script>
-<script src="assets/site.js?v=1f3c4d8f9f"></script><script src="assets/auth.js?v=10e63b39b4"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/mroll.js?v=ad6a7761da"></script><script src="assets/sigpie.js?v=5041b9acba"></script>
+<script src="assets/site.js?v=1f3c4d8f9f"></script><script src="assets/auth.js?v=10e63b39b4"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/mroll.js?v=ad6a7761da"></script><script src="assets/sigpie.js?v=a1c49ef160"></script>
 <script>
 (async function(){
   const sess=BN.auth.require('admin'); if(!sess) return;
@@ -520,6 +520,36 @@
       BN.mroll.watch(chk);BN.mroll.poll(()=>market,m=>{market=m;chk();});}}
   // 訊號明細（正式訊號、推算、自訂收盤、最近 24 個月）：月份依 assets/mroll.js 的換月結果（台北每月 1 日 00:00 起本月＝新月份）
   let SIG=null;
+  // 2026-12-01 站主截圖：管理後台的推算和會員專區的「最可能」持有「不一樣」。兩個都對（問的問題不同），
+  //   推算上方加一張表，把兩個答案並排：「如果現在價格就是月底收盤」＋「模擬到月底的機率（和會員專區同一個算法、同一個起算價結果相同）」＋價位帶。
+  let FHS=null, LF=null, SIMSEQ=0; const BANDS={};
+  const T_=w=>rules.holdingText(w), pc_=x=>(x*100).toFixed(1)+'%';
+  const bandOf=(m2,L2,id)=>{const pr=L2.preps&&L2.preps[id],c2=m2.current,k=m2.k||market.k,SP=BN.sigpie; if(!pr||!SP||!SP.band||!(k>0))return null;
+    const key=id+'|'+m2.asof+'|'+c2.m+'|'+c2.c.toFixed(2)+'|'+c2.H.toFixed(4)+'|'+c2.L.toFixed(4); if(BANDS[key])return BANDS[key]; if(Object.keys(BANDS).length>40)for(const x in BANDS)delete BANDS[x];
+    try{return BANDS[key]=SP.band(x=>{const u=x*k;return pr.w(u,Math.max(c2.H,u),Math.min(c2.L,u));},c2.c);}catch(e){return null;}};
+  function provSum(m2,L2){const c2=m2.current,nM=nextMonth(c2.m),left=rules.tradingDaysLeft(m2.asof,c2.m);
+    return '<div class="tblwrap"><table class="tbl" id="prov-sum"><thead><tr><th class="l">模型</th><th class="l">如果現在價格就是 '+esc(c2.m)+' 月底收盤 → '+esc(nM)+'</th><th class="l">模擬到月底的機率（同會員專區）</th></tr></thead><tbody>'
+      +STR().map(st=>{const d=L2.provisional.detail&&L2.provisional.detail[st.id],segs=bandOf(m2,L2,st.id),here=segs&&BN.sigpie.bandAt(segs,c2.c);
+        return '<tr><td class="l"><b>'+esc(st.id)+'</b></td><td class="l"><span class="badge '+(L2.provisional.w[st.id]>=1?'qld':L2.provisional.w[st.id]<=0?'shv':'half')+'">'+esc(T_(L2.provisional.w[st.id]))+'</span>'+(d?' 成立 '+d.votes+'／'+d.of:'')
+          +(here?'<div class="small">現在 '+c2.c.toFixed(2)+' 落在 '+esc(T_(here.w))+' 這一段：'+here.a.toFixed(2)+'～'+here.b.toFixed(2)+'（寬 '+((here.b/here.a-1)*100).toFixed(1)+'%）</div>':'')+'</td>'
+          +'<td class="l" id="ps-'+esc(st.id)+'">'+(left===0?'今天是 '+esc(c2.m)+' 最後一個交易日：左邊的推算就是結果':'計算中…')+'</td></tr>';}).join('')
+      +'</tbody></table></div>'
+      +'<div class="pband-g" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 24px;margin:10px 0">'+STR().map(st=>{const segs=bandOf(m2,L2,st.id);
+        return segs?'<div><div class="small"><b>'+esc(st.id)+'</b> 價位帶：月底收盤落在哪一段 → '+esc(nM)+' 持有（現在價格 ±10%'+(c2.days>0?'，本月高低點照現在':'')+'）</div>'+BN.sigpie.bandHtml(segs,c2.c,T_)+'</div>':'';}).join('')+'</div>'
+      +'<p class="small">兩欄問的問題不同：左邊＝「如果現在價格就是月底收盤」；右邊＝還剩 '+left+' 個交易日，從現在價格模擬到月底 10,000 次的結果（會員專區顯示的就是右邊）。現在價格落在很窄的一段時，兩邊常常不同。</p>';}
+  function simFill(m2,L2){const c2=m2.current,left=rules.tradingDaysLeft(m2.asof,c2.m),px=c2.c;
+    if(left===0)return;
+    const fill=F=>STR().forEach(st=>{const td=document.getElementById('ps-'+st.id);if(!td)return;const ps=F.probs[st.id];if(!ps){td.textContent='—';return;}
+      const best=ps.slice().sort((a,b)=>b.p-a.p)[0],pv=L2.provisional.w[st.id];
+      td.innerHTML='最可能 <span class="badge '+(best.w>=1?'qld':best.w<=0?'shv':'half')+'">'+esc(T_(best.w))+'</span> <b>'+pc_(best.p)+'</b>'
+        +'<div class="small">'+ps.map(x=>esc(T_(x.w))+' '+pc_(x.p)).join('、')+'（從 QQQ '+F.from.toFixed(2)+' 起算，模擬 '+F.n.toLocaleString('en-US')+' 次；月底收盤 90% 落在 '+F.price.p5.toFixed(2)+'～'+F.price.p95.toFixed(2)+'）</div>'
+        +(best.w!==pv?'<div class="small"><b>和左邊不同</b>：還剩 '+F.days+' 個交易日，月底價多半會離開現在這一段，本月高低點也會變。</div>':'');});
+    const reuse=LF&&LF.asof===m2.asof&&LF.month===c2.m&&Math.abs(px/LF.from-1)<0.01&&Date.now()-LF.at<15*60e3;
+    if(reuse){fill(LF);return;}
+    const my=++SIMSEQ;
+    setTimeout(async()=>{try{FHS=FHS||fetch('data/qqq_fhs.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('qqq_fhs.json '+r.status);return r.json();});
+      const fhs=await FHS;if(my!==SIMSEQ)return;const F=rules.forecast(m2,fhs,{n:10000,preps:L2.preps});F.from=px;F.at=Date.now();LF=F;if(my!==SIMSEQ)return;fill(F);}
+      catch(e){FHS=null;STR().forEach(st=>{const td=document.getElementById('ps-'+st.id);if(td)td.textContent='模擬失敗：'+(e.message||e);});}},30);}
   function drawSignals(tb,rs){
     const V=BN.mroll.view(market,rules,{live:false}),mk=V.mk,R0=V.info;
     const L=rules.latest(mk,tb);const S=L.series;const c=mk.current;const bv=rules.spec&&rules.spec.b_ver;
@@ -539,8 +569,9 @@
       if(lv)$('#mstat').innerHTML=mstat0+'｜QQQ '+esc(BN.liveq.tag(lv))+' 即時 <b>'+lv.p.toFixed(2)+'</b>（'+esc(lv.ses)+(c2.days>0?'，U '+c2.U.toFixed(4)+'，本月高 '+c2.H.toFixed(4)+'／低 '+c2.L.toFixed(4):'')+'）';
       const asT=c2.days===0?(m2.roll?m2.roll.from+' 月底收盤 ':'最新收盤 ')+c2.c.toFixed(2)+'（'+c2.m+' 還沒有交易日）':(lv?'QQQ '+BN.liveq.tag(lv)+' 即時價 ':'最新收盤 ')+c2.c.toFixed(2);
       $('#sig-prov-t').textContent='推算：把'+asT+' 當作 '+c2.m+' 月底收盤（決定 '+nextMonth(c2.m)+' 持有）';
-      put('#sig-prov',condRows(L2.provisional,'prov',m2)
-      +'<p class="small">翻轉價位（原始價）：'+STR().map(st=>{const f=L2.flips[st.id]||{};return esc(st.id)+' 往下 '+(f.down?f.down.raw.toFixed(2)+' → '+rules.holdingText(f.down.w):'無')+'、往上 '+(f.up?f.up.raw.toFixed(2)+' → '+rules.holdingText(f.up.w):'無');}).join('｜')+'</p>');};
+      put('#sig-prov',provSum(m2,L2)+condRows(L2.provisional,'prov',m2)
+      +'<p class="small">最近的翻轉價位（原始價）：'+STR().map(st=>{const f=L2.flips[st.id]||{};return esc(st.id)+' 往下 '+(f.down?f.down.raw.toFixed(2)+' → '+rules.holdingText(f.down.w):'無')+'、往上 '+(f.up?f.up.raw.toFixed(2)+' → '+rules.holdingText(f.up.w):'無');}).join('｜')+'（更遠的價格可能再翻轉，見上方價位帶）</p>');
+      simFill(m2,L2);};
     prov(mk,L);
     const custom=()=>{const px=+$('#custom').value;if(!(px>0))return;const e=rules.provisional(S,px*market.k,c,L.preps);put('#sig-custom','<p class="sp-ch">自訂收盤 '+px.toFixed(2)+' 當作 '+esc(c.m)+' 月底收盤的推算</p>'+condRows(e,'custom'));};
     $('#custom').oninput=custom;custom();

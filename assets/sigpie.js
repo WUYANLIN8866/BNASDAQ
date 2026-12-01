@@ -280,5 +280,48 @@
     return { official: fin, price: fin, macro, macroOf, fixedOf, pendOf, infoOf, custom: '無（不會自動更新）' };
   }
 
-  BN.sigpie = { html, bind, how, next, foldAll, side, plainRows };
+  // ---------- 價位帶（2026-12-01 站主：管理後台的推算和會員專區的「最可能」，兩個畫面「不一樣」）----------
+  //   推算＝「如果現在價格就是月底收盤（本月高低點照現在）」；同一個模型在不同的月底價格會一段一段地換持有，
+  //   不只最近的兩個翻轉價位（過關票數剛好在邊緣的模型，±10% 內常常翻轉好幾次）。
+  //   band(wAt, px, opt)：wAt(原始價)→持有；在 px×(1±opt.r，預設 10%) 之間等距掃描 opt.n 點（預設 600），
+  //     每個換段的地方再用二分法找到「分」→ [{a, b, w}]（a～b＝這一段的原始價，兩端都算過；比掃描間隔更窄的段可能漏掉）
+  //   bandHtml(segs, px, T)：色條（綠 QLD、灰 SHV、金 半倉）＋現在價格的直線＋每一段的價格表；T＝rules.holdingText
+  function band(wAt, px, o) {
+    // 全部用「分」（整數）算：每一段的起點、終點都是實際算過、確定在這一段裡的價格，下一段從終點加 1 分開始
+    o = o || {}; const r = o.r || 0.1, n = o.n || 600, lo = Math.round(px * (1 - r) * 100), hi = Math.round(px * (1 + r) * 100), step = Math.max(1, Math.round((hi - lo) / n)), segs = [];
+    const W = c => wAt(c / 100);
+    let a = lo, wa = W(lo), cur = lo;
+    while (cur < hi) {
+      const nx = Math.min(hi, cur + step), w = W(nx);
+      if (w === wa) { cur = nx; continue; }
+      let l = cur, h = nx; while (h - l > 1) { const m = (l + h) >> 1; if (W(m) === wa) l = m; else h = m; }
+      segs.push({ a: a / 100, b: l / 100, w: wa }); a = h; wa = W(h); cur = h;
+    }
+    segs.push({ a: a / 100, b: hi / 100, w: wa });
+    return segs;
+  }
+  const bcls = w => w >= 1 ? 'qld' : w <= 0 ? 'shv' : 'half';
+  function bandCss() {
+    if (document.getElementById('bn-pband-css')) return;
+    const st = document.createElement('style'); st.id = 'bn-pband-css';
+    st.textContent = '.pband{position:relative;display:flex;height:16px;border:1px solid var(--line);margin:6px 0 2px}.pband span{display:block;height:100%}'
+      + '.pband .qld{background:rgba(27,175,122,.55)}.pband .half{background:rgba(184,151,90,.65)}.pband .shv{background:rgba(111,127,147,.5)}'
+      + '.pband i{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;background:var(--ink)}'
+      + '.pband-ax{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}'
+      + '.pband-t{border-collapse:collapse;font-size:13.5px;margin:4px 0 2px;font-variant-numeric:tabular-nums}.pband-t td{padding:2px 10px 2px 0;border:0;white-space:nowrap}.pband-t tr.now td{font-weight:700}';
+    document.head.appendChild(st);
+  }
+  function bandHtml(segs, px, T) {
+    bandCss();
+    const lo = segs[0].a, hi = segs[segs.length - 1].b, W = x => (x - lo) / (hi - lo) * 100, f2 = x => x.toFixed(2);
+    const bar = '<div class="pband" role="img" aria-label="' + esc(segs.map(s => T(s.w) + ' ' + f2(s.a) + '～' + f2(s.b)).join('，')) + '">'
+      + segs.map(s => '<span class="' + bcls(s.w) + '" style="width:' + Math.max(0, W(s.b) - W(s.a)).toFixed(3) + '%"></span>').join('')
+      + '<i style="left:' + W(px).toFixed(2) + '%" title="現在 ' + f2(px) + '"></i></div><div class="pband-ax"><span>' + f2(lo) + '</span><span>現在 ' + f2(px) + '</span><span>' + f2(hi) + '</span></div>';
+    const rows = segs.map(s => { const now = px >= s.a - 0.005 && px <= s.b + 0.0099; return '<tr' + (now ? ' class="now"' : '') + '><td><span class="badge ' + bcls(s.w) + '">' + esc(T(s.w)) + '</span></td><td>' + f2(s.a) + '～' + f2(s.b) + (now ? ' ◀ 現在' : '') + '</td></tr>'; }).join('');
+    return bar + '<table class="pband-t"><tbody>' + rows + '</tbody></table>';
+  }
+  // 現在價格所在的那一段
+  const bandAt = (segs, px) => segs.find(s => px >= s.a - 0.005 && px <= s.b + 0.0099) || null;
+
+  BN.sigpie = { html, bind, how, next, foldAll, side, plainRows, band, bandHtml, bandAt };
 })();

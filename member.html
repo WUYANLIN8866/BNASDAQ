@@ -130,7 +130,7 @@
   <div id="ph"></div>
 </div>
 </div></div></div>
-<script src="assets/site.js?v=1f3c4d8f9f"></script><script src="assets/auth.js?v=10e63b39b4"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/lt-engine.js?v=e310a7c2bc"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/sigpie.js?v=5041b9acba"></script><script src="assets/mroll.js?v=ad6a7761da"></script><script src="assets/probhist.js?v=e197ed5bd8"></script>
+<script src="assets/site.js?v=1f3c4d8f9f"></script><script src="assets/auth.js?v=10e63b39b4"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/lt-engine.js?v=e310a7c2bc"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/sigpie.js?v=a1c49ef160"></script><script src="assets/mroll.js?v=ad6a7761da"></script><script src="assets/probhist.js?v=e197ed5bd8"></script>
 <script>
 (async function(){
   const sess=BN.auth.require(); if(!sess) return;
@@ -160,7 +160,7 @@
     // 2026-12-01 站主：「為何跨月沒有更新本月持有及下月預測，我要每個月的第一天的 00:00 自動更新跟模型持有資產有關的所有網站顯示」。
     //   「本月／下月」改由 assets/mroll.js 依台北時間決定：每月 1 日 00:00 起就換月（上個月最後一個交易日還沒收盤時本月持有標「待定案」，收盤後自動定案）。
     //   開著的頁面：換月那一刻、每 60 秒、回到頁面時檢查；每 5 分鐘重讀 data/market.json（網站抓到月底收盤或新的一天就整個重畫）。
-    let market=market0, B=null, BK='', L=null, statusBase='', seq=0, lastF=null, cost=0, TG='';
+    let market=market0, B=null, BK='', L=null, statusBase='', seq=0, lastF=null, cost=0, TG='', BANDS={};
     const fhsP=get('data/qqq_fhs.json');
     // 會員持有資產的「策略比較」（assets/mh.js）用的本月目標：內容有變才通知
     const targets=(Lk,info)=>{const pend=!!(info&&info.rolled&&info.state!=='final'), month=Lk&&Lk.lastComplete.month?rules.nextMonth(Lk.lastComplete.month):'—';
@@ -202,18 +202,28 @@
         :left===0?'今天是 '+esc(cc.m)+' 最後一個交易日，下面用'+pxTxt+'推算；收盤後才是 '+esc(nM)+' 的正式判斷。'
         :'下個月＝<b>'+esc(nM)+'</b>。'+esc(cc.m)+' 還有 <b>'+left+'</b> 個交易日，月底收盤還沒出來，所以用模擬估計機率（計算中…）');
       const asTxt=cc.days===0?esc(info.from)+' 月底收盤 '+cc.c.toFixed(2)+'（'+esc(cc.m)+' 還沒有交易日）':pxTxt;
+      // 價位帶（2026-12-01 站主：推算和「最可能」不一樣）：同一個價格、同一個本月高低點只掃描一次
+      const SP=BN.sigpie, kq=mk.k||market.k, bandOf=id=>{const pr=Lk.preps&&Lk.preps[id]; if(!pr||!SP||!SP.band||!(kq>0))return null;
+        const key=id+'|'+mk.asof+'|'+cc.m+'|'+cc.c.toFixed(2)+'|'+cc.H.toFixed(4)+'|'+cc.L.toFixed(4); if(BANDS[key])return BANDS[key]; if(Object.keys(BANDS).length>40)BANDS={};
+        try{const segs=SP.band(x=>{const u=x*kq;return pr.w(u,Math.max(cc.H,u),Math.min(cc.L,u));},cc.c);return BANDS[key]=segs;}catch(e){return null;}};
       const card=(st,F)=>{const pv=Lk.provisional.w[st.id], fl=Lk.flips[st.id]||{};
-        let pr='';
+        let pr='', best=null;
         if(!Lk.preps||!Lk.preps[st.id]) pr='<div class="small">這一條的資料暫時無法取得，請稍後重新整理。</div>';
-        else if(F){const ps=F.probs[st.id]; const best=ps.slice().sort((a,b)=>b.p-a.p)[0];
+        else if(F){const ps=F.probs[st.id]; best=ps.slice().sort((a,b)=>b.p-a.p)[0];
           pr='<div class="small">'+esc(nM)+' 持有'+(F.n===1?'（'+(fin?'正式判斷':'以'+pxTxt+'推算')+'）':'機率（模擬 '+F.n.toLocaleString('en-US')+' 次'+(F.from?'，從 QQQ '+F.from.toFixed(2)+' 起算':'')+'）')+'</div><div class="pbar" role="img" aria-label="'+esc(ps.map(x=>T(x.w)+' '+pc(x.p)).join('，'))+'">'+ps.filter(x=>x.p>0).map(x=>'<span class="'+cls(x.w)+'" style="width:'+(x.p*100).toFixed(2)+'%"></span>').join('')+'</div>'
             +'<ul class="plist">'+ps.map(x=>'<li><span class="badge '+cls(x.w)+'">'+T(x.w)+'</span> <b>'+pc(x.p)+'</b></li>').join('')+'</ul>'
             +'<div class="hold" style="font-size:22px;margin-top:6px">最可能：'+T(best.w)+'（'+pc(best.p)+'）</div>';}
         else pr='<div class="small">模擬計算中…</div>';
-        const parts=[]; if(fl.down) parts.push('月底收盤 ≤ <b class="num">'+fl.down.raw.toFixed(2)+'</b> → '+T(fl.down.w)); if(fl.up) parts.push('月底收盤 ≥ <b class="num">'+fl.up.raw.toFixed(2)+'</b> → '+T(fl.up.w));
+        const parts=[]; if(fl.down) parts.push('往下 ≤ <b class="num">'+fl.down.raw.toFixed(2)+'</b> 變 '+T(fl.down.w)); if(fl.up) parts.push('往上 ≥ <b class="num">'+fl.up.raw.toFixed(2)+'</b> 變 '+T(fl.up.w));
+        const segs=bandOf(st.id), here=segs&&SP.bandAt(segs,cc.c);
+        // 「如果現在價格就是月底」和模擬的「最可能」不同時，說明原因（兩個都對：問的問題不同）
+        const why=F&&F.n>1&&best&&best.w!==pv?'<div class="small why" style="margin:6px 0;padding:6px 10px;border-left:3px solid var(--line)"><b>為什麼和上面的「最可能」不同？</b>上面是模擬到月底的機率；這裡是「如果現在價格就是月底收盤」。'
+          +(here?'現在 '+cc.c.toFixed(2)+' 剛好落在 '+T(here.w)+' 這一段（'+here.a.toFixed(2)+'～'+here.b.toFixed(2)+'，寬 '+((here.b/here.a-1)*100).toFixed(1)+'%）；':'')
+          +esc(cc.m)+' 還有 '+F.days+' 個交易日，模擬的月底收盤 90% 落在 '+F.price.p5.toFixed(2)+'～'+F.price.p95.toFixed(2)+'、本月高低點也會跟著變，所以 '+pc(best.p)+' 的模擬結果是 '+T(best.w)+'。</div>':'';
         return '<div class="card"><h4>'+esc(st.id)+'</h4>'+pr
-          +'<div class="next"><div class="small">用'+asTxt+'當作 '+esc(cc.m)+' 月底收盤 → '+esc(nM)+' 持有</div><div class="hold" style="font-size:20px">'+T(pv)+'</div>'
-          +'<div class="small">翻轉價位：'+(parts.length?parts.join('；')+'（±40% 範圍內）':'±40% 範圍內結論不變')+'</div></div></div>';};
+          +'<div class="next"><div class="small">如果 '+esc(cc.m)+' 月底收盤＝'+asTxt+(cc.days>0?'（本月高低點照現在）':'')+'→ '+esc(nM)+' 持有</div><div class="hold" style="font-size:20px">'+T(pv)+'</div>'+why
+          +(segs?'<div class="small" style="margin-top:6px">價位帶：月底收盤落在哪一段 → '+esc(nM)+' 持有（現在價格 ±10%'+(cc.days>0?'，本月高低點照現在':'')+'）</div>'+SP.bandHtml(segs,cc.c,T):'')
+          +'<div class="small">最近的翻轉價位：'+(parts.length?parts.join('；'):'±40% 範圍內結論不變')+'</div></div></div>';};
       const det={n:1,probs:Object.fromEntries(VIS.map(s=>[s.id,s.levels.map(w=>({w,p:w===Lk.provisional.w[s.id]?1:0}))]))};
       if(left===0){$('#cards').innerHTML=VIS.map(st=>card(st,det)).join('');nowRows(Lk,det,fin,cc.m,info);if(BN.probhist)BN.probhist.live(det,mk,lv,fin,sess.role==='admin'&&Lk.provisional?Lk.provisional.detail:null);return;}
       // 機率模擬：價格和上次模擬差不到 1%、且 15 分鐘內算過，就沿用上次的結果（標明起算價）

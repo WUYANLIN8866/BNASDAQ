@@ -39,7 +39,7 @@ const TPE = s => new Date(s + '+08:00');
   check('換月說明出現（已換月、本月持有＝2026-11 月底收盤後的正式判斷）', await p.evaluate(() => !document.querySelector('#rollnote').hidden && /已換月/.test(document.querySelector('#rollnote').textContent) && /2026-11 月底收盤後的正式判斷/.test(document.querySelector('#rollnote').textContent)));
   await p.waitForFunction(() => /2027-01 持有機率（模擬 10,000 次/.test(document.querySelector('#cards').textContent), null, { timeout: 120000 }).catch(() => {});
   check('下月卡片＝2027-01 機率（從 11 月底收盤模擬 12 月 22 個交易日）', await p.evaluate(() => /2027-01 持有機率（模擬 10,000 次，從 QQQ 658\.15 起算）/.test(document.querySelector('#cards').textContent) && /2026-12 還有 <b>22<\/b> 個交易日|2026-12 還有 22 個交易日/.test(document.querySelector('#prob-head').innerHTML)), await txt(p, '#prob-head'));
-  check('卡片的推算寫清楚是 11 月底收盤（12 月還沒有交易日）', /用2026-11 月底收盤 658\.15（2026-12 還沒有交易日）當作 2026-12 月底收盤 → 2027-01 持有/.test(await txt(p, '#cards')));
+  check('卡片的推算寫清楚是 11 月底收盤（12 月還沒有交易日）', /如果 2026-12 月底收盤＝2026-11 月底收盤 658\.15（2026-12 還沒有交易日）→ 2027-01 持有/.test(await txt(p, '#cards')));
   const t1 = await p.evaluate(() => BN.memberTargets); check('策略比較的本月目標換成 2026-12、不是待定案', t1 && t1.month === '2026-12' && !t1.pending && t1.list.every(x => !/待定案/.test(x.text)), t1);
   check('狀態列：資料截至 2026-11-30（收盤）', /市場資料截至 2026-11-30（QQQ 收盤 658\.15）/.test(await txt(p, '#status')), await txt(p, '#status'));
   // 歷史機率走勢：11/30 那一格仍是正式判斷，多一格「今天」（12/1）放 2027-01 的機率

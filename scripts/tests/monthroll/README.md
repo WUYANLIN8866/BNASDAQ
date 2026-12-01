@@ -1,12 +1,13 @@
 # 換月測試（2026-12-01）
 
-對象：`assets/mroll.js`、`member.html`、`admin.html`、`assets/daily-models.js`、`assets/probhist.js` 的換月（台北每月 1 日 00:00）。
+對象：`assets/mroll.js`、`member.html`、`admin.html`、`assets/daily-models.js`、`assets/probhist.js` 的換月（台北每月 1 日 00:00）；`assets/sigpie.js` 的價位帶（t_band.js）。
 
 需要**真實的會員規則**（明文不在這個 repo）：建法同 `../probhist/README.md`（私人 Artifact「BNASDAQ 會員規則」與「BNASDAQ 回測產生器」，用測試金鑰加密放進本機測試站）。
 測試資料要是 2026-11-30 收盤的 `data/market.json`。預期的持有一律在頁面裡用會員規則現算，這個資料夾不寫任何持有結果。
 
 ```
 node t_roll.js      # 40 項
+node t_band.js      # 12 項：推算與機率的價位帶、說明、管理後台對照表（台北 2026-12-01 22:30、QQQ 661.99）
 ```
 
 | 段落 | 內容 |
