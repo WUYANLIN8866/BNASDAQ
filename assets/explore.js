@@ -334,7 +334,7 @@
     const want = m.status === '進行中' ? 'pause' : 'run';
     return `<button type="button" class="badge xp-ctl xp-${want === 'pause' ? 'run' : 'pause'}" data-n="${m.n}" data-want="${want}" title="${want === 'pause' ? '按一下：暫停這一台' : '按一下：讓這一台繼續運算'}">${esc(m.status)}</button>`;
   }
-  // 最後回報超過 5 分鐘：管理員看到「強制回報」按鈕；按過之後改顯示預計幾點幾分更新（該台有新回報就消失）
+  // 最後回報超過 REP_MIN（10 分鐘）：管理員看到「強制回報」按鈕；按過之後改顯示「預計 N 秒後更新」並每秒倒數（該台有新回報就消失）
   function repBtn(m) {
     if (m.status !== '進行中' && m.status !== '暫停') return '';
     const ms = repMs(m.rep); if (!isFinite(ms) || (Date.now() - ms) / 60000 <= REP_MIN) return '';
@@ -352,8 +352,19 @@
   }
   function repBtn2(m, ms) {
     const c = repOf(m.n), at = c ? Date.parse(c.at) : NaN;
-    if (c && at > ms) return `<p class="xp-rep-n">${esc(Date.now() < at + CTL_ETA ? `已送出強制回報・預計 ${hmS(at + CTL_ETA)} 後更新` : '已送出強制回報・等待該台回報')}</p>`;
+    // 2026-12-02 06:08 站主：「預計 06:11 後更新 改成 預計 ?? 秒後更新」「秒數要倒數」→ 剩下的秒數放在 .xp-cd，cdTick 每秒更新；歸零後重畫成「等待該台回報」
+    if (c && at > ms) {
+      const eta = at + CTL_ETA, left = Math.ceil((eta - Date.now()) / 1000);
+      return left > 0 ? `<p class="xp-rep-n">已送出強制回報・預計 <span class="xp-cd" data-eta="${eta}">${left}</span> 秒後更新</p>`
+        : `<p class="xp-rep-n">${esc('已送出強制回報・等待該台回報')}</p>`;
+    }
     return ctlAdmin() ? `<p class="xp-rep-n"><button type="button" class="xp-ctl xp-rep-b" data-n="${m.n}" data-want="report" title="叫這一台立刻回報一次進度">強制回報</button></p>` : '';
+  }
+  // 倒數秒數：每秒把畫面上每個 .xp-cd 改成「到 data-eta 還剩幾秒」；有任何一個歸零就重畫一次（那一格改顯示「等待該台回報」）
+  function cdTick() {
+    let over = false;
+    document.querySelectorAll('.xp-cd').forEach(el => { const s = Math.ceil((+el.dataset.eta - Date.now()) / 1000); if (s > 0) el.textContent = String(s); else over = true; });
+    if (over && DATA) { lastKey = ''; render(); }
   }
   function svCard(m, k) {
     const row = (dt, dd) => `<dt>${dt}</dt><dd>${dd}</dd>`;
@@ -533,7 +544,7 @@
   //   第 1 台每個循環讀指令（繼續＝叫醒那一台；暫停＝寫 w<k>_ctl 讓那一台停手）。CTL_ETA＝預計幾分鐘後看得到狀態改變。
   const CTL_BRANCH = 'srvctl', CTL_FILE = 'cmd.json', CTL_ETA = 5 * 60000, NEXT_PCT = 0.95;
   let CTL = { cmds: {}, reps: {} }, CTL_BUSY = false;
-  const REP_MIN = 5;   // 站主：最後回報超過 5 分鐘就顯示「強制回報」按鈕
+  const REP_MIN = 10;   // 站主 2026-12-02 06:11：「改成10分鐘」（原本 5 分鐘；各台正常每 4～5.5 分鐘回報一次，網頁再晚 1～2 分鐘顯示，5 分鐘每一圈都會跳出來）。最後回報超過 10 分鐘才顯示「強制回報」按鈕
   const repOf = n => (CTL.reps || {})[String(n)] || null;
   const ctlOf = n => (CTL.cmds || {})[String(n)] || null;
   const ctlAdmin = () => { try { const x = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); return x && x.role === 'admin' ? x : null; } catch (e) { return null; } };
@@ -828,6 +839,7 @@
     tick();
     setInterval(() => { if (!document.hidden) tick(); }, POLL_MS);
     setInterval(renderStatus, 15 * 1000);
+    setInterval(cdTick, 1000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
