@@ -335,7 +335,7 @@
       + svRing(m, k)
       + '<dl>' + row('已算', m.done == null ? '—' : full(m.done) + ' 種') + row('分到', m.total == null ? '—' : full(m.total) + ' 種')
       + row('已回測', m.tested == null ? '—' : full(m.tested) + ' 組') + row('本段最佳', m.best == null ? '—' : pct(m.best))
-      + (m.rep && hm(m.rep) ? row('最後回報', esc(hm(m.rep))) : '') + '</dl>'
+      + (m.rep && hm(m.rep) ? row('最後回報', esc(hm(m.rep)) + '（' + agoTxt(m.rep) + '）') : '') + '</dl>'
       + (m.ranges.length || m.notes.length ? '<p class="xp-sv-r">' + m.ranges.map(([a, b]) => `第 ${nf.format(a)}～${nf.format(b)} 種`).concat(m.notes.map(esc)).join('<br>') + '</p>' : '')
       + '</li>';
   }
@@ -498,11 +498,27 @@
     return { cls: 'live', text: b ? '正常運算中' : '運算進行中' };
   }
 
+  // 2026-12-02：各台列的「最後回報」在瀏覽器端判斷——現在時間減該台 updated_at 超過 10 分鐘 → 暫停（發布停了也會變黃）
+  const agoTxt = t => { const m = Math.max(0, Math.round((Date.now() - repMs(t)) / 60000)); return m < 1 ? '不到 1 分鐘前' : m + ' 分鐘前'; };
+  function liveFix(d) {
+    let ch = false;
+    ((d && d.stages) || []).forEach(s => {
+      if (!s || !s.updated_at || s.machine == null) return;
+      if (!s.reported_at) s.reported_at = s.updated_at;
+      if (s._st0 === undefined) s._st0 = s.status;
+      const ns = (s._st0 === '進行中' && isFinite(repMs(s.updated_at)) && (Date.now() - repMs(s.updated_at)) / 60000 > 10) ? '暫停' : s._st0;
+      if (ns !== s.status) { s.status = ns; ch = true; }
+    });
+    return ch;
+  }
   function renderStatus() {
     const d = DATA; if (!d) return;
+    if (liveFix(d)) { render(); return; }
     const st = statusInfo(d), age = Math.max(0, Math.round(ageMin(d.updated_at)));
     $('xp-status').className = 'xp-status ' + st.cls;
-    $('xp-status').innerHTML = `<span class="xp-dot" aria-hidden="true"></span><b>${esc(st.text)}</b>` +
+    const gen = d.generated_at ? Math.round((Date.now() - Date.parse(d.generated_at)) / 60000) : 0;
+    const gap = gen > 3 ? `<span class="xp-meta" style="background:#eee;color:#555;padding:2px 8px;border-radius:3px">資料發布中斷 ${gen} 分鐘，各台數字可能落後</span>` : '';
+    $('xp-status').innerHTML = `<span class="xp-dot" aria-hidden="true"></span><b>${esc(st.text)}</b>` + gap +
       `<span class="xp-meta">${!d.machines_total && d.machines > 1 ? d.machines + ' 台 AI Server 同時運算・' : ''}最後更新 ${tpe(d.updated_at)}（台北時間）・${age < 1 ? '不到 1 分鐘前' : age + ' 分鐘前'}・本頁每 1 分鐘自動更新</span>`;
   }
 
@@ -588,7 +604,7 @@
     renderSrv(d, ST); fold('xp-srv-box');   // 2026-12-02 Server Status：和下面這張表用同一份列
     const badge = s => `<span class="badge xp-${s === '完成' ? 'done' : s === '進行中' ? 'run' : s === '暫停' ? 'pause' : 'wait'}">${esc(s)}</span>`;
     $('xp-stages').innerHTML = '<thead><tr><th class="l">階段</th><th class="l">狀態</th><th>進度</th><th>已回測組數</th><th>階段最佳年化</th></tr></thead><tbody>' +
-      ST.map(s => `<tr><td class="l">${esc(s.name)}</td><td class="l">${badge(s.status)}${s.reported_at && hm(s.reported_at) ? `<span class="xp-rep">最後回報 ${esc(hm(s.reported_at))}</span>` : ''}</td><td>${pct(s.pct, 1)}<div class="xp-mini"><i style="width:${Math.min(100, (s.pct || 0) * 100).toFixed(1)}%"></i></div></td><td>${full(s.tested)}</td><td>${s.best == null ? '—' : pct(s.best)}</td></tr>`).join('') + '</tbody>';
+      ST.map(s => `<tr><td class="l">${esc(s.name)}</td><td class="l">${badge(s.status)}${s.reported_at && hm(s.reported_at) ? `<span class="xp-rep">最後回報 ${esc(hm(s.reported_at))}（${agoTxt(s.reported_at)}）</span>` : ''}</td><td>${pct(s.pct, 1)}<div class="xp-mini"><i style="width:${Math.min(100, (s.pct || 0) * 100).toFixed(1)}%"></i></div></td><td>${full(s.tested)}</td><td>${s.best == null ? '—' : pct(s.best)}</td></tr>`).join('') + '</tbody>';
     // candidates that passed gate 1 (return above the bar): result of each of the 5 gates and why a gate failed.
     // Only gate results and their figures are published; methods, parameters and rules stay private. -- 2026-11-13
     const C = Array.isArray(d.cands) ? d.cands : [];
@@ -673,7 +689,7 @@
       LAST_READ = Date.now();
       const ts = x => Date.parse(x.generated_at || x.updated_at);
       if (d && DATA && ts(d) < ts(DATA)) { $('xp-err').hidden = true; }   // 這次只讀到比畫面上還舊的副本（例如 raw 的快取）：維持畫面上的數字，不倒退
-      else if (d) { DATA = applyBase(applyBar(applyMono(d))); render(); $('xp-err').hidden = true; }
+      else if (d) { DATA = applyBase(applyBar(applyMono(d))); liveFix(DATA); render(); $('xp-err').hidden = true; }
       else if (!DATA) { $('xp-err').hidden = false; }
       srvMeta();
     } finally { LOADING = false; }
