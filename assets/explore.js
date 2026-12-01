@@ -1,10 +1,11 @@
-/* 最新策略探索進度：讀取最新的探索進度快照並每 2 分鐘重繪（純前端，無伺服器）。
-   資料來源依序：live 分支的 explore-live.json（raw → GitHub API）→ 本站部署的 data/explore-live.json。 */
+/* 最新策略探索進度：讀取最新的探索進度快照並每 60 秒重繪（純前端，無伺服器）。
+   資料來源依序：live 分支的 explore-live.json（GitHub API → raw）→ 本站部署的 data/explore-live.json。
+   2026-12-02 02:04 站主：「每分鐘更新 Server Status 區塊運算數字」→ 重讀間隔由 2 分鐘改為 60 秒（整頁同一份快照，一起重讀）。 */
 (function () {
   'use strict';
   const REPO = 'WUYANLIN8866/BNASDAQ', BRANCH = 'live', FILE = 'explore-live.json';
   const LOCAL = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
-  const POLL_MS = 120 * 1000, STALE_MIN = 10;
+  const POLL_MS = 60 * 1000, STALE_MIN = 10;
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = new Intl.NumberFormat('zh-Hant-TW');
@@ -226,6 +227,188 @@
     return (today ? '' : mo + '/' + da + ' ') + z2(h) + ':' + z2(mi);
   };
 
+  // ---- Server Status（2026-12-02 02:03 站主：「在 最新策略探索進度 的 初步達標候選的驗證進度 上面新增區塊 "Server Status"，
+  //      該區用圓餅圖顯示目前所有server的運算情況及進度」；02:04「並且每分鐘更新 Server Status 區塊運算數字」；
+  //      02:05「顯示資料同 "各階段進度" 數據」）----
+  // 資料一律取「各階段進度」表正在畫的那一份列（shownStages 的結果，含補上的「待命」列與「已算完的其他分段／尚未算到的分段」），
+  // 不另外算、不估計；數字格式也和表格相同（進度 1 位小數、已回測組數完整數字、最佳年化 2 位小數）。
+  //  - 總覽圓餅：台數依狀態分四類，分法同頂部那一行（servers()）：進行中＝運算中、暫停＝暫時沒有回報、等待中＝等待開始、
+  //    完成或本輪沒有分段＝待命；同一台有兩列時取最活躍的那一列
+  //  - 本輪進度圓餅：本輪那一列（例：第 16 輪）的種數＝已完成＋各台本段還沒算的＋還沒分配到任何一台的；中間的 % 就是表上那一列的「進度」
+  //  - 各台一個進度環：該台在表上那一列（同一台有兩列時：種數與組數相加、狀態取最活躍、最佳取最高、回報時間取最新）
+  // 本輪沒有各台的列時（例如前 100 名收尾）只畫總覽圓餅，台數用頂部那一行同一套算法（沿用快照的 machines／machines_total）。
+  const SV_CAT = [
+    { k: 'run', name: '運算中', color: 'var(--s-fund)' },
+    { k: 'noreport', name: '暫停（暫時沒有回報）', color: 'var(--warn)' },
+    { k: 'waiting', name: '等待開始', color: 'var(--s-shv)' },
+    { k: 'standby', name: '待命', color: 'var(--pc-o)' },
+  ];
+  const SV_RING = { '進行中': 'var(--s-fund)', '暫停': 'var(--warn)', '等待中': 'var(--s-shv)', '完成': 'var(--good)' };   // 其餘（待命）＝灰
+  const catOf = s => s === '進行中' ? 'run' : s === '暫停' ? 'noreport' : s === '等待中' ? 'waiting' : 'standby';
+  const badgeOf = s => `<span class="badge xp-${s === '完成' ? 'done' : s === '進行中' ? 'run' : s === '暫停' ? 'pause' : 'wait'}">${esc(s)}</span>`;   // 同階段表
+  // 表上正在跑的那一輪：上層列（進行中；沒有就找暫停中的）＋緊接在下面的 └ 列，而且底下要有各台的列
+  function srvRound(ST) {
+    for (const want of ['進行中', '暫停']) {
+      for (let i = 0; i < ST.length; i++) {
+        if (isSub(ST[i]) || ST[i].status !== want) continue;
+        const kids = []; for (let j = i + 1; j < ST.length && isSub(ST[j]); j++) kids.push(ST[j]);
+        if (kids.some(c => machOf(c) != null)) return { parent: ST[i], kids };
+      }
+    }
+    return null;
+  }
+  // 時間字串 → 毫秒：帶時區（Z、+08:00）的直接換算，沒帶時區的視為台北時間（同 hm）
+  const repMs = t => {
+    const s = String(t || ''); if (/(?:Z|[+-]\d{2}:?\d{2})$/.test(s) && isFinite(Date.parse(s))) return Date.parse(s);
+    const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/.exec(s); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] - 8, +m[5], +(m[6] || 0)) : NaN;
+  };
+  const tpeS = t => {   // 台北時間「YYYY-MM-DD HH:MM(:SS)」；原字串有秒才顯示秒
+    const ms = repMs(t); if (!isFinite(ms)) return '—';
+    const z = new Date(ms + 8 * 36e5), p = v => String(v).padStart(2, '0');
+    return `${z.getUTCFullYear()}-${p(z.getUTCMonth() + 1)}-${p(z.getUTCDate())} ${p(z.getUTCHours())}:${p(z.getUTCMinutes())}` + (/\d{2}:\d{2}:\d{2}/.test(String(t)) ? ':' + p(z.getUTCSeconds()) : '');
+  };
+  // 每台一筆（依台號排）
+  function srvMachines(R) {
+    const by = new Map();
+    R.kids.forEach(c => { const n = machOf(c); if (n == null) return; if (!by.has(n)) by.set(n, []); by.get(n).push(c); });
+    return [...by.keys()].sort((a, b) => a - b).map(n => {
+      const rows = by.get(n), top = rows.reduce((a, c) => (RANK[c.status] || 0) > (RANK[a.status] || 0) ? c : a, rows[0]);
+      const sum = f => rows.every(c => isNum(c[f])) ? rows.reduce((a, c) => a + c[f], 0) : null;
+      const done = sum('done'), total = sum('total');
+      const pct = rows.length === 1 ? (isNum(rows[0].pct) ? rows[0].pct : null) : (total > 0 && done != null ? done / total : null);
+      const bs = rows.map(c => c.best).filter(isNum);
+      const rep = rows.map(c => c.reported_at).filter(t => isFinite(repMs(t))).sort((a, b) => repMs(b) - repMs(a))[0] || null;
+      const notes = [];   // 名稱裡的括號說明（例：接手第 6 台的範圍、待命：本輪目前沒有分配到範圍），範圍另外列
+      rows.forEach(c => (String(c.name == null ? '' : c.name).match(/（[^（）]*）/g) || []).forEach(x => { const t = x.slice(1, -1); if (!/^第\s*[\d,]+\s*～\s*[\d,]+\s*種$/.test(t) && notes.indexOf(t) < 0) notes.push(t); }));
+      return { n, rows, status: top.status, done, total, pct, tested: sum('tested'), best: bs.length ? Math.max(...bs) : null, rep, notes, ranges: rows.map(rangeOf).filter(Boolean) };
+    });
+  }
+  // 台數：有各台的列就照列數（和頂部那一行同一份資料、同一套分法）；沒有就和頂部那一行一樣沿用快照的台數
+  function srvCounts(d, M) {
+    const c = { total: 0, run: 0, noreport: 0, waiting: 0, standby: 0 };
+    if (M.length) { c.total = M.length; M.forEach(m => { c[catOf(m.status)]++; }); return c; }
+    const m0 = d.machines_total || 0, mo = d.machines || 0, mt = Math.max(m0, roster(d).length, mo);
+    return Object.assign(c, { total: mt, run: mo, noreport: Math.max(0, m0 - mo), standby: mt - Math.max(m0, mo) });
+  }
+  // 本輪：已完成／各台本段還沒算／還沒分配到任何一台（三塊加起來＝本輪那一列的種數）
+  function srvParts(R, M) {
+    const p = R.parent; if (!isNum(p.total) || !isNum(p.done) || !(p.total > 0)) return null;
+    const left = Math.max(0, p.total - p.done), mine = M.reduce((a, m) => a + (isNum(m.done) ? m.done : 0), 0);
+    const asg = Math.min(left, M.reduce((a, m) => a + (isNum(m.total) && isNum(m.done) ? Math.max(0, m.total - m.done) : 0), 0));
+    return { total: p.total, done: p.done, pct: isNum(p.pct) ? p.pct : p.done / p.total, mine: Math.min(mine, p.done), other: Math.max(0, p.done - mine), asg, una: left - asg };
+  }
+  // 甜甜圈的一段：f0～f1＝圓周的比例（0＝12 點鐘方向，順時針）；一整圈用兩個半圓＋內圈挖空
+  const arcPt = (r, f) => { const a = -Math.PI / 2 + 2 * Math.PI * f; return (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2); };
+  function ringSeg(r0, r1, f0, f1) {
+    if (!(f1 - f0 > 1e-6)) return '';
+    if (f1 - f0 >= 0.99999) return `M0 ${-r0}A${r0} ${r0} 0 1 1 0 ${r0}A${r0} ${r0} 0 1 1 0 ${-r0}ZM0 ${-r1}A${r1} ${r1} 0 1 0 0 ${r1}A${r1} ${r1} 0 1 0 0 ${-r1}Z`;
+    const big = f1 - f0 > 0.5 ? 1 : 0;
+    return `M${arcPt(r0, f0)}A${r0} ${r0} 0 ${big} 1 ${arcPt(r0, f1)}L${arcPt(r1, f1)}A${r1} ${r1} 0 ${big} 0 ${arcPt(r1, f0)}Z`;
+  }
+  // 多塊的甜甜圈：parts＝[{ name, v, color, op, tip }]；中間的字 center＝[[內容（已跳脫）, 字級, class, y]]
+  function svDonut(parts, center, label, k) {
+    const tot = parts.reduce((a, p) => a + (p.v > 0 ? p.v : 0), 0);
+    let f = 0, s = `<svg class="xp-dn" viewBox="-110 -110 220 220" role="img" aria-label="${esc(label)}" data-k="${k}" data-ext="1">`;
+    if (!(tot > 0)) s += `<path class="xp-trk" d="${ringSeg(104, 66, 0, 1)}" fill-rule="evenodd"/>`;
+    parts.forEach(p => {
+      if (!(p.v > 0)) return;
+      const f0 = f, f1 = f + p.v / tot; f = f1;
+      s += `<path class="xp-sl" d="${ringSeg(104, 66, f0, f1)}" fill="${p.color}"${p.op ? ` fill-opacity="${p.op}"` : ''} fill-rule="evenodd" data-r0="104" data-r1="66" data-f0="${f0}" data-f1="${f1}" data-tip="${esc(p.tip)}" tabindex="0"><title>${esc(p.tip.replace(/\n/g, '：'))}</title></path>`;
+    });
+    center.forEach(([t, fs, cls, y]) => { s += `<text class="${cls}" x="0" y="${y}" text-anchor="middle" font-size="${fs}">${t}</text>`; });
+    return s + '</svg>';
+  }
+  // 各台的進度環：淡色整圈＋實色已完成的部分（同一個顏色＝該台在表上的狀態）
+  function svRing(m, k) {
+    const col = SV_RING[m.status] || 'var(--pc-o)', v = isNum(m.pct) ? Math.max(0, Math.min(1, m.pct)) : null;
+    let s = `<svg class="xp-rg" viewBox="-50 -50 100 100" role="img" aria-label="${esc(`第 ${m.n} 台 AI Server：${m.status}${v == null ? '' : '，進度 ' + pct(m.pct, 1)}`)}" data-k="${k}" data-ext="${v == null ? 0 : v}">`
+      + `<path class="xp-trk" d="${ringSeg(46, 34, 0, 1)}" fill="${col}" fill-rule="evenodd"/>`;
+    if (v > 0) s += `<path class="xp-arc" d="${ringSeg(46, 34, 0, v)}" fill="${col}" fill-rule="evenodd" data-r0="46" data-r1="34" data-f0="0" data-f1="${v}"/>`;
+    s += v == null ? '<text class="xp-c1" x="0" y="6" text-anchor="middle" font-size="18">—</text>'
+      : `<text class="xp-c1" x="0" y="3" text-anchor="middle" font-size="17" data-v="${m.pct}">${esc(pct(m.pct, 1))}</text><text class="xp-c2" x="0" y="18" text-anchor="middle" font-size="11">進度</text>`;
+    return s + '</svg>';
+  }
+  function svCard(m, k) {
+    const row = (dt, dd) => `<dt>${dt}</dt><dd>${dd}</dd>`;
+    // 版面：台號＋狀態 → 進度環 → 數字 → 範圍與說明（放最後，各張卡片的進度環才會對齊）
+    return `<li class="xp-sv" style="--sv:${SV_RING[m.status] || 'var(--pc-o)'}" data-n="${m.n}"><div class="xp-sv-h"><b>第 ${m.n} 台</b>${badgeOf(m.status)}</div>`
+      + svRing(m, k)
+      + '<dl>' + row('已算', m.done == null ? '—' : full(m.done) + ' 種') + row('分到', m.total == null ? '—' : full(m.total) + ' 種')
+      + row('已回測', m.tested == null ? '—' : full(m.tested) + ' 組') + row('本段最佳', m.best == null ? '—' : pct(m.best))
+      + (m.rep && hm(m.rep) ? row('最後回報', esc(hm(m.rep))) : '') + '</dl>'
+      + (m.ranges.length || m.notes.length ? '<p class="xp-sv-r">' + m.ranges.map(([a, b]) => `第 ${nf.format(a)}～${nf.format(b)} 種`).concat(m.notes.map(esc)).join('<br>') + '</p>' : '')
+      + '</li>';
+  }
+  const svLeg = items => '<ul class="xp-srv-leg">' + items.map(x => x.sub ? `<li class="xp-srv-sub">${x.sub}</li>`
+    : `<li${x.zero ? ' class="zero"' : ''}><span class="sw" style="background:${x.color}${x.op ? ';opacity:' + x.op : ''}"></span><span>${esc(x.name)}</span><b>${x.val}</b></li>`).join('') + '</ul>';
+  // 動態走勢的一格：T＝0～1；各個圓餅依序畫出（每個圓餅占 3／(個數＋2) 的時間，前後重疊），中間的 % 同步跑上去
+  function svPaint(root, T) {
+    const svgs = [...root.querySelectorAll('svg[data-k]')], K = svgs.length;
+    svgs.forEach(svg => {
+      const k = +svg.getAttribute('data-k'), loc = Math.max(0, Math.min(1, (T * (K + 2) - k) / 3)), cut = loc * (svg.classList.contains('xp-rg') ? +svg.getAttribute('data-ext') || 0 : 1);
+      svg.querySelectorAll('path[data-f1]').forEach(p => p.setAttribute('d', ringSeg(+p.getAttribute('data-r0'), +p.getAttribute('data-r1'), +p.getAttribute('data-f0'), Math.min(+p.getAttribute('data-f1'), cut))));
+      svg.querySelectorAll('text[data-v]').forEach(t => { t.textContent = pct(+t.getAttribute('data-v') * loc, 1); });
+    });
+  }
+  let SV_PEND = null, LAST_READ = 0;
+  function renderSrv(d, ST) {
+    const host = $('xp-srv'); if (!host) return;
+    const old = host.querySelector('.fig');
+    if (old && window.BN && BN.play && BN.play.busy(old)) { SV_PEND = [d, ST]; return; }   // 正在播動態走勢：播完再換上新數字
+    SV_PEND = null;
+    const R = srvRound(ST), M = R ? srvMachines(R) : [], C = srvCounts(d, M), P = R ? srvParts(R, M) : null;
+    let k = 0;
+    const sum = svDonut(SV_CAT.map(c => ({ v: C[c.k], color: c.color, tip: `${c.name}\n${C[c.k]} 台（共 ${C.total} 台）` })),
+      [[`${C.run}<tspan font-size="24">／${C.total}</tspan>`, 40, 'xp-c1', 2], ['台運算中', 20, 'xp-c2', 32]], `AI Server 共 ${C.total} 台：` + SV_CAT.map(c => `${c.name} ${C[c.k]} 台`).join('、'), k++);
+    const sumLeg = svLeg(SV_CAT.map(c => ({ name: c.name, color: c.color, val: C[c.k] + ' 台', zero: !C[c.k] })));
+    let roundPan = '';
+    if (P) {
+      const sh = v => pct(v / P.total, 1);
+      const RP = [
+        { name: '已完成', v: P.done, color: 'var(--good)' },
+        { name: '各台本段還沒算', v: P.asg, color: 'var(--s-fund)', op: 0.45 },
+        { name: '還沒分配到任何一台', v: P.una, color: 'var(--pc-o)' },
+      ];
+      RP.forEach(x => { x.tip = `${x.name}\n${full(x.v)} 種（本輪的 ${sh(x.v)}）`; });
+      const dn = svDonut(RP, [[esc(pct(P.pct, 1)), 34, 'xp-c1', 4], ['本輪已完成', 19, 'xp-c2', 32]], `本輪共 ${full(P.total)} 種：` + RP.map(x => `${x.name} ${full(x.v)} 種`).join('、'), k++);
+      const leg = [];
+      RP.forEach((x, i) => { leg.push({ name: x.name, color: x.color, op: x.op, val: `${full(x.v)} 種・${sh(x.v)}`, zero: !x.v });
+        if (i === 0 && P.done > 0) leg.push({ sub: `其中各台本段 ${esc(full(P.mine))} 種、先前已算完的其他分段 ${esc(full(P.other))} 種` }); });
+      roundPan = `<div class="xp-srv-pan">${dn}${svLeg(leg)}</div>`;
+    }
+    const cards = M.map(m => svCard(m, k++)).join('');
+    host.innerHTML = `<div class="fig xp-srv-fig"><p class="ftitle">${esc(R ? R.parent.name : (d.stage || '本階段'))}</p><p class="fsub"></p>`
+      + `<div class="xp-srv-top"><div class="xp-srv-pan">${sum}${sumLeg}</div>${roundPan}</div>`
+      + (M.length ? `<ol class="xp-srv-grid">${cards}</ol>` : '<p class="fnote">本階段沒有分配到各台的分段，所以沒有各台的進度環；台數和頂部那一行同一套算法。</p>')
+      + '<p class="fnote">圓餅與進度環的數字和下方「各階段進度」表中本輪的各列是同一份資料；顏色同表上的狀態標籤（藍＝進行中、黃＝暫停、灰藍＝等待中、綠＝完成、淺灰＝待命）。</p></div>';
+    if ($('xp-srv-count')) $('xp-srv-count').textContent = `（${C.run}／${C.total} 台運算中${P ? '・本輪 ' + pct(P.pct, 1) : ''}）`;
+    const fig = host.querySelector('.fig');
+    if (window.BN && BN.tip) fig.querySelectorAll('[data-tip]').forEach(el => {
+      const show = ev => BN.tip.show(esc(el.getAttribute('data-tip')).replace(/\n/g, '<br>'), ev.clientX, ev.clientY);
+      el.addEventListener('mousemove', show); el.addEventListener('mouseleave', BN.tip.hide); el.addEventListener('blur', BN.tip.hide);
+      el.addEventListener('focus', () => { const b = el.getBoundingClientRect(); BN.tip.show(esc(el.getAttribute('data-tip')).replace(/\n/g, '<br>'), b.right, b.top); });
+    });
+    // 動態走勢（全站慣例）：按一下依序畫出總覽、本輪與各台的圓餅，播完回到最新數字
+    if (window.BN && BN.play && k >= 1) {
+      const names = ['總覽（各狀態台數）'].concat(P ? ['本輪進度'] : [], M.map(m => `第 ${m.n} 台`)), F = Math.max(40, Math.min(90, k * 6));
+      BN.play.attach(fig, {
+        n: F, ms: 45, frame: () => null,
+        onStart: () => svPaint(fig, 0),
+        onFrame: i => svPaint(fig, (i + 1) / F),
+        onEnd: () => { svPaint(fig, 1); srvMeta(); if (SV_PEND) renderSrv(SV_PEND[0], SV_PEND[1]); },
+        label: i => '依序畫出' + names[Math.min(k - 1, Math.floor((i + 1) / F * (k + 2)))],
+      });
+    }
+    srvMeta();
+  }
+  // 副標：資料時間＋網頁上次重讀的時間（每次重讀都更新，資料沒變也一樣，看得出網頁每分鐘都有在讀）
+  function srvMeta() {
+    const fig = document.querySelector('#xp-srv .fig'), sub = fig && fig.querySelector('.fsub'); if (!sub || !DATA) return;
+    if (window.BN && BN.play && BN.play.busy(fig)) return;
+    const r = new Date(LAST_READ + 8 * 36e5), p = v => String(v).padStart(2, '0');
+    sub.textContent = `資料時間 ${tpeS(DATA.generated_at || DATA.updated_at)}（台北時間）・網頁每 60 秒重讀一次` + (LAST_READ ? `（上次 ${p(r.getUTCHours())}:${p(r.getUTCMinutes())}:${p(r.getUTCSeconds())}）` : '');
+  }
+
   // 時間刻度（台北時間；台灣沒有夏令時間，固定 UTC+8）：每天 00:00 一個「月/日」；起點離第一個 00:00 超過半天時，起點也標日期；
   // 不到兩個刻度（資料不滿一天）改成每 6 小時；最多約 8 個標籤。charts.js 另有防重疊。
   const HOUR = 36e5, DAY = 24 * HOUR, TZ = 8 * HOUR, GAP_MS = 2 * HOUR;
@@ -241,17 +424,28 @@
     return out.filter((_, k) => k % every === 0);
   }
 
-  // GitHub API first (fresh within ~1 minute; the browser revalidates with ETag, and unchanged 304 replies do not
-  // use up the 60-per-hour anonymous quota), then raw.githubusercontent.com (CDN copy, up to 5 minutes old),
-  // then the copy deployed with the site.
+  // GitHub API first (fresh within ~1 minute), then raw.githubusercontent.com (CDN copy, up to 5 minutes old; 2026-12-02
+  // tested: a query string does not bypass that cache), then the copy deployed with the site.
+  // 2026-12-02 每 60 秒重讀：GitHub API 未登入每小時 60 次，而且同一個網路位址的所有分頁共用（GitHub 文件：沒有登入時回 304 也算一次），
+  // 一個分頁每分鐘讀一次剛好用滿。所以看每次回應的 X-RateLimit-Remaining／X-RateLimit-Reset（RL）：
+  //  - 剩下超過 3 次：每分鐘都讀 API（一個分頁開整個小時，60 次裡用 57 次）
+  //  - 剩下 3 次以下、或被拒（403／429）：先改讀 raw（最多約 5 分鐘舊），留那幾次給重新整理與其他分頁，等額度重置再恢復
+  //  raw 讀到的比畫面上的舊時不換（tick 裡的檢查），所以數字不會倒退；Server Status 的副標寫出「資料時間」，資料是幾點的一看就知道。
+  const RL = { rem: null, reset: 0, last: 0, KEEP: 3 };
+  function apiOk(now) {
+    now = now == null ? Date.now() : now;
+    if (RL.rem == null || now >= RL.reset * 1000) return true;
+    return RL.rem > RL.KEEP;
+  }
+  const API_URL = `https://api.github.com/repos/${REPO}/contents/${FILE}?ref=${BRANCH}`;
   function sources() {
     const local = { url: 'data/' + FILE + '?t=' + Date.now(), cache: 'no-store' };
     if (LOCAL) return [local];
     return [
-      { url: `https://api.github.com/repos/${REPO}/contents/${FILE}?ref=${BRANCH}`, headers: { Accept: 'application/vnd.github.raw+json' } },
+      apiOk() ? { url: API_URL, headers: { Accept: 'application/vnd.github.raw+json' }, api: true } : null,
       { url: `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${FILE}` },
       local,
-    ];
+    ].filter(Boolean);
   }
 
   async function load() {
@@ -259,9 +453,15 @@
     for (const s of sources()) {
       try {
         const r = await fetch(s.url, { cache: s.cache || 'no-cache', headers: s.headers || {} });
+        if (s.api) {
+          RL.last = Date.now();
+          const rem = r.headers.get('x-ratelimit-remaining'), rst = r.headers.get('x-ratelimit-reset');
+          if (rem != null && rem !== '' && isFinite(+rem)) { RL.rem = +rem; RL.reset = isFinite(+rst) && +rst > 0 ? +rst : Date.now() / 1000 + 3600; }
+          if (r.status === 403 || r.status === 429) { RL.rem = 0; if (!(RL.reset * 1000 > Date.now())) RL.reset = Date.now() / 1000 + 600; }
+        }
         if (!r.ok) continue;
         const d = await r.json();
-        if (d && d.v === 1 && d.updated_at && (!best || Date.parse(d.updated_at) > Date.parse(best.updated_at))) best = d;
+        if (d && d.v === 1 && d.updated_at && (!best || Date.parse(d.generated_at || d.updated_at) > Date.parse(best.generated_at || best.updated_at))) best = d;
         if (best && ageMin(best.updated_at) < 3) break;          // fresh enough: skip the slower sources
       } catch (e) { /* try the next source */ }
     }
@@ -303,7 +503,7 @@
     const st = statusInfo(d), age = Math.max(0, Math.round(ageMin(d.updated_at)));
     $('xp-status').className = 'xp-status ' + st.cls;
     $('xp-status').innerHTML = `<span class="xp-dot" aria-hidden="true"></span><b>${esc(st.text)}</b>` +
-      `<span class="xp-meta">${!d.machines_total && d.machines > 1 ? d.machines + ' 台 AI Server 同時運算・' : ''}最後更新 ${tpe(d.updated_at)}（台北時間）・${age < 1 ? '不到 1 分鐘前' : age + ' 分鐘前'}・本頁每 2 分鐘自動更新</span>`;
+      `<span class="xp-meta">${!d.machines_total && d.machines > 1 ? d.machines + ' 台 AI Server 同時運算・' : ''}最後更新 ${tpe(d.updated_at)}（台北時間）・${age < 1 ? '不到 1 分鐘前' : age + ' 分鐘前'}・本頁每 1 分鐘自動更新</span>`;
   }
 
   // a long plain number stays on one line and shrinks only when its tile is too narrow (cqi = 1% of the tile's inner
@@ -325,7 +525,7 @@
   function render() {
     const d = DATA; if (!d) return;
     renderStatus();
-    const key = d.updated_at + '|' + d.status + '|' + d.tested;
+    const key = (d.generated_at || d.updated_at) + '|' + d.status + '|' + d.tested;   // 2026-12-02：含秒的產生時間（各台數字可能在同一分鐘內更新）
     if (key === lastKey) return;          // same snapshot: only the relative time above needs refreshing
     lastKey = key;
     // 2026-11-21：差距一律由目標與最佳值現算（門檻改過時不依賴快照裡舊的 gap_pp）
@@ -383,6 +583,7 @@
     }
     // stage table (without the rows listed in HIDE_STAGES; the count on the summary line below uses the same list)
     const ST = shownStages(d);
+    renderSrv(d, ST); fold('xp-srv-box');   // 2026-12-02 Server Status：和下面這張表用同一份列
     const badge = s => `<span class="badge xp-${s === '完成' ? 'done' : s === '進行中' ? 'run' : s === '暫停' ? 'pause' : 'wait'}">${esc(s)}</span>`;
     $('xp-stages').innerHTML = '<thead><tr><th class="l">階段</th><th class="l">狀態</th><th>進度</th><th>已回測組數</th><th>階段最佳年化</th></tr></thead><tbody>' +
       ST.map(s => `<tr><td class="l">${esc(s.name)}</td><td class="l">${badge(s.status)}${s.reported_at && hm(s.reported_at) ? `<span class="xp-rep">最後回報 ${esc(hm(s.reported_at))}</span>` : ''}</td><td>${pct(s.pct, 1)}<div class="xp-mini"><i style="width:${Math.min(100, (s.pct || 0) * 100).toFixed(1)}%"></i></div></td><td>${full(s.tested)}</td><td>${s.best == null ? '—' : pct(s.best)}</td></tr>`).join('') + '</tbody>';
@@ -447,7 +648,7 @@
   }
 
   // Collapsible section that remembers the reader's choice (localStorage key = element id). Returns true the first time it wires a box.
-  const NOTE_OPEN = new Set();   // 展開中的候選說明（每 2 分鐘重畫時保留）
+  const NOTE_OPEN = new Set();   // 展開中的候選說明（每分鐘重畫時保留）
   function syncNotes() {
     document.querySelectorAll('#xp-cands tr.xp-note-row').forEach(r => { r.hidden = !NOTE_OPEN.has(r.dataset.id); });
     document.querySelectorAll('#xp-cands button.xp-note-btn').forEach(b => { const o = NOTE_OPEN.has(b.dataset.id); b.setAttribute('aria-expanded', o); b.textContent = o ? '收合說明' : '看說明'; });
@@ -460,11 +661,21 @@
     return true;
   }
 
+  let LOADING = false;
   async function tick() {
-    const d = await load();
-    if (d) { DATA = applyBase(applyBar(applyMono(d))); render(); $('xp-err').hidden = true; }
-    else if (!DATA) { $('xp-err').hidden = false; }
+    if (LOADING) return;   // 上一次還沒讀完（網路慢）就不重疊
+    LOADING = true;
+    try {
+      const d = await load();
+      LAST_READ = Date.now();
+      const ts = x => Date.parse(x.generated_at || x.updated_at);
+      if (d && DATA && ts(d) < ts(DATA)) { $('xp-err').hidden = true; }   // 這次只讀到比畫面上還舊的副本（例如 raw 的快取）：維持畫面上的數字，不倒退
+      else if (d) { DATA = applyBase(applyBar(applyMono(d))); render(); $('xp-err').hidden = true; }
+      else if (!DATA) { $('xp-err').hidden = false; }
+      srvMeta();
+    } finally { LOADING = false; }
   }
+  window.BN = window.BN || {}; BN.explore = { rl: RL, apiOk };   // 測試用（讀取額度的調節）
 
   function start() {
     tick();

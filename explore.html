@@ -63,6 +63,39 @@
 #xp-top td.xp-say { white-space: normal; min-width: 16em; line-height: 1.6; }
 #xp-top th { white-space: nowrap; }
 #xp-top td b { font-family: var(--serif); }
+/* 2026-12-02 Server Status：總覽與本輪進度兩個甜甜圈＋各台一個進度環；顏色同階段表的狀態標籤 */
+#xp-srv .fig { margin: 0 0 6px; }
+#xp-srv .fig .fnote { max-width: none; }
+.xp-srv-wait { color: var(--muted); font-size: 14px; margin: 6px 12px 12px; }
+.xp-srv-top { display: grid; gap: 12px; margin: 4px 0 14px; }
+@media (min-width: 720px) { .xp-srv-top { grid-template-columns: 1fr 1fr; } }
+.xp-srv-pan { display: flex; align-items: center; gap: 16px; border: 1px solid var(--line); padding: 12px 14px; min-width: 0; }
+.xp-srv-pan .xp-dn { flex: none; width: 128px; height: 128px; }
+.xp-dn path.xp-sl { stroke: var(--paper); stroke-width: 2; stroke-linejoin: round; outline: none; }
+.xp-dn path.xp-sl:hover, .xp-dn path.xp-sl:focus-visible { stroke: var(--ink); stroke-width: 2.5; }
+.xp-dn .xp-trk { fill: var(--line); }
+.xp-srv-fig .xp-c1 { fill: var(--ink); font-weight: 700; font-family: var(--sans); }
+.xp-srv-fig .xp-c2 { fill: var(--muted); font-family: var(--sans); }
+.xp-srv-leg { list-style: none; margin: 0; padding: 0; max-width: none; font-size: 13.5px; line-height: 1.45; display: grid; gap: 7px; min-width: 0; flex: 1; }
+.xp-srv-leg li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.xp-srv-leg .sw { width: 10px; height: 10px; border-radius: 2px; flex: none; align-self: center; }
+.xp-srv-leg b { font-weight: 600; font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap; }
+.xp-srv-leg li.zero { color: var(--muted); }
+.xp-srv-leg li.zero b { font-weight: 400; }
+.xp-srv-leg li.xp-srv-sub { display: block; font-size: 12px; color: var(--muted); padding-left: 18px; margin-top: -5px; }
+.xp-srv-grid { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(198px, 100%), 1fr)); }
+.xp-sv { border: 1px solid var(--line); border-top: 3px solid var(--sv, var(--line)); padding: 9px 11px 10px; font-size: 12.5px; line-height: 1.5; min-width: 0; }
+.xp-sv-h { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.xp-sv-h b { font-size: 15px; }
+.xp-sv-r { color: var(--muted); font-size: 12px; line-height: 1.5; margin: 7px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); max-width: none; overflow-wrap: anywhere; }
+.xp-sv .xp-rg { display: block; width: 92px; height: 92px; margin: 6px auto; }
+.xp-rg .xp-trk { opacity: .2; }
+.xp-sv dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px 8px; margin: 0; }
+.xp-sv dt { color: var(--muted); white-space: nowrap; }
+.xp-sv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .xp-srv-pan { flex-direction: column; align-items: stretch; } .xp-srv-pan .xp-dn { align-self: center; } }
+/* 手機：各台兩張一排，數字改成標籤在上、數字在下（一排兩張也放得下完整的已回測組數） */
+@media (max-width: 560px) { .xp-srv-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .xp-sv { padding: 8px 9px 9px; } .xp-sv .xp-rg { width: 80px; height: 80px; } .xp-sv dl { grid-template-columns: minmax(0, 1fr); } .xp-sv dt { font-size: 11.5px; } .xp-sv dd { text-align: left; margin-bottom: 2px; } .xp-sv-h b { font-size: 14px; } }
 </style>
 <script>try{var t=localStorage.getItem('bn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -78,11 +111,18 @@
 <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">首頁</a> › 最新策略探索進度</div><h1>最新策略探索進度</h1></div></div>
 <div class="main"><div class="wrap"><div class="cols">
 <div>
-  <p class="lead">我們的 AI 模型持續在上兆種金融環境參數中，尋找比現行最佳模型更好的下一代策略。本頁每 2 分鐘自動更新，即時呈現運算進度與目前最佳的候選結果。</p>
+  <p class="lead">我們的 AI 模型持續在上兆種金融環境參數中，尋找比現行最佳模型更好的下一代策略。本頁每 1 分鐘自動更新，即時呈現運算進度與目前最佳的候選結果。</p>
   <div id="xp-status" class="xp-status" role="status" aria-live="polite"><span class="xp-dot" aria-hidden="true"></span><b>讀取最新進度中…</b></div>
   <p id="xp-err" class="note warn" hidden>暫時無法取得最新進度，請稍後重新整理本頁。</p>
   <div class="kv" id="xp-kv"></div>
   <div class="xp-prog"><div class="xp-prog-h"><span id="xp-stage">—</span><span id="xp-pct">—</span></div><div class="xp-track" id="xp-track" role="progressbar" aria-label="本階段進度" aria-valuemin="0" aria-valuemax="100"><i id="xp-fill"></i></div><div class="xp-prog-s" id="xp-sub"></div></div>
+
+  <h2 id="servers">Server Status</h2>
+  <p>每台 AI Server 目前的運算狀況與進度：上面兩個圓餅看全部台數的狀態與本輪整體進度，下面每台一個進度環。數字和「各階段進度」表中本輪各台那幾列是同一份資料，本頁每 1 分鐘重讀一次最新進度。</p>
+  <details class="xp-box" id="xp-srv-box" open>
+    <summary><span>各台運算狀況與進度 <span class="xp-box-count" id="xp-srv-count"></span> <span class="xp-box-hint">（點這裡收合／展開）</span></span></summary>
+    <div id="xp-srv"><p class="xp-srv-wait">讀取最新進度中…</p></div>
+  </details>
 
   <h2 id="cands">初步達標候選的驗證進度</h2>
   <p>候選的回測年化報酬率一超過門檻（第 1 關），就列在這裡，並立刻接著驗證其餘 4 關（關卡順序同頁尾「新策略必須同時通過的門檻」）。按表格最右欄的「看說明」可看各候選的原因與數字；新一輪搜尋找到、還沒進入驗證的高報酬候選標為「待驗證」。組合內容與參數涉及交易規則，依本站政策不公開。</p>
@@ -120,11 +160,11 @@
   </ol>
   <div class="note"><p>運算分段進行，每段最長約 2 小時；兩段之間本頁會顯示「暫停中」，續跑後自動恢復更新。所有數字皆為歷史回測，不代表未來報酬。</p></div>
 </div>
-<aside><div class="side toc"><h3>本頁內容</h3><ul><li><a href="#cands">初步達標候選</a></li><li><a href="#trend">最佳候選的變化</a></li><li><a href="#stages">各階段進度</a></li><li><a href="#top">5 關全過的策略</a></li><li><a href="#bar">新策略的門檻</a></li></ul></div><div class="side"><h3>相關頁面</h3><ul><li><a href="research.html">研究與回測</a></li><li><a href="risk.html#robust">參數穩健性檢驗</a></li><li><a href="data.html">資料口徑與驗證方法</a></li></ul></div></aside>
+<aside><div class="side toc"><h3>本頁內容</h3><ul><li><a href="#servers">Server Status</a></li><li><a href="#cands">初步達標候選</a></li><li><a href="#trend">最佳候選的變化</a></li><li><a href="#stages">各階段進度</a></li><li><a href="#top">5 關全過的策略</a></li><li><a href="#bar">新策略的門檻</a></li></ul></div><div class="side"><h3>相關頁面</h3><ul><li><a href="research.html">研究與回測</a></li><li><a href="risk.html#robust">參數穩健性檢驗</a></li><li><a href="data.html">資料口徑與驗證方法</a></li></ul></div></aside>
 </div></div></div>
 <script src="assets/site.js?v=1f3c4d8f9f"></script><script src="assets/charts.js?v=ea174abb93"></script>
 <script src="assets/data.js?v=969d80a426"></script><script src="assets/bt.js?v=4e11cd9315"></script><script src="assets/bt-sat.js?v=670a1af1ce"></script><script src="assets/bt-sat30.js?v=4746283f1f"></script><script src="assets/bt-sat2.js?v=fd94e6eef8"></script><script src="assets/bt-sat2-30.js?v=e7f14ffed0"></script><script src="assets/bt-sat3.js?v=67b2e609b7"></script><script src="assets/bt-sat3-30.js?v=4e77b68d53"></script><script>window.BT_LIVE=true</script><script src="assets/period.js?v=f4affab552"></script>
-<script src="assets/explore.js?v=4bbe25e142"></script>
+<script src="assets/explore.js?v=b16591c5e7"></script>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-tools"><div class="tools"><form class="search" role="search"><label class="sr-only" for="q">站內搜尋</label><input id="q" type="search" placeholder="搜尋本站（例：最大回撤）"><button type="submit">搜尋</button></form></div></div>
