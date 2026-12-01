@@ -369,6 +369,16 @@
     document.querySelectorAll('.xp-cd').forEach(el => { const s = Math.ceil((+el.dataset.eta - Date.now()) / 1000); if (s > 0) el.textContent = String(s); else over = true; });
     if (over && DATA) { lastKey = ''; render(); }
   }
+  // 2026-12-02 07:10 站主「由先算完的來準備」：第 16 輪搜尋算完後，先算完的機器分頭準備新格式（第 17 輪起）。
+  //   發布端只把看板 workers/prep_<台號> 的角色與狀態放進快照的 prep（不放方法、參數，也不放機器自己寫的說明）；
+  //   卡片多一行「第 N 輪新格式準備：角色・狀態」，頂部那一行加「・X 台準備第 N 輪」。超過 6 小時沒更新的不顯示。
+  const PREP_MAX = 6 * 3600 * 1000;
+  function prepOf(n) {
+    const p = ((DATA && DATA.prep) || {})[String(n)];
+    if (!p || !p.role) return null;
+    const t = repMs(p.at); return isFinite(t) && Date.now() - t > PREP_MAX ? null : p;
+  }
+  const prepLine = n => { const p = prepOf(n); return p ? `<p class="xp-sv-prep">${esc(`第 ${DATA.prep_round || ''} 輪新格式準備：${p.role}・${p.st || '進行中'}`)}</p>` : ''; };
   function svCard(m, k) {
     const row = (dt, dd) => `<dt>${dt}</dt><dd>${dd}</dd>`;
     // 版面：台號＋狀態 → 進度環 → 數字 → 範圍與說明（放最後，各張卡片的進度環才會對齊）
@@ -379,6 +389,7 @@
       + row('已回測', m.tested == null ? '—' : full(m.tested) + ' 組') + row('本段最佳', m.best == null ? '—' : pct(m.best))
       + (m.rep && hm(m.rep) ? row('最後回報', esc(hm(m.rep)) + '（' + agoTxt(m.rep) + '）') : '') + '</dl>' + repBtn(m)
       + (m.ranges.length || m.notes.length ? '<p class="xp-sv-r">' + m.ranges.map(([a, b]) => `第 ${nf.format(a)}～${nf.format(b)} 種`).concat(m.notes.map(esc)).join('<br>') + '</p>' : '')
+      + prepLine(m.n)   // 放最後：各張卡片的進度環仍然對齊
       + '</li>';
   }
   const svLeg = items => '<ul class="xp-srv-leg">' + items.map(x => x.sub ? `<li class="xp-srv-sub">${x.sub}</li>`
@@ -458,7 +469,8 @@
       + `<div class="xp-srv-top"><div class="xp-srv-pan">${sum}${sumLeg}</div>${roundPan}</div>`
       + (M.length ? `<ol class="xp-srv-grid">${cards}</ol>` : '<p class="fnote">本階段沒有分配到各台的分段，所以沒有各台的進度環；台數和頂部那一行同一套算法。</p>')
       + '<p class="fnote">圓餅與進度環的數字和下方「各階段進度」表中本輪的各列是同一份資料；顏色同表上的狀態標籤（藍＝進行中、黃＝暫停、灰藍＝等待中、綠＝完成、淺灰＝待命）。</p></div>';
-    if ($('xp-srv-count')) $('xp-srv-count').textContent = `（${C.run}／${C.total} 台運算中${P ? '・本輪 ' + pct(P.pct, 1) : ''}）`;
+    const np = M.filter(m => { const p = prepOf(m.n); return p && p.st !== '已完成'; }).length;
+    if ($('xp-srv-count')) $('xp-srv-count').textContent = `（${C.run}／${C.total} 台運算中${np ? `・${np} 台準備第 ${DATA.prep_round || ''} 輪` : ''}${P ? '・本輪 ' + pct(P.pct, 1) : ''}）`;
     const fig = host.querySelector('.fig'); ctlWire(host);
     if (window.BN && BN.tip) fig.querySelectorAll('[data-tip]').forEach(el => {
       const show = ev => BN.tip.show(esc(el.getAttribute('data-tip')).replace(/\n/g, '<br>'), ev.clientX, ev.clientY);
