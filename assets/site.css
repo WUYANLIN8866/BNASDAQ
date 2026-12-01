@@ -329,6 +329,17 @@ small, .small { font-size: 13.5px; color: var(--ink-2); }
 .side a { text-decoration: none; }
 .side a:hover { text-decoration: underline; }
 .toc li a[aria-current] { font-weight: 600; color: var(--gold); }
+/* 2026-12-02「本頁內容」可以收合（assets/site.js）：標題列右邊的收合鈕；收合時只留標題列 */
+.side.toc-fold-on { position: relative; }
+.side.toc-fold-on > h3 { padding-right: 76px; cursor: pointer; }
+html.ed-on .side.toc-fold-on > h3 { cursor: text; }
+.toc-fold { position: absolute; top: 15px; right: 16px; font: inherit; font-size: 12.5px; line-height: 1.6; padding: 1px 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); cursor: pointer; }
+.toc-fold:hover, .toc-fold:focus-visible { border-color: var(--gold); color: var(--ink); }
+.toc-fold::after { content: ""; display: inline-block; width: .42em; height: .42em; margin-left: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(.05em) rotate(-135deg); }
+.toc-off .toc-fold::after { transform: translateY(-.2em) rotate(45deg); }
+.side.toc-off > ul { display: none; }
+.side.toc-off > h3 { margin-bottom: 0; }
+@media print { .toc-fold { display: none; } .side.toc-off > ul { display: block; } }
 
 /* ---------- sections ---------- */
 .band { padding: 64px 0; }

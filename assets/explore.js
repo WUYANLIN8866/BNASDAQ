@@ -546,6 +546,8 @@
       d.tokens && d.tokens.total != null ? `<div class="tile xp-tok"><div class="k">AI 已使用 token 數量（所有 AI Server 合計）</div>` +
         `<div class="v">${full(d.tokens.total)}</div></div>` : '',          // total only (user 12:30: no per-machine figures)
     ].join('');
+    // 2026-12-02 站主「最新策略探索進度的所有區塊都改成可以收合」：收合時摘要列照樣看得到重點
+    if ($('xp-kv-count')) $('xp-kv-count').textContent = `（本階段 ${pct(d.stage_pct, 1)}・最佳候選年化 ${pct(d.best)}）`;
     // progress bar of the active stage
     const p = d.stage_pct || 0;
     $('xp-stage').textContent = d.stage || '—';
@@ -642,6 +644,7 @@
     };
     const when = t => { const m = /^\d{4}-(\d{2})-(\d{2})\s+(\d{2}:\d{2})/.exec(String(t || '')); return m ? `${+m[1]}/${+m[2]} ${m[3]}` : (t || '—'); };
     $('xp-top-none').hidden = P.length > 0;
+    if ($('xp-top-count')) $('xp-top-count').textContent = `（目前 ${nf.format(P.length)} 組）`;
     $('xp-top').innerHTML = !P.length ? '' : '<thead><tr><th class="l">編號</th><th>年化報酬率</th><th>日線最大回撤</th><th>微調後中位數</th><th class="l">發現</th><th class="l">簡單說明</th></tr></thead><tbody>' +
       P.map(c => { const n = c.nums || [], mdd = num(n[1], /回撤\s*([−–-]?\d+(?:\.\d+)?)%/), med = num(n[4], /中位數\s*([\d.]+)%/);
         return `<tr><td class="l"><b>${esc(c.id)}</b></td><td>${pct(c.cagr)}</td><td>${p2(mdd)}</td><td>${p2(med)}</td><td class="l">${esc(when(c.found_at))}</td><td class="l xp-say">${esc(say(c))}</td></tr>`; }).join('') + '</tbody>';
@@ -678,6 +681,14 @@
   window.BN = window.BN || {}; BN.explore = { rl: RL, apiOk };   // 測試用（讀取額度的調節）
 
   function start() {
+    // 2026-12-02 站主：「幫我把 最新策略探索進度 的所有區塊都改成可以收合」。每個區塊一個 <details class="xp-box">，收合狀態記在這台瀏覽器。
+    // 初步達標候選那一塊（xp-cands-box）在 render() 第一次畫的時候才接（同時接「全部展開說明」按鈕），這裡不先接。
+    ['xp-kv-box', 'xp-srv-box', 'xp-trend-box', 'xp-stages-box', 'xp-top-box', 'xp-bar-box'].forEach(fold);
+    const all = v => document.querySelectorAll('details.xp-box').forEach(b => { b.open = v; });
+    if ($('xp-all-close')) $('xp-all-close').addEventListener('click', () => all(false));
+    if ($('xp-all-open')) $('xp-all-open').addEventListener('click', () => all(true));
+    // 走勢圖在收合時畫的話，文字寬度量不到（用估計值）：展開時重畫一次
+    if ($('xp-trend-box')) $('xp-trend-box').addEventListener('toggle', () => { if ($('xp-trend-box').open && DATA) { lastKey = ''; render(); } });
     tick();
     setInterval(() => { if (!document.hidden) tick(); }, POLL_MS);
     setInterval(renderStatus, 15 * 1000);

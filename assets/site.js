@@ -369,6 +369,34 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
+// ---- 「本頁內容」目錄可以收合（2026-12-02 站主：「每個功能的 本頁內容 也要可以收合」）----
+// 每一頁右側（手機在頁面下方）的 .side.toc：標題列右邊一顆「收合／展開」，點標題列也可以；收合時只留標題列。
+// 每一頁各自記住（localStorage bn-toc:<頁面檔名>＝closed）。標題文字本身不動，管理員編輯者模式（html.ed-on）時點標題是改字、不收合。
+(function () {
+  'use strict';
+  const PAGE = location.pathname.split('/').pop() || 'index.html', KEY = 'bn-toc:' + PAGE;
+  function wire() {
+    document.querySelectorAll('.side.toc').forEach((box, i) => {
+      if (box.querySelector(':scope > .toc-fold')) return;
+      const h = box.querySelector(':scope > h3'), list = box.querySelector(':scope > ul'); if (!h || !list) return;
+      if (!list.id) list.id = 'toc-list-' + (i + 1);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'toc-fold'; b.setAttribute('aria-controls', list.id);
+      const set = (off, save) => {
+        box.classList.toggle('toc-off', off); b.setAttribute('aria-expanded', String(!off));
+        b.textContent = off ? '展開' : '收合'; b.title = off ? '展開本頁內容' : '收合本頁內容'; b.setAttribute('aria-label', b.title);
+        if (save) { try { if (off) localStorage.setItem(KEY, 'closed'); else localStorage.removeItem(KEY); } catch (e) { } }
+      };
+      let off = false; try { off = localStorage.getItem(KEY) === 'closed'; } catch (e) { }
+      set(off, false);
+      const flip = () => set(!box.classList.contains('toc-off'), true);
+      b.addEventListener('click', flip);
+      h.addEventListener('click', () => { if (!document.documentElement.classList.contains('ed-on')) flip(); });
+      box.classList.add('toc-fold-on'); box.insertBefore(b, h);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+})();
+
 // ---- 管理員編輯者模式的「套用」端（2026-11-30 站主）：每一頁載入時讀 data/edits.json，把管理員改過的文字、區塊順序、插入的區塊、主選單順序套上去 ----
 // 編輯畫面在 assets/editor.js（只有管理員登入時才載入）。data/edits.json＝{ schema, updated, nav: [主選單 href 順序], pages: { '頁面檔名'｜'*'（頁首頁尾選單，全站共用）: { text: { 鍵: html }, order: [區塊鍵…], add: [{ id, near, html }] } } }
 //   文字的鍵＝標籤 + 原文雜湊 + 第幾個（原文改了就對不上，那一筆自動不套用，不會蓋錯地方）；只認頁面一載入就在的靜態文字，程式後來畫出來的數字、表格不受影響。

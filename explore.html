@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=63cc58c13f">
+<link rel="stylesheet" href="assets/site.css?v=612613d88c">
 <link rel="preload" href="assets/fonts/bn-sans-400.woff2?v=8ddfbd585e" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/bn-serif-600.woff2?v=8f7f593d6d" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/bn-sans-400-s123.woff2?v=322c389431" as="font" type="font/woff2" crossorigin>
 <style>
 /* KPI row: the cumulative count tile is wider so its plain number keeps the full size; it shrinks only if still too narrow */
@@ -24,6 +24,7 @@
 .xp-box { margin: 6px 0 18px; }
 .xp-box > summary { cursor: pointer; font-weight: 600; padding: 10px 12px; }
 .xp-box-hint, .xp-box-count { font-weight: 400; color: var(--muted); font-size: 13.5px; white-space: nowrap; }
+.xp-box-count { white-space: normal; }   /* 2026-12-02：摘要列的計數在手機上可以換行（原本不換行，手機上整頁被撐寬 18px） */
 .xp-box-tools button { font: inherit; font-size: 13.5px; padding: 4px 10px; margin-right: 6px; border: 1px solid var(--line); background: var(--paper); color: inherit; cursor: pointer; }
 .xp-status .xp-meta { color: var(--muted); font-size: 13.5px; }
 .xp-status.paused, .xp-status.stale { border-left-color: var(--warn); }
@@ -64,6 +65,8 @@
 #xp-top th { white-space: nowrap; }
 #xp-top td b { font-family: var(--serif); }
 /* 2026-12-02 Server Status：總覽與本輪進度兩個甜甜圈＋各台一個進度環；顏色同階段表的狀態標籤 */
+.xp-all-tools { margin: 0 0 6px; text-align: right; max-width: none; }   /* 2026-12-02 全部區塊收合／展開 */
+#xp-kv-box .kv { margin-top: 4px; }
 #xp-srv .fig { margin: 0 0 6px; container-type: inline-size; }   /* 版面依這一塊實際的寬度切換（右側有目錄時比視窗窄很多） */
 #xp-srv .fig .fnote { max-width: none; }
 .xp-srv-wait { color: var(--muted); font-size: 14px; margin: 6px 12px 12px; }
@@ -114,8 +117,12 @@
   <p class="lead">我們的 AI 模型持續使用上兆種金融環境參數，訓練比現行最佳模型更好的下一代模型。本頁每 1 分鐘自動更新，即時呈現運算進度與目前最佳的候選結果。</p>
   <div id="xp-status" class="xp-status" role="status" aria-live="polite"><span class="xp-dot" aria-hidden="true"></span><b>讀取最新進度中…</b></div>
   <p id="xp-err" class="note warn" hidden>暫時無法取得最新進度，請稍後重新整理本頁。</p>
-  <div class="kv" id="xp-kv"></div>
-  <div class="xp-prog"><div class="xp-prog-h"><span id="xp-stage">—</span><span id="xp-pct">—</span></div><div class="xp-track" id="xp-track" role="progressbar" aria-label="本階段進度" aria-valuemin="0" aria-valuemax="100"><i id="xp-fill"></i></div><div class="xp-prog-s" id="xp-sub"></div></div>
+  <p class="xp-box-tools xp-all-tools"><button type="button" id="xp-all-close">全部區塊收合</button> <button type="button" id="xp-all-open">全部區塊展開</button></p>
+  <details class="xp-box" id="xp-kv-box" open>
+    <summary><span>整體進度 <span class="xp-box-count" id="xp-kv-count"></span> <span class="xp-box-hint">（點這裡收合／展開）</span></span></summary>
+    <div class="kv" id="xp-kv"></div>
+    <div class="xp-prog"><div class="xp-prog-h"><span id="xp-stage">—</span><span id="xp-pct">—</span></div><div class="xp-track" id="xp-track" role="progressbar" aria-label="本階段進度" aria-valuemin="0" aria-valuemax="100"><i id="xp-fill"></i></div><div class="xp-prog-s" id="xp-sub"></div></div>
+  </details>
 
   <h2 id="servers">Server Status</h2>
   <p>每台 AI Server 目前的運算狀況與進度：上面兩個圓餅看全部台數的狀態與本輪整體進度，下面每台一個進度環。數字和「各階段進度」表中本輪各台那幾列是同一份資料，本頁每 1 分鐘重讀一次最新進度。</p>
@@ -135,8 +142,11 @@
   </details>
 
   <h2 id="trend">最佳候選的變化</h2>
-  <div id="c-best"></div>
-  <div id="c-tested"></div>
+  <details class="xp-box" id="xp-trend-box" open>
+    <summary><span>最佳候選年化報酬率與累計回測組數的走勢圖 <span class="xp-box-hint">（點這裡收合／展開）</span></span></summary>
+    <div id="c-best"></div>
+    <div id="c-tested"></div>
+  </details>
 
   <h2 id="stages">各階段進度</h2>
   <p>搜尋分成先導、初篩與精篩：先以較粗的參數間距快速篩選大量方法組合，再把排名最前的組合以完整參數重新回測。某一輪若沒有候選通過全部門檻，下一輪會多組合一個方法，方法組合數擴大為至少 10 倍；第 9～40 輪已排定並列在下表，開跑時自動更新為進行中；第 21～40 輪排在第 20 輪之後自動接續，開跑前先做準備與預演，輪次順序與規模可能依預演結果調整。</p>
@@ -147,24 +157,30 @@
 
   <h2 id="top">5 關全過的策略</h2>
   <p>以下為通過全部 5 關（報酬、回撤、各時間窗、不使用未來資訊、參數穩健）的策略，依回測年化報酬率排序。「點」＝百分點。組合內容涉及交易規則，依本站政策不公開。</p>
-  <p id="xp-top-none" class="note" hidden>目前還沒有策略通過全部 5 關。</p>
-  <div class="tblwrap"><table class="tbl" id="xp-top"></table></div>
+  <details class="xp-box" id="xp-top-box" open>
+    <summary><span>5 關全過的策略列表 <span class="xp-box-count" id="xp-top-count"></span> <span class="xp-box-hint">（點這裡收合／展開）</span></span></summary>
+    <p id="xp-top-none" class="note" hidden>目前還沒有策略通過全部 5 關。</p>
+    <div class="tblwrap"><table class="tbl" id="xp-top"></table></div>
+  </details>
 
   <h2 id="bar">新策略必須同時通過的門檻</h2>
-  <ol class="steps">
-    <li><b>報酬更高：</b>回測年化報酬率高於 56%。</li>
-    <li><b>回撤更小：</b>以日線計算的最大回撤小於 27%。</li>
-    <li><b>各時間窗皆勝出：</b>全期與近 20／15／10／5 年，年化報酬率都要贏過 QQQ 長期持有（含股息再投入）。</li>
-    <li><b>不使用未來資訊：</b>每月底收盤後才判斷，次一交易日開盤執行，並計入單邊 0.1% 交易成本。</li>
-    <li><b>參數穩健：</b>所有參數各上下調整 10% 後，年化報酬率的中位數仍須高於現行最佳模型的同一檢驗，第 5 百分位仍須高於 QQQ 長期持有。</li>
-  </ol>
-  <div class="note"><p>運算分段進行，每段最長約 2 小時；兩段之間本頁會顯示「暫停中」，續跑後自動恢復更新。所有數字皆為歷史回測，不代表未來報酬。</p></div>
+  <details class="xp-box" id="xp-bar-box" open>
+    <summary><span>五道門檻與運算說明 <span class="xp-box-hint">（點這裡收合／展開）</span></span></summary>
+    <ol class="steps">
+      <li><b>報酬更高：</b>回測年化報酬率高於 56%。</li>
+      <li><b>回撤更小：</b>以日線計算的最大回撤小於 27%。</li>
+      <li><b>各時間窗皆勝出：</b>全期與近 20／15／10／5 年，年化報酬率都要贏過 QQQ 長期持有（含股息再投入）。</li>
+      <li><b>不使用未來資訊：</b>每月底收盤後才判斷，次一交易日開盤執行，並計入單邊 0.1% 交易成本。</li>
+      <li><b>參數穩健：</b>所有參數各上下調整 10% 後，年化報酬率的中位數仍須高於現行最佳模型的同一檢驗，第 5 百分位仍須高於 QQQ 長期持有。</li>
+    </ol>
+    <div class="note"><p>運算分段進行，每段最長約 2 小時；兩段之間本頁會顯示「暫停中」，續跑後自動恢復更新。所有數字皆為歷史回測，不代表未來報酬。</p></div>
+  </details>
 </div>
 <aside><div class="side toc"><h3>本頁內容</h3><ul><li><a href="#servers">Server Status</a></li><li><a href="#cands">初步達標候選</a></li><li><a href="#trend">最佳候選的變化</a></li><li><a href="#stages">各階段進度</a></li><li><a href="#top">5 關全過的策略</a></li><li><a href="#bar">新策略的門檻</a></li></ul></div><div class="side"><h3>相關頁面</h3><ul><li><a href="research.html">研究與回測</a></li><li><a href="risk.html#robust">參數穩健性檢驗</a></li><li><a href="data.html">資料口徑與驗證方法</a></li></ul></div></aside>
 </div></div></div>
-<script src="assets/site.js?v=1f3c4d8f9f"></script><script src="assets/charts.js?v=ea174abb93"></script>
+<script src="assets/site.js?v=863a211ecd"></script><script src="assets/charts.js?v=ea174abb93"></script>
 <script src="assets/data.js?v=969d80a426"></script><script src="assets/bt.js?v=4e11cd9315"></script><script src="assets/bt-sat.js?v=670a1af1ce"></script><script src="assets/bt-sat30.js?v=4746283f1f"></script><script src="assets/bt-sat2.js?v=fd94e6eef8"></script><script src="assets/bt-sat2-30.js?v=e7f14ffed0"></script><script src="assets/bt-sat3.js?v=67b2e609b7"></script><script src="assets/bt-sat3-30.js?v=4e77b68d53"></script><script>window.BT_LIVE=true</script><script src="assets/period.js?v=f4affab552"></script>
-<script src="assets/explore.js?v=b16591c5e7"></script>
+<script src="assets/explore.js?v=424db2d47b"></script>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-tools"><div class="tools"><form class="search" role="search"><label class="sr-only" for="q">站內搜尋</label><input id="q" type="search" placeholder="搜尋本站（例：最大回撤）"><button type="submit">搜尋</button></form></div></div>
