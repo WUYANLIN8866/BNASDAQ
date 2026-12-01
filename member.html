@@ -19,6 +19,7 @@
 .plist{list-style:none;margin:0;padding:0;display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px}
 .plist b{font-variant-numeric:tabular-nums}
 #nowtbl td,#nowtbl th{white-space:nowrap}
+#nowtbl .rn{display:inline-block;white-space:normal;max-width:24em;line-height:1.5;margin-top:2px}/* 換月：待定案、較上月換倉的說明（手機上自動換行） */
 .mh-in .tbl input{width:100%;min-width:0;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:2px;background:var(--paper);color:var(--ink)}
 .mh-in .tbl td{vertical-align:middle}.mh-in .tbl td.info{font-size:13px;min-width:200px}.mh-in .tbl td.info small{color:var(--muted)}
 .mh-in .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.mh-in .actions .btn{padding:7px 14px;font-size:13.5px}
@@ -104,6 +105,7 @@
     <div class="actions"><button class="btn navy" type="submit" id="pwc-go">送出</button><button class="btn line" type="button" id="pwc-cancel">取消</button></div>
   </form></dialog>
   <p class="msg err" id="stale" hidden></p>
+  <p class="msg info" id="rollnote" role="status" aria-live="polite" hidden></p>
   <h2 id="mine" style="margin-top:0">會員持有資產</h2>
   <details class="mh-fold" id="mh-fold" open><summary><span><b>持有輸入表</b><span class="small" id="mh-sum"></span> <span class="small muted mh-hint">（點這裡收起／展開）</span></span></summary>
   <p class="small">輸入你目前持有的台美股、ETF 與現金，下方會即時做客製化分析。資料一律先加密才儲存；跨裝置同步啟用後，在任何裝置登入這個帳號都會看到同一份（同步狀態見表格下方）。上傳的內容用你的登入密碼導出的金鑰加密，不知道你密碼的人無法解讀。</p>
@@ -128,7 +130,7 @@
   <div id="ph"></div>
 </div>
 </div></div></div>
-<script src="assets/site.js?v=1f3c4d8f9f"></script><script src="assets/auth.js?v=10e63b39b4"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/lt-engine.js?v=e310a7c2bc"></script><script src="assets/liveq.js?v=ff877a6074"></script><script src="assets/sigpie.js?v=5041b9acba"></script><script src="assets/probhist.js?v=e1cf78f9ac"></script>
+<script src="assets/site.js?v=1f3c4d8f9f"></script><script src="assets/auth.js?v=10e63b39b4"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/lt-engine.js?v=e310a7c2bc"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/sigpie.js?v=5041b9acba"></script><script src="assets/mroll.js?v=f83418d6aa"></script><script src="assets/probhist.js?v=e197ed5bd8"></script>
 <script>
 (async function(){
   const sess=BN.auth.require(); if(!sess) return;
@@ -138,93 +140,123 @@
   const get=p=>fetch(p+'?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(p+' '+r.status);return r.json();});
   const cls=w=>w>=1?'qld':w<=0?'shv':'half', pc=x=>(x*100).toFixed(1)+'%';
   // 規則和策略區不一致時（策略區剛更新、規則還在同步、模型到期），只顯示提示、不顯示任何持有結果，避免照舊規則操作
-  const pending=(why,tail=true)=>{const t=why+(tail?'完成前不顯示持有結果，以免照舊規則操作；完成後本頁會自動顯示。':'');$('#stale').textContent=t;$('#stale').hidden=false;
+  let HOLD=false;
+  const pending=(why,tail=true)=>{HOLD=true;const t=why+(tail?'完成前不顯示持有結果，以免照舊規則操作；完成後本頁會自動顯示。':'');$('#stale').textContent=t;$('#stale').hidden=false;
     $('#nowbody').innerHTML='<tr><td colspan="4">'+esc(t)+'</td></tr>';$('#cards').innerHTML='';$('#prob-head').textContent='—';$('#ph').innerHTML='';$('#ph-head').textContent='—';};
   try{
     // G＝這個帳號可以看到哪些模型（管理後台「模型權限」設定；每次開啟都重讀帳號檔，權限有變會自動重新載入一次）
-    const [rules,market,tb,rs,G]=await Promise.all([BN.auth.loadRules(sess).catch(e=>({err:e})),get('data/market.json'),get('data/tb3ms.json').catch(()=>null),get('data/rules-status.json').catch(()=>null),BN.auth.grants(sess).catch(e=>({err:e}))]);
+    const [rules,market0,tb,rs,G]=await Promise.all([BN.auth.loadRules(sess).catch(e=>({err:e})),get('data/market.json'),get('data/tb3ms.json').catch(()=>null),get('data/rules-status.json').catch(()=>null),BN.auth.grants(sess).catch(e=>({err:e}))]);
     if(rules.err) return rules.err.name==='OperationError'?pending('會員規則暫時無法解密（多半是剛更換金鑰），正在用新金鑰重新發布。'):pending('會員規則載入失敗（'+(rules.err.message||rules.err)+'），請稍後重新整理。',false);
     if(!(rules.version>=2)) return pending('會員規則正在更新到專案 B 區最新版本。');
-    const c=market.current, why=[], bv=rules.spec&&rules.spec.b_ver;
+    const why=[], bv=rules.spec&&rules.spec.b_ver;
     if(rs&&rs.state&&rs.state!=='ok') why.push(rs.note||'專案 B 區有更新，會員規則同步中');
     else if(rs&&rs.b_ver&&rs.b_ver!==bv) why.push('會員規則和專案 B 區最新版本不一致，同步中');
-    if(rules.validUntil&&c&&c.m>rules.validUntil) why.push('模型需要依排程重新訓練');
     if(why.length) return pending(why.join('；')+'。');
     if(G.err) return pending('暫時無法確認這個帳號開通的模型（'+(G.err.message||G.err)+'），請稍後重新整理。',false);
     // 只顯示這個帳號開通的模型（VIS）；沒開通的模型不計算、不顯示
     const VIS=BN.auth.sortModels(rules.STRATEGIES.filter(st=>BN.auth.allowed(G,st)),await BN.auth.modelOrder());   // 管理員設定的模型顯示順序（data/site.json 的 model_order）
     const sync=rs&&rs.b_ver===bv?'；每天自動比對專案 B 區兩次，有更新就自動重建 <span class="ok-dot"></span>':'';
-    const T=rules.holdingText, L=rules.latest(market,tb), k=market.k;
-    const holdM=L.lastComplete.month?rules.nextMonth(L.lastComplete.month):'—', nextM=c?rules.nextMonth(c.m):'—';
-    const left=c?rules.tradingDaysLeft(market.asof,c.m):0;
-    $('#status').innerHTML='市場資料截至 <b>'+esc(market.asof)+'</b>（QQQ 收盤 <b class="num">'+c.c.toFixed(2)+'</b>）｜來源：'+esc(market.source)+'｜更新 '+esc(market.updated.replace('T',' ').replace('Z',' UTC'))+'｜規則版本 <b>'+esc(rules.built)+'</b>'+(VIS.length?'（專案 B 區 '+VIS.map(st=>st.ref+'＝'+st.id).join('、')+sync+'）':'');
-    // 目前持有
-    $('#nowhd').textContent='本月持有（'+holdM+'）'; $('#nexthd').textContent='下月持有＆機率（'+nextM+'）';
-    if(!VIS.length){$('#nowbody').innerHTML='<tr><td colspan="4">這個帳號目前沒有開通任何模型；需要開通請聯絡管理員。</td></tr>';$('#cards').innerHTML='';$('#prob-head').textContent='—';$('#ph').innerHTML='';$('#ph-head').textContent='—';
-      window.BN.memberTargets={month:holdM,list:[]};document.dispatchEvent(new CustomEvent('bn:targets',{detail:window.BN.memberTargets}));return;}
+    const T=rules.holdingText, MR=BN.mroll;
+    // 2026-12-01 站主：「為何跨月沒有更新本月持有及下月預測，我要每個月的第一天的 00:00 自動更新跟模型持有資產有關的所有網站顯示」。
+    //   「本月／下月」改由 assets/mroll.js 依台北時間決定：每月 1 日 00:00 起就換月（上個月最後一個交易日還沒收盤時本月持有標「待定案」，收盤後自動定案）。
+    //   開著的頁面：換月那一刻、每 60 秒、回到頁面時檢查；每 5 分鐘重讀 data/market.json（網站抓到月底收盤或新的一天就整個重畫）。
+    let market=market0, B=null, BK='', L=null, statusBase='', seq=0, lastF=null, cost=0, TG='';
+    const fhsP=get('data/qqq_fhs.json');
+    // 會員持有資產的「策略比較」（assets/mh.js）用的本月目標：內容有變才通知
+    const targets=(Lk,info)=>{const pend=!!(info&&info.rolled&&info.state!=='final'), month=Lk&&Lk.lastComplete.month?rules.nextMonth(Lk.lastComplete.month):'—';
+      const o={month,pending:pend,list:Lk?VIS.filter(st=>Lk.lastComplete.w[st.id]!=null).map(st=>({id:st.id,w:Lk.lastComplete.w[st.id],text:T(Lk.lastComplete.w[st.id])+(pend?'（待定案）':'')})):[]};
+      const j=JSON.stringify(o); if(j===TG)return; TG=j; window.BN.memberTargets=o; document.dispatchEvent(new CustomEvent('bn:targets',{detail:o}));};
+    if(!VIS.length){const b=MR.view(market,rules,{live:false});$('#nowbody').innerHTML='<tr><td colspan="4">這個帳號目前沒有開通任何模型；需要開通請聯絡管理員。</td></tr>';$('#cards').innerHTML='';$('#prob-head').textContent='—';$('#ph').innerHTML='';$('#ph-head').textContent='—';
+      targets(rules.latest(b.mk,tb),b.info);return;}
     if(G.models!=='*'&&VIS.length<rules.STRATEGIES.length){const gn=$('#grant-note');gn.innerHTML='這個帳號已開通：'+VIS.map(st=>'<b>'+esc(st.id)+'</b>').join('、')+'。其他模型的開通方式請見<a href="plans.html">會員方案</a>，或聯絡管理員。';gn.hidden=false;}
     // 2026-11-25 站主：第三欄改成「下月持有＆機率」、第四欄改成「下個月是否需要操作」（原本是上月持有、本月動作）。
     //   和下面「下月持有資產＆機率」用同一份結果（F）：模擬完成前先顯示用最新價格推算的結果；本月持有和下月不同＝要換倉。
-    const nowRows=(Lk,F,fin,m)=>{$('#nowbody').innerHTML=VIS.map(st=>{const w=L.lastComplete.w[st.id], pv=Lk.provisional.w[st.id], bd=x=>'<span class="badge '+cls(x)+'">'+T(x)+'</span>';
-      let nx, act;
+    //   2026-12-01：本月持有和上個月不同時，多一行「較上月 … → …；台北 幾月幾日 22:30 開盤換倉」（B.1 第 3.1 點：月底收盤確認後，下一個交易日開盤調整）；換月但還沒定案時標「待定案」。
+    const nowRows=(Lk,F,fin,m,info)=>{const pend=!!(info&&info.rolled&&info.state!=='final');
+      $('#nowbody').innerHTML=VIS.map(st=>{const w=Lk.lastComplete.w[st.id], w0=Lk.prevComplete?Lk.prevComplete.w[st.id]:null, pv=Lk.provisional.w[st.id], bd=x=>'<span class="badge '+cls(x)+'">'+T(x)+'</span>';
+      let nx, act, hc=bd(w);
+      if(pend) hc+='<br><span class="small rn"><b style="color:var(--bad)">'+(info.state==='closed'?'依收盤價計算，官方資料確認中':'待定案')+'</b>（'+esc(info.from)+' 月底收盤：台北 '+esc(MR.tpe(info.closeAt))+'）</span>';
+      if(w!=null&&w0!=null&&w===w&&w0===w0&&w!==w0){const hm=Lk.lastComplete.month?rules.nextMonth(Lk.lastComplete.month):m, ft=MR.firstTD(rules,hm), ex=MR.etMs(ft,9,30);
+        hc+='<br><span class="small rn">較上月 '+esc(T(w0))+' → '+esc(T(w))+'；'+(MR.clock()<ex?(pend?'定案後於':'')+'台北 '+esc(MR.tpe(ex))+' 開盤換倉':esc(MR.md(ft))+' 開盤已換倉')+'</span>';}
       if(!Lk.preps||!Lk.preps[st.id]) nx=act='—';
       else if(!F){nx=bd(pv)+' <span class="small">機率計算中…</span>'; act=w==null?'—':'<span class="small">計算中…</span>';}
       else{const ps=F.probs[st.id].filter(x=>x.p>0).sort((a,b)=>b.p-a.p), sure=F.n===1, pm=ps.reduce((a,x)=>a+(x.w!==w?x.p:0),0);   // pm＝下個月持有和本月不同的機率
         nx=ps.map(x=>'<span style="white-space:nowrap">'+bd(x.w)+' '+(sure?'<span class="small">'+(fin?'正式判斷':'以最新價格推算')+'</span>':'<b>'+pc(x.p)+'</b>')+'</span>').join('<br>');
         act=w==null?'—':sure?(pm>0?'<b style="color:var(--bad)">要換倉</b>（'+esc(m)+' 月底後的下一個交易日開盤'+(fin?'':'；收盤後才確定')+'）':'<span class="ok-dot"></span>不用操作'+(fin?'':'（收盤後才確定）'))
           :pm>=0.5?'<b style="color:var(--bad)">可能要換倉</b>（機率 '+pc(pm)+'；'+esc(m)+' 月底後的下一個交易日開盤）':'<span class="ok-dot"></span>不用操作（機率 '+pc(1-pm)+'）';}
-      return '<tr><td class="l"><b>'+esc(st.id)+'</b></td><td class="l">'+bd(w)+'</td><td class="l">'+nx+'</td><td class="l">'+act+'</td></tr>';}).join('');};
+      return '<tr><td class="l"><b>'+esc(st.id)+'</b></td><td class="l">'+hc+'</td><td class="l">'+nx+'</td><td class="l">'+act+'</td></tr>';}).join('');};
     // 下個月機率：先畫「用最新價格推算」，再非同步跑模擬。
-    // 2026-11-24 站主：所有股價計算都用最新的即時價格 → 開盤期間（含美股盤前盤後）用 QQQ 即時成交當作月底收盤（assets/liveq.js）：
+    // 2026-11-24 站主：所有股價計算都用最新的即時價格 → 開盤期間（含美股盤前盤後）用 QQQ 即時成交當作月底收盤（assets/liveq.js 的 qqqMarket，經 assets/mroll.js 換月）：
     //   換法見 assets/liveq.js 的 qqqMarket（同一個月才換；還原價＝即時價 × market.json 的 k；本月最高／最低納入即時價）。
     //   翻轉價位、模擬機率都跟著重算（間隔依這台裝置算一次要多久自動拉長）。
-    const statusBase=$('#status').innerHTML, fhsP=get('data/qqq_fhs.json');
-    let seq=0, lastF=null, cost=0;
-    function cardsFor(mk,lv){
-      const my=++seq, t0=performance.now(), Lk=mk===market?L:rules.latest(mk,tb), cc=mk.current, left=rules.tradingDaysLeft(mk.asof,cc.m);
-      if(mk!==market)cost=Math.max(cost,performance.now()-t0);
-      const fin=left===0&&!(lv&&lv.ph!=='close');   // 本月最後一個交易日已收盤：就是正式判斷
-      const pxTxt=lv&&lv.ph!=='close'?'QQQ '+BN.liveq.tag(lv)+' 即時價（'+esc(lv.ses)+'，'+lv.p.toFixed(2)+'）':'最新收盤（'+esc(mk.asof)+'，'+cc.c.toFixed(2)+'）';
-      $('#status').innerHTML=statusBase+(lv?'｜QQQ '+esc(BN.liveq.tag(lv))+' <b class="num">'+lv.p.toFixed(2)+'</b>（'+esc(lv.ses)+'，開盤期間每 1～15 分鐘重算下面的推算）':'');
-      $('#prob-head').innerHTML=fin?'最新收盤已是 '+esc(cc.m)+' 最後一個交易日：下面的結果就是 '+esc(nextM)+' 的正式判斷。'
-        :left===0?'今天是 '+esc(cc.m)+' 最後一個交易日，下面用'+pxTxt+'推算；收盤後才是 '+esc(nextM)+' 的正式判斷。'
-        :'下個月＝<b>'+esc(nextM)+'</b>。'+esc(cc.m)+' 還有 <b>'+left+'</b> 個交易日，月底收盤還沒出來，所以用模擬估計機率（計算中…）';
+    function cardsFor(v){
+      const mk=v.mk, info=v.info, lv=mk.live||null, my=++seq, t0=performance.now(), Lk=mk===B.mk?L:rules.latest(mk,tb), cc=mk.current, left=rules.tradingDaysLeft(mk.asof,cc.m), nM=rules.nextMonth(cc.m);
+      if(mk!==B.mk)cost=Math.max(cost,performance.now()-t0);
+      targets(Lk,info);
+      const fin=!info.rolled&&!!info.fin;   // 本月最後一個交易日已收盤（收盤後的資料或即時報價已收盤）：就是正式判斷
+      const live=!!(lv&&lv.ph!=='close');
+      const pxTxt=live?'QQQ '+BN.liveq.tag(lv)+' 即時價（'+esc(lv.ses)+'，'+lv.p.toFixed(2)+'）':lv?'QQQ '+esc(lv.ses)+' 收盤（'+lv.p.toFixed(2)+(lv.post?'；盤後成交 '+lv.post.toFixed(2)+' 不算進月底判斷':'')+'）':'最新收盤（'+esc(mk.asof)+'，'+cc.c.toFixed(2)+'）';
+      $('#status').innerHTML=statusBase+(lv&&BN.liveq?'｜QQQ '+esc(BN.liveq.tag(lv))+' <b class="num">'+lv.p.toFixed(2)+'</b>（'+esc(lv.ses)+(live?'，開盤期間每 1～15 分鐘重算下面的推算':'')+'）':'');
+      const rh=info.rolled?'<b>已換月</b>：本月＝'+esc(info.month)+'，本月持有＝'+esc(info.from)+' 月底'+(info.state==='final'?'收盤後的正式判斷':info.state==='closed'?'收盤價計算（網站抓到官方資料後確認）':'收盤後才定案，目前先用'+pxTxt+'推算')+'；'+esc(info.month)+' 從 '+esc(info.from)+' 月底收盤起算。':'';
+      $('#prob-head').innerHTML=rh+(fin?'最新收盤已是 '+esc(cc.m)+' 最後一個交易日：下面的結果就是 '+esc(nM)+' 的正式判斷。'
+        :left===0?'今天是 '+esc(cc.m)+' 最後一個交易日，下面用'+pxTxt+'推算；收盤後才是 '+esc(nM)+' 的正式判斷。'
+        :'下個月＝<b>'+esc(nM)+'</b>。'+esc(cc.m)+' 還有 <b>'+left+'</b> 個交易日，月底收盤還沒出來，所以用模擬估計機率（計算中…）');
+      const asTxt=cc.days===0?esc(info.from)+' 月底收盤 '+cc.c.toFixed(2)+'（'+esc(cc.m)+' 還沒有交易日）':pxTxt;
       const card=(st,F)=>{const pv=Lk.provisional.w[st.id], fl=Lk.flips[st.id]||{};
         let pr='';
         if(!Lk.preps||!Lk.preps[st.id]) pr='<div class="small">這一條的資料暫時無法取得，請稍後重新整理。</div>';
         else if(F){const ps=F.probs[st.id]; const best=ps.slice().sort((a,b)=>b.p-a.p)[0];
-          pr='<div class="small">'+esc(nextM)+' 持有'+(F.n===1?'（'+(fin?'正式判斷':'以'+pxTxt+'推算')+'）':'機率（模擬 '+F.n.toLocaleString('en-US')+' 次'+(F.from?'，從 QQQ '+F.from.toFixed(2)+' 起算':'')+'）')+'</div><div class="pbar" role="img" aria-label="'+esc(ps.map(x=>T(x.w)+' '+pc(x.p)).join('，'))+'">'+ps.filter(x=>x.p>0).map(x=>'<span class="'+cls(x.w)+'" style="width:'+(x.p*100).toFixed(2)+'%"></span>').join('')+'</div>'
+          pr='<div class="small">'+esc(nM)+' 持有'+(F.n===1?'（'+(fin?'正式判斷':'以'+pxTxt+'推算')+'）':'機率（模擬 '+F.n.toLocaleString('en-US')+' 次'+(F.from?'，從 QQQ '+F.from.toFixed(2)+' 起算':'')+'）')+'</div><div class="pbar" role="img" aria-label="'+esc(ps.map(x=>T(x.w)+' '+pc(x.p)).join('，'))+'">'+ps.filter(x=>x.p>0).map(x=>'<span class="'+cls(x.w)+'" style="width:'+(x.p*100).toFixed(2)+'%"></span>').join('')+'</div>'
             +'<ul class="plist">'+ps.map(x=>'<li><span class="badge '+cls(x.w)+'">'+T(x.w)+'</span> <b>'+pc(x.p)+'</b></li>').join('')+'</ul>'
             +'<div class="hold" style="font-size:22px;margin-top:6px">最可能：'+T(best.w)+'（'+pc(best.p)+'）</div>';}
         else pr='<div class="small">模擬計算中…</div>';
         const parts=[]; if(fl.down) parts.push('月底收盤 ≤ <b class="num">'+fl.down.raw.toFixed(2)+'</b> → '+T(fl.down.w)); if(fl.up) parts.push('月底收盤 ≥ <b class="num">'+fl.up.raw.toFixed(2)+'</b> → '+T(fl.up.w));
         return '<div class="card"><h4>'+esc(st.id)+'</h4>'+pr
-          +'<div class="next"><div class="small">用'+pxTxt+'當作 '+esc(cc.m)+' 月底收盤 → '+esc(nextM)+' 持有</div><div class="hold" style="font-size:20px">'+T(pv)+'</div>'
+          +'<div class="next"><div class="small">用'+asTxt+'當作 '+esc(cc.m)+' 月底收盤 → '+esc(nM)+' 持有</div><div class="hold" style="font-size:20px">'+T(pv)+'</div>'
           +'<div class="small">翻轉價位：'+(parts.length?parts.join('；')+'（±40% 範圍內）':'±40% 範圍內結論不變')+'</div></div></div>';};
       const det={n:1,probs:Object.fromEntries(VIS.map(s=>[s.id,s.levels.map(w=>({w,p:w===Lk.provisional.w[s.id]?1:0}))]))};
-      if(left===0){$('#cards').innerHTML=VIS.map(st=>card(st,det)).join('');nowRows(Lk,det,fin,cc.m);if(BN.probhist)BN.probhist.live(det,mk,lv,true,sess.role==='admin'&&Lk.provisional?Lk.provisional.detail:null);return;}
+      if(left===0){$('#cards').innerHTML=VIS.map(st=>card(st,det)).join('');nowRows(Lk,det,fin,cc.m,info);if(BN.probhist)BN.probhist.live(det,mk,lv,fin,sess.role==='admin'&&Lk.provisional?Lk.provisional.detail:null);return;}
       // 機率模擬：價格和上次模擬差不到 1%、且 15 分鐘內算過，就沿用上次的結果（標明起算價）
-      const px=cc.c, reuse=lastF&&lastF.asof===mk.asof&&Math.abs(px/lastF.from-1)<0.01&&Date.now()-lastF.at<15*60e3;   // 換了交易日（剩下的天數不同）一定重算
-      const fHead=F=>'下個月＝<b>'+esc(nextM)+'</b>。'+esc(cc.m)+' 還有 <b>'+F.days+'</b> 個交易日。模擬方法：QQQ 自 '+esc(F.poolFrom)+' 起 '+F.poolN.toLocaleString('en-US')+' 個交易日的報酬與日內高低，依目前波動（EWMA λ＝'+F.lambda+'，日波動 '+(F.sigma*100).toFixed(2)+'%）重抽樣，從 '+esc(F.fromTxt)+' '+F.from.toFixed(2)+' 模擬到月底 '+F.n.toLocaleString('en-US')+' 次，再用規則判斷每一次的月底結果。月底收盤 90% 落在 '+F.price.p5.toFixed(2)+'～'+F.price.p95.toFixed(2)+'（中位數 '+F.price.p50.toFixed(2)+'）。這是估計，不是保證；同一份資料每次結果相同。'+(F!==lastF||px===F.from?'':'（價格和模擬起算價相差不到 1%，15 分鐘內沿用這次模擬；上面「用…當作月底收盤」與翻轉價位是用最新價格算的）');
-      $('#cards').innerHTML=VIS.map(st=>card(st,reuse?lastF:null)).join('');nowRows(Lk,reuse?lastF:null,fin,cc.m);
+      const px=cc.c, reuse=lastF&&lastF.asof===mk.asof&&lastF.month===cc.m&&Math.abs(px/lastF.from-1)<0.01&&Date.now()-lastF.at<15*60e3;   // 換了交易日（剩下的天數不同）或換月一定重算
+      const fHead=F=>rh+'下個月＝<b>'+esc(nM)+'</b>。'+esc(cc.m)+' 還有 <b>'+F.days+'</b> 個交易日。模擬方法：QQQ 自 '+esc(F.poolFrom)+' 起 '+F.poolN.toLocaleString('en-US')+' 個交易日的報酬與日內高低，依目前波動（EWMA λ＝'+F.lambda+'，日波動 '+(F.sigma*100).toFixed(2)+'%）重抽樣，從 '+esc(F.fromTxt)+' '+F.from.toFixed(2)+' 模擬到月底 '+F.n.toLocaleString('en-US')+' 次，再用規則判斷每一次的月底結果。月底收盤 90% 落在 '+F.price.p5.toFixed(2)+'～'+F.price.p95.toFixed(2)+'（中位數 '+F.price.p50.toFixed(2)+'）。這是估計，不是保證；同一份資料每次結果相同。'+(F!==lastF||px===F.from?'':'（價格和模擬起算價相差不到 1%，15 分鐘內沿用這次模擬；上面「用…當作月底收盤」與翻轉價位是用最新價格算的）');
+      $('#cards').innerHTML=VIS.map(st=>card(st,reuse?lastF:null)).join('');nowRows(Lk,reuse?lastF:null,fin,cc.m,info);
       if(reuse){$('#prob-head').innerHTML=fHead(lastF);return;}
       setTimeout(async()=>{try{const fhs=await fhsP; if(my!==seq)return; const F=rules.forecast(mk,fhs,{n:10000,preps:Object.fromEntries(VIS.map(st=>[st.id,Lk.preps[st.id]]))});   // 只模擬開通的模型（每條路徑的價格與模型無關，結果和全部一起算相同）
-        if(my!==seq)return; F.from=px; F.fromTxt=lv&&lv.ph!=='close'?'即時價':'最新收盤'; F.at=Date.now(); F.asof=mk.asof; lastF=F;
-        $('#cards').innerHTML=VIS.map(st=>card(st,F)).join('');nowRows(Lk,F,fin,cc.m);if(BN.probhist)BN.probhist.live(F,mk,lv,false,sess.role==='admin'&&Lk.provisional?Lk.provisional.detail:null);
+        if(my!==seq)return; F.from=px; F.fromTxt=cc.days===0?info.from+' 月底收盤':live?'即時價':'最新收盤'; F.at=Date.now(); F.asof=mk.asof; lastF=F;
+        $('#cards').innerHTML=VIS.map(st=>card(st,F)).join('');nowRows(Lk,F,fin,cc.m,info);if(BN.probhist)BN.probhist.live(F,mk,lv,false,sess.role==='admin'&&Lk.provisional?Lk.provisional.detail:null);
         $('#prob-head').innerHTML=fHead(F);
       }catch(e){$('#prob-head').innerHTML='<span class="msg err">機率計算失敗：'+esc(e.message||e)+'</span>';}},30);
     }
-    cardsFor(market,null);
-    // 歷史機率走勢（assets/probhist.js）：一個模型一張圖、一格一個交易日；最後一格跟著上面的卡片即時更新
-    if(BN.probhist&&BN.probhist.mount)BN.probhist.mount({host:$('#ph'),head:$('#ph-head'),rules,market,VIS,sess});
-    // 即時：QQQ 有新成交就重算（至少間隔 1 分鐘；這台裝置算一次超過 0.6 秒時間隔拉長到算一次時間的 100 倍，最多 15 分鐘）
-    if(window.BN&&BN.liveq){let lastAt=0,lastPx=0;BN.liveq.want(['US']);
-      const go=()=>{const mk=BN.liveq.qqqMarket(market),q=mk&&mk.live;if(!mk||document.hidden)return;
-        const gap=Math.min(15*60e3,Math.max(60e3,cost*100));if(Date.now()-lastAt<gap&&Math.abs(q.p/lastPx-1)<0.003)return;
-        lastAt=Date.now();lastPx=q.p;setTimeout(()=>{try{cardsFor(mk,q);}catch(err){/* 下一次再試 */}},0);};
+    // 整頁重畫（第一次、換月、上個月定案、網站資料換到新的一天）：本月／下月的月份、狀態列、歷史機率走勢都照「現在」的月份
+    function full(){
+      B=MR.view(market,rules,{live:false}); BK=MR.key(B.info,market);
+      const mk=B.mk, c=mk.current;
+      if(rules.validUntil&&c&&c.m>rules.validUntil) return pending('模型需要依排程重新訓練。');
+      HOLD=false; $('#stale').hidden=true;
+      L=rules.latest(mk,tb);
+      const holdM=L.lastComplete.month?rules.nextMonth(L.lastComplete.month):'—', nextM=c?rules.nextMonth(c.m):'—', note=MR.say(B.info), rn=$('#rollnote');
+      rn.textContent=note; rn.hidden=!note;
+      const mc=market.current;
+      statusBase='市場資料截至 <b>'+esc(market.asof)+'</b>（QQQ '+(MR.closed(market)?'收盤':'最新價格')+' <b class="num">'+mc.c.toFixed(2)+'</b>）｜來源：'+esc(market.source)+'｜更新 '+esc(String(market.updated||'').replace('T',' ').replace('Z',' UTC'))+'｜規則版本 <b>'+esc(rules.built)+'</b>'+(VIS.length?'（專案 B 區 '+VIS.map(st=>st.ref+'＝'+st.id).join('、')+sync+'）':'');
+      $('#status').innerHTML=statusBase;
+      $('#nowhd').textContent='本月持有（'+holdM+'）'; $('#nexthd').textContent='下月持有＆機率（'+nextM+'）';
+      lastF=null;
+      // 歷史機率走勢（assets/probhist.js）：一個模型一張圖、一格一個交易日；最後一格跟著上面的卡片即時更新。
+      //   過去的日子只用網站資料：換月但上個月最後一天還沒定案時，用原本的資料（上個月還沒收完，不當成完整月）
+      if(BN.probhist&&BN.probhist.mount)BN.probhist.mount({host:$('#ph'),head:$('#ph-head'),rules,market:B.info.rolled&&B.info.state!=='final'?market:mk,VIS,sess});
+      cardsFor(MR.view(market,rules,{live:true}));
+    }
+    full();
+    // 即時：QQQ 有新成交就重算（至少間隔 1 分鐘；這台裝置算一次超過 0.6 秒時間隔拉長到算一次時間的 100 倍，最多 15 分鐘）；定案狀態一變就馬上重算
+    if(window.BN&&BN.liveq){let lastAt=0,lastPx=0,lastSt='';BN.liveq.want(['US']);
+      const go=()=>{if(HOLD||document.hidden)return;const v=MR.view(market,rules,{live:true}),q=v.mk.live;if(!q)return;
+        const st=v.info.state+'|'+q.ph+'|'+v.mk.current.m, gap=Math.min(15*60e3,Math.max(60e3,cost*100));if(st===lastSt&&Date.now()-lastAt<gap&&Math.abs(q.p/lastPx-1)<0.003)return;
+        lastAt=Date.now();lastPx=q.p;lastSt=st;setTimeout(()=>{try{cardsFor(v);}catch(err){/* 下一次再試 */}},0);};
       BN.liveq.on(go);setTimeout(go,0);}
-    window.BN.memberTargets={month:holdM,list:VIS.filter(st=>L.lastComplete.w[st.id]!=null).map(st=>({id:st.id,w:L.lastComplete.w[st.id],text:T(L.lastComplete.w[st.id])}))};
-    document.dispatchEvent(new CustomEvent('bn:targets',{detail:window.BN.memberTargets}));
+    // 換月那一刻（台北每月 1 日 00:00）、每 60 秒、回到頁面時：月份或定案狀態有變就整頁重畫
+    MR.watch(()=>{if(HOLD)return;const b=MR.view(market,rules,{live:false});if(MR.key(b.info,market)!==BK)full();});
+    // 每 5 分鐘重讀 data/market.json：網站抓到月底收盤或新的一天才整頁重畫（同一天的盤中更新只換資料，下一次重算時用）
+    MR.poll(()=>market,m=>{market=m;if(HOLD)return;const b=MR.view(market,rules,{live:false});if(MR.key(b.info,market)!==BK)full();});
   }catch(err){$('#nowbody').innerHTML='<tr><td colspan="4"><span class="msg err">載入失敗：'+esc(err.message||err)+'</span></td></tr>';$('#cards').innerHTML='';$('#prob-head').textContent='';}
 })();
 </script>

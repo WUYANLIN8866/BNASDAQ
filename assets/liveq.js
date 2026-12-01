@@ -161,8 +161,9 @@
   // data/market.json（QQQ 月資料，scripts/fetch_market.py）換成「QQQ 即時價當作本月最新收盤」的版本，給會員規則推算本月底用；不能換就回 null。
   //   只在即時資料和 market.json 同一個月、交易日不早於 market.json 時換；還原價 U＝即時價 × k（fetch_market.py 同一個定義，當天的還原係數＝1），
   //   本月最高／最低納入即時價；當天已在逐日資料裡就換掉那一天，否則加一天；其他月份不動。回傳的是複本，原物件不變。
-  function qqqMarket(m) {
-    const q = get('QQQ', 'US'), cu0 = m && m.current, k = m && +m.k;
+  //   opt.q＝指定要用的報價（assets/mroll.js：月底最後一個交易日收盤後的盤後時段，月底收盤要用正規時段收盤價，不用盤後成交）
+  function qqqMarket(m, opt) {
+    const q = (opt && opt.q) || get('QQQ', 'US'), cu0 = m && m.current, k = m && +m.k;
     if (!q || !(q.p > 0) || !cu0 || !q.ses || q.ses < (cu0.asof || '') || q.ses.slice(0, 7) !== cu0.m || !(k > 0)) return null;
     const U = k * q.p, mk = JSON.parse(JSON.stringify(m)), cu = mk.current, d = cu.daily || (cu.daily = []);
     cu.c = q.p; cu.U = U; cu.H = Math.max(cu.H, U); cu.L = Math.min(cu.L, U);
@@ -170,5 +171,14 @@
     cu.asof = q.ses; mk.asof = q.ses; mk.live = q;
     return mk;
   }
-  BN.liveq = { want, get, fx, codes, tag, hhmm, phase, qqqMarket, snap: mk => LIVE[mk] || null, on: fn => { if (typeof fn === 'function') SUBS.push(fn); } };
+  // 正規時段已收盤時的收盤價（盤後時段 get() 回的是盤後成交；月底判斷要用正規時段收盤）；還沒收盤或讀不到回 null
+  function closeOf(code, mkHint) {
+    const mk = mkHint === 'TW' ? 'TW' : 'US', L = LIVE[mk];
+    if (!okSnap(L, mk) || L.state !== 'closed') return null;
+    const c = String(code || '').trim().toUpperCase(), r = fromQ(L, c, mk); if (r) return r;
+    const v = L.mb && L.mb.q && L.mb.q[c], p = Array.isArray(v) ? +v[0] : NaN, prev = Array.isArray(v) ? +v[1] : NaN, qt = Array.isArray(v) ? +v[2] : NaN;   // 快照的 q 沒有這一檔：用報價板
+    if (!(p > 0 && prev > 0 && qt > 0) || (isFinite(L.open) && qt < L.open - 600)) return null;
+    return { code: c, mk, p, ref: prev, chg: p / prev - 1, t: qt, at: L.at, ses: L.session, ph: 'close', src: (L.src || 'Yahoo Finance') + ' 收盤', stale: false };
+  }
+  BN.liveq = { want, get, closeOf, fx, codes, tag, hhmm, phase, qqqMarket, now, snap: mk => LIVE[mk] || null, on: fn => { if (typeof fn === 'function') SUBS.push(fn); } };
 })();

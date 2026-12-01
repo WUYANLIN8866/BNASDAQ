@@ -93,31 +93,42 @@
     if (!ok) { say('<p class="small">管理員專區：這次登入無法確認是管理員本人，所以不顯示判斷條件。請登出後重新登入管理員帳號。</p>'); return; }
     say('<p class="small">管理員專區：解密規則並計算中…</p>');
     try {
-      const [rules, market, tb, rs, tj] = await Promise.all([BN.auth.loadRules(s), getJSON('data/market.json', true), getJSON('data/tb3ms.json', true).catch(() => null),
+      let [rules, market, tb, rs, tj] = await Promise.all([BN.auth.loadRules(s), getJSON('data/market.json', true), getJSON('data/tb3ms.json', true).catch(() => null),
         getJSON('data/rules-status.json', true).catch(() => null), getJSON('data/daily-topics.json')]);
       RTOP = tj.topics || []; RCAL = await getJSON('data/release-calendar.json', true).catch(() => null); RMST = await getJSON('data/macro-status.json', true).catch(() => null);   // 官方公布時間表（「下次更新」顯示官方公布的台北時間）
       if (!(rules.version >= 2)) { say('<p class="msg err">管理員專區：會員規則還是舊版，請先到管理後台完成「會員規則金鑰」設定。</p>'); return; }
       await new Promise(r => setTimeout(r, 30));   // 先讓「計算中」畫出來
-      ST.adm = build(rules, rules.latest(market, tb), market, rs, tj);
+      // 2026-12-01 站主：每月 1 日 00:00（台北）自動換月（assets/mroll.js）：本月＝新月份，上個月還沒收盤時標「待定案」
+      const MR = BN.mroll, viewOf = live => MR ? MR.view(market, rules, { live }) : { mk: live && BN.liveq ? BN.liveq.qqqMarket(market) || market : market, info: {} };
+      let V0 = viewOf(false);
+      ST.adm = build(rules, rules.latest(V0.mk, tb), V0.mk, rs, tj, V0.info);
       foldBind(box); box.innerHTML = adminPanel(ST.adm); if (BN.sigpie) BN.sigpie.bind(box);
       root.querySelectorAll('.dm.ok[data-dm]').forEach(adminLine);
+      // 重畫（保留已展開的明細）
+      const redraw = A => {
+        const openAll = [...box.querySelectorAll('details.dm-all')].map(d => d.open);
+        const openAdm = new Set([...root.querySelectorAll('.dm.ok[data-dm]')].filter(el => { const d = el.querySelector('.dm-adm'); return d && d.open; }).map(el => el.getAttribute('data-dm')));
+        ST.adm = A;
+        box.innerHTML = adminPanel(ST.adm); if (BN.sigpie) BN.sigpie.bind(box);
+        box.querySelectorAll('details.dm-all').forEach((d, i) => { if (openAll[i]) d.open = true; });
+        root.querySelectorAll('.dm-adm').forEach(x => x.remove());
+        root.querySelectorAll('.dm.ok[data-dm]').forEach(el => { adminLine(el); if (openAdm.has(el.getAttribute('data-dm'))) { const d = el.querySelector('.dm-adm'); if (d) d.open = true; } });
+      };
+      if (MR) {   // 換月那一刻、每 60 秒、回到頁面時；每 5 分鐘重讀 data/market.json：月份、定案狀態或資料的日子有變才重畫
+        let K0 = MR.key(V0.info, market);
+        const chk = () => { const v = viewOf(false), k = MR.key(v.info, market); if (k === K0) return; K0 = k; V0 = v; try { redraw(build(rules, rules.latest(v.mk, tb), v.mk, rs, tj, v.info)); } catch (e) { /* 下一次再試 */ } };
+        MR.watch(chk); MR.poll(() => market, m => { market = m; chk(); });
+      }
       // 即時（2026-11-24 站主：所有股價計算都用最新的即時價格）：開盤期間（含美股盤前盤後）QQQ 有新成交，就用即時價當作本月最新收盤重算
       // （BN.liveq.qqqMarket；至少間隔 1 分鐘，價格變動超過 0.3% 才提早）；已經展開的明細保持展開
       if (BN.liveq) {
-        let last = 0, lastPx = 0; BN.liveq.want(['US']);
+        let last = 0, lastPx = 0, lastSt = ''; BN.liveq.want(['US']);
         const go = () => {
-          const mk = BN.liveq.qqqMarket(market); if (!mk || document.hidden) return;
-          if (Date.now() - last < 60e3 && Math.abs(mk.current.c / lastPx - 1) < 0.003) return;
-          last = Date.now(); lastPx = mk.current.c;
-          setTimeout(() => { try {
-            const openAll = [...box.querySelectorAll('details.dm-all')].map(d => d.open);
-            const openAdm = new Set([...root.querySelectorAll('.dm.ok[data-dm]')].filter(el => { const d = el.querySelector('.dm-adm'); return d && d.open; }).map(el => el.getAttribute('data-dm')));
-            ST.adm = build(rules, rules.latest(mk, tb), mk, rs, tj);
-            box.innerHTML = adminPanel(ST.adm);
-            box.querySelectorAll('details.dm-all').forEach((d, i) => { if (openAll[i]) d.open = true; });
-            root.querySelectorAll('.dm-adm').forEach(x => x.remove());
-            root.querySelectorAll('.dm.ok[data-dm]').forEach(el => { adminLine(el); if (openAdm.has(el.getAttribute('data-dm'))) { const d = el.querySelector('.dm-adm'); if (d) d.open = true; } });
-          } catch (e) { /* 下一次再試 */ } }, 0);
+          const v = viewOf(true), mk = v.mk; if (!mk || !mk.live || document.hidden) return;
+          const st = (v.info.state || '') + '|' + mk.live.ph + '|' + mk.current.m;
+          if (st === lastSt && Date.now() - last < 60e3 && Math.abs(mk.current.c / lastPx - 1) < 0.003) return;
+          last = Date.now(); lastPx = mk.current.c; lastSt = st;
+          setTimeout(() => { try { redraw(build(rules, rules.latest(mk, tb), mk, rs, tj, v.info)); } catch (e) { /* 下一次再試 */ } }, 0);
         };
         BN.liveq.on(go); setTimeout(go, 0);
       }
@@ -127,7 +138,7 @@
   }
 
   let RCAL = null, RTOP = [], RMST = null;
-  function build(rules, L, market, rs, tj) {
+  function build(rules, L, market, rs, tj, info) {
     const tp = (tj.topics || []).map(t => ({ code: t.code, name: t.name, kw: t.kw ? new RegExp(t.kw, 'i') : null, rule: t.rule ? new RegExp(t.rule) : null }));
     const prov = L.provisional || null, base = prov || L.lastComplete;
     const ms = BN.auth.sortModels(rules.STRATEGIES, ST.order || []).map(st => {
@@ -135,7 +146,7 @@
       const rows = ((d && d.rows) || []).map(r => { const label = String(r[0]); return { label, val: String(r[1]), ok: !!r[2], topics: tp.filter(t => t.rule && t.rule.test(label)).map(t => t.code) }; });
       return { id: st.id, d, rows, hold: L.lastComplete.w[st.id], next: prov ? prov.w[st.id] : null, flips: (L.flips && L.flips[st.id]) || {} };
     });
-    return { rules, L, market, rs, tp, byCode: new Map(tp.map(t => [t.code, t])), ms, c: market.current || null, prov: !!prov, baseMonth: base.month };
+    return { rules, L, market, rs, tp, byCode: new Map(tp.map(t => [t.code, t])), ms, c: market.current || null, prov: !!prov, baseMonth: base.month, info: info || {} };
   }
 
   // 這則消息的主題：報告有標記就用標記；沒有（舊報告）才用關鍵字比對
@@ -184,11 +195,13 @@
     const off = foldGet();
     let h = '<h3 class="cb-h"><button type="button" class="cb-t dm-at" aria-expanded="' + !off + '" aria-controls="dm-ab" title="點一下收合／展開"><span class="cb-x" aria-hidden="true"></span><span class="cb-tt">管理員專區：' + esc(group()) + '的判斷條件</span></button></h3><div class="cb-b" id="dm-ab">';
     const lv = A.market.live && A.market.live.ph !== 'close' ? A.market.live : null, lvTxt = lv && BN.liveq ? BN.liveq.tag(lv) + ' 即時價' : '收盤';
-    h += '<p class="small">只有管理員登入時顯示，會員與訪客看不到這一區。市場資料截至 <b>' + esc(A.market.asof) + '</b>' + (c ? '（QQQ ' + esc(lvTxt) + ' <b>' + c.c.toFixed(2) + '</b>）；下面把' + (lv ? '即時價' : '最新收盤') + '當作 ' + esc(c.m) + ' 月底收盤來推算（決定 ' + esc(nextM) + ' 持有）' + (lv ? '，開盤期間約每分鐘重算' : '') : '') + '。規則版本 ' + esc(R.built) + '。</p>';
+    h += '<p class="small">只有管理員登入時顯示，會員與訪客看不到這一區。市場資料截至 <b>' + esc(A.market.asof) + '</b>' + (c ? '（QQQ ' + esc(lvTxt) + ' <b>' + c.c.toFixed(2) + '</b>）；下面把' + (c.days === 0 && A.info && A.info.from ? A.info.from + ' 月底收盤（' + c.m + ' 還沒有交易日）' : lv ? '即時價' : '最新收盤') + '當作 ' + esc(c.m) + ' 月底收盤來推算（決定 ' + esc(nextM) + ' 持有）' + (lv ? '，開盤期間約每分鐘重算' : '') : '') + '。規則版本 ' + esc(R.built) + '。</p>';
+    const rn = BN.mroll && A.info ? BN.mroll.say(A.info) : '', pend = !!(A.info && A.info.rolled && A.info.state !== 'final');   // 2026-12-01：換月說明（assets/mroll.js）
+    if (rn) h += '<p class="small"><b>' + esc(rn) + '</b></p>';
     if (ST.session && A.market.asof && ST.session < A.market.asof) h += '<p class="small">你正在看的是美股 ' + esc(ST.session) + ' 的舊報告；下面的數值是目前最新的，不是報告當天的。</p>';
     if (warn.length) h += '<p class="msg err">' + esc(warn.join('；')) + '</p>';
-    h += '<div class="tblwrap"><table class="tbl dm-ov"><thead><tr><th class="l">模型</th><th class="l">' + esc(holdM) + ' 持有</th><th class="l">推算 ' + esc(nextM) + ' 持有</th><th>條件成立</th><th class="l">翻轉價位（距最新價格）</th></tr></thead><tbody>'
-      + A.ms.map(m => '<tr><td class="l"><b>' + esc(m.id) + '</b></td><td class="l" data-l="' + esc(holdM) + ' 持有">' + badge(m.hold) + '</td><td class="l" data-l="推算 ' + esc(nextM) + ' 持有">' + (A.prov ? badge(m.next) : '—')
+    h += '<div class="tblwrap"><table class="tbl dm-ov"><thead><tr><th class="l">模型</th><th class="l">' + esc(holdM) + ' 持有' + (pend ? '（待定案）' : '') + '</th><th class="l">推算 ' + esc(nextM) + ' 持有</th><th>條件成立</th><th class="l">翻轉價位（距最新價格）</th></tr></thead><tbody>'
+      + A.ms.map(m => '<tr><td class="l"><b>' + esc(m.id) + '</b></td><td class="l" data-l="' + esc(holdM) + ' 持有' + (pend ? '（待定案）' : '') + '">' + badge(m.hold) + '</td><td class="l" data-l="推算 ' + esc(nextM) + ' 持有">' + (A.prov ? badge(m.next) : '—')
         + '</td><td data-l="條件成立">' + (m.d ? m.d.votes + '／' + m.d.of : '—') + '</td><td class="l" data-l="翻轉價位（距最新價格）">' + flip(m) + '</td></tr>').join('')
       + '</tbody></table></div>';
     // 2026-11-24：全部判斷條件改成圓餅（assets/sigpie.js）：每一塊＝一項條件，藍＝成立、灰＝不成立；每塊旁邊寫目前數值、怎麼判斷、下次更新時間、對應的消息主題

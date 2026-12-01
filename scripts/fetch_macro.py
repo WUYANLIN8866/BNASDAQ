@@ -210,8 +210,11 @@ def snapshot(now):
 def month_closed(now):
     """本月最後一個交易日已經收盤 → True（依 data/market.json 的最新收盤日；讀不到就當作還沒）"""
     try:
-        asof = (load_json(os.path.join(ROOT, 'data', 'market.json')) or {}).get('asof') or ''
+        mk = load_json(os.path.join(ROOT, 'data', 'market.json')) or {}
+        asof = mk.get('asof') or ''
         if asof[:7] != month_et(now):
+            return False
+        if (mk.get('current') or {}).get('final') is False:   # 盤中抓到的當天價格（fetch_market.py 的 final；2026-12-01）：最後一個交易日還沒收盤，繼續抓
             return False
         d = dt.date.fromisoformat(asof); nd = d + dt.timedelta(days=1)
         while nd.month == d.month:

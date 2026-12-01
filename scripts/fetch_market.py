@@ -6,6 +6,8 @@
           k = U_base(末月最後交易日) ÷ AdjClose_yahoo(同一天)；U(t) = k × AdjClose(t)
   H / L = k × High(t) × AdjClose(t) ÷ Close(t)（低價同理），再彙整成月線最高／最低
   完整月 = 資料裡已出現下一個月的交易日；最後一個月為「進行中」(current)，記錄到目前為止的 U／H／L 與最新收盤
+  current.final = 最新一天的 K 棒是不是收盤後才抓的（美東 16:10 之後，比照 fetch_latest.py）。盤中執行時 Yahoo 會給當天到目前為止的 K 棒，
+          那一天的「收盤」其實是盤中價：final＝false。網頁（assets/mroll.js）與 fetch_macro.py 的月底凍結都看它判斷月底是否已收盤（2026-12-01）
 來源順序：Yahoo chart API → yfinance → stooq（stooq 無還原價，只在沒有除息時可用；用後標註）。
 任何一步失敗就保留原本的 data/market.json（不覆蓋）。
 
@@ -13,12 +15,21 @@
       python3 scripts/fetch_market.py --manual rows.csv   （手動提供 date,open,high,low,close,adjclose 列，供初次建站）
 """
 import json, os, sys, datetime as dt, urllib.request, io, csv, math
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, 'data', 'market_base.json')
 OUT = os.path.join(ROOT, 'data', 'market.json')
 OUT_DAILY = os.path.join(ROOT, 'data', 'market_daily.json')   # 基準月之後的逐日還原收盤（首頁回測每月延伸用）
 TICKER = 'QQQ'
+ET = ZoneInfo('America/New_York')
+DONE = dt.time(16, 10)   # 美股收盤（16:00）後 10 分鐘：當天的日 K 棒才算收盤價（提早收盤日也一樣保守用 16:10）
+
+
+def bar_final(day, now=None):
+    """day（美東日期）的日 K 棒在 now 這個時間抓，是不是已經收盤"""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    return now >= dt.datetime.combine(dt.date.fromisoformat(day), DONE, ET)
 
 
 def log(*a):
@@ -113,6 +124,7 @@ def build(base, rows, source):
             ext.append(rec)
         else:
             rec['asof'] = rs[-1]['date']
+            rec['final'] = bar_final(rec['asof'])
             rec['daily'] = [dict(d=r['date'], c=r['close'], U=k * r['adjclose']) for r in rs]
             current = rec
     out = dict(schema='bnasdaq-market/1', base_last=last, k=k, ext=ext, current=current, asof=current['asof'],
@@ -183,7 +195,7 @@ def main():
             pass
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
-    log('written', OUT, 'asof', out['asof'], 'ext months', [e['m'] for e in out['ext']], 'current', out['current']['m'], 'U', round(out['current']['U'], 4))
+    log('written', OUT, 'asof', out['asof'], 'final', out['current'].get('final'), 'ext months', [e['m'] for e in out['ext']], 'current', out['current']['m'], 'U', round(out['current']['U'], 4))
     return 0
 
 

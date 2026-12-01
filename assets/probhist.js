@@ -75,7 +75,8 @@
     const F = rules.forecast(A.mk, A.fhs, { n: left === 0 ? 1 : n, preps });
     st.forEach(s => { if (preps[s.id]) out.p[s.id] = F.probs[s.id].map(x => [x.w, x.p]); });
     if (withCond) { const pv = rules.provisional(S, A.mk.current.U, A.mk.current, preps); out.k = {}; st.forEach(s => { if (pv.detail[s.id]) out.k[s.id] = condOf(pv.detail[s.id]); }); }
-    if (left === 0) { out.fin = true; out.n = 1; }
+    // 月底最後一個交易日：收盤後的資料才是正式判斷（網站盤中抓到的當天價格不算；2026-12-01）
+    if (left === 0) { out.fin = r.d < (market.asof || '') || !(typeof window !== 'undefined' && window.BN && BN.mroll) || BN.mroll.closed(market); out.n = 1; }
     return out;
   }
   BN.probhist = { core: { rows, asOf, point, condOf, N_HIST } };
@@ -90,7 +91,8 @@
     try { const e = JSON.parse(localStorage.getItem(ckey()) || 'null'); if (!e) return;
       const o = JSON.parse(dec.decode(await BN.auth.aesDec(BN.auth.b64.dec(S.sess.ck), e.iv, e.ct)));
       if (o.ver !== cver()) return;
-      for (const d in o.days) { const r = S.R.find(x => x.d === d), p = o.days[d]; if (r && p.u === r.U.toFixed(4)) S.pts.set(d, p.pt); }
+      const newest = (S.market && S.market.asof) || '';   // 最新的那一天每次重算（盤中資料→收盤後、換月後改用正式判斷）
+      for (const d in o.days) { const r = S.R.find(x => x.d === d), p = o.days[d]; if (r && d < newest && p.u === r.U.toFixed(4)) S.pts.set(d, p.pt); }
     } catch (e) { /* 解不開或格式不對：重算 */ }
   }
   async function saveCache() {
@@ -105,7 +107,7 @@
     const L = S.live, out = S.R.slice(-MAXD).map(r => ({ d: r.d, c: r.c, m: r.d.slice(0, 7), pt: S.pts.get(r.d) || null }));
     if (L) { const last = out[out.length - 1];
       if (last && last.d === L.d) { last.pt = L; last.c = L.c; last.live = L.live; last.now = true; }
-      else if (!last || L.d > last.d) out.push({ d: L.d, c: L.c, m: L.d.slice(0, 7), pt: L, live: L.live, now: true }); }
+      else if (!last || L.d > last.d) out.push({ d: L.d, c: L.c, m: L.d.slice(0, 7), pt: L, live: L.live, zero: !!L.zero, now: true }); }
     return out;
   }
   const md = d => +d.slice(5, 7) + '/' + +d.slice(8, 10);
@@ -152,17 +154,17 @@
   function uiSave() { try { localStorage.setItem(uiKey(), JSON.stringify(UI)); } catch (e) { /* 略過 */ } }
   const showM = id => UI.m[id] !== 0, showW = w => UI.w[cls(w)] !== 0;
   const linesAll = () => { const L = []; S.VIS.forEach((st, k) => showM(st.id) && st.levels.slice().sort((a, b) => b - a).forEach(w => showW(w) && L.push({ color: COLS[S.colorOf ? S.colorOf(st, k) : k % COLS.length], dash: DASH(w), val: c => pOf(c, st.id, w) }))); return L; };
-  const tipHead = c => '<b>' + esc(c.d) + (c.now ? (c.live ? '（今天，即時價）' : '（最新）') : '') + '</b><br>QQQ ' + (c.live ? '即時 ' : '收盤 ') + (+c.c).toFixed(2) + '<br>' + esc(ymAdd(c.m, 1)) + ' 持有：';
+  const tipHead = c => '<b>' + esc(c.d) + (c.now ? (c.live ? '（今天，即時價）' : c.zero ? '（今天；' + esc(c.m) + ' 還沒有交易日）' : '（最新）') : '') + '</b><br>QQQ ' + (c.live ? '即時 ' : c.zero ? esc(ymAdd(c.m, -1)) + ' 月底收盤 ' : '收盤 ') + (+c.c).toFixed(2) + '<br>' + esc(ymAdd(c.m, 1)) + ' 持有：';
   function tipOf(st, c) {
     const T = S.rules.holdingText, p = c.pt && c.pt.p[st.id];
     let h = tipHead(c);
     if (!p) return h + '計算中…';
-    h += (c.pt.fin ? '<b>正式判斷</b>' : '模擬 ' + (c.pt.n || 0).toLocaleString('en-US') + ' 次');
+    h += (c.pt.fin ? '<b>正式判斷</b>' : c.pt.n === 1 ? '把這一天的價格當作月底推算' : '模擬 ' + (c.pt.n || 0).toLocaleString('en-US') + ' 次');
     st.levels.forEach(w => { const q = (p.find(a => a[0] === w) || [w, 0])[1]; h += '<br><span class="ph-dot ph-' + cls(w) + '"></span>' + esc(T(w)) + ' <b>' + pc(q) + '</b>'; });
     return h;
   }
   function tipAll(c) {
-    const T = S.rules.holdingText; let h = tipHead(c) + (c.pt ? (c.pt.fin ? '<b>正式判斷</b>' : '模擬 ' + (c.pt.n || 0).toLocaleString('en-US') + ' 次') : '計算中…');
+    const T = S.rules.holdingText; let h = tipHead(c) + (c.pt ? (c.pt.fin ? '<b>正式判斷</b>' : c.pt.n === 1 ? '把這一天的價格當作月底推算' : '模擬 ' + (c.pt.n || 0).toLocaleString('en-US') + ' 次') : '計算中…');
     S.VIS.forEach((st, k) => { if (!showM(st.id)) return; const p = c.pt && c.pt.p[st.id]; h += '<br><span class="ph-dot" style="background:' + COLS[S.colorOf ? S.colorOf(st, k) : k % COLS.length] + '"></span><b>' + esc(st.id) + '</b>　' + (p ? st.levels.slice().sort((a, b) => b - a).map(w => esc(T(w)) + ' ' + pc((p.find(a => a[0] === w) || [w, 0])[1])).join('｜') : '計算中…'); });
     return h;
   }
@@ -201,7 +203,7 @@
     if (!C.length) { S.host.innerHTML = '<p class="small">目前沒有可用的逐日資料，暫時無法畫出歷史走勢。</p>'; S.head.textContent = ''; return; }
     const last = C[C.length - 1];
     S.head.innerHTML = '最上方是<b>所有模型的總圖</b>' + (S.admin ? '，下面一個模型一張表：<b>每個條件的每日判斷狀態</b>（把當天的價格當作月底收盤，那個條件成不成立；只有管理員看得到）' : '，下面一個模型一張折線圖') + '；<b>每一格是一個交易日</b>（' + esc(C[0].d) + '～' + esc(last.d) + '，共 ' + C.length + ' 格）：那一天收盤後，下個月持有各種資產的機率。最後一個點是'
-      + (last.live ? '今天的<b>即時</b>機率（和上方卡片同一份計算，開盤期間跟著 QQQ 即時價更新）' : '最新一個交易日') + '；每個月最後一個交易日那一點是正式判斷。每天自動多一個點。'
+      + (last.live ? '今天的<b>即時</b>機率（和上方卡片同一份計算，開盤期間跟著 QQQ 即時價更新）' : last.zero ? '<b>今天</b>（已換月，' + esc(last.m) + ' 還沒有交易日：從 ' + esc(ymAdd(last.m, -1)) + ' 月底收盤模擬 ' + esc(ymAdd(last.m, 1)) + ' 持有的機率，和上方卡片同一份計算）' : '最新一個交易日') + '；每個月最後一個交易日那一點是正式判斷。每天自動多一個點。'
       + (done < tot ? ' <span class="ph-prog">過去的日子計算中 ' + done + '／' + tot + '…</span>' : '');
     if (S.host.querySelector('.fig') && BN.play && [...S.host.querySelectorAll('.fig')].some(f => BN.play.busy(f))) return;   // 正在播放動態走勢：播完再重畫
     const lv = [...new Set([].concat.apply([], S.VIS.map(st => st.levels)))].sort((a, b) => b - a);
@@ -299,7 +301,9 @@
   BN.probhist.live = function (F, mk, lv, fin, detail) {
     if (!mk || !mk.current || !F) return;
     const p = {}; for (const id in F.probs) p[id] = F.probs[id].map(x => [x.w, x.p]);
-    const L = { d: mk.asof, c: mk.current.c, m: mk.current.m, p, n: F.n, fin: !!fin, live: !!(lv && lv.ph !== 'close') };
+    // 換月後新月份還沒有交易日（assets/mroll.js）：這一格是「今天」（台北日期），不蓋掉上個月最後一個交易日那一格（那一格是正式判斷）
+    const d = mk.current.days === 0 && mk.roll && mk.roll.today ? mk.roll.today : mk.asof;
+    const L = { d, c: mk.current.c, m: mk.current.m, p, n: F.n, fin: !!fin, live: !!(lv && lv.ph !== 'close'), zero: mk.current.days === 0 };
     if (detail) { L.k = {}; for (const id in detail) L.k[id] = condOf(detail[id]); }   // 只有管理員的畫面會用到
     if (S && S.host) { S.live = L; draw(); } else S = { live: L };
   };

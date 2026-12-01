@@ -100,6 +100,7 @@ async function boot(opt) {
   }
   async function page(c, tag) {
     const p = await c.newPage();
+    if (process.env.BN_CLOCK) await p.clock.install({ time: new Date(process.env.BN_CLOCK) });   // 固定「現在」（例：BN_CLOCK=2026-11-30T12:00:00+08:00；換月相關的畫面會依台北時間不同）
     p.on('pageerror', e => errors.push({ tag, type: 'pageerror', text: e.message }));
     p.on('console', m => { if (m.type() === 'error' && !/net::ERR_FAILED|Failed to load resource/.test(m.text())) errors.push({ tag, type: 'console', text: m.text() }); });
     p.on('dialog', d => { (p._dialogs = p._dialogs || []).push(d.message()); d.accept().catch(() => { }); });

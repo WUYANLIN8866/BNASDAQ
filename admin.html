@@ -206,7 +206,7 @@
   window.BN=window.BN||{};window.BN.adminFold={reveal,all};
 })();
 </script>
-<script src="assets/site.js?v=1f3c4d8f9f"></script><script src="assets/auth.js?v=10e63b39b4"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/liveq.js?v=ff877a6074"></script><script src="assets/sigpie.js?v=5041b9acba"></script>
+<script src="assets/site.js?v=1f3c4d8f9f"></script><script src="assets/auth.js?v=10e63b39b4"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/mroll.js?v=f83418d6aa"></script><script src="assets/sigpie.js?v=5041b9acba"></script>
 <script>
 (async function(){
   const sess=BN.auth.require('admin'); if(!sess) return;
@@ -493,8 +493,8 @@
   function plainOf(st,d){const rows=(d&&d.rows)||[];if(EXPL.st!=='ok')return rows.map(()=>EXPL_MSG[EXPL.st]||EXPL_MSG.fail);
     const M=EXPL.models.find(x=>x&&x.id===st.id)||EXPL.models.find(x=>x&&x.ref&&x.ref===st.ref);
     return BN.sigpie.plainRows(M&&M.rows,rows).map(t=>t||EXPL_MSG.miss);}
-  function condRows(e,kind,m){const N=BN.sigpie.next(rules,m||market,{cal:RCAL,topics:TOPICS,status:MST});
-    const next=kind==='official'?{price:N.official,macro:N.official}:kind==='custom'?{custom:N.custom,fixedOf:N.fixedOf,pendOf:N.pendOf}:{price:N.price,macro:N.macro,macroOf:N.macroOf,fixedOf:N.fixedOf,pendOf:N.pendOf};
+  function condRows(e,kind,m,ov){const N=BN.sigpie.next(rules,m||market,{cal:RCAL,topics:TOPICS,status:MST});
+    const next=kind==='official'?{price:ov||N.official,macro:ov||N.official}:kind==='custom'?{custom:N.custom,fixedOf:N.fixedOf,pendOf:N.pendOf}:{price:N.price,macro:N.macro,macroOf:N.macroOf,fixedOf:N.fixedOf,pendOf:N.pendOf};
     return BN.sigpie.html(STR().map(st=>({id:st.id,ref:st.ref,d:e.detail[st.id],plain:plainOf(st,e.detail[st.id])})),{kind,next,isMacro:l=>TOPRE.some(re=>re.test(l)),fold:'adm-'+kind});}
   const put=(sel,h)=>{const el=$(sel);el.innerHTML=h;BN.sigpie.bind(el);};
   async function loadSignals(){rules=await BN.auth.loadRules(sess);
@@ -506,34 +506,52 @@
     MST=await fetch('data/macro-status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);   // 官方公布後網站抓到了沒（本月確定／未定案、下次更新用；2026-11-25）
     if(!(rules.version>=2)){$('#mstat').textContent='';$('#sig-cur').innerHTML='<p class="msg err">會員規則還是舊版（第 1 版）：請先完成下方「帳號管理」裡的「會員規則金鑰（一次性設定）」，新版規則會自動發布。</p>';return;}
     await loadExplain();explStat();
-    const L=rules.latest(market,tb);const S=L.series;const c=market.current;const bv=rules.spec&&rules.spec.b_ver;
+    drawSignals(tb,rs);
+    // 推算：把最新價格當作本月底收盤。2026-11-24 起開盤期間（含美股盤前盤後）用 QQQ 即時成交（assets/liveq.js 的 qqqMarket；還原價＝即時價 × k，本月高低納入即時價），約每分鐘重算
+    //   2026-12-01：經 assets/mroll.js 換月——換月但上個月還沒定案時，「正式訊號」也跟著即時價重算（待定案）
+    if(window.BN&&BN.liveq&&!window.__admLive){window.__admLive=true;let last=0,lastPx=0,lastSt='';BN.liveq.want(['US']);
+      const go=()=>{if(!SIG||document.hidden)return;const v=BN.mroll.view(market,rules,{live:true}),m2=v.mk;if(!m2.live)return;const st=v.info.state+'|'+m2.live.ph+'|'+m2.current.m;
+        if(st===lastSt&&Date.now()-last<60e3&&Math.abs(m2.current.c/lastPx-1)<0.003)return;last=Date.now();lastPx=m2.current.c;lastSt=st;
+        setTimeout(()=>{try{const L2=rules.latest(m2,SIG.tb);SIG.prov(m2,L2);if(v.info.rolled&&v.info.state!=='final')SIG.cur(L2,v.info,m2);}catch(e){/* 下一次再試 */}},0);};
+      BN.liveq.on(go);setTimeout(go,0);}
+    // 2026-12-01 站主：每月 1 日 00:00（台北）自動換月——換月那一刻、每 60 秒、回到頁面時檢查；每 5 分鐘重讀 data/market.json（抓到月底收盤或新的一天就重畫）
+    if(!window.__admRoll){window.__admRoll=true;
+      const chk=()=>{if(!SIG||!rules||!market)return;const b=BN.mroll.view(market,rules,{live:false});if(BN.mroll.key(b.info,market)!==SIG.key)drawSignals(SIG.tb,SIG.rs);};
+      BN.mroll.watch(chk);BN.mroll.poll(()=>market,m=>{market=m;chk();});}}
+  // 訊號明細（正式訊號、推算、自訂收盤、最近 24 個月）：月份依 assets/mroll.js 的換月結果（台北每月 1 日 00:00 起本月＝新月份）
+  let SIG=null;
+  function drawSignals(tb,rs){
+    const V=BN.mroll.view(market,rules,{live:false}),mk=V.mk,R0=V.info;
+    const L=rules.latest(mk,tb);const S=L.series;const c=mk.current;const bv=rules.spec&&rules.spec.b_ver;
     const sync=!rs?'<span style="color:var(--bad)">讀不到同步狀態檔</span>':rs.state!=='ok'?'<b style="color:var(--bad)">同步中：'+esc(rs.note||'B 區有更新')+'（自 '+esc(rs.since||'')+'）</b>':rs.b_ver!==bv?'<b style="color:var(--bad)">規則與 B 區最新版本不一致</b>':'<span class="ok-dot"></span>與最近一次同步檢查的 B 區版本一致（'+esc(bv)+'，每天 07:53、19:53 自動檢查）';
     const exp=rules.validUntil&&c.m>rules.validUntil?'｜<b style="color:var(--bad)">模型已到期，需要重新訓練</b>':'';
-    $('#mstat').innerHTML='資料截至 <b>'+market.asof+'</b>｜QQQ 收盤 '+c.c.toFixed(2)+'（U '+c.U.toFixed(4)+'，本月高 '+c.H.toFixed(4)+'／低 '+c.L.toFixed(4)+'）｜來源 '+esc(market.source)+'｜更新 '+esc(market.updated)+'｜規則版本 <b>'+esc(rules.built)+'</b>（模型有效至 '+esc(rules.validUntil)+'）｜'+sync+exp;
-    const cur=()=>{$('#sig-cur-t').textContent='正式訊號：'+L.lastComplete.month+' 月底（決定 '+nextMonth(L.lastComplete.month)+' 持有）';put('#sig-cur',condRows(L.lastComplete,'official',market));};
-    cur();
-    // 推算：把最新價格當作本月底收盤。2026-11-24 起開盤期間（含美股盤前盤後）用 QQQ 即時成交（assets/liveq.js 的 qqqMarket；還原價＝即時價 × k，本月高低納入即時價），約每分鐘重算
+    const mc=market.current,rn=BN.mroll.say(R0);
+    $('#mstat').innerHTML='資料截至 <b>'+esc(market.asof)+'</b>（'+(BN.mroll.closed(market)?'收盤後的資料':'盤中抓到的資料，收盤後會再更新')+'）｜QQQ '+mc.c.toFixed(2)+'（U '+mc.U.toFixed(4)+'，'+esc(mc.m)+' 高 '+mc.H.toFixed(4)+'／低 '+mc.L.toFixed(4)+'）｜來源 '+esc(market.source)+'｜更新 '+esc(market.updated)+'｜規則版本 <b>'+esc(rules.built)+'</b>（模型有效至 '+esc(rules.validUntil)+'）｜'+sync+exp
+      +(rn?'<br><b>'+esc(rn)+'</b>':'');
+    // 正式訊號：上個月底（換月但還沒定案時標「待定案」，下次更新＝那一天美股收盤）
+    const cur=(Lc,st,m)=>{const pd=!!(st&&st.rolled&&st.state!=='final');
+      $('#sig-cur-t').textContent='正式訊號：'+Lc.lastComplete.month+' 月底（決定 '+nextMonth(Lc.lastComplete.month)+' 持有）'+(pd?(st.state==='closed'?'｜依收盤價計算，網站抓到官方收盤資料後確認':'｜待定案：'+st.from+' 最後一個交易日美股收盤（台北 '+BN.mroll.tpe(st.closeAt)+'）後定案，目前用'+(st.src==='live'?' QQQ 即時價':'網站最新價格')+'推算'):'');
+      put('#sig-cur',condRows(Lc.lastComplete,'official',m||mk,pd?'台北 '+BN.mroll.tpe(st.closeAt):null));};
+    cur(L,R0,mk);
     const mstat0=$('#mstat').innerHTML;
-    let PV=[market,L];
+    let PV=[mk,L];
     const prov=(m2,L2)=>{PV=[m2,L2];const c2=m2.current,lv=m2.live&&m2.live.ph!=='close'?m2.live:null;
-      if(lv)$('#mstat').innerHTML=mstat0+'｜QQQ '+esc(BN.liveq.tag(lv))+' 即時 <b>'+c2.c.toFixed(2)+'</b>（'+esc(lv.ses)+'，U '+c2.U.toFixed(4)+'，本月高 '+c2.H.toFixed(4)+'／低 '+c2.L.toFixed(4)+'）';
-      $('#sig-prov-t').textContent='推算：把'+(lv?'QQQ '+BN.liveq.tag(lv)+' 即時價 ':'最新收盤 ')+c2.c.toFixed(2)+' 當作 '+c2.m+' 月底收盤（決定 '+nextMonth(c2.m)+' 持有）';
+      if(lv)$('#mstat').innerHTML=mstat0+'｜QQQ '+esc(BN.liveq.tag(lv))+' 即時 <b>'+lv.p.toFixed(2)+'</b>（'+esc(lv.ses)+(c2.days>0?'，U '+c2.U.toFixed(4)+'，本月高 '+c2.H.toFixed(4)+'／低 '+c2.L.toFixed(4):'')+'）';
+      const asT=c2.days===0?(m2.roll?m2.roll.from+' 月底收盤 ':'最新收盤 ')+c2.c.toFixed(2)+'（'+c2.m+' 還沒有交易日）':(lv?'QQQ '+BN.liveq.tag(lv)+' 即時價 ':'最新收盤 ')+c2.c.toFixed(2);
+      $('#sig-prov-t').textContent='推算：把'+asT+' 當作 '+c2.m+' 月底收盤（決定 '+nextMonth(c2.m)+' 持有）';
       put('#sig-prov',condRows(L2.provisional,'prov',m2)
       +'<p class="small">翻轉價位（原始價）：'+STR().map(st=>{const f=L2.flips[st.id]||{};return esc(st.id)+' 往下 '+(f.down?f.down.raw.toFixed(2)+' → '+rules.holdingText(f.down.w):'無')+'、往上 '+(f.up?f.up.raw.toFixed(2)+' → '+rules.holdingText(f.up.w):'無');}).join('｜')+'</p>');};
-    prov(market,L);
-    if(window.BN&&BN.liveq&&!window.__admLive){window.__admLive=true;let last=0,lastPx=0;BN.liveq.want(['US']);
-      const go=()=>{const m2=BN.liveq.qqqMarket(market);if(!m2||document.hidden)return;if(Date.now()-last<60e3&&Math.abs(m2.current.c/lastPx-1)<0.003)return;last=Date.now();lastPx=m2.current.c;
-        setTimeout(()=>{try{prov(m2,rules.latest(m2,tb));}catch(e){/* 下一次再試 */}},0);};
-      BN.liveq.on(go);setTimeout(go,0);}
-    const custom=()=>{const px=+$('#custom').value;if(!(px>0))return;const e=rules.provisional(S,px*market.k,c,L.preps);put('#sig-custom','<p class="sp-ch">自訂收盤 '+px.toFixed(2)+' 的推算</p>'+condRows(e,'custom'));};
-    $('#custom').addEventListener('input',custom);
-    // 最近 24 個完整月
+    prov(mk,L);
+    const custom=()=>{const px=+$('#custom').value;if(!(px>0))return;const e=rules.provisional(S,px*market.k,c,L.preps);put('#sig-custom','<p class="sp-ch">自訂收盤 '+px.toFixed(2)+' 當作 '+esc(c.m)+' 月底收盤的推算</p>'+condRows(e,'custom'));};
+    $('#custom').oninput=custom;custom();
+    // 最近 24 個完整月（換月後上個月也列進來；還沒定案的標「待定案」）
     const hist=()=>{$('#hist-head').innerHTML='<tr><th class="l">訊號月</th><th>還原收盤</th>'+STR().map(st=>'<th>'+esc(st.id)+' 成立</th><th>'+esc(st.id)+' 下月持有</th>').join('')+'</tr>';
     const rows=[];for(let k=S.M.length-1;k>=Math.max(0,S.M.length-24);k--){const e=rules.evaluate(S,k);
-      rows.push('<tr><td class="l">'+e.month+'</td><td>'+f2(e.close)+'</td>'+STR().map(st=>{const d=e.detail[st.id];return '<td>'+(d?d.votes+'／'+d.of:'—')+'</td><td>'+(d?rules.holdingText(d.w):'—')+'</td>';}).join('')+'</tr>');}
+      rows.push('<tr><td class="l">'+e.month+(k===S.M.length-1&&R0.rolled&&R0.state!=='final'?'（待定案）':'')+'</td><td>'+f2(e.close)+'</td>'+STR().map(st=>{const d=e.detail[st.id];return '<td>'+(d?d.votes+'／'+d.of:'—')+'</td><td>'+(d?rules.holdingText(d.w):'—')+'</td>';}).join('')+'</tr>');}
     $('#hist-body').innerHTML=rows.join('');};
     hist();
-    RERENDER=()=>{cur();prov(PV[0],PV[1]);custom();hist();};}
+    SIG={tb,rs,prov,cur,key:BN.mroll.key(R0,market)};
+    RERENDER=()=>{cur(L,R0,mk);prov(PV[0],PV[1]);custom();hist();};}
   let RERENDER=null;
   // ---------- 模型顯示順序（data/site.json 的 model_order）----------
   // 2026-11-24 站主回報「模型顯示順序改了，正式訊號跟推算沒改」（原本要再按「儲存順序」才套用）：
