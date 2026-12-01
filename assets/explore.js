@@ -338,6 +338,19 @@
   function repBtn(m) {
     if (m.status !== '進行中' && m.status !== '暫停') return '';
     const ms = repMs(m.rep); if (!isFinite(ms) || (Date.now() - ms) / 60000 <= REP_MIN) return '';
+    // 2026-12-02 站主同意：網頁上的各台數字是發布端重讀看板後的副本。副本本身落後（看板多久沒重讀＋這份快照產生後又過了多久）時，
+    //   「最後回報」的時間不是最新的，各台多半仍在正常回報：這時不出按鈕，改說明資料落後幾分鐘。扣掉落後之後仍超過 5 分鐘才出按鈕。
+    // 判斷方式：第 1 台以外、正在算的機器若有七成以上同時超過 5 分鐘沒有新數字，不會是這麼多台同時停回報，而是副本沒更新（2026-12-02 05:35 實測：
+    //   發布端自己寫的 board_read_lag_min 是 0.9 分鐘，但各台時間落後看板 10 分鐘以上，所以不靠那個欄位）。落後量＝這些機器裡最新的那一筆距離現在多久。
+    if (SV_LAG != null && m.n !== 1) return (Date.now() - ms) / 60000 - SV_LAG <= REP_MIN ? `<p class="xp-rep-n">${esc(`網頁資料落後約 ${Math.round(SV_LAG)} 分鐘，這個時間不是最新的`)}</p>` : repBtn2(m, ms);
+    return repBtn2(m, ms);
+  }
+  let SV_LAG = null;
+  function svLag(M) {
+    const ages = M.filter(m => m.n !== 1 && (m.status === '進行中' || m.status === '暫停') && isFinite(repMs(m.rep))).map(m => (Date.now() - repMs(m.rep)) / 60000);
+    SV_LAG = ages.length >= 3 && ages.filter(a => a > REP_MIN).length / ages.length >= 0.7 ? Math.min(...ages) : null;
+  }
+  function repBtn2(m, ms) {
     const c = repOf(m.n), at = c ? Date.parse(c.at) : NaN;
     if (c && at > ms) return `<p class="xp-rep-n">${esc(Date.now() < at + CTL_ETA ? `已送出強制回報・預計 ${hmS(at + CTL_ETA)} 後更新` : '已送出強制回報・等待該台回報')}</p>`;
     return ctlAdmin() ? `<p class="xp-rep-n"><button type="button" class="xp-ctl xp-rep-b" data-n="${m.n}" data-want="report" title="叫這一台立刻回報一次進度">強制回報</button></p>` : '';
@@ -390,6 +403,7 @@
         if (i === 0 && P.done > 0) leg.push({ sub: `其中各台本段 ${esc(full(P.mine))} 種、先前已算完的其他分段 ${esc(full(P.other))} 種` }); });
       roundPan = `<div class="xp-srv-pan">${dn}${svLeg(leg)}</div>`;
     }
+    svLag(M);
     const cards = M.map(m => svCard(m, k++)).join('');
     host.innerHTML = `<div class="fig xp-srv-fig"><p class="ftitle">${esc(R ? R.parent.name : (d.stage || '本階段'))}</p><p class="fsub"></p>`
       + `<div class="xp-srv-top"><div class="xp-srv-pan">${sum}${sumLeg}</div>${roundPan}</div>`
