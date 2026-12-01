@@ -64,11 +64,11 @@
 #xp-top th { white-space: nowrap; }
 #xp-top td b { font-family: var(--serif); }
 /* 2026-12-02 Server Status：總覽與本輪進度兩個甜甜圈＋各台一個進度環；顏色同階段表的狀態標籤 */
-#xp-srv .fig { margin: 0 0 6px; }
+#xp-srv .fig { margin: 0 0 6px; container-type: inline-size; }   /* 版面依這一塊實際的寬度切換（右側有目錄時比視窗窄很多） */
 #xp-srv .fig .fnote { max-width: none; }
 .xp-srv-wait { color: var(--muted); font-size: 14px; margin: 6px 12px 12px; }
 .xp-srv-top { display: grid; gap: 12px; margin: 4px 0 14px; }
-@media (min-width: 720px) { .xp-srv-top { grid-template-columns: 1fr 1fr; } }
+@container (min-width: 820px) { .xp-srv-top { grid-template-columns: 1fr 1fr; } }
 .xp-srv-pan { display: flex; align-items: center; gap: 16px; border: 1px solid var(--line); padding: 12px 14px; min-width: 0; }
 .xp-srv-pan .xp-dn { flex: none; width: 128px; height: 128px; }
 .xp-dn path.xp-sl { stroke: var(--paper); stroke-width: 2; stroke-linejoin: round; outline: none; }
@@ -93,9 +93,9 @@
 .xp-sv dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1px 8px; margin: 0; }
 .xp-sv dt { color: var(--muted); white-space: nowrap; }
 .xp-sv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-@media (max-width: 420px) { .xp-srv-pan { flex-direction: column; align-items: stretch; } .xp-srv-pan .xp-dn { align-self: center; } }
+@container (max-width: 430px) { .xp-srv-pan { flex-direction: column; align-items: stretch; } .xp-srv-pan .xp-dn { align-self: center; } }
 /* 手機：各台兩張一排，數字改成標籤在上、數字在下（一排兩張也放得下完整的已回測組數） */
-@media (max-width: 560px) { .xp-srv-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .xp-sv { padding: 8px 9px 9px; } .xp-sv .xp-rg { width: 80px; height: 80px; } .xp-sv dl { grid-template-columns: minmax(0, 1fr); } .xp-sv dt { font-size: 11.5px; } .xp-sv dd { text-align: left; margin-bottom: 2px; } .xp-sv-h b { font-size: 14px; } }
+@container (max-width: 470px) { .xp-srv-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .xp-sv { padding: 8px 9px 9px; } .xp-sv .xp-rg { width: 80px; height: 80px; } .xp-sv dl { grid-template-columns: minmax(0, 1fr); } .xp-sv dt { font-size: 11.5px; } .xp-sv dd { text-align: left; margin-bottom: 2px; } .xp-sv-h b { font-size: 14px; } }
 </style>
 <script>try{var t=localStorage.getItem('bn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -111,7 +111,7 @@
 <div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">首頁</a> › 最新策略探索進度</div><h1>最新策略探索進度</h1></div></div>
 <div class="main"><div class="wrap"><div class="cols">
 <div>
-  <p class="lead">我們的 AI 模型持續在上兆種金融環境參數中，尋找比現行最佳模型更好的下一代策略。本頁每 1 分鐘自動更新，即時呈現運算進度與目前最佳的候選結果。</p>
+  <p class="lead">我們的 AI 模型持續使用上兆種金融環境參數，訓練比現行最佳模型更好的下一代模型。本頁每 1 分鐘自動更新，即時呈現運算進度與目前最佳的候選結果。</p>
   <div id="xp-status" class="xp-status" role="status" aria-live="polite"><span class="xp-dot" aria-hidden="true"></span><b>讀取最新進度中…</b></div>
   <p id="xp-err" class="note warn" hidden>暫時無法取得最新進度，請稍後重新整理本頁。</p>
   <div class="kv" id="xp-kv"></div>
