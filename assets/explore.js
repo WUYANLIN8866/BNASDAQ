@@ -330,6 +330,9 @@
   }
   // 管理員：進行中／暫停的標籤是按鈕（進行中 → 暫停；暫停 → 繼續運算）；其他人看到的是一般標籤
   function svBadge(m) {
+    // 2026-12-02 06:30 站主：「完成」「等待中」也要可以點 → 選一台正在運算的 server，把它的尾段分給這一台（主控照派工規則切；被選的那台範圍變小、進度跟著往前）
+    if (ctlAdmin() && (m.status === '完成' || m.status === '等待中'))
+      return `<button type="button" class="badge xp-hp-o xp-${m.status === '完成' ? 'done' : 'wait'}" data-n="${m.n}" aria-expanded="${HP_OPEN === m.n}" title="按一下：選一台正在運算的 server，把它還沒算的尾段分給這一台">${esc(m.status)}</button>`;
     if (!ctlAdmin() || (m.status !== '進行中' && m.status !== '暫停')) return badgeOf(m.status);
     const want = m.status === '進行中' ? 'pause' : 'run';
     return `<button type="button" class="badge xp-ctl xp-${want === 'pause' ? 'run' : 'pause'}" data-n="${m.n}" data-want="${want}" title="${want === 'pause' ? '按一下：暫停這一台' : '按一下：讓這一台繼續運算'}">${esc(m.status)}</button>`;
@@ -369,7 +372,8 @@
   function svCard(m, k) {
     const row = (dt, dd) => `<dt>${dt}</dt><dd>${dd}</dd>`;
     // 版面：台號＋狀態 → 進度環 → 數字 → 範圍與說明（放最後，各張卡片的進度環才會對齊）
-    return `<li class="xp-sv" style="--sv:${SV_RING[m.status] || 'var(--pc-o)'}" data-n="${m.n}"><div class="xp-sv-h"><b>第 ${m.n} 台</b><span class="xp-sv-st">${svBadge(m)}${ctlNote(m.n, m.status, m.pct, m.rep)}</span></div>`
+    return `<li class="xp-sv" style="--sv:${SV_RING[m.status] || 'var(--pc-o)'}" data-n="${m.n}"><div class="xp-sv-h"><b>第 ${m.n} 台</b><span class="xp-sv-st">${svBadge(m)}${ctlNote(m.n, m.status, m.pct, m.rep)}${hpNote(m.n)}</span></div>`
+      + (HP_OPEN === m.n && ctlAdmin() ? hpPick(m) : '')
       + svRing(m, k)
       + '<dl>' + row('已算', m.done == null ? '—' : full(m.done) + ' 種') + row('分到', m.total == null ? '—' : full(m.total) + ' 種')
       + row('已回測', m.tested == null ? '—' : full(m.tested) + ' 組') + row('本段最佳', m.best == null ? '—' : pct(m.best))
@@ -388,7 +392,32 @@
       svg.querySelectorAll('text[data-v]').forEach(t => { t.textContent = pct(+t.getAttribute('data-v') * loc, 1); });
     });
   }
-  let SV_PEND = null, LAST_READ = 0;
+  let SV_PEND = null, LAST_READ = 0, SV_M = [], HP_OPEN = null;
+  // 指派：點「完成／等待中」後列出正在運算的 server（剩多少、約幾分鐘、能不能被切）；選一台 → 寫進指令檔 helps，主控照派工規則切
+  const wan = v => (v / 1e4).toLocaleString('en-US', { maximumFractionDigits: 0 });
+  function hpPick(m) {
+    const cand = SV_M.filter(o => o.n !== m.n && o.status === '進行中').map(o => {
+      const r = o.rows.find(x => x.status === '進行中') || o.rows[0];
+      return { n: o.n, left: isNum(r.total) && isNum(r.done) ? r.total - r.done : null, eta: isNum(r.eta_min) ? r.eta_min : null, ok: r.cut_ok !== false };
+    }).sort((a, b) => (b.left || 0) - (a.left || 0));
+    const btns = cand.map(c => `<button type="button" class="xp-ctl xp-hp-b" data-n="${m.n}" data-want="help" data-target="${c.n}"${c.ok ? '' : ' disabled'}>第 ${c.n} 台${c.left != null ? `・剩 ${wan(c.left)} 萬種` : ''}${c.eta != null ? `・約 ${Math.max(1, Math.round(c.eta))} 分` : ''}${c.ok ? '' : '（還不能被切）'}</button>`).join('');
+    return `<div class="xp-hp-pick"><p>選一台要分擔的 server（第 ${m.n} 台接手它的尾段）：</p>${btns || '<p>目前沒有正在運算的 server</p>'}<button type="button" class="xp-hp-x" data-n="${m.n}">取消</button></div>`;
+  }
+  // 指派後的說明：送出後倒數秒數（主控約 1 分鐘內處理、該台下一次回報時開始，合計約 6 分鐘）→ 主控回覆「已指派」或不能指派的原因（15 分鐘內顯示）
+  const HP_ETA = 6 * 60000, HP_SHOW = 15 * 60000;
+  function hpNote(n) {
+    const q = (CTL.helps || {})[String(n)] || null, res = ((DATA && DATA.helps) || {})[String(n)] || null;
+    const qa = q ? Date.parse(q.at) : NaN, ra = res ? Date.parse(res.at) : NaN, rd = res ? Date.parse(res.done_at || res.at) : NaN;
+    let t = '';
+    if (q && !(ra >= qa)) {
+      if (Date.now() - qa > HP_SHOW + HP_ETA) return '';
+      const left = Math.ceil((qa + HP_ETA - Date.now()) / 1000);
+      t = left > 0 ? `已送出：接手第 ${esc(q.target)} 台的尾段・預計 <span class="xp-cd" data-eta="${qa + HP_ETA}">${left}</span> 秒後開始` : `已送出：接手第 ${esc(q.target)} 台的尾段・等待主控處理`;
+    } else if (res && Date.now() - rd < HP_SHOW) {
+      t = res.ok ? esc(`已指派：接手第 ${res.target} 台的尾段（第 ${nf.format(res.start + 1)}～${nf.format(res.end)} 種）`) : esc(`無法接手第 ${res.target} 台：${res.reason || '主控判斷不划算'}`);
+    }
+    return t ? `<span class="xp-ctl-n">${t}</span>` : '';
+  }
   function renderSrv(d, ST) {
     const host = $('xp-srv'); if (!host) return;
     const old = host.querySelector('.fig');
@@ -414,7 +443,7 @@
         if (i === 0 && P.done > 0) leg.push({ sub: `其中各台本段 ${esc(full(P.mine))} 種、先前已算完的其他分段 ${esc(full(P.other))} 種` }); });
       roundPan = `<div class="xp-srv-pan">${dn}${svLeg(leg)}</div>`;
     }
-    svLag(M);
+    svLag(M); SV_M = M;
     const cards = M.map(m => svCard(m, k++)).join('');
     host.innerHTML = `<div class="fig xp-srv-fig"><p class="ftitle">${esc(R ? R.parent.name : (d.stage || '本階段'))}</p><p class="fsub"></p>`
       + `<div class="xp-srv-top"><div class="xp-srv-pan">${sum}${sumLeg}</div>${roundPan}</div>`
@@ -556,7 +585,10 @@
     const reps = {}, putR = (k, c) => { if (c && isFinite(Date.parse(c.at)) && (!reps[k] || Date.parse(c.at) > Date.parse(reps[k].at))) reps[k] = c; };
     Object.keys((j && j.reps) || {}).forEach(k => putR(k, j.reps[k]));
     try { const l = JSON.parse(localStorage.getItem('bn-srvrep') || '{}'); Object.keys(l).forEach(k => putR(k, l[k])); } catch (e) {}
-    return { cmds: out, reps };
+    const helps = {}, putH = (k, c) => { if (c && c.target != null && isFinite(Date.parse(c.at)) && (!helps[k] || Date.parse(c.at) > Date.parse(helps[k].at))) helps[k] = c; };
+    Object.keys((j && j.helps) || {}).forEach(k => putH(k, j.helps[k]));
+    try { const l = JSON.parse(localStorage.getItem('bn-srvhelp') || '{}'); Object.keys(l).forEach(k => putH(k, l[k])); } catch (e) {}
+    return { cmds: out, reps, helps };
   };
   async function ctlLoad() {
     if (LOCAL) { CTL = ctlMerge(null); return; }
@@ -565,21 +597,27 @@
       CTL = ctlMerge(r.ok ? await r.json() : null);
     } catch (e) { CTL = ctlMerge(null); }
   }
-  async function ctlSend(n, want) {
+  async function ctlSend(n, want, target) {
     const sess = ctlAdmin(); if (!sess) throw new Error('只有管理員登入後可以操作');
     if (!window.BN || !BN.auth) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'assets/auth.js?v=10e63b39b4'; sc.onload = ok; sc.onerror = () => no(new Error('登入模組載入失敗，請重新整理再試')); document.body.appendChild(sc); });   // 這一頁平常不載入登入模組，按下時才載
     if (!BN.auth || !BN.auth.loadPAT) throw new Error('登入模組載入失敗，請重新整理再試');
     const pat = await BN.auth.loadPAT(sess); if (!pat) throw new Error('管理後台還沒設定寫入權杖（PAT）');
     const url = `https://api.github.com/repos/${REPO}/contents/${CTL_FILE}`, H = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + pat, 'Content-Type': 'application/json' };
     const cmd = { want, at: new Date().toISOString(), by: sess.user || 'admin' };
+    if (want === 'help') { cmd.target = +target; if (!(cmd.target >= 1) || String(cmd.target) === String(n)) throw new Error('請選另一台正在運算的 server'); }
     for (let i = 0; i < 3; i++) {
       const g = await fetch(url + '?ref=' + CTL_BRANCH + '&t=' + Date.now(), { headers: H, cache: 'no-store' });
       if (!g.ok) throw new Error('讀不到指令檔（' + g.status + '）');
       const cur = await g.json(); let j = {};
       try { j = JSON.parse(decodeURIComponent(escape(atob(String(cur.content || '').replace(/\s/g, ''))))); } catch (e) {}
-      j.v = 1; j.cmds = j.cmds || {}; j.reps = j.reps || {}; if (want === 'report') j.reps[String(n)] = { at: cmd.at, by: cmd.by }; else j.cmds[String(n)] = cmd; j.updated = cmd.at;
-      const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: `srvctl: 第 ${n} 台 → ${want === 'run' ? '繼續運算' : want === 'report' ? '強制回報' : '暫停'}`, branch: CTL_BRANCH, sha: cur.sha, content: btoa(unescape(encodeURIComponent(JSON.stringify(j, null, 1)))) }) });
-      if (r.ok) { try { const key = want === 'report' ? 'bn-srvrep' : 'bn-srvctl', l = JSON.parse(localStorage.getItem(key) || '{}'); l[String(n)] = cmd; localStorage.setItem(key, JSON.stringify(l)); } catch (e) {} CTL = ctlMerge(j); return cmd; }
+      j.v = 1; j.cmds = j.cmds || {}; j.reps = j.reps || {};
+      if (want === 'report') j.reps[String(n)] = { at: cmd.at, by: cmd.by };
+      else if (want === 'help') { j.helps = j.helps || {}; j.helps[String(n)] = { target: cmd.target, at: cmd.at, by: cmd.by }; }
+      else j.cmds[String(n)] = cmd;
+      j.updated = cmd.at;
+      const what = want === 'run' ? '繼續運算' : want === 'report' ? '強制回報' : want === 'help' ? `接手第 ${cmd.target} 台的尾段` : '暫停';
+      const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: `srvctl: 第 ${n} 台 → ${what}`, branch: CTL_BRANCH, sha: cur.sha, content: btoa(unescape(encodeURIComponent(JSON.stringify(j, null, 1)))) }) });
+      if (r.ok) { try { const key = want === 'report' ? 'bn-srvrep' : want === 'help' ? 'bn-srvhelp' : 'bn-srvctl', l = JSON.parse(localStorage.getItem(key) || '{}'); l[String(n)] = want === 'help' ? { target: cmd.target, at: cmd.at, by: cmd.by } : cmd; localStorage.setItem(key, JSON.stringify(l)); } catch (e) {} CTL = ctlMerge(j); return cmd; }
       if (r.status !== 409 && r.status !== 422) throw new Error('指令寫入失敗（' + r.status + '）');
     }
     throw new Error('指令寫入失敗（同時有人在寫，請再按一次）');
@@ -619,9 +657,11 @@
   function ctlWire(host) {
     if (host.dataset.ctl) return; host.dataset.ctl = '1';
     host.addEventListener('click', async ev => {
-      const b = ev.target.closest && ev.target.closest('button.xp-ctl'); if (!b || CTL_BUSY) return;
-      const n = b.dataset.n, want = b.dataset.want; CTL_BUSY = true; b.disabled = true; b.textContent = '送出中…';
-      try { await ctlSend(n, want); } catch (e) { alert('第 ' + n + ' 台：' + (e && e.message || e)); }
+      const o = ev.target.closest && ev.target.closest('button.xp-hp-o, button.xp-hp-x');
+      if (o) { const n = +o.dataset.n; HP_OPEN = o.classList.contains('xp-hp-o') && HP_OPEN !== n ? n : null; if (DATA) { lastKey = ''; render(); } return; }
+      const b = ev.target.closest && ev.target.closest('button.xp-ctl'); if (!b || CTL_BUSY || b.disabled) return;
+      const n = b.dataset.n, want = b.dataset.want, target = b.dataset.target; CTL_BUSY = true; b.disabled = true; b.textContent = '送出中…';
+      try { await ctlSend(n, want, target); if (want === 'help') HP_OPEN = null; } catch (e) { alert('第 ' + n + ' 台：' + (e && e.message || e)); }
       CTL_BUSY = false; if (DATA) { liveFix(DATA); lastKey = ''; render(); }
     });
   }
