@@ -124,7 +124,106 @@
     const have = new Set();
     (d.stages || []).forEach(s => { const m = /^第\s*(\d+)\s*輪/.exec(String(s.name == null ? '' : s.name).trim()); if (m) have.add(+m[1]); });
     PLAN_ROUNDS.forEach(([a, b, k]) => { for (let r = a; r <= b; r++) if (!have.has(r)) st.push({ name: `第 ${r} 輪：${4 * k} 個條件（四類各 ${k} 個）`, status: '等待中', pct: 0, tested: 0, best: null }); });
-    return st;
+    return withServers(d, st);   // 2026-12-02：補待命的 AI Server 與已算完的其他分段（見上方 withServers）
+  };
+
+  // 2026-12-02 01:23 站主（截圖：頂部「7／9 台 AI Server 運算中（2 台暫時沒有回報）」＋第 16 輪各台列表）：「數量對不上」。
+  // 當下快照（01:22～01:28）查到兩個對不上的地方：
+  //  1. 站主有 10 台 AI Server（專案規則 A.8；快照的 tokens 也有 m1～m10），快照的 machines_total 卻是 9：
+  //     第 4 台本輪的分段 11/30 就算完了、正在待命等第 1 台改派，快照只列「本輪有分段的機器」，第 4 台整列消失、總數少 1 台。
+  //  2. 「第 16 輪」那一列 84.4% 含第 2～4 台先前算完的 1,620,260,000 種（第 475,800,001～2,096,060,000 種），
+  //     但那幾段沒有列出來，底下各台加起來（475,800,000 種、已做 149,480,000 種）不等於上面那一列。
+  // 修法（只改顯示；數字全部取自快照，沒有估計）：
+  //  - AI Server 總數＝快照裡出現的所有機器（tokens 的 m1、m2…與各台的列取聯集）；本輪沒有分段的機器補一列「待命」。
+  //  - 上面那一列比底下各台合計多出來的部分補一列「已算完的其他分段」，讓底下加起來剛好等於上面那一列。
+  //  - 頂部「N／M 台 AI Server 運算中（…）」改用同一份各台狀態算（進行中＝運算中、暫停＝暫時沒有回報、等待中＝等待開始、
+  //    完成或沒有分段＝待命），頂部和表格一定對得起來。
+  //  - 各台的列若帶有 reported_at（該台最後一次回報的時間），狀態下方顯示「最後回報 HH:MM」，看得出數字是幾點的。
+  const SUB = /^\s*└/;
+  const isSub = s => SUB.test(String(s && s.name == null ? '' : s.name));
+  const machOf = s => { const m = /第\s*(\d+)\s*台/.exec(String(s && s.name == null ? '' : s.name)); return m ? +m[1] : null; };
+  const rangeOf = s => { const m = /第\s*([\d,]+)\s*～\s*([\d,]+)\s*種/.exec(String(s && s.name == null ? '' : s.name)); return m ? [+m[1].replace(/,/g, ''), +m[2].replace(/,/g, '')] : null; };
+  const isNum = v => typeof v === 'number' && isFinite(v);
+  function roster(d) {
+    const k = new Set();
+    Object.keys((d && d.tokens) || {}).forEach(x => { const m = /^m(\d+)$/.exec(x); if (m) k.add(+m[1]); });
+    ((d && d.stages) || []).forEach(s => { if (isSub(s)) { const n = machOf(s); if (n != null) k.add(n); } });
+    return [...k].sort((a, b) => a - b);
+  }
+  // 正在跑、而且底下有各台 AI Server 列的那一階段（上層列＋緊接在下面的 └ 列）
+  function activeRound(d) {
+    const st = (d && d.stages) || [];
+    for (let i = 0; i < st.length; i++) {
+      if (isSub(st[i]) || st[i].status !== '進行中') continue;
+      const kids = [];
+      for (let j = i + 1; j < st.length && isSub(st[j]); j++) kids.push(st[j]);
+      if (kids.some(c => machOf(c) != null)) return { parent: st[i], kids };
+    }
+    return null;
+  }
+  const RANK = { '進行中': 4, '暫停': 3, '等待中': 2, '完成': 1 };
+  // 每台一個狀態（同一台有兩列時取最活躍的）；null＝這一階段沒有各台的列，頂部改用快照的 machines／machines_total
+  function servers(d) {
+    const A = activeRound(d), R = roster(d);
+    if (!A || R.length < 2) return null;
+    const st = {};
+    A.kids.forEach(c => { const n = machOf(c); if (n != null && (!(n in st) || (RANK[c.status] || 0) > (RANK[st[n]] || 0))) st[n] = c.status; });
+    const S = { total: R.length, run: 0, noreport: 0, waiting: 0, standby: 0, idle: [], A };
+    R.forEach(n => {
+      const s = st[n];
+      if (s === '進行中') S.run++;
+      else if (s === '暫停') S.noreport++;
+      else if (s === '等待中') S.waiting++;
+      else { S.standby++; if (s == null) S.idle.push(n); }
+    });
+    return S;
+  }
+  // 階段表：補「待命」的機器與「已算完的其他分段」（插在原本各台列的位置，不改原本任何一列）
+  function withServers(d, st) {
+    const S = servers(d); if (!S) return st;
+    const { parent, kids } = S.A, at = st.indexOf(parent);
+    if (at < 0) return st;
+    let end = at + 1; while (end < st.length && isSub(st[end])) end++;
+    const rows = st.slice(at + 1, end);
+    S.idle.forEach(n => {
+      const r = { name: `　└ 第 ${n} 台 AI Server（待命：本輪目前沒有分配到範圍）`, status: '待命', pct: null, tested: null, best: null, synth: 'idle' };
+      const k = rows.findIndex(c => machOf(c) != null && machOf(c) > n);
+      if (k < 0) rows.push(r); else rows.splice(k, 0, r);
+    });
+    const sum = f => kids.reduce((a, c) => a + (isNum(c[f]) ? c[f] : 0), 0);
+    if (isNum(parent.total) && isNum(parent.done)) {
+      const rt = parent.total - sum('total'), rd = parent.done - sum('done');
+      if (rt > 0 && rd >= 0 && rd <= rt) {
+        // 沒列出的範圍＝第 1～total 種扣掉各台列的範圍；剛好一段、長度也對得上才寫出起訖
+        const rs = kids.map(rangeOf).filter(Boolean).sort((a, b) => a[0] - b[0]), gaps = [];
+        let cur = 1;
+        rs.forEach(([a, b]) => { if (a > cur) gaps.push([cur, a - 1]); cur = Math.max(cur, b + 1); });
+        if (cur <= parent.total) gaps.push([cur, parent.total]);
+        const glen = gaps.reduce((a, [x, y]) => a + y - x + 1, 0);
+        const where = rs.length === kids.length && gaps.length === 1 && glen === rt ? `第 ${nf.format(gaps[0][0])}～${nf.format(gaps[0][1])} 種` : `共 ${nf.format(rt)} 種`;
+        const mb = kids.reduce((a, c) => (isNum(c.best) && c.best > a ? c.best : a), -Infinity);
+        const tested = isNum(parent.tested) ? parent.tested - sum('tested') : null;
+        const best = isNum(parent.best) && parent.best > mb + 1e-12 ? parent.best : null;   // 上面那一列的最佳不在各台列裡，就一定在這幾段
+        // 全部算完：一列（寫得出起訖就寫）。還有沒算到的（例如第 1 台剛把某台的尾段切出來、還沒派給別台）：
+        // 拆成「已算完」與「尚未算到」兩列，只用種數相減，不猜是哪一段
+        if (rd > 0) rows.push({ name: `　└ 已算完的其他分段（${rd >= rt ? where : '共 ' + nf.format(rd) + ' 種'}）`, status: '完成', done: rd, total: rd, pct: 1, tested, best, synth: 'rest' });
+        if (rd < rt) rows.push({ name: `　└ 尚未算到的分段（共 ${nf.format(rt - rd)} 種，還沒有列在任何一台）`, status: '等待中', done: 0, total: rt - rd, pct: 0, tested: rd > 0 ? 0 : tested, best: rd > 0 ? null : best, synth: 'todo' });
+      }
+    }
+    return st.slice(0, at + 1).concat(rows, st.slice(end));
+  }
+  // 回報時間 → 台北時間「HH:MM」（不是今天就加「M/D」）；帶時區（Z、+08:00）的先換算，沒帶時區的視為台北時間
+  const hm = t => {
+    const s = String(t || ''), z2 = v => String(v).padStart(2, '0');
+    let y, mo, da, h, mi;
+    if (/(?:Z|[+-]\d{2}:?\d{2})$/.test(s) && isFinite(Date.parse(s))) {
+      const z = new Date(Date.parse(s) + 8 * 36e5); y = z.getUTCFullYear(); mo = z.getUTCMonth() + 1; da = z.getUTCDate(); h = z.getUTCHours(); mi = z.getUTCMinutes();
+    } else {
+      const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(s); if (!m) return null;
+      y = +m[1]; mo = +m[2]; da = +m[3]; h = +m[4]; mi = +m[5];
+    }
+    const now = new Date(Date.now() + 8 * 36e5), today = now.getUTCFullYear() === y && now.getUTCMonth() + 1 === mo && now.getUTCDate() === da;
+    return (today ? '' : mo + '/' + da + ' ') + z2(h) + ':' + z2(mi);
   };
 
   // 時間刻度（台北時間；台灣沒有夏令時間，固定 UTC+8）：每天 00:00 一個「月/日」；起點離第一個 00:00 超過半天時，起點也標日期；
@@ -183,9 +282,19 @@
     }
     // 2026-11-20 user: 「明明四台都已經在運算中為何最上方沒有顯示全數 AI Server 運算中」 -> the headline itself says how many
     // AI Servers are computing (machines / machines_total come from each server's own latest report, not from one server)
-    const mt = d.machines_total || 0, mo = d.machines || 0;
+    // 2026-12-02「數量對不上」：台數與各台狀態改用階段表同一份資料算（servers），頂部和表格一定一致；總數含待命的機器
+    const S = servers(d);
+    let mt, mo, extra;
+    if (S) {
+      mt = S.total; mo = S.run;
+      extra = [S.noreport && `${S.noreport} 台暫時沒有回報`, S.waiting && `${S.waiting} 台等待開始`, S.standby && `${S.standby} 台待命`];
+    } else {   // 這一階段沒有各台的列：沿用快照的台數；快照沒數到的機器（本輪沒有分段）算待命
+      const m0 = d.machines_total || 0, R = roster(d).length;
+      mo = d.machines || 0; mt = Math.max(m0, R, mo);
+      extra = [m0 > mo && `${m0 - mo} 台暫時沒有回報`, mt > Math.max(m0, mo) && `${mt - Math.max(m0, mo)} 台待命`];
+    }
     if (mt > 1 && mo >= mt) return { cls: 'live', text: `全數 ${mt} 台 AI Server ${b ? '正常運算中' : '運算進行中'}` };
-    if (mt > 1) return { cls: 'live', text: `${mo}／${mt} 台 AI Server 運算中（${mt - mo} 台暫時沒有回報）` };
+    if (mt > 1) return { cls: 'live', text: `${mo}／${mt} 台 AI Server 運算中（${extra.filter(Boolean).join('、')}）` };
     return { cls: 'live', text: b ? '正常運算中' : '運算進行中' };
   }
 
@@ -276,7 +385,7 @@
     const ST = shownStages(d);
     const badge = s => `<span class="badge xp-${s === '完成' ? 'done' : s === '進行中' ? 'run' : s === '暫停' ? 'pause' : 'wait'}">${esc(s)}</span>`;
     $('xp-stages').innerHTML = '<thead><tr><th class="l">階段</th><th class="l">狀態</th><th>進度</th><th>已回測組數</th><th>階段最佳年化</th></tr></thead><tbody>' +
-      ST.map(s => `<tr><td class="l">${esc(s.name)}</td><td class="l">${badge(s.status)}</td><td>${pct(s.pct, 1)}<div class="xp-mini"><i style="width:${Math.min(100, (s.pct || 0) * 100).toFixed(1)}%"></i></div></td><td>${full(s.tested)}</td><td>${s.best == null ? '—' : pct(s.best)}</td></tr>`).join('') + '</tbody>';
+      ST.map(s => `<tr><td class="l">${esc(s.name)}</td><td class="l">${badge(s.status)}${s.reported_at && hm(s.reported_at) ? `<span class="xp-rep">最後回報 ${esc(hm(s.reported_at))}</span>` : ''}</td><td>${pct(s.pct, 1)}<div class="xp-mini"><i style="width:${Math.min(100, (s.pct || 0) * 100).toFixed(1)}%"></i></div></td><td>${full(s.tested)}</td><td>${s.best == null ? '—' : pct(s.best)}</td></tr>`).join('') + '</tbody>';
     // candidates that passed gate 1 (return above the bar): result of each of the 5 gates and why a gate failed.
     // Only gate results and their figures are published; methods, parameters and rules stay private. -- 2026-11-13
     const C = Array.isArray(d.cands) ? d.cands : [];
