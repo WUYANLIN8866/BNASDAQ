@@ -349,7 +349,12 @@
   function repBtn(m) {
     if (m.status !== '進行中' && m.status !== '暫停') return '';
     const a = (((DATA && DATA.autorep) || {})[String(m.n)]) || null, ms = repMs(m.rep), at = a ? Date.parse(a.at) : NaN;
-    if (!a || !(at > ms) || Date.now() - at > 15 * 60000) return '';   // 主控叫過之後，該台有新回報就不再顯示
+    if (!a || !(at > ms) || Date.now() - at > 20 * 60000) return '';   // 主控叫過之後，該台有新回報就不再顯示
+    // 2026-12-03 06:50（Eric 看到第 3 台「暫停」）：連續叫醒 2 次以上都沒回＝那一台的對話還在上一個回合，叫醒排在後面；
+    //   主控改成每 15 分鐘叫一次，滿 30 分鐘沒回報、有台空出來就把它沒算完的部分改派過去（R9）。直接寫出主控在做什麼。
+    const nr = +a.noreply || 0, nx = Date.parse(a.next_at || '');
+    if (a.res === 'ok' && nr >= 2)
+      return `<p class="xp-rep-n" style="color:#8a5a00">${esc(`主控自動處理中：已叫 ${nr} 次（最近 ${hmS(at)}）都還沒回，這一台的對話還在處理上一個回合；${isFinite(nx) && nx > Date.now() ? hmS(nx) + ' ' : ''}再叫一次，滿 30 分鐘沒回報就把它沒算完的部分改派給最先空出來的台`)}</p>`;
     return `<p class="xp-rep-n">${esc(a.res === 'ok' ? `超過 9 分 30 秒沒回報，主控已自動要求回報（${hmS(at)}）` : `主控自動要求回報被平台擋下（${hmS(at)}），5 分鐘內自動再叫`)}・已等 ${cuSpan(at)} 秒</p>`;
   }
   function repBtnOld(m) {   // 2026-12-02 的手動「強制回報」按鈕（已停用，保留給以後參考）

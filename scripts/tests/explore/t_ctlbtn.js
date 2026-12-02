@@ -130,6 +130,13 @@ const rowOf = (page, k) => page.locator('#xp-stages tbody tr', { hasText: `第 $
   await page.goto(URL0); await page.waitForSelector('#xp-srv .xp-sv[data-n="5"]');
   check('背景監測：該台叫過之後有新回報 → 不再顯示', !/主控已自動要求回報/.test(await card(page, 5).innerText()));
   await ctx.close();
+  // 5b. 連續叫醒 2 次以上都沒回（noreply）→ 直接寫出主控在做什麼（下次幾點再叫、滿 30 分鐘改派），不出現「需要 Eric」
+  put(snap({ autorep: { 5: { at: iso8(Date.now() - 60000), res: 'ok', noreply: 3, next_at: iso8(Date.now() + 14 * 60000) } } }));
+  ctx = await admin(browser); await route(ctx); page = await ctx.newPage(); watch(page);
+  await page.goto(URL0); await page.waitForSelector('#xp-srv .xp-sv[data-n="5"]');
+  const t5b = await card(page, 5).innerText();
+  check('背景監測：叫了 3 次都沒回 → 「主控自動處理中：已叫 3 次…HH:MM 再叫一次，滿 30 分鐘沒回報就把它沒算完的部分改派…」', /主控自動處理中：已叫 3 次（最近 \d\d:\d\d）都還沒回.*\d\d:\d\d 再叫一次，滿 30 分鐘沒回報就把它沒算完的部分改派給最先空出來的台/.test(t5b) && !/需要 Eric/.test(t5b), t5b.slice(0, 300));
+  await ctx.close();
 
   // 6. 階段表的等待中按鈕也能送出
   put(snap()); api.puts = []; api.gets = 0;
