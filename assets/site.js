@@ -10,6 +10,28 @@
   try { const t = localStorage.getItem('bn-theme'); if (t) root.setAttribute('data-theme', t); } catch (e) { }
   window.BN = window.BN || {};
 
+  // ---- 資料備援讀取（2026-12-02 站主：「所有在今天應該有最新資料的地方都要有…啟動至少兩種備援」）----
+  // BN.freshJSON(path)：同時讀「網站上的那一份」與「GitHub main 分支的那一份」（raw.githubusercontent.com），回傳比較新的。
+  //   為什麼：資料由 GitHub 流程先提交到 main、再部署成網站；部署失敗、排隊或被取消時，main 已經是新的、網站還是舊的。
+  //   新舊的比法：asof（資料日期）→ updated／generated（抓資料的時間）；一樣新就用網站那一份。網站那一份讀不到時也會用 main 的。
+  //   回傳的物件多一個不可列舉的 __src（'site'／'main'），畫面要不要註明由呼叫端決定。只給公開資料檔用（不要拿來讀帳號檔）。
+  const RAW_MAIN = 'https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/main/';
+  const stampOf = j => !j || typeof j !== 'object' ? '' : String(j.asof || '') + '|' + String(j.updated || j.generated || j.updated_at || '');
+  BN.freshStamp = stampOf;
+  BN.freshJSON = function (path, opt) {
+    opt = opt || {};
+    const one = (u, ms) => { const c = typeof AbortController === 'function' ? new AbortController() : null, tm = c ? setTimeout(() => c.abort(), ms) : 0;
+      return fetch(u, { cache: 'no-store', signal: c ? c.signal : undefined }).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); }).finally(() => clearTimeout(tm)); };
+    const rawBase = opt.raw || window.BN_RAW_TEST || RAW_MAIN;   // BN_RAW_TEST：測試用（scripts/tests/probhist/t_fresh.js）
+    const local = /^(localhost|127\.|\[::1\])/.test(location.host) && !opt.raw && !window.BN_RAW_TEST;   // 本機測試站不去讀正式站的 main
+    const site = one(path + '?t=' + Date.now(), opt.ms || 15000).then(j => ({ j }), e => ({ e }));
+    const main = local ? Promise.resolve({ e: new Error('local') }) : one(rawBase + path + '?t=' + Math.floor(Date.now() / 60000), opt.rawMs || 6000).then(j => ({ j }), e => ({ e }));
+    const tag = (j, src) => { try { Object.defineProperty(j, '__src', { value: src, enumerable: false }); } catch (e) { /* 陣列等：不標 */ } return j; };
+    // 網站那一份先到而且讀到了：最多再等 main 那一份 2.5 秒（不讓備援拖慢畫面）
+    return site.then(a => a.j ? Promise.race([main, new Promise(r => setTimeout(() => r({ e: new Error('slow') }), opt.wait || 2500))]).then(b => b.j && stampOf(b.j) > stampOf(a.j) ? tag(b.j, 'main') : tag(a.j, 'site'))
+      : main.then(b => { if (b.j) return tag(b.j, 'main'); throw a.e; }));
+  };
+
   // ---- 會員專屬名稱（2026-11-21 站主）：BNASDAQ-26113 對沒登入的訪客一律顯示「會員專屬」，數字與圖表照常顯示；登入後顯示原名 ----
   // 靜態文字：頁面原始碼就寫「會員專屬」並標 data-mo，登入後在這裡換回原名。
   // 程式產生的文字（圖表、表格、提示框、下拉選單、公告…）：沒登入時由 MutationObserver 即時把原名換成「會員專屬」。

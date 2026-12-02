@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=ba226bdfbd">
+<link rel="stylesheet" href="assets/site.css?v=6df021d2c3">
 <link rel="preload" href="assets/fonts/bn-sans-400.woff2?v=8ddfbd585e" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/bn-serif-600.woff2?v=8f7f593d6d" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/bn-sans-400-s123.woff2?v=322c389431" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem('bn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
@@ -63,6 +63,7 @@
   <div class="panel" id="sig-prov-box"><h3><span id="sig-prov-t">推算</span></h3><div id="sig-prov"><p class="small">載入中…</p></div></div>
   <div class="panel" id="custom-box"><h3>自訂 QQQ 月底收盤價試算</h3><div class="field" style="max-width:320px"><label for="custom">QQQ 月底收盤價（原始價）</label><input id="custom" type="number" step="0.01" placeholder="例如 687.29"></div><div id="sig-custom"></div></div>
   <div class="panel" id="hist-box" data-cb="off"><h3>最近 24 個月的正式訊號</h3><div class="tblwrap"><table class="tbl"><thead id="hist-head"><tr><th class="l">訊號月</th><th>還原收盤</th></tr></thead><tbody id="hist-body"></tbody></table></div></div>
+  <div class="panel" id="fresh-box"><h3>資料新鮮度</h3><p class="small">網站上每一種資料是不是「今天該有的最新版本」：自動每 20～60 分鐘檢查一次，落後就自動啟動負責的流程補抓（三個互相獨立的啟動來源＋ Claude 排程＋這一頁）。補抓 2 次、超過 45 分鐘還補不回來才會標成「落後」並通知。</p><div id="fresh"><p class="small">載入中…</p></div><div class="actions"><button class="btn line" type="button" id="fresh-now">立即檢查並補抓</button></div></div>
   <div class="panel" id="data-box"><h3>市場資料</h3><p class="small">每個交易日美股收盤後由 GitHub Actions 自動更新（Yahoo Finance）；也可以手動觸發。</p><div class="actions"><button class="btn navy" type="button" id="dispatch">立即更新市場資料並重新部署</button><a class="btn line" href="https://github.com/WUYANLIN8866/BNASDAQ/actions" target="_blank" rel="noopener">查看自動更新紀錄</a></div><div id="data-msg"></div></div>
 
   <h2 id="accounts">帳號管理</h2>
@@ -206,7 +207,7 @@
   window.BN=window.BN||{};window.BN.adminFold={reveal,all};
 })();
 </script>
-<script src="assets/site.js?v=84759ae755"></script><script src="assets/auth.js?v=10e63b39b4"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/mroll.js?v=ad6a7761da"></script><script src="assets/sigpie.js?v=a1c49ef160"></script>
+<script src="assets/site.js?v=f74f7da9e6"></script><script src="assets/auth.js?v=1d55b9b951"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/mroll.js?v=58602cf3c3"></script><script src="assets/sigpie.js?v=a1c49ef160"></script><script src="assets/freshui.js?v=b67122240e"></script>
 <script>
 (async function(){
   const sess=BN.auth.require('admin'); if(!sess) return;
@@ -498,7 +499,7 @@
     return BN.sigpie.html(STR().map(st=>({id:st.id,ref:st.ref,d:e.detail[st.id],plain:plainOf(st,e.detail[st.id])})),{kind,next,isMacro:l=>TOPRE.some(re=>re.test(l)),fold:'adm-'+kind});}
   const put=(sel,h)=>{const el=$(sel);el.innerHTML=h;BN.sigpie.bind(el);};
   async function loadSignals(){rules=await BN.auth.loadRules(sess);
-    market=await fetch('data/market.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
+    market=await (BN.freshJSON?BN.freshJSON('data/market.json'):fetch('data/market.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()));
     const tb=await fetch('data/tb3ms.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
     const rs=await fetch('data/rules-status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
     try{const tj=await fetch('data/daily-topics.json',{cache:'no-store'}).then(r=>r.json());TOPICS=tj.topics||[];TOPRE=TOPICS.filter(x=>x.rule).map(x=>new RegExp(x.rule));}catch(e){TOPRE=[];TOPICS=[];}
@@ -547,7 +548,7 @@
     const reuse=LF&&LF.asof===m2.asof&&LF.month===c2.m&&Math.abs(px/LF.from-1)<0.01&&Date.now()-LF.at<15*60e3;
     if(reuse){fill(LF);return;}
     const my=++SIMSEQ;
-    setTimeout(async()=>{try{FHS=FHS||fetch('data/qqq_fhs.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('qqq_fhs.json '+r.status);return r.json();});
+    setTimeout(async()=>{try{FHS=FHS||(BN.freshJSON?BN.freshJSON('data/qqq_fhs.json'):fetch('data/qqq_fhs.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('qqq_fhs.json '+r.status);return r.json();}));
       const fhs=await FHS;if(my!==SIMSEQ)return;const F=rules.forecast(m2,fhs,{n:10000,preps:L2.preps});F.from=px;F.at=Date.now();LF=F;if(my!==SIMSEQ)return;fill(F);}
       catch(e){FHS=null;STR().forEach(st=>{const td=document.getElementById('ps-'+st.id);if(td)td.textContent='模擬失敗：'+(e.message||e);});}},30);}
   function drawSignals(tb,rs){
@@ -615,6 +616,8 @@
     moSet(MO.slice());});
   $('#mo-reset').addEventListener('click',()=>{MO=(STRATS0||[]).map(s=>s.code);moDraw();moSet([],'已恢復專案 B 區順序；');});
   function nextMonth(m){const [y,mm]=m.split('-').map(Number);const d=new Date(y,mm,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+  // 資料新鮮度（assets/freshui.js；2026-12-02）：讀 status 分支的 freshness.json；看門超過 40 分鐘沒回報時，這一頁用 PAT 直接啟動一次
+  try{const FU=BN.freshui&&BN.freshui.mount($('#fresh'),{pat:()=>pat});$('#fresh-now').addEventListener('click',()=>{if(FU)FU.now();});}catch(e){$('#fresh').innerHTML='<p class="msg err">資料新鮮度載入失敗：'+esc(e.message||e)+'</p>';}
   $('#dispatch').addEventListener('click',async()=>{if(!pat){msg('#data-msg','需要 PAT（Actions: Read and write）。','err');return;}msg('#data-msg','觸發中…');try{await BN.auth.ghDispatch(pat);msg('#data-msg','已觸發，約 2～3 分鐘後重新整理本頁。','ok');}catch(e){msg('#data-msg',e.message,'err');}});
   try{STRATS=await BN.auth.strategies();}catch(e){STRATS=null;}
   STRATS0=STRATS?STRATS.slice():null;

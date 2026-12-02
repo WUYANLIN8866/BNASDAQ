@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   const BN = window.BN = window.BN || {};
-  const N_HIST = 4000, MAXD = 120, VER = 2;
+  const N_HIST = 4000, MAXD = 120, VER = 3;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ymAdd = (m, k) => { const t = +m.slice(0, 4) * 12 + (+m.slice(5, 7)) - 1 + k; return String(Math.floor(t / 12)).padStart(4, '0') + '-' + String(t % 12 + 1).padStart(2, '0'); };
 
@@ -30,21 +30,38 @@
     const all = market.months.concat(market.ext || []), m0 = R[0].d.slice(0, 7), prev = all.filter(x => x.m < m0).pop();
     if (!prev || prev.m !== ymAdd(m0, -1)) return [];   // 第一天之前要接得上「上個月底」
     let pU = prev.U; R.forEach(r => { r.pU = pU; r.l = Math.log(r.U / pU); pU = r.U; });
-    const lam = fhs.lambda, sc = fhs.scale, K = fhs.z.length, iF = R.findIndex(r => r.d === fhs.asof);
-    if (iF < 0) return [];
-    R[iF].vNext = fhs.sig_next * fhs.sig_next;
-    for (let t = iF + 1; t < R.length; t++) { const r = R[t]; r.v = R[t - 1].vNext; r.vNext = lam * r.v + (1 - lam) * r.l * r.l; r.zi = -1; r.hi = Math.max(r.U, r.pU); r.lo = Math.min(r.U, r.pU); r.noHL = true; }
-    let first = 0;
+    const lam = fhs.lambda, sc = fhs.scale, K = fhs.z.length, last = R.length - 1;
+    // 2026-12-02 站主「歷史機率走勢沒有更新到最新日期…徹底根除」：行情檔和波動檔是兩支程式分開抓的，盤中更新時兩邊最新一天的價格會差幾分鐘，
+    //   也可能只有其中一個檔更新成功。以前只要最新一天對不上（或波動檔比行情檔新）就整段歷史都不畫；現在一律接得上：
+    //   kEnd＝波動檔裡對應 R[iF] 那一天的位置、vN＝那一天之後的 σ²。波動檔自己的最新一天用它自己記錄的報酬還原 σ²：σ²＝σ²(次日)÷[λ＋(1−λ)×z²]。
+    //   波動檔的 sig_asof＝最新一天當天的 σ（只由前一天以前的資料決定，和當天價格無關）→ 最新一天對不上時，更早的日子照樣逐位元接得上；
+    //   舊格式的波動檔沒有這個欄位時，用它自己記錄的報酬還原：σ²＝σ²(次日)÷[λ＋(1−λ)×z²]（z 只有四位小數，往回推約一個月後可能對不上，那之前的日子不畫）。
+    const peel = (vNext, zi) => { const z = fhs.z[zi] / sc; return vNext / (lam + (1 - lam) * z * z); };
+    const fits = (r, v, zi) => v > 0 && zi >= 0 && Math.abs(fhs.z[zi] / sc * Math.sqrt(v) - r.l) <= Math.sqrt(v) * 0.6 / sc + 1e-12;
+    const vA = fhs.sig_asof > 0 ? fhs.sig_asof * fhs.sig_asof : 0;   // 波動檔最新一天當天的 σ²
+    let iF = R.findIndex(r => r.d === fhs.asof), kEnd = K - 1, vN = fhs.sig_next * fhs.sig_next, vF = vA, loose = false;
+    if (iF < 0 && fhs.asof > R[last].d) {   // 波動檔比行情檔新（行情檔那一次沒抓成功）：把波動檔多出來的那幾天剝掉，找到對得上行情檔最新一天的位置
+      let v2 = vN;
+      for (let j = 0; j < 8 && K - 2 - j >= 0; j++) { v2 = j === 0 && vA ? vA : peel(v2, K - 1 - j); const zi = K - 2 - j, v = (v2 - (1 - lam) * R[last].l * R[last].l) / lam; if (fits(R[last], v, zi)) { iF = last; kEnd = zi; vN = v2; vF = 0; break; } }
+    }
+    if (iF < 0) { iF = last; loose = true; }   // 兩個檔完全接不上（不該發生）：仍然畫出每一天，波動用最新值往回推的近似值，抽樣用整份歷史
+    R[iF].vNext = vN;
+    // 往回逐日核對：對得上（差不到 0.6 個最小刻度）＝精確；最新一天對不上＝盤中時間差（見上）；過去的日子只差一點（往回推累積的進位誤差，不到 0.02σ）＝照用並標記；
+    // 差很多（兩個檔的交易日對不齊）＝那一天與更早的日子改用近似（日內高低用收盤代替、抽樣用整份歷史）並標記。任何情況都不再把日子丟掉。
+    const near = (r, v, zi) => v > 0 && zi >= 0 && Math.abs(fhs.z[zi] / sc * Math.sqrt(v) - r.l) <= Math.sqrt(v) * 200 / sc;
     for (let t = iF; t >= 0; t--) {
-      const r = R[t], zi = K - 1 - (iF - t); r.v = (r.vNext - (1 - lam) * r.l * r.l) / lam;
+      const r = R[t], zi = kEnd - (iF - t); r.v = (r.vNext - (1 - lam) * r.l * r.l) / lam;
+      if (!loose && !fits(r, r.v, zi)) {
+        if (t === iF && zi >= 0) { r.v = vF || peel(r.vNext, zi); r.soft = true; r.vNext = lam * r.v + (1 - lam) * r.l * r.l; }   // 次日的 σ² 用行情檔這一天的報酬重算
+        else if (near(r, r.v, zi)) r.soft = true;
+        else loose = true;
+      }
+      if (loose) { if (!(r.v > 0)) r.v = r.vNext; r.zi = -1; r.hi = Math.max(r.U, r.pU); r.lo = Math.min(r.U, r.pU); r.noHL = true; r.soft = true; if (t > 0) R[t - 1].vNext = r.v; continue; }
       const s = Math.sqrt(r.v);
-      if (zi < 0 || !(r.v > 0) || Math.abs(fhs.z[zi] / sc * s - r.l) > s * 0.6 / sc + 1e-12) { first = t + 1; break; }   // 對不上：這一天與更早的都不用
       r.zi = zi; r.hi = Math.max(r.pU * Math.exp(s * fhs.zh[zi] / sc), r.U); r.lo = Math.min(r.pU * Math.exp(s * fhs.zo[zi] / sc), r.U);
       if (t > 0) R[t - 1].vNext = r.v;
     }
-    R = R.slice(first);
-    // 第一個月要從該月第一個交易日開始（不然本月最高／最低不完整）
-    if (first > 0 && R.length) { const m = R[0].d.slice(0, 7); R = R.filter(r => r.d.slice(0, 7) !== m); }
+    for (let t = iF + 1; t < R.length; t++) { const r = R[t]; r.v = R[t - 1].vNext; r.vNext = lam * r.v + (1 - lam) * r.l * r.l; r.zi = -1; r.hi = Math.max(r.U, r.pU); r.lo = Math.min(r.U, r.pU); r.noHL = true; }
     return R;
   }
   // 回到 R[t] 那一天：{ mk：只到那一天的市場資料, fhs：只到那一天的波動檔 }
@@ -79,7 +96,21 @@
     if (left === 0) { out.fin = r.d < (market.asof || '') || !(typeof window !== 'undefined' && window.BN && BN.mroll) || BN.mroll.closed(market); out.n = 1; }
     return out;
   }
-  BN.probhist = { core: { rows, asOf, point, condOf, N_HIST } };
+  // 美股「現在這個交易日」（2026-12-02 站主：圖要到最新日期）：美東 16:00 收盤以前＝今天（如果是交易日），收盤以後＝下一個交易日；週末與休市日往後找。
+  //   交易日曆用會員規則的 tradingDaysLeft（和換月 assets/mroll.js 同一個判斷）。回傳 YYYY-MM-DD（美東日期）。
+  const addDay = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+  const isTD = (rules, d) => { const wd = new Date(d + 'T00:00:00Z').getUTCDay(); if (wd === 0 || wd === 6) return false; try { return rules.tradingDaysLeft(addDay(d, -1), d.slice(0, 7)) - rules.tradingDaysLeft(d, d.slice(0, 7)) === 1; } catch (e) { return true; } };
+  function session(rules, ms) {
+    let d, h = 0;
+    try { const o = {}; new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).forEach(p => { o[p.type] = p.value; }); d = o.year + '-' + o.month + '-' + o.day; h = +o.hour % 24; }
+    catch (e) { const t = new Date(ms - 5 * 36e5); d = t.toISOString().slice(0, 10); h = t.getUTCHours(); }
+    if (h >= 16) d = addDay(d, 1);
+    for (let k = 0; k < 12 && !isTD(rules, d); k++) d = addDay(d, 1);
+    return d;
+  }
+  // 最近一個「已經收盤」的交易日（收盤後多等 grace 分鐘，給網站抓資料的時間）：資料沒到這一天＝落後
+  function lastClosed(rules, ms, grace) { let d = addDay(session(rules, ms - (grace || 0) * 6e4), -1); for (let k = 0; k < 12 && !isTD(rules, d); k++) d = addDay(d, -1); return d; }
+  BN.probhist = { core: { rows, asOf, point, condOf, N_HIST, session, lastClosed, isTD } };
   if (typeof document === 'undefined') return;
 
   // ---------- 畫面 ----------
@@ -92,11 +123,11 @@
       const o = JSON.parse(dec.decode(await BN.auth.aesDec(BN.auth.b64.dec(S.sess.ck), e.iv, e.ct)));
       if (o.ver !== cver()) return;
       const newest = (S.market && S.market.asof) || '';   // 最新的那一天每次重算（盤中資料→收盤後、換月後改用正式判斷）
-      for (const d in o.days) { const r = S.R.find(x => x.d === d), p = o.days[d]; if (r && d < newest && p.u === r.U.toFixed(4)) S.pts.set(d, p.pt); }
+      for (const d in o.days) { const r = S.R.find(x => x.d === d), p = o.days[d]; if (r && !r.soft && d < newest && p.u === r.U.toFixed(4)) S.pts.set(d, p.pt); }
     } catch (e) { /* 解不開或格式不對：重算 */ }
   }
   async function saveCache() {
-    try { const days = {}; S.pts.forEach((pt, d) => { const r = S.R.find(x => x.d === d); if (r) days[d] = { u: r.U.toFixed(4), pt }; });
+    try { const days = {}; S.pts.forEach((pt, d) => { const r = S.R.find(x => x.d === d); if (r && !r.soft) days[d] = { u: r.U.toFixed(4), pt }; });   // 兩個檔暫時對不上時算出來的近似值不存，下次重算
       localStorage.setItem(ckey(), JSON.stringify(await BN.auth.aesEnc(BN.auth.b64.dec(S.sess.ck), enc.encode(JSON.stringify({ ver: cver(), days })))));
     } catch (e) { /* 這台不能存（無痕模式）：下次重算 */ }
   }
@@ -108,9 +139,17 @@
     if (L) { const last = out[out.length - 1];
       if (last && last.d === L.d) { last.pt = L; last.c = L.c; last.live = L.live; last.now = true; }
       else if (!last || L.d > last.d) out.push({ d: L.d, c: L.c, m: L.d.slice(0, 7), pt: L, live: L.live, zero: !!L.zero, now: true }); }
+    // 今天那一格（2026-12-02 站主：「歷史機率走勢沒有更新到最新日期」）：台北已經是美股下一個交易日、但那一天還沒有報價時（台北 05:00～盤前開始），
+    //   以前最後一格停在前一個美股交易日，看起來像沒更新。現在固定多一格「今天」＝上方卡片現在的機率（用最新價格從前一個交易日收盤之後模擬）；
+    //   前一個交易日那一格改回它自己收盤後的結果。盤前一有報價，上方卡片的資料日期就變成今天，兩格自動合成一格。換月（新月份還沒有交易日）另由 zero 那一格處理。
+    if (L && !L.zero && S.rules) { try { const t = now(), T = session(S.rules, t), last = out[out.length - 1];
+      if (last && T > last.d && T <= tpeDay(t) && T.slice(0, 7) === L.m) {
+        if (last.now) { const r = S.R.find(x => x.d === last.d); last.now = false; last.live = false; if (r) { last.c = r.c; last.pt = S.pts.get(r.d) || null; } }
+        out.push({ d: T, c: L.c, m: L.m, pt: L, live: L.live, pre: true, from: last.d, now: true }); } } catch (e) { /* 算不出交易日：照舊 */ } }
     return out;
   }
   const md = d => +d.slice(5, 7) + '/' + +d.slice(8, 10);
+  const now = () => (BN.mroll && BN.mroll.clock ? BN.mroll.clock() : Date.now()), tpeDay = ms => new Date(ms + 8 * 36e5).toISOString().slice(0, 10);
   // ---- 折線圖（2026-11-30 站主：改折線圖，最上方加一張所有模型的總圖）----
   // L＝[{ cl: 線的 class, color: 線色（總圖用）, dash, val: c => 0～1 或 null }]；每一個交易日一個點
   const COLS = ['var(--s-fund)', 'var(--s-sat)', 'var(--s-sat2)', 'var(--s-sat3)', 'var(--pc-5)', 'var(--pc-6)', 'var(--pc-7)', 'var(--pc-8)'];
@@ -154,7 +193,7 @@
   function uiSave() { try { localStorage.setItem(uiKey(), JSON.stringify(UI)); } catch (e) { /* 略過 */ } }
   const showM = id => UI.m[id] !== 0, showW = w => UI.w[cls(w)] !== 0;
   const linesAll = () => { const L = []; S.VIS.forEach((st, k) => showM(st.id) && st.levels.slice().sort((a, b) => b - a).forEach(w => showW(w) && L.push({ color: COLS[S.colorOf ? S.colorOf(st, k) : k % COLS.length], dash: DASH(w), val: c => pOf(c, st.id, w) }))); return L; };
-  const tipHead = c => '<b>' + esc(c.d) + (c.now ? (c.live ? '（今天，即時價）' : c.zero ? '（今天；' + esc(c.m) + ' 還沒有交易日）' : '（最新）') : '') + '</b><br>QQQ ' + (c.live ? '即時 ' : c.zero ? esc(ymAdd(c.m, -1)) + ' 月底收盤 ' : '收盤 ') + (+c.c).toFixed(2) + '<br>' + esc(ymAdd(c.m, 1)) + ' 持有：';
+  const tipHead = c => '<b>' + esc(c.d) + (c.now ? (c.pre ? '（今天；美股這個交易日還沒開盤）' : c.live ? '（今天，即時價）' : c.zero ? '（今天；' + esc(c.m) + ' 還沒有交易日）' : '（最新）') : '') + '</b><br>QQQ ' + (c.pre ? (c.live ? '最新成交 ' : esc(md(c.from)) + ' 收盤 ') : c.live ? '即時 ' : c.zero ? esc(ymAdd(c.m, -1)) + ' 月底收盤 ' : '收盤 ') + (+c.c).toFixed(2) + '<br>' + esc(ymAdd(c.m, 1)) + ' 持有：';
   function tipOf(st, c) {
     const T = S.rules.holdingText, p = c.pt && c.pt.p[st.id];
     let h = tipHead(c);
@@ -193,18 +232,30 @@
     return h;
   }
   function tipCond(st, c, j) {
-    const T = S.rules.holdingText, k = c.pt && c.pt.k && c.pt.k[st.id]; let h = '<b>' + esc(c.d) + (c.now ? (c.live ? '（今天，即時價）' : '（最新）') : '') + '</b>　QQQ ' + (+c.c).toFixed(2);
+    const T = S.rules.holdingText, k = c.pt && c.pt.k && c.pt.k[st.id]; let h = '<b>' + esc(c.d) + (c.now ? (c.pre ? '（今天；美股還沒開盤）' : c.live ? '（今天，即時價）' : '（最新）') : '') + '</b>　QQQ ' + (+c.c).toFixed(2);
     if (!k) return h + '<br>計算中…';
     if (j >= 0 && k.rows[j]) h += '<br>' + esc(k.rows[j][0]) + '<br>數值 ' + esc(k.rows[j][1]) + ' → <b>' + (k.rows[j][2] ? '成立' : '不成立') + '</b>';
     return h + '<br>成立 ' + (k.votes == null ? '—' : k.votes) + '／' + k.of + ' 項 → ' + esc(ymAdd(c.m, 1)) + ' ' + esc(T(k.w)) + (c.pt.fin ? '（正式判斷）' : '（把這一天的' + (c.live ? '即時價' : '收盤') + '當月底）');
+  }
+  // 圖有沒有到最新日期，直接寫在說明列（2026-12-02 站主）：正常＝一句「資料到哪一天」；落後＝紅字寫明應該到哪一天、已經改讀哪個備援來源
+  function statusNote(last) {
+    try { const t = now(), need = lastClosed(S.rules, t, 25), have = S.R.length ? S.R[S.R.length - 1].d : '', T = session(S.rules, t), today = tpeDay(t), src = S.src || {};
+      const via = Object.keys(src).filter(k => src[k] === 'main').length ? '（網站部署落後，這一頁已自動改讀 GitHub 上的最新資料）' : '';
+      const soft = S.R.filter(r => r.soft).length;
+      let h = '';
+      if (have && have < need) h += ' <span class="msg err ph-stale">資料落後：美股 ' + esc(md(need)) + ' 已收盤，逐日資料只到 ' + esc(md(have)) + '；系統會自動補抓，補上後這張圖自動更新（最後一格仍是上方卡片的最新結果）。</span>';
+      else h += ' <span class="ph-ok">收盤資料已到最新（美股 ' + esc(md(have)) + '）' + via + '。</span>';
+      if (!last.pre && !last.zero && T > last.d && T > today) h += ' 美股下一個交易日是 ' + esc(md(T)) + '（今天台北 ' + esc(md(today)) + ' 美股沒有新的交易日）。';
+      if (soft > 1) h += ' <span class="small">（行情檔與波動檔暫時不同步，' + soft + ' 個交易日用近似的波動計算，同步後自動重算）</span>';
+      return h; } catch (e) { return ''; }
   }
   function draw() {
     if (!S || !S.host || !S.fhs) return; const C = cols(), T = S.rules.holdingText, done = S.R.slice(-MAXD).filter(r => have(r.d)).length, tot = Math.min(S.R.length, MAXD);
     if (!C.length) { S.host.innerHTML = '<p class="small">目前沒有可用的逐日資料，暫時無法畫出歷史走勢。</p>'; S.head.textContent = ''; return; }
     const last = C[C.length - 1];
     S.head.innerHTML = '最上方是<b>所有模型的總圖</b>' + (S.admin ? '，下面一個模型一張表：<b>每個條件的每日判斷狀態</b>（把當天的價格當作月底收盤，那個條件成不成立；只有管理員看得到）' : '，下面一個模型一張折線圖') + '；<b>每一格是一個交易日</b>（' + esc(C[0].d) + '～' + esc(last.d) + '，共 ' + C.length + ' 格）：那一天收盤後，下個月持有各種資產的機率。最後一個點是'
-      + (last.live ? '今天的<b>即時</b>機率（和上方卡片同一份計算，開盤期間跟著 QQQ 即時價更新）' : last.zero ? '<b>今天</b>（已換月，' + esc(last.m) + ' 還沒有交易日：從 ' + esc(ymAdd(last.m, -1)) + ' 月底收盤模擬 ' + esc(ymAdd(last.m, 1)) + ' 持有的機率，和上方卡片同一份計算）' : '最新一個交易日') + '；每個月最後一個交易日那一點是正式判斷。每天自動多一個點。'
-      + (done < tot ? ' <span class="ph-prog">過去的日子計算中 ' + done + '／' + tot + '…</span>' : '');
+      + (last.pre ? '<b>今天</b>（美股 ' + esc(md(last.d)) + ' 這個交易日還沒開盤：用' + (last.live ? '最新成交價' : esc(md(last.from)) + ' 收盤') + '模擬，和上方卡片同一份計算；開盤後跟著 QQQ 即時價更新）' : last.live ? '今天的<b>即時</b>機率（和上方卡片同一份計算，開盤期間跟著 QQQ 即時價更新）' : last.zero ? '<b>今天</b>（已換月，' + esc(last.m) + ' 還沒有交易日：從 ' + esc(ymAdd(last.m, -1)) + ' 月底收盤模擬 ' + esc(ymAdd(last.m, 1)) + ' 持有的機率，和上方卡片同一份計算）' : '最新一個交易日') + '；每個月最後一個交易日那一點是正式判斷。每天自動多一個點。'
+      + (done < tot ? ' <span class="ph-prog">過去的日子計算中 ' + done + '／' + tot + '…</span>' : '') + statusNote(last);
     if (S.host.querySelector('.fig') && BN.play && [...S.host.querySelectorAll('.fig')].some(f => BN.play.busy(f))) return;   // 正在播放動態走勢：播完再重畫
     const lv = [...new Set([].concat.apply([], S.VIS.map(st => st.levels)))].sort((a, b) => b - a);
     const all = S.VIS.length < 2 ? '' : '<div class="fig ph-fig ph-all" data-k="all"><p class="ftitle">所有模型的機率走勢</p><p class="fsub">顏色＝模型、線型＝持有的資產；同一個模型的各條線合計 100%</p>'
@@ -278,19 +329,26 @@
   BN.probhist.mount = async function (o) {
     if (S && S.T) clearTimeout(S.T);
     if (S && S.NT) clearInterval(S.NT);
+    if (S && S.CT) clearInterval(S.CT);
     const keep = S && S.live;
     S = Object.assign({ pts: new Map(), live: keep || null, R: [] }, o);
     if (!o.VIS.length) { o.host.innerHTML = ''; o.head.textContent = '—'; return; }
     o.head.textContent = '載入逐日資料…';
     try {
       const get = p => fetch(p + '?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); });
-      const [daily, fhs] = await Promise.all([get('data/market_daily.json'), get('data/qqq_fhs.json')]);
+      const getF = p => (BN.freshJSON ? BN.freshJSON(p) : get(p));   // 網站那一份和 GitHub main 那一份取比較新的
+      const [daily, fhs] = await Promise.all([getF('data/market_daily.json'), getF('data/qqq_fhs.json')]);
+      S.src = { daily: daily.__src, fhs: fhs.__src, market: o.market && o.market.__src };
       S.fhs = fhs; S.R = rows(o.market, daily, fhs);
       try { const reg = await BN.auth.strategies(), ix = { fund: 0, sat: 1, sat2: 2, sat3: 3 }; S.colorOf = (st, k) => { const r = reg.find(x => x.code === st.id); return r && ix[r.role] != null ? ix[r.role] : 4 + k % 4; }; } catch (e) { /* 讀不到登記：照順序配色 */ }
       // 已有的那些日子的機率，只留這個帳號看得到的模型
       S.admin = await isAdmin(o.sess); uiLoad();
       await loadCache(); S.pts.forEach(pt => { for (const id in pt.p) if (ids().indexOf(id) < 0) delete pt.p[id]; });
       draw(); S.T = setTimeout(work, 400);
+      // 每分鐘看一次要不要多一格（台北換日、美股收盤後「今天」變成下一個交易日）：格子的日期有變才重畫
+      { const my = S, sig = () => { const C = cols(); return C.length + '|' + (C.length ? C[C.length - 1].d + (C[C.length - 1].pre ? 'p' : '') : ''); }; let was = sig();
+        if (S.CT) clearInterval(S.CT);
+        my.CT = setInterval(() => { if (S !== my) { clearInterval(my.CT); return; } if (document.hidden) return; const s = sig(); if (s !== was) { was = s; draw(); } }, 60000); }
       if (S.admin) { const my = S; let tick = 0;
         loadNext(my).then(() => { if (S === my) draw(); });
         my.NT = setInterval(() => { if (S !== my) { clearInterval(my.NT); return; } if (document.hidden) return;

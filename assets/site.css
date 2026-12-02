@@ -923,3 +923,12 @@ html.ed-on .nav ul { display: flex; }
 .pie3d.p3-named .p3-wrap { grid-template-columns: 1fr; } .pie3d.p3-named .p3-svg svg { max-width: 640px; }
 .ph-pick label { display: inline-flex; align-items: center; gap: 2px; cursor: pointer; color: var(--ink-2); padding: 3px 0; } .ph-pick input { width: 16px; height: 16px; margin: 0 6px 0 0; accent-color: var(--ink); cursor: pointer; }
 .ph-pick .ph-pk { color: var(--ink-2); font-weight: 600; } .ph-allbtn { font: inherit; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); border-radius: 2px; cursor: pointer; }
+
+/* 管理後台「資料新鮮度」（assets/freshui.js）與歷史機率走勢的資料狀態（2026-12-02） */
+.fr-tbl td,.fr-tbl th{font-size:13px;vertical-align:top}
+.fr-tbl tr.fr-stale td{background:color-mix(in srgb,var(--bad,#b3261e) 9%,transparent)}
+.fr-tbl tr.fr-fixing td{background:color-mix(in srgb,var(--gold,#b58900) 9%,transparent)}
+.fr-all{margin-top:10px}.fr-all>summary{cursor:pointer;font-size:14px}
+.fr-sum{font-size:15px;margin:8px 0}
+.ph-ok{color:var(--muted,#667)}
+.ph-stale{display:inline-block;margin-top:4px}

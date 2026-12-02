@@ -115,6 +115,24 @@ def write_curve(months_back=2):
             rows.update(new); got += len(new)
         except Exception as e:  # noqa
             log('curve month', f'{m:%Y%m}', 'failed:', repr(e))
+    # 2026-12-02：財政部改版後的來源（見上）。每一個來源各自失敗不影響其他來源；財政部自己的數字優先，FRED 只補缺的日子。
+    try:
+        asof, tenors = parse_treasury_api(_get(TSY_HOST + '/api/rates/daily_treasury_yield_curve/current.json'))
+        rows[asof] = tenors; got += 1; log('curve api', asof, len(tenors), 'tenors')
+    except Exception as e:  # noqa
+        log('curve api failed:', repr(e))
+    try:
+        new = parse_treasury_csv(_get(TSY_HOST + '/resource-center/data-chart-center/interest-rates/current-month/par-yield-curve/csv/current-month.csv'))
+        rows.update(new); got += len(new); log('curve current-month csv', len(new), 'rows')
+    except Exception as e:  # noqa
+        log('curve current-month csv failed:', repr(e))
+    try:
+        since = (dt.date.today() - dt.timedelta(days=45)).isoformat()
+        new = parse_fred_csv(_get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + ','.join(FRED_FIELDS), timeout=60), since)
+        add = {d: r for d, r in new.items() if d not in rows}
+        rows.update(add); got += len(add); log('curve fred', len(new), 'rows since', since, '→ filled', len(add), sorted(add)[-3:])
+    except Exception as e:  # noqa
+        log('curve fred failed:', repr(e))
     if not got:
         log('curve: no rows fetched; keeping existing'); return 1
     dates = sorted(rows)[-CURVE_KEEP:]
@@ -129,6 +147,85 @@ def write_curve(months_back=2):
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
     log('curve written', len(dates), 'rows', dates[0], '~', dates[-1], 'fetched', got)
     return 0
+
+
+# 2026-12-01 財政部網站改版：原本的 XML／CSV 網址（…/interest-rates/pages/xml?data=…）全部變成 404，資料改由 /api/rates/ 提供。
+#   2026-12-02 盤點全站資料新鮮度時發現：殖利率自動改用 Yahoo 備援（只有四個期別）、殖利率曲線停在 11/30，而且沒有任何警示。
+#   新的來源順序：財政部新 API（當天全部期別）→ 舊 XML（留著，萬一恢復）→ Yahoo（四個期別）；曲線另外用當月 CSV 與 FRED 補齊缺的日子。
+TSY_HOST = 'https://home.treasury.gov'
+TSY_API_FIELDS = {'1 Mo': '1m', '2 Mo': '2m', '3 Mo': '3m', '4 Mo': '4m', '6 Mo': '6m', '1 Yr': '1y', '2 Yr': '2y', '3 Yr': '3y',
+                  '5 Yr': '5y', '7 Yr': '7y', '10 Yr': '10y', '20 Yr': '20y', '30 Yr': '30y'}
+FRED_FIELDS = {'DGS1MO': '1m', 'DGS3MO': '3m', 'DGS6MO': '6m', 'DGS1': '1y', 'DGS2': '2y', 'DGS3': '3y', 'DGS5': '5y', 'DGS7': '7y', 'DGS10': '10y', 'DGS20': '20y', 'DGS30': '30y'}
+
+
+def _mdy(s):
+    """'12/01/2026' → '2026-12-01'；讀不懂回 None"""
+    try:
+        return dt.datetime.strptime(str(s).strip(), '%m/%d/%Y').date().isoformat()
+    except ValueError:
+        return None
+
+
+def _row(rec):
+    """{'1 Mo': '4.30', …} → {'1m': 4.3, …}（只留本站用的期別、合理範圍內的數字）"""
+    out = {}
+    for k, code in TSY_API_FIELDS.items():
+        try:
+            v = float(str(rec.get(k, '')).replace(',', '').strip())
+        except ValueError:
+            continue
+        if -1.0 < v < 25.0:
+            out[code] = v
+    return out
+
+
+def parse_treasury_api(raw):
+    """財政部新 API 的 current.json → (asof, tenors)"""
+    j = json.loads(raw)
+    cur = j.get('current') or {}
+    asof, tenors = _mdy(cur.get('Date')), _row(cur)
+    if not asof or len(tenors) < 8:
+        raise RuntimeError('treasury api: no usable current row')
+    if j.get('effective_date') and j['effective_date'] != asof:
+        log('treasury api: effective_date', j['effective_date'], '≠ current.Date', asof, '（用 current.Date）')
+    return asof, tenors
+
+
+def parse_treasury_csv(raw):
+    """財政部的 CSV（Date,"1 Mo",…；日期 MM/DD/YYYY）→ {日期: {期別: 殖利率}}"""
+    import csv, io
+    rows = {}
+    for rec in csv.DictReader(io.StringIO(raw.decode('utf-8-sig', 'replace'))):
+        d, r = _mdy(rec.get('Date')), _row(rec)
+        if d and len(r) >= 8:
+            rows[d] = r
+    return rows
+
+
+def parse_fred_csv(raw, since):
+    """FRED fredgraph.csv（observation_date,DGS1MO,…）→ {日期: {期別: 殖利率}}；只留 since 之後、至少 8 個期別有值的日子"""
+    import csv, io
+    rows = {}
+    for rec in csv.DictReader(io.StringIO(raw.decode('utf-8-sig', 'replace'))):
+        d = (rec.get('observation_date') or rec.get('DATE') or '').strip()
+        if d < since:
+            continue
+        r = {}
+        for k, code in FRED_FIELDS.items():
+            try:
+                v = float(rec.get(k) or '')
+            except ValueError:
+                continue
+            if -1.0 < v < 25.0:
+                r[code] = v
+        if len(r) >= 8:
+            rows[d] = r
+    return rows
+
+
+def src_treasury_api():
+    asof, tenors = parse_treasury_api(_get(TSY_HOST + '/api/rates/daily_treasury_yield_curve/current.json'))
+    return asof, tenors, '美國財政部 Daily Treasury Par Yield Curve'
 
 
 def src_treasury():
@@ -181,7 +278,7 @@ def main():
 
 def main_latest():
     got = None
-    for fn in (src_treasury, src_yahoo):
+    for fn in (src_treasury_api, src_treasury, src_yahoo):
         try:
             got = fn()
             log('source OK:', fn.__name__, got[0], got[1])

@@ -170,8 +170,8 @@
     let busy = false;
     const tick = async () => {
       if (busy || document.hidden) return; busy = true;
-      try { const r = await fetch('data/market.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const m = await r.json(), o = cur() || {};
-        if (m && m.current && m.asof && ((m.asof > (o.asof || '')) || (m.asof === o.asof && (m.updated || '') > (o.updated || '')))) fn(m); } } catch (e) { /* 下一次再試 */ } finally { busy = false; }
+      try { const m = BN.freshJSON ? await BN.freshJSON('data/market.json') : await fetch('data/market.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null), o = cur() || {};   // 網站那一份和 GitHub main 那一份取比較新的（部署卡住時也換得到新的一天）
+        if (m && m.current && m.asof && ((m.asof > (o.asof || '')) || (m.asof === o.asof && (m.updated || '') > (o.updated || '')))) fn(m); } catch (e) { /* 下一次再試 */ } finally { busy = false; }
     };
     setInterval(tick, every || 5 * 6e4);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });

@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: write   # 寫 agents-live 分支
+  actions: write    # 跑完後啟動全站資料新鮮度看門（watchdog.yml）
 
 concurrency:
   group: agents-live
@@ -69,3 +70,11 @@ jobs:
           commit=$(git -c user.name=bnasdaq-bot -c user.email=bnasdaq-bot@users.noreply.github.com commit-tree "$tree" -m "agents: hourly scan $(date -u +%FT%TZ)")
           git push -q --force origin "$commit:refs/heads/agents-live"
           echo "published $commit ($(git ls-files | wc -l) files)"
+      # 2026-12-02 站主：「確保每日更新…啟動至少兩種的備援解決方案」。這支巡檢由 Claude 排程每小時準時啟動（含夜間與週末），
+      # 所以每次順便啟動全站資料新鮮度看門（scripts/freshness.py）：盤中報價流程沒在跑的時段（週末、台北清晨）也有人每小時檢查一次。
+      - name: Kick the data freshness watchdog
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run watchdog.yml -R "$GITHUB_REPOSITORY" --ref main || echo "watchdog dispatch failed"

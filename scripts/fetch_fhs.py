@@ -6,6 +6,8 @@
   l＝ln(U_t／U_t−1)、h＝ln(日高_t／U_t−1)、o＝ln(日低_t／U_t−1)（並保證 o ≤ l ≤ h）
   波動：EWMA，λ＝0.94；前 30 天的 l² 平均當起始；z＝l／σ_t、zh＝h／σ_t、zo＝o／σ_t（σ_t 只用 t−1 以前的資料）
   sig_next＝最後一個交易日之後那一天的 σ
+  sig_asof＝最後一個交易日當天的 σ（只用前一天以前的資料，和當天價格無關；2026-12-02 起）：盤中更新時行情檔與本檔抓到的最新價會差幾分鐘，
+            網頁（assets/probhist.js）靠它把兩個檔接起來，最新一天對不上也不會影響更早的日子
 來源：Yahoo Finance chart API（同 fetch_market.py）；失敗就保留原檔。
 """
 import json, os, sys, math, datetime as dt, importlib.util
@@ -28,10 +30,10 @@ def fhs(rows, lam=LAM):
     v = sum(x * x for x in L[:30]) / 30
     z, zh, zo = [], [], []
     for t in range(30, len(L)):
-        s = math.sqrt(v)
+        s = math.sqrt(v); s_asof = s
         z.append(round(L[t] / s * SCALE)); zh.append(round(Hx[t] / s * SCALE)); zo.append(round(Ox[t] / s * SCALE))
         v = lam * v + (1 - lam) * L[t] * L[t]
-    return dict(asof=dates[-1], frm=dates[30], n=len(z), sig_next=math.sqrt(v), z=z, zh=zh, zo=zo)
+    return dict(asof=dates[-1], frm=dates[30], n=len(z), sig_next=math.sqrt(v), sig_asof=s_asof, z=z, zh=zh, zo=zo)
 
 
 def main():
@@ -43,7 +45,7 @@ def main():
             d = fhs(rows)
             out = {'schema': 'bnasdaq-fhs/1', 'asof': d['asof'], 'source': source, 'note': 'QQQ 每日報酬與日內高低的標準化殘差（EWMA λ＝0.94）；公開市場資料，不含任何策略規則。',
                    'updated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'lambda': LAM, 'scale': SCALE, 'from': d['frm'], 'n': d['n'],
-                   'sig_next': d['sig_next'], 'z': d['z'], 'zh': d['zh'], 'zo': d['zo']}
+                   'sig_next': d['sig_next'], 'sig_asof': d['sig_asof'], 'z': d['z'], 'zh': d['zh'], 'zo': d['zo']}
             with open(OUT, 'w', encoding='utf-8') as f:
                 json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
             print('[fetch_fhs] ok', out['asof'], 'n', out['n'], 'sig_next %.5f' % out['sig_next'], source)

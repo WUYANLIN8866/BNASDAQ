@@ -1,0 +1,56 @@
+name: Data freshness watchdog
+
+# 全站資料新鮮度看門（scripts/freshness.py，檔頭有完整說明）：逐項檢查「網站上每一種資料是不是今天該有的最新版本」，
+# 落後就啟動負責的流程補抓，結果寫到 status 分支的 freshness.json（管理後台「資料新鮮度」讀它）。不部署網站、不動 main。
+# 2026-12-02 站主：「確認所有在今天應該有最新資料的地方都要有並確保每日更新…徹底根除並且啟動至少兩種的備援解決方案」。
+#
+# 誰來啟動（三個互相獨立的來源，任何一個活著就會跑）：
+#   1. 盤中報價流程 heatmap-live.yml 的 session（台股、美股盤前到盤後都在跑）每 20 分鐘 workflow_dispatch 一次；
+#   2. 公司 Agent 每小時巡檢 agents.yml（由 Claude 排程每小時準時啟動，含週末）跑完後 workflow_dispatch 一次；
+#   3. 下面的 schedule（GitHub 的排程在這個 repo 會晚 3～10 小時，當最後一道）。
+# 另外 Claude 排程「BNASDAQ 資料新鮮度看門」也會定時啟動這支，並在補抓後仍然落後時通知站主。
+# 8 分鐘內已經檢查過就直接結束（多個來源同時啟動不會重複跑）。
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '不管上次多久前檢查過都重跑（填 yes）'
+        required: false
+        default: ''
+  schedule:
+    - cron: '11,41 * * * *'
+
+permissions:
+  contents: write   # 寫 status 分支
+  actions: write    # 啟動補抓的流程
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Skip when the last check is under 8 minutes old
+        id: fresh
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          AT=$(curl -fsS -m 15 "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/status/freshness.json?t=$(date +%s)" | python3 -c "import sys,json;print(json.load(sys.stdin).get('at',0))" 2>/dev/null || echo 0)
+          NOW=$(date +%s)
+          if [ "$FORCE" != "yes" ] && [ $((NOW - AT)) -lt 480 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "last check $((NOW - AT))s ago: skip"; else echo "skip=0" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.fresh.outputs.skip != '1'
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts
+            data
+          sparse-checkout-cone-mode: true
+      - name: Check every dataset, dispatch repairs, publish status
+        if: steps.fresh.outputs.skip != '1'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/freshness.py watch

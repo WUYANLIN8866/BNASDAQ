@@ -93,7 +93,7 @@
     if (!ok) { say('<p class="small">管理員專區：這次登入無法確認是管理員本人，所以不顯示判斷條件。請登出後重新登入管理員帳號。</p>'); return; }
     say('<p class="small">管理員專區：解密規則並計算中…</p>');
     try {
-      let [rules, market, tb, rs, tj] = await Promise.all([BN.auth.loadRules(s), getJSON('data/market.json', true), getJSON('data/tb3ms.json', true).catch(() => null),
+      let [rules, market, tb, rs, tj] = await Promise.all([BN.auth.loadRules(s), (BN.freshJSON ? BN.freshJSON('data/market.json') : getJSON('data/market.json', true)), getJSON('data/tb3ms.json', true).catch(() => null),
         getJSON('data/rules-status.json', true).catch(() => null), getJSON('data/daily-topics.json')]);
       RTOP = tj.topics || []; RCAL = await getJSON('data/release-calendar.json', true).catch(() => null); RMST = await getJSON('data/macro-status.json', true).catch(() => null);   // 官方公布時間表（「下次更新」顯示官方公布的台北時間）
       if (!(rules.version >= 2)) { say('<p class="msg err">管理員專區：會員規則還是舊版，請先到管理後台完成「會員規則金鑰」設定。</p>'); return; }

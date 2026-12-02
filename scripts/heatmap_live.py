@@ -94,6 +94,7 @@ BRANCH = 'heatmap-live'
 WORKFLOW = 'heatmap-live.yml'
 AFTER = 'tw-latest.yml'   # 每個市場收盤後要啟動的工作流程：更新全站的最新收盤價（scripts/fetch_latest.py）並重新部署
 SITE = 'site.yml'       # 官方數據公布後要啟動的工作流程：抓 FRED 最新值、重算並重新部署（見 check_release）
+WATCHDOG = 'watchdog.yml'   # 全站資料新鮮度看門（scripts/freshness.py）：session 每 20 分鐘啟動一次（見 kick_watchdog）
 REL_EVERY = 300         # 多久檢查一次「官方數據公布了、網站抓到了沒」
 SCHEMA = 'bnasdaq-heatmap-live/1'
 KEEP = 8             # 時間格檔留最近幾個（每個市場多久發布一次寫在 MARKETS 的 step）
@@ -1280,6 +1281,12 @@ class Session:
                 log(msg)
         except Exception as e:  # noqa
             log('官方公布檢查失敗（不影響報價）：', repr(e)[:160])
+        try:   # 全站資料新鮮度看門：每 20 分鐘啟動一次（2026-12-02）
+            msg = kick_watchdog(self.pub, now, self.rel)
+            if msg:
+                log(msg)
+        except Exception as e:  # noqa
+            log('新鮮度看門啟動失敗（不影響報價）：', repr(e)[:160])
 
     def branch_news_at(self):
         return branch_news_at(self.pub)
@@ -1547,6 +1554,17 @@ def check_release(pub, now, memo):
     return f'官方公布檢查：{what} 還沒抓到 → ' + (f'已啟動 {SITE}' if ok else f'啟動 {SITE} 失敗 {s3} {str((r3 or {}).get("message"))[:100]}')
 
 
+def kick_watchdog(pub, now, memo, every=20 * 60):
+    """2026-12-02 站主：「確保每日更新…啟動至少兩種的備援解決方案」。GitHub 的排程在這個 repo 會晚好幾個小時，
+    所以由一直在跑的盤中流程每 20 分鐘啟動一次全站資料新鮮度看門（watchdog.yml → scripts/freshness.py：哪一種資料落後就啟動負責的流程補抓）。
+    看門自己 8 分鐘內跑過就會直接結束，所以多個來源同時啟動也不會重複。回傳 None 或一句話（寫進紀錄）。"""
+    if now - memo.get('wd_at', 0) < every:
+        return None
+    memo['wd_at'] = now
+    ok, st, r = pub.dispatch(os.environ.get('GITHUB_REF_NAME') or 'main', {}, workflow=WATCHDOG)
+    return None if ok else f'新鮮度看門：啟動 {WATCHDOG} 失敗 {st} {str((r or {}).get("message"))[:100]}'
+
+
 # ---------- 入口 ----------
 def out(**kv):
     p = os.environ.get('GITHUB_OUTPUT')
@@ -1602,6 +1620,12 @@ def gate():
                 note(msg)
         except Exception as e:  # noqa：檢查失敗不能影響盤中更新
             note('官方公布檢查失敗：', repr(e)[:120])
+        try:   # gate 每次被啟動（排程、外部啟動）也順便啟動一次全站資料新鮮度看門（看門自己 8 分鐘內跑過就直接結束）
+            msg = kick_watchdog(Pub(os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_TOKEN']), now, {})
+            if msg:
+                note(msg)
+        except Exception as e:  # noqa
+            note('新鮮度看門啟動失敗：', repr(e)[:120])
     cands = [m for m in MARKETS if (not want or m == want) and active(m, now)]
     if not cands:
         note('gate：90 分鐘內（美股盤前 120 分鐘內）沒有要開始或正在進行的交易時段（週末或時間還沒到）→ 不跑'); out(go='false', market=''); return 0

@@ -19,6 +19,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write   # 部署完啟動全站資料新鮮度看門（watchdog.yml）
 
 concurrency:
   group: pages
@@ -109,6 +110,10 @@ jobs:
         continue-on-error: true
         run: python3 scripts/fetch_tw_insider.py
 
+      - name: Data freshness report (every dataset vs what should be there today; reported, never blocks the deploy)
+        continue-on-error: true
+        run: python3 scripts/freshness.py check || echo "::warning::some datasets are behind (see the table above); the watchdog workflow re-fetches them"
+
       - name: Commit public market data if it changed
         run: |
           git config user.name "bnasdaq-bot"
@@ -151,3 +156,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      # 每次部署完檢查一次全站資料新鮮度（哪一種資料落後就啟動負責的流程補抓；8 分鐘內跑過會直接結束）
+      - name: Kick the data freshness watchdog
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run watchdog.yml -R "$GITHUB_REPOSITORY" --ref main || echo "watchdog dispatch failed"
