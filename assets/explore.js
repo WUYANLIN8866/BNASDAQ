@@ -342,7 +342,15 @@
   }
   const waitBtn = n => `<button type="button" class="badge xp-ctl xp-wait" data-n="${n}" data-want="run" title="按一下：讓這一台繼續運算（沒算完的從中斷點接著算；手上沒有工作就由主控立刻派一段）">等待中</button>`;
   // 最後回報超過 REP_MIN（10 分鐘）：管理員看到「強制回報」按鈕；按過之後改顯示「預計 N 秒後更新」並每秒倒數（該台有新回報就消失）
+  // 2026-12-03 Eric：「取消強制回報按鈕，用背景迴圈去監測如果等超過 9 分 30 秒就強制運算中心回報」——按鈕拿掉；
+  //   主控每次聽指令的空檔都會檢查，最後回報超過 9 分 30 秒就自動叫那一台回報（快照的 autorep），這裡只顯示主控做了什麼。
   function repBtn(m) {
+    if (m.status !== '進行中' && m.status !== '暫停') return '';
+    const a = (((DATA && DATA.autorep) || {})[String(m.n)]) || null, ms = repMs(m.rep), at = a ? Date.parse(a.at) : NaN;
+    if (!a || !(at > ms) || Date.now() - at > 15 * 60000) return '';   // 主控叫過之後，該台有新回報就不再顯示
+    return `<p class="xp-rep-n">${esc(a.res === 'ok' ? `超過 9 分 30 秒沒回報，主控已自動要求回報（${hmS(at)}）` : `主控自動要求回報沒有送達（${hmS(at)}）`)}・已等 ${cuSpan(at)} 秒</p>`;
+  }
+  function repBtnOld(m) {   // 2026-12-02 的手動「強制回報」按鈕（已停用，保留給以後參考）
     if (m.status !== '進行中' && m.status !== '暫停') return '';
     const ms = repMs(m.rep); if (!isFinite(ms) || (Date.now() - ms) / 60000 <= REP_MIN) return '';
     // 2026-12-02 站主同意：網頁上的各台數字是發布端重讀看板後的副本。副本本身落後（看板多久沒重讀＋這份快照產生後又過了多久）時，
