@@ -248,8 +248,8 @@ def run_checks(now, S):
     add(C('daily_edition', '每日市場分析：版別符合現在的時段', '每日市場分析', 'claude:daily', (latest + ' ' + have_ed).strip(), rep_day + ' ' + ed, (latest >= rep_day and have_ed == ed) or since < 150,
           note='每一版產生約需 2 小時；時段開始 150 分鐘內不算落後'))
     us_rep = us_last_closed(now, 150)
-    add(C('daily_session', '每日市場分析：指數表是最近一個收盤日', '每日市場分析 指數表、一週趨勢', 'claude:daily', rep.get('session'), us_rep.isoformat(), (rep.get('session') or '') >= us_rep.isoformat(),
-          note='美股收盤後 150 分鐘內不算落後'))
+    add(C('daily_session', '每日市場分析：指數表是最近一個收盤日', '每日市場分析 指數表、一週趨勢', 'claude:daily', rep.get('session'), us_rep.isoformat(), (rep.get('session') or '') >= us_rep.isoformat(), sev='info',
+          note='早上版在台北 03:52 產生（站主 2026-11-27 的設計：04:00 上線）；冬令美股 05:00 才收盤，所以早上版的收盤欄是前一個交易日，到下午版（約 13:45）才換。最新點位看各表「最新」欄（即時）'))
 
     # --- 即時資料（heatmap-live、agents-live 分支）---
     if not S.offline or S.fetch:
