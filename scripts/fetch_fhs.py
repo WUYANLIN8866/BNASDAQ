@@ -39,10 +39,18 @@ def fhs(rows, lam=LAM):
 def main():
     spec = importlib.util.spec_from_file_location('fm', os.path.join(ROOT, 'scripts', 'fetch_market.py')); fm = importlib.util.module_from_spec(spec); spec.loader.exec_module(fm)
     last = None
+    try:
+        old_asof = json.load(open(OUT, encoding='utf-8')).get('asof') or ''
+    except Exception:  # noqa
+        old_asof = ''
     for fn in (fm.src_yahoo_chart, fm.src_yfinance):
         try:
             rows, source = fn(START)
             d = fhs(rows)
+            # 2026-12-02：Yahoo 偶爾會漏掉最新一個交易日（當天 02:32 UTC 實際發生：只回到 11-30，把已經是 12-01 的檔案蓋回 11-30）。
+            #   抓到的比現有的舊就不寫，換下一個來源；都比現有的舊就保留原檔（和 fetch_market.py 同一個原則：資料只會往前、不會倒退）。
+            if d['asof'] < old_asof:
+                last = RuntimeError('來源資料只到 %s，比現有的 %s 舊' % (d['asof'], old_asof)); print('[fetch_fhs]', getattr(fn, '__name__', fn), '比現有的舊：', d['asof'], '<', old_asof, '（不寫，換下一個來源）'); continue
             out = {'schema': 'bnasdaq-fhs/1', 'asof': d['asof'], 'source': source, 'note': 'QQQ 每日報酬與日內高低的標準化殘差（EWMA λ＝0.94）；公開市場資料，不含任何策略規則。',
                    'updated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'lambda': LAM, 'scale': SCALE, 'from': d['frm'], 'n': d['n'],
                    'sig_next': d['sig_next'], 'sig_asof': d['sig_asof'], 'z': d['z'], 'zh': d['zh'], 'zo': d['zo']}
