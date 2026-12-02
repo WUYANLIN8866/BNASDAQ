@@ -331,12 +331,16 @@
   // 管理員：進行中／暫停的標籤是按鈕（進行中 → 暫停；暫停 → 繼續運算）；其他人看到的是一般標籤
   function svBadge(m) {
     // 2026-12-02 06:30 站主：「完成」「等待中」也要可以點 → 選一台正在運算的 server，把它的尾段分給這一台（主控照派工規則切；被選的那台範圍變小、進度跟著往前）
-    if (ctlAdmin() && (m.status === '完成' || m.status === '等待中'))
-      return `<button type="button" class="badge xp-hp-o xp-${m.status === '完成' ? 'done' : 'wait'}" data-n="${m.n}" aria-expanded="${HP_OPEN === m.n}" title="按一下：選一台正在運算的 server，把它還沒算的尾段分給這一台">${esc(m.status)}</button>`;
+    // 2026-12-03 Eric「等待中也要能按」：等待中改成和暫停同一套——按下寫 cmds[台號]={want:'run'}（主控：手上有沒算完的就從中斷點重啟，沒有就立刻派一段）；
+    //   「完成」仍是選一台分擔尾段
+    if (ctlAdmin() && m.status === '等待中') return waitBtn(m.n);
+    if (ctlAdmin() && m.status === '完成')
+      return `<button type="button" class="badge xp-hp-o xp-done" data-n="${m.n}" aria-expanded="${HP_OPEN === m.n}" title="按一下：選一台正在運算的 server，把它還沒算的尾段分給這一台">${esc(m.status)}</button>`;
     if (!ctlAdmin() || (m.status !== '進行中' && m.status !== '暫停')) return badgeOf(m.status);
     const want = m.status === '進行中' ? 'pause' : 'run';
     return `<button type="button" class="badge xp-ctl xp-${want === 'pause' ? 'run' : 'pause'}" data-n="${m.n}" data-want="${want}" title="${want === 'pause' ? '按一下：暫停這一台' : '按一下：讓這一台繼續運算'}">${esc(m.status)}</button>`;
   }
+  const waitBtn = n => `<button type="button" class="badge xp-ctl xp-wait" data-n="${n}" data-want="run" title="按一下：讓這一台繼續運算（沒算完的從中斷點接著算；手上沒有工作就由主控立刻派一段）">等待中</button>`;
   // 最後回報超過 REP_MIN（10 分鐘）：管理員看到「強制回報」按鈕；按過之後改顯示「預計 N 秒後更新」並每秒倒數（該台有新回報就消失）
   function repBtn(m) {
     if (m.status !== '進行中' && m.status !== '暫停') return '';
@@ -810,9 +814,10 @@
     // stage table (without the rows listed in HIDE_STAGES; the count on the summary line below uses the same list)
     const ST = shownStages(d);
     renderSrv(d, ST); fold('xp-srv-box');   // 2026-12-02 Server Status：和下面這張表用同一份列
+    if ($('xp-stages')) ctlWire($('xp-stages'));   // 2026-12-03：階段表的「等待中」也是按鈕
     const badge = s => `<span class="badge xp-${s === '完成' ? 'done' : s === '進行中' ? 'run' : s === '暫停' ? 'pause' : 'wait'}">${esc(s)}</span>`;
     $('xp-stages').innerHTML = '<thead><tr><th class="l">階段</th><th class="l">狀態</th><th>進度</th><th>已回測組數</th><th>階段最佳年化</th></tr></thead><tbody>' +
-      ST.map(s => `<tr><td class="l">${esc(s.name)}</td><td class="l">${badge(s.status)}${s.machine != null ? ctlNote(s.machine, s.status, s.pct, s.updated_at) : ''}${s.reported_at && hm(s.reported_at) ? `<span class="xp-rep">最後回報 ${esc(hm(s.reported_at))}（${agoTxt(s.reported_at)}）</span>` : ''}</td><td>${pct(s.pct, 1)}<div class="xp-mini"><i style="width:${Math.min(100, (s.pct || 0) * 100).toFixed(1)}%"></i></div></td><td>${full(s.tested)}</td><td>${s.best == null ? '—' : pct(s.best)}</td></tr>`).join('') + '</tbody>';
+      ST.map(s => `<tr><td class="l">${esc(s.name)}</td><td class="l">${s.machine != null && s.status === '等待中' && ctlAdmin() ? waitBtn(s.machine) : badge(s.status)}${s.machine != null ? ctlNote(s.machine, s.status, s.pct, s.updated_at) : ''}${s.reported_at && hm(s.reported_at) ? `<span class="xp-rep">最後回報 ${esc(hm(s.reported_at))}（${agoTxt(s.reported_at)}）</span>` : ''}</td><td>${pct(s.pct, 1)}<div class="xp-mini"><i style="width:${Math.min(100, (s.pct || 0) * 100).toFixed(1)}%"></i></div></td><td>${full(s.tested)}</td><td>${s.best == null ? '—' : pct(s.best)}</td></tr>`).join('') + '</tbody>';
     // candidates that passed gate 1 (return above the bar): result of each of the 5 gates and why a gate failed.
     // Only gate results and their figures are published; methods, parameters and rules stay private. -- 2026-11-13
     const C = Array.isArray(d.cands) ? d.cands : [];
