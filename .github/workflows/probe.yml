@@ -11,15 +11,13 @@ jobs:
     steps:
       - run: |
           UA='Mozilla/5.0 (BNASDAQ treasury fetch)'
-          t() { echo "=== $1"; curl -sS -m 30 -A "$UA" -o /tmp/o -w 'HTTP %{http_code} bytes %{size_download} type %{content_type}\n' "$1" || true; head -c "${2:-400}" /tmp/o; echo; tail -c 300 /tmp/o; echo; }
           B=https://home.treasury.gov/resource-center/data-chart-center/interest-rates
-          t "$B/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202612" 300
-          t "$B/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value_month=202611" 300
-          t "$B/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2026" 300
-          t "$B/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv" 500
-          t "$B/daily-treasury-rates.csv/all/202612?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612&page&_format=csv" 500
-          t "$B/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612" 200
-          t "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS1MO,DGS3MO,DGS6MO,DGS1,DGS2,DGS3,DGS5,DGS7,DGS10,DGS20,DGS30&cosd=2026-11-15" 300
-          t "https://bnasdaq.com/data/market.json" 150
-          t "https://bnasdaq.com/data/daily/index.json" 150
-          t "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/news.json" 100
+          curl -sS -m 30 -A "$UA" -o /tmp/p.html "$B/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
+          echo "== dates"; grep -o '1[12]/[0-9][0-9]/2026' /tmp/p.html | sort -u | head -40
+          echo "== links"; grep -o '[a-zA-Z0-9_./?=&;:-]*\(csv\|xml\|json\)[a-zA-Z0-9_./?=&;:-]*' /tmp/p.html | sort -u | head -60
+          echo "== scripts"; grep -o 'src=[^ >]*' /tmp/p.html | sort -u | head -30
+          echo "== table?"; grep -c '<td' /tmp/p.html || true; grep -o '<t[dh][^>]*>[^<]*' /tmp/p.html | head -60
+          JS=$(grep -o '/resource-center/data-chart-center/interest-rates/TextView/assets/dfu-textview[^ >"]*' /tmp/p.html | head -1); echo "== js $JS"
+          curl -sS -m 30 -A "$UA" -o /tmp/a.js "https://home.treasury.gov$JS"; wc -c /tmp/a.js
+          grep -o '"[^"]*\(csv\|xml\|json\|api\|data\)[^"]*"' /tmp/a.js | sort -u | head -80
+          grep -o '`[^`]*\(csv\|xml\|json\|api\)[^`]*`' /tmp/a.js | sort -u | head -40
