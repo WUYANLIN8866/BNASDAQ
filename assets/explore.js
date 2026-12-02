@@ -356,10 +356,9 @@
   function repBtn2(m, ms) {
     const c = repOf(m.n), at = c ? Date.parse(c.at) : NaN;
     // 2026-12-02 06:08 站主：「預計 06:11 後更新 改成 預計 ?? 秒後更新」「秒數要倒數」→ 剩下的秒數放在 .xp-cd，cdTick 每秒更新；歸零後重畫成「等待該台回報」
-    if (c && at > ms) {
-      const eta = at + CTL_ETA, left = Math.ceil((eta - Date.now()) / 1000);
-      return left > 0 ? `<p class="xp-rep-n">已送出強制回報・預計 <span class="xp-cd" data-eta="${eta}">${left}</span> 秒後更新</p>`
-        : `<p class="xp-rep-n">${esc('已送出強制回報・等待該台回報')}</p>`;
+    if (c && at > ms) {   // 2026-12-03：「預計 30 秒內開始」→ 逾時顯示已等幾秒；主控處理完顯示幾秒處理完（該台有新回報後這一行消失）
+      const done = ackDone('reps', m.n, at);
+      return `<p class="xp-rep-n">已送出強制回報・${waitTxt(at, done)}${isFinite(done) ? `・等該台回報（已等 ${cuSpan(at)} 秒）` : ''}</p>`;
     }
     return ctlAdmin() ? `<p class="xp-rep-n"><button type="button" class="xp-ctl xp-rep-b" data-n="${m.n}" data-want="report" title="叫這一台立刻回報一次進度">強制回報</button></p>` : '';
   }
@@ -367,6 +366,7 @@
   function cdTick() {
     let over = false;
     document.querySelectorAll('.xp-cd').forEach(el => { const s = Math.ceil((+el.dataset.eta - Date.now()) / 1000); if (s > 0) el.textContent = String(s); else over = true; });
+    document.querySelectorAll('.xp-cu').forEach(el => { el.textContent = String(Math.max(0, Math.round((Date.now() - +el.dataset.from) / 1000))); });   // 已等幾秒：每秒加一
     if (over && DATA) { lastKey = ''; render(); }
   }
   // 2026-12-02 07:10 站主「由先算完的來準備」：第 16 輪搜尋算完後，先算完的機器分頭準備新格式（第 17 輪起）。
@@ -383,6 +383,7 @@
     const row = (dt, dd) => `<dt>${dt}</dt><dd>${dd}</dd>`;
     // 版面：台號＋狀態 → 進度環 → 數字 → 範圍與說明（放最後，各張卡片的進度環才會對齊）
     return `<li class="xp-sv" style="--sv:${SV_RING[m.status] || 'var(--pc-o)'}" data-n="${m.n}"><div class="xp-sv-h"><b>第 ${m.n} 台</b><span class="xp-sv-st">${svBadge(m)}${ctlNote(m.n, m.status, m.pct, m.rep)}${hpNote(m)}</span></div>`
+      + alertLine(m.n)
       + (HP_OPEN === m.n && ctlAdmin() ? hpPick(m) : '')
       + svRing(m, k)
       + '<dl>' + row('已算', m.done == null ? '—' : full(m.done) + ' 種') + row('分到', m.total == null ? '—' : full(m.total) + ' 種')
@@ -426,8 +427,7 @@
     let t = '';
     if (q && !(ra >= qa)) {
       if (Date.now() - qa > HP_SHOW) return '';
-      const eta = qa + HP_MGR;
-      t = Date.now() < eta ? `已送出：接手第 ${esc(q.target)} 台的尾段・主控處理中（約 ${cdSpan(eta)} 秒）` : `已送出：接手第 ${esc(q.target)} 台的尾段・等待主控處理`;
+      t = `已送出：接手第 ${esc(q.target)} 台的尾段・` + waitTxt(qa, NaN);   // 2026-12-03：預計 30 秒內開始；逾時顯示已等幾秒（主控的結果到了就換成下面的說明）
     } else if (res && Date.now() - rd < HP_SHOW) {
       if (!res.ok) t = esc(`無法接手第 ${res.target} 台：${res.reason || '主控判斷不划算'}`);
       else if (m.status === '進行中') t = esc(`已接手第 ${res.target} 台的尾段（第 ${nf.format(res.start + 1)}～${nf.format(res.end)} 種）`);
@@ -531,6 +531,8 @@
     const local = { url: 'data/' + FILE + '?t=' + Date.now(), cache: 'no-store' };
     if (LOCAL) return [local];
     return [
+      // 2026-12-03：管理員按下按鈕後 3 分鐘內用自己的權杖讀（每小時 5000 次，不吃未登入的 60 次額度），主控的處理結果幾秒內就看得到
+      CTL_PAT && Date.now() < FAST_UNTIL ? { url: API_URL, headers: { Accept: 'application/vnd.github.raw+json', Authorization: 'Bearer ' + CTL_PAT } } : null,
       apiOk() ? { url: API_URL, headers: { Accept: 'application/vnd.github.raw+json' }, api: true } : null,
       { url: `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${FILE}` },
       local,
@@ -591,12 +593,23 @@
   // 2026-12-02 站主：「我要可以直接用滑鼠點擊 暫停 後就自動繼續運算」「點擊 運算中 後就自動暫停運算」「按下後要顯示幾點幾分後更新」
   //   「當百分比到 95% 後在 進行中 下方新增顯示 已準備其他運算」。
   // 網頁不能直接對 AI Server 講話：管理員按狀態標籤 → 用管理後台的 PAT 把指令寫進 srvctl 分支的 cmd.json →
-  //   第 1 台每個循環讀指令（繼續＝叫醒那一台；暫停＝寫 w<k>_ctl 讓那一台停手）。CTL_ETA＝預計幾分鐘後看得到狀態改變。
-  const CTL_BRANCH = 'srvctl', CTL_FILE = 'cmd.json', CTL_ETA = 5 * 60000, NEXT_PCT = 0.95;
-  let CTL = { cmds: {}, reps: {} }, CTL_BUSY = false;
+  //   主控監聽 srvctl 分支（每 10 秒看一次）立刻處理（繼續＝寫 w<k>_ctl＋叫醒那一台；暫停＝寫 w<k>_ctl 讓那一台停手；強制回報＝叫醒那一台；分配任務＝照派工規則切）。
+  // 2026-12-03 Eric「主控即時按鈕」：按下後顯示「預計 30 秒內開始」，超過 30 秒改顯示實際已等幾秒；主控處理完（快照的 ctl_ack）顯示幾秒處理完；
+  //   動作被平台擋下（快照的 alerts）那一台顯示「需要 Eric 到這一台處理」。按下後 3 分鐘內每 5 秒用管理員權杖重讀快照，處理結果不用等一般的 1 分鐘更新。
+  const CTL_BRANCH = 'srvctl', CTL_FILE = 'cmd.json', CTL_ETA = 30 * 1000, NEXT_PCT = 0.95;
+  let CTL = { cmds: {}, reps: {} }, CTL_BUSY = false, CTL_PAT = null, FAST_UNTIL = 0;
   const REP_MIN = 10;   // 站主 2026-12-02 06:11：「改成10分鐘」（原本 5 分鐘；各台正常每 4～5.5 分鐘回報一次，網頁再晚 1～2 分鐘顯示，5 分鐘每一圈都會跳出來）。最後回報超過 10 分鐘才顯示「強制回報」按鈕
   const repOf = n => (CTL.reps || {})[String(n)] || null;
   const ctlOf = n => (CTL.cmds || {})[String(n)] || null;
+  const ackOf = (sec, n) => ((((DATA && DATA.ctl_ack) || {})[sec]) || {})[String(n)] || null;
+  // 主控處理完這一筆指令的時間（處理的是這一筆或更新的才算）；還沒處理＝NaN
+  const ackDone = (sec, n, at) => { const a = ackOf(sec, n); if (!a || !(Date.parse(a.at) >= at)) return NaN; const d = Date.parse(a.done_at || ''); return isFinite(d) ? d : NaN; };
+  const alertOf = n => (((DATA && DATA.alerts) || {})[String(n)]) || null;
+  const cuSpan = from => `<span class="xp-cu" data-from="${from}">${Math.max(0, Math.round((Date.now() - from) / 1000))}</span>`;
+  // 按下後那一行：主控還沒處理 → 30 秒內「預計 30 秒內開始」（隱藏的倒數到 0 時重畫）、之後「已等 N 秒」每秒加一；處理完 → 「主控 X 秒處理完」
+  const waitTxt = (at, done) => isFinite(done) ? `主控 ${Math.max(1, Math.round((done - at) / 1000))} 秒處理完`
+    : (Date.now() - at <= CTL_ETA ? `預計 30 秒內開始<span class="xp-cd" data-eta="${at + CTL_ETA}" hidden></span>` : `已等 ${cuSpan(at)} 秒`);
+  const alertLine = n => { const a = alertOf(n); return a ? `<p class="xp-rep-n" style="color:#b3261e;font-weight:700" title="${esc(a.reason || '')}">${esc('需要 Eric 到這一台處理' + (a.cmd ? `（${a.cmd}：主控叫不醒這一台）` : ''))}</p>` : ''; };
   const ctlAdmin = () => { try { const x = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); return x && x.role === 'admin' ? x : null; } catch (e) { return null; } };
   const hmS = ms => { const z = new Date(ms + 8 * 36e5), p = v => String(v).padStart(2, '0'); return p(z.getUTCHours()) + ':' + p(z.getUTCMinutes()); };
   const ctlMerge = j => {   // 遠端＋這台瀏覽器剛按下的（遠端副本可能慢幾分鐘）：每台取比較新的那一筆
@@ -638,7 +651,7 @@
       j.updated = cmd.at;
       const what = want === 'run' ? '繼續運算' : want === 'report' ? '強制回報' : want === 'help' ? `接手第 ${cmd.target} 台的尾段` : '暫停';
       const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: `srvctl: 第 ${n} 台 → ${what}`, branch: CTL_BRANCH, sha: cur.sha, content: btoa(unescape(encodeURIComponent(JSON.stringify(j, null, 1)))) }) });
-      if (r.ok) { try { const key = want === 'report' ? 'bn-srvrep' : want === 'help' ? 'bn-srvhelp' : 'bn-srvctl', l = JSON.parse(localStorage.getItem(key) || '{}'); l[String(n)] = want === 'help' ? { target: cmd.target, at: cmd.at, by: cmd.by } : cmd; localStorage.setItem(key, JSON.stringify(l)); } catch (e) {} CTL = ctlMerge(j); return cmd; }
+      if (r.ok) { try { const key = want === 'report' ? 'bn-srvrep' : want === 'help' ? 'bn-srvhelp' : 'bn-srvctl', l = JSON.parse(localStorage.getItem(key) || '{}'); l[String(n)] = want === 'help' ? { target: cmd.target, at: cmd.at, by: cmd.by } : cmd; localStorage.setItem(key, JSON.stringify(l)); } catch (e) {} CTL = ctlMerge(j); CTL_PAT = pat; FAST_UNTIL = Date.now() + 180 * 1000; return cmd; }
       if (r.status !== 409 && r.status !== 422) throw new Error('指令寫入失敗（' + r.status + '）');
     }
     throw new Error('指令寫入失敗（同時有人在寫，請再按一次）');
@@ -667,14 +680,17 @@
   function ctlNote(n, status, pctV, upd) {
     const c = ctlOf(n), out = [];
     if (c) {
-      const at = Date.parse(c.at), eta = at + CTL_ETA, seen = isFinite(repMs(upd)) && repMs(upd) > at + 60000;
+      const at = Date.parse(c.at), seen = isFinite(repMs(upd)) && repMs(upd) > at + 60000, done = ackDone('cmds', n, at);
       // 2026-12-02 06:45：「繼續」的說明只在送出後 15 分鐘內顯示（之後那台早已處理過；做完的台不該一直掛著「等待該台回報」）
-      if (c.want === 'run' && status !== '進行中' && status !== '完成' && Date.now() - at < 15 * 60000) out.push(Date.now() < eta ? `已送出繼續・預計 ${hmS(eta)} 後更新` : '已送出繼續・等待該台回報');
-      if (c.want === 'pause') out.push(Date.now() < eta ? `已送出暫停・預計 ${hmS(eta)} 後更新` : seen ? '已送出暫停・等待該台停止' : `已手動暫停（${hmS(at)}）`);   // 預計時間內先顯示幾點幾分後更新；之後該台還在回報＝還沒停，沒再回報＝已停
+      if (c.want === 'run' && status !== '進行中' && status !== '完成' && Date.now() - at < 15 * 60000)
+        out.push('已送出繼續・' + waitTxt(at, done) + (isFinite(done) ? `・等該台回報（已等 ${cuSpan(at)} 秒）` : ''));
+      // 暫停：主控處理完後，該台還在回報或送出不到 5 分鐘＝還沒停（各台讀自己的 w<k>_ctl 才停）；之後沒再回報＝已停
+      if (c.want === 'pause') out.push(!isFinite(done) ? '已送出暫停・' + waitTxt(at, done)
+        : (seen || Date.now() - at < 5 * 60000) ? `已送出暫停・${waitTxt(at, done)}・等該台停止（已等 ${cuSpan(at)} 秒）` : esc(`已手動暫停（${hmS(at)}）`));
     }
     if (status === '進行中' && isNum(pctV) && pctV > NEXT_PCT) { const h = helpOf(n);   // 站主：只有畫面上的進度大於 95% 才顯示
-       if (h != null) out.push(h ? `即將輔助第 ${h} 台運算` : '已準備其他運算'); }
-    return out.map(t => `<span class="xp-ctl-n">${esc(t)}</span>`).join('');
+       if (h != null) out.push(esc(h ? `即將輔助第 ${h} 台運算` : '已準備其他運算')); }
+    return out.map(t => `<span class="xp-ctl-n">${t}</span>`).join('');   // 每一段在上面組字時已處理過（只有固定字、數字與 esc 過的字）
   }
   function ctlWire(host) {
     if (host.dataset.ctl) return; host.dataset.ctl = '1';
@@ -902,6 +918,7 @@
     setInterval(() => { if (!document.hidden) tick(); }, POLL_MS);
     setInterval(renderStatus, 15 * 1000);
     setInterval(cdTick, 1000);
+    setInterval(() => { if (!document.hidden && CTL_PAT && Date.now() < FAST_UNTIL) tick(); }, 5000);   // 按下按鈕後的快速重讀（見 CTL_ETA 上方說明）
     document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
