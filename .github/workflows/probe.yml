@@ -10,16 +10,18 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
-          UA='Mozilla/5.0 (BNASDAQ treasury fetch)'
-          H=https://home.treasury.gov
-          curl -sS -m 30 -A "$UA" -o /tmp/p.html "$H/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
-          JS=$(grep -o 'src=/resource-center/data-chart-center/interest-rates/TextView/assets/dfu-textview[^ >"]*\.js' /tmp/p.html | head -1 | cut -c5-)
-          curl -sS -m 30 -A "$UA" -o /tmp/a.js "$H$JS"
-          t() { echo "=== $1"; curl -sS -m 30 -A "$UA" -o /tmp/o -w 'HTTP %{http_code} bytes %{size_download} type %{content_type}\n' "$1" || true; head -c "${2:-600}" /tmp/o; echo; echo ...; tail -c "${3:-400}" /tmp/o; echo; }
-          t "$H/api/rates/manifest.json" 3000 200
-          t "$H/api/rates/current.json" 1500 600
-          t "$H/api/rates/daily_treasury_yield_curve/current.json" 1500 800
-          t "$H/api/rates/current-month/daily_treasury_yield_curve/csv/current-month.csv" 800 400
-          t "$H/api/rates/current-month/yield/csv/current-month.csv" 800 400
-          t "$H/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&_format=csv" 300 300
-          echo "=== JS"; fold -w 900 /tmp/a.js
+          python3 - <<'PY'
+          import json, urllib.request, time, datetime as dt
+          p2 = int(time.time()) + 86400
+          for host in ('query2', 'query1'):
+              for extra in ('', '&crumb='):
+                  url = f'https://{host}.finance.yahoo.com/v8/finance/chart/QQQ?period1={p2-86400*12}&period2={p2}&interval=1d&events=div%2Csplit&includeAdjustedClose=true' + extra
+                  try:
+                      j = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (BNASDAQ market fetch)'}), timeout=30))
+                      r = j['chart']['result'][0]; q = r['indicators']['quote'][0]; a = r['indicators']['adjclose'][0]['adjclose']; m = r['meta']
+                      print(host, extra, 'n', len(r['timestamp']), 'meta', m.get('regularMarketTime'), m.get('regularMarketPrice'), m.get('chartPreviousClose'), m.get('currentTradingPeriod', {}).get('regular'))
+                      for i in range(max(0, len(r['timestamp'])-3), len(r['timestamp'])):
+                          print('  ', dt.datetime.utcfromtimestamp(r['timestamp'][i]).isoformat(), 'o', q['open'][i], 'h', q['high'][i], 'l', q['low'][i], 'c', q['close'][i], 'adj', a[i], 'v', q['volume'][i])
+                  except Exception as e:
+                      print(host, extra, 'ERR', repr(e)[:200])
+          PY
