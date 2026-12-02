@@ -13,9 +13,13 @@ jobs:
           UA='Mozilla/5.0 (BNASDAQ treasury fetch)'
           H=https://home.treasury.gov
           curl -sS -m 30 -A "$UA" -o /tmp/p.html "$H/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612"
-          JS=$(grep -o 'src=/resource-center/data-chart-center/interest-rates/TextView/assets/dfu-textview[^ >"]*\.js' /tmp/p.html | head -1 | cut -c5-); echo "== js $JS"
-          curl -sS -m 30 -A "$UA" -o /tmp/a.js "$H$JS"; wc -c /tmp/a.js
-          echo "== urls in js"; grep -o '["`'"'"'][^"`'"'"']*\(csv\|xml\|json\|/api\|feed\|\.gov\)[^"`'"'"']*["`'"'"']' /tmp/a.js | sort -u | head -80
-          echo "== fetch calls"; grep -o '.\{160\}fetch(.\{200\}' /tmp/a.js | head -12
-          echo "== data attrs"; grep -o 'data-dfu-[a-z-]*=[^ >]*' /tmp/p.html | sort -u | head -60
-          echo "== notice"; curl -sS -m 30 -A "$UA" "$H/developer-notice-xml-changes" | sed 's/<[^>]*>/ /g' | tr -s ' \n' ' ' | grep -o 'XML.\{0,3000\}' | head -c 5000
+          JS=$(grep -o 'src=/resource-center/data-chart-center/interest-rates/TextView/assets/dfu-textview[^ >"]*\.js' /tmp/p.html | head -1 | cut -c5-)
+          curl -sS -m 30 -A "$UA" -o /tmp/a.js "$H$JS"
+          t() { echo "=== $1"; curl -sS -m 30 -A "$UA" -o /tmp/o -w 'HTTP %{http_code} bytes %{size_download} type %{content_type}\n' "$1" || true; head -c "${2:-600}" /tmp/o; echo; echo ...; tail -c "${3:-400}" /tmp/o; echo; }
+          t "$H/api/rates/manifest.json" 3000 200
+          t "$H/api/rates/current.json" 1500 600
+          t "$H/api/rates/daily_treasury_yield_curve/current.json" 1500 800
+          t "$H/api/rates/current-month/daily_treasury_yield_curve/csv/current-month.csv" 800 400
+          t "$H/api/rates/current-month/yield/csv/current-month.csv" 800 400
+          t "$H/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&_format=csv" 300 300
+          echo "=== JS"; fold -w 900 /tmp/a.js
