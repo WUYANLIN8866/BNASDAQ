@@ -629,7 +629,9 @@
   const waitTxt = (at, done) => isFinite(done) ? `主控 ${Math.max(1, Math.round((done - at) / 1000))} 秒處理完`
     : (Date.now() - at <= CTL_ETA ? `預計 30 秒內開始<span class="xp-cd" data-eta="${at + CTL_ETA}" hidden></span>` : `已等 ${cuSpan(at)} 秒`);
   // 2026-12-03 Eric「不要讓我到這一台處理」「請直接先解決」：叫醒被平台擋下時不再請 Eric 處理；主控自己每 5 分鐘再叫一次，直到那一台回報（快照 alerts 的 tries、next_at）
+  //   叫了 30 分鐘還是沒回報：主控把它沒算的部分改派給閒置／快做完的台（R9 失聯接手，快照 alerts 的 state＝reassigned、to＝接手的台），運算照常進行
   const alertLine = n => { const a = alertOf(n); if (!a) return ''; const nx = Date.parse(a.next_at || ''), t = Math.max(1, +a.tries || 1);
+    if (a.state === 'reassigned') return `<p class="xp-rep-n" style="color:#1a6b3c" title="${esc(a.reason || '')}">${esc(`主控已把這一台沒算的部分改派給${(a.to || []).map(x => `第 ${x} 台`).join('、') || '其他台'}（${hmS(Date.parse(a.at))}），運算照常進行`)}</p>`;
     return `<p class="xp-rep-n" style="color:#8a5a00" title="${esc(a.reason || '')}">${esc(`主控自動處理中：叫醒被平台擋下，${isFinite(nx) && nx > Date.now() ? hmS(nx) + ' ' : ''}自動再叫（已叫 ${t} 次）`)}</p>`; };
   const ctlAdmin = () => { try { const x = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); return x && x.role === 'admin' ? x : null; } catch (e) { return null; } };
   const hmS = ms => { const z = new Date(ms + 8 * 36e5), p = v => String(v).padStart(2, '0'); return p(z.getUTCHours()) + ':' + p(z.getUTCMinutes()); };

@@ -111,6 +111,14 @@ const rowOf = (page, k) => page.locator('#xp-stages tbody tr', { hasText: `第 $
   check('動作被平台擋下：那一台顯示「主控自動處理中…自動再叫（已叫 2 次）」，不出現「需要 Eric」', /主控自動處理中：叫醒被平台擋下，\d\d:\d\d 自動再叫（已叫 2 次）/.test(txt) && !/需要 Eric/.test(txt), txt.slice(0, 300));
   await ctx.close();
 
+  // 4b. 叫了 30 分鐘還是沒回報 → 主控把沒算的部分改派（R9；快照 alerts 的 state＝reassigned）→ 「主控已把這一台沒算的部分改派給第 1、4 台」
+  put(snap({ alerts: { 10: { at: iso8(Date.now() - 60000), reason: 'R9 失聯接手', cmd: '自動改派', tries: 1, state: 'reassigned', to: [1, 4] } } }));
+  ctx = await admin(browser); await route(ctx); page = await ctx.newPage(); watch(page);
+  await page.goto(URL0); await page.waitForSelector('#xp-srv .xp-sv[data-n="10"]');
+  const txr = await card(page, 10).innerText();
+  check('失聯接手：那一台顯示「主控已把這一台沒算的部分改派給第 1 台、第 4 台（HH:MM），運算照常進行」，不出現「需要 Eric」', /主控已把這一台沒算的部分改派給第 1 台、第 4 台（\d\d:\d\d），運算照常進行/.test(txr) && !/需要 Eric/.test(txr), txr.slice(0, 300));
+  await ctx.close();
+
   // 5. 主控自動要求回報（快照的 autorep）→ 卡片說明；該台有新回報後不再顯示
   put(snap({ autorep: { 5: { at: iso8(Date.now() - 30000), res: 'ok' } } }));
   ctx = await admin(browser); await route(ctx); page = await ctx.newPage(); watch(page);
