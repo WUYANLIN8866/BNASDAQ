@@ -42,10 +42,8 @@ def load_base():
 
 
 # ------------------------------------------------------------------ sources
-def src_yahoo_chart(start):
-    p1 = int(dt.datetime(start.year, start.month, start.day, tzinfo=dt.timezone.utc).timestamp())
-    p2 = int(dt.datetime.now(dt.timezone.utc).timestamp()) + 86400
-    url = (f'https://query2.finance.yahoo.com/v8/finance/chart/{TICKER}?period1={p1}&period2={p2}'
+def _yahoo_rows(host, p1, p2):
+    url = (f'https://{host}.finance.yahoo.com/v8/finance/chart/{TICKER}?period1={p1}&period2={p2}'
            f'&interval=1d&events=div%2Csplit&includeAdjustedClose=true')
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (BNASDAQ market fetch)'})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -58,6 +56,33 @@ def src_yahoo_chart(start):
             continue
         d = dt.datetime.fromtimestamp(t, tz=dt.timezone(dt.timedelta(hours=-4))).date()  # NY date
         rows.append(dict(date=d.isoformat(), open=q['open'][i], high=q['high'][i], low=q['low'][i], close=q['close'][i], adjclose=adj[i]))
+    return rows
+
+
+def src_yahoo_chart(start):
+    """2026-12-02：Yahoo 同一個請求偶爾會漏掉最新一個交易日（當天 00:54 UTC 回 64 列到 12-01，02:32、02:36 UTC 只回 63 列到 11-30；
+    同一時間只要最近 12 天卻有 12-01）——不同的快取節點新舊不一。所以長區間抓完後，再用兩個主機各抓一次「最近 12 天」，
+    長區間沒有的日子用短區間補上（已有的日子不覆蓋）；短區間抓不到不影響結果。"""
+    p1 = int(dt.datetime(start.year, start.month, start.day, tzinfo=dt.timezone.utc).timestamp())
+    p2 = int(dt.datetime.now(dt.timezone.utc).timestamp()) + 86400
+    rows, err = None, None
+    for host in ('query2', 'query1'):
+        try:
+            rows = _yahoo_rows(host, p1, p2); break
+        except Exception as e:  # noqa
+            err = e
+    if rows is None:
+        raise err
+    have = {r['date'] for r in rows}
+    for host in ('query1', 'query2'):
+        try:
+            extra = [r for r in _yahoo_rows(host, p2 - 86400 * 13, p2) if r['date'] not in have and (not rows or r['date'] > rows[0]['date'])]
+        except Exception as e:  # noqa
+            log('recent-window check failed:', host, repr(e)[:120]); continue
+        if extra:
+            log('recent window on', host, 'has days missing from the long range:', [r['date'] for r in extra])
+            rows += extra; have |= {r['date'] for r in extra}
+    rows.sort(key=lambda r: r['date'])
     return rows, 'Yahoo Finance chart API（還原收盤）'
 
 

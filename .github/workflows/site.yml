@@ -156,10 +156,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-      # 每次部署完檢查一次全站資料新鮮度（哪一種資料落後就啟動負責的流程補抓；8 分鐘內跑過會直接結束）
+      # 每次部署完檢查一次全站資料新鮮度（force：剛部署完一定重新檢查，補抓的結果才會馬上反映在狀態檔；同一個流程 20 分鐘內不會被重複啟動）
       - name: Kick the data freshness watchdog
         if: always()
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run watchdog.yml -R "$GITHUB_REPOSITORY" --ref main || echo "watchdog dispatch failed"
+        run: gh workflow run watchdog.yml -R "$GITHUB_REPOSITORY" --ref main -f force=yes || echo "watchdog dispatch failed"
