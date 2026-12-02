@@ -1,11 +1,13 @@
-/* 最新策略探索進度：讀取最新的探索進度快照並每 60 秒重繪（純前端，無伺服器）。
+/* 最新策略探索進度：讀取最新的探索進度快照並每 30 秒重繪（純前端，無伺服器）。
    資料來源依序：live 分支的 explore-live.json（GitHub API → raw）→ 本站部署的 data/explore-live.json。
-   2026-12-02 02:04 站主：「每分鐘更新 Server Status 區塊運算數字」→ 重讀間隔由 2 分鐘改為 60 秒（整頁同一份快照，一起重讀）。 */
+   2026-12-02 02:04 站主：「每分鐘更新 Server Status 區塊運算數字」→ 重讀間隔由 2 分鐘改為 60 秒（整頁同一份快照，一起重讀）。
+   2026-12-03 03:0x Eric：「網頁改成每 30 秒更新一次」→ 重讀間隔 30 秒；主控也改成約每 30 秒發布一次快照。
+   管理員登入時一律用自己的權杖讀 GitHub API（每小時 5000 次，30 秒一次用不完）；訪客沒有權杖，未登入額度每小時 60 次，見 apiOk 的平均分配。 */
 (function () {
   'use strict';
   const REPO = 'WUYANLIN8866/BNASDAQ', BRANCH = 'live', FILE = 'explore-live.json';
   const LOCAL = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname);
-  const POLL_MS = 60 * 1000, STALE_MIN = 10;
+  const POLL_MS = 30 * 1000, STALE_MIN = 10;
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = new Intl.NumberFormat('zh-Hant-TW');
@@ -348,7 +350,7 @@
     if (m.status !== '進行中' && m.status !== '暫停') return '';
     const a = (((DATA && DATA.autorep) || {})[String(m.n)]) || null, ms = repMs(m.rep), at = a ? Date.parse(a.at) : NaN;
     if (!a || !(at > ms) || Date.now() - at > 15 * 60000) return '';   // 主控叫過之後，該台有新回報就不再顯示
-    return `<p class="xp-rep-n">${esc(a.res === 'ok' ? `超過 9 分 30 秒沒回報，主控已自動要求回報（${hmS(at)}）` : `主控自動要求回報沒有送達（${hmS(at)}）`)}・已等 ${cuSpan(at)} 秒</p>`;
+    return `<p class="xp-rep-n">${esc(a.res === 'ok' ? `超過 9 分 30 秒沒回報，主控已自動要求回報（${hmS(at)}）` : `主控自動要求回報被平台擋下（${hmS(at)}），5 分鐘內自動再叫`)}・已等 ${cuSpan(at)} 秒</p>`;
   }
   function repBtnOld(m) {   // 2026-12-02 的手動「強制回報」按鈕（已停用，保留給以後參考）
     if (m.status !== '進行中' && m.status !== '暫停') return '';
@@ -502,12 +504,12 @@
     }
     srvMeta();
   }
-  // 副標：資料時間＋網頁上次重讀的時間（每次重讀都更新，資料沒變也一樣，看得出網頁每分鐘都有在讀）
+  // 副標：資料時間＋網頁上次重讀的時間（每次重讀都更新，資料沒變也一樣，看得出網頁每 30 秒都有在讀）
   function srvMeta() {
     const fig = document.querySelector('#xp-srv .fig'), sub = fig && fig.querySelector('.fsub'); if (!sub || !DATA) return;
     if (window.BN && BN.play && BN.play.busy(fig)) return;
     const r = new Date(LAST_READ + 8 * 36e5), p = v => String(v).padStart(2, '0');
-    sub.textContent = `資料時間 ${tpeS(DATA.generated_at || DATA.updated_at)}（台北時間）・網頁每 60 秒重讀一次` + (LAST_READ ? `（上次 ${p(r.getUTCHours())}:${p(r.getUTCMinutes())}:${p(r.getUTCSeconds())}）` : '');
+    sub.textContent = `資料時間 ${tpeS(DATA.generated_at || DATA.updated_at)}（台北時間）・網頁每 30 秒重讀一次` + (LAST_READ ? `（上次 ${p(r.getUTCHours())}:${p(r.getUTCMinutes())}:${p(r.getUTCSeconds())}）` : '');
   }
 
   // 時間刻度（台北時間；台灣沒有夏令時間，固定 UTC+8）：每天 00:00 一個「月/日」；起點離第一個 00:00 超過半天時，起點也標日期；
@@ -527,24 +529,29 @@
 
   // GitHub API first (fresh within ~1 minute), then raw.githubusercontent.com (CDN copy, up to 5 minutes old; 2026-12-02
   // tested: a query string does not bypass that cache), then the copy deployed with the site.
-  // 2026-12-02 每 60 秒重讀：GitHub API 未登入每小時 60 次，而且同一個網路位址的所有分頁共用（GitHub 文件：沒有登入時回 304 也算一次），
-  // 一個分頁每分鐘讀一次剛好用滿。所以看每次回應的 X-RateLimit-Remaining／X-RateLimit-Reset（RL）：
-  //  - 剩下超過 3 次：每分鐘都讀 API（一個分頁開整個小時，60 次裡用 57 次）
-  //  - 剩下 3 次以下、或被拒（403／429）：先改讀 raw（最多約 5 分鐘舊），留那幾次給重新整理與其他分頁，等額度重置再恢復
-  //  raw 讀到的比畫面上的舊時不換（tick 裡的檢查），所以數字不會倒退；Server Status 的副標寫出「資料時間」，資料是幾點的一看就知道。
+  // 2026-12-02 每 60 秒重讀：GitHub API 未登入每小時 60 次，而且同一個網路位址的所有分頁共用（GitHub 文件：沒有登入時回 304 也算一次）。
+  // 2026-12-03 改每 30 秒重讀（Eric）：
+  //  - 管理員登入：用管理後台的權杖讀 API（每小時 5000 次），每 30 秒都是最新的。
+  //  - 訪客：未登入額度每小時 60 次，30 秒一次會在半小時內用完。所以看每次回應的 X-RateLimit-Remaining／X-RateLimit-Reset（RL），
+  //    把剩下的次數（保留 3 次給重新整理與其他分頁）平均分到額度重置之前：間隔＝距離重置的秒數 ÷（剩下次數 − 3）。
+  //    一個分頁開整個小時約每 64 秒讀一次 API；重置前只剩幾分鐘、額度還多時就每 30 秒都讀。沒輪到 API 的那幾次讀 raw。
+  //  - raw（raw.githubusercontent.com）有約 5 分鐘的快取，而且網址加 ?t= 也不會略過快取（2026-12-03 實測：加不加參數都是同一份 HIT）；
+  //    raw 讀到的比畫面上的舊時不換（tick 裡的檢查），所以數字不會倒退；Server Status 的副標寫出「資料時間」，資料是幾點的一看就知道。
   const RL = { rem: null, reset: 0, last: 0, KEEP: 3 };
   function apiOk(now) {
     now = now == null ? Date.now() : now;
     if (RL.rem == null || now >= RL.reset * 1000) return true;
-    return RL.rem > RL.KEEP;
+    if (RL.rem <= RL.KEEP) return false;
+    const gap = (RL.reset * 1000 - now) / (RL.rem - RL.KEEP);   // 剩下的次數平均分到重置之前
+    return now - RL.last >= gap - 2000;                         // 2 秒的寬限：計時器不會剛好準時
   }
   const API_URL = `https://api.github.com/repos/${REPO}/contents/${FILE}?ref=${BRANCH}`;
   function sources() {
     const local = { url: 'data/' + FILE + '?t=' + Date.now(), cache: 'no-store' };
     if (LOCAL) return [local];
     return [
-      // 2026-12-03：管理員按下按鈕後 3 分鐘內用自己的權杖讀（每小時 5000 次，不吃未登入的 60 次額度），主控的處理結果幾秒內就看得到
-      CTL_PAT && Date.now() < FAST_UNTIL ? { url: API_URL, headers: { Accept: 'application/vnd.github.raw+json', Authorization: 'Bearer ' + CTL_PAT } } : null,
+      // 2026-12-03：管理員一律用自己的權杖讀（每小時 5000 次，不吃未登入的 60 次額度）：每 30 秒、以及按下按鈕後每 5 秒，讀到的都是最新的
+      CTL_PAT ? { url: API_URL, headers: { Accept: 'application/vnd.github.raw+json', Authorization: 'Bearer ' + CTL_PAT } } : null,
       apiOk() ? { url: API_URL, headers: { Accept: 'application/vnd.github.raw+json' }, api: true } : null,
       { url: `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${FILE}` },
       local,
@@ -607,7 +614,7 @@
   // 網頁不能直接對 AI Server 講話：管理員按狀態標籤 → 用管理後台的 PAT 把指令寫進 srvctl 分支的 cmd.json →
   //   主控監聽 srvctl 分支（每 10 秒看一次）立刻處理（繼續＝寫 w<k>_ctl＋叫醒那一台；暫停＝寫 w<k>_ctl 讓那一台停手；強制回報＝叫醒那一台；分配任務＝照派工規則切）。
   // 2026-12-03 Eric「主控即時按鈕」：按下後顯示「預計 30 秒內開始」，超過 30 秒改顯示實際已等幾秒；主控處理完（快照的 ctl_ack）顯示幾秒處理完；
-  //   動作被平台擋下（快照的 alerts）那一台顯示「需要 Eric 到這一台處理」。按下後 3 分鐘內每 5 秒用管理員權杖重讀快照，處理結果不用等一般的 1 分鐘更新。
+  //   動作被平台擋下（快照的 alerts）那一台顯示「主控自動處理中」（12-03 Eric：不要讓我到這一台處理；主控每 5 分鐘自動再叫）。按下後 3 分鐘內每 5 秒用管理員權杖重讀快照，處理結果不用等一般的 1 分鐘更新。
   const CTL_BRANCH = 'srvctl', CTL_FILE = 'cmd.json', CTL_ETA = 30 * 1000, NEXT_PCT = 0.95;
   let CTL = { cmds: {}, reps: {} }, CTL_BUSY = false, CTL_PAT = null, FAST_UNTIL = 0;
   const REP_MIN = 10;   // 站主 2026-12-02 06:11：「改成10分鐘」（原本 5 分鐘；各台正常每 4～5.5 分鐘回報一次，網頁再晚 1～2 分鐘顯示，5 分鐘每一圈都會跳出來）。最後回報超過 10 分鐘才顯示「強制回報」按鈕
@@ -621,7 +628,9 @@
   // 按下後那一行：主控還沒處理 → 30 秒內「預計 30 秒內開始」（隱藏的倒數到 0 時重畫）、之後「已等 N 秒」每秒加一；處理完 → 「主控 X 秒處理完」
   const waitTxt = (at, done) => isFinite(done) ? `主控 ${Math.max(1, Math.round((done - at) / 1000))} 秒處理完`
     : (Date.now() - at <= CTL_ETA ? `預計 30 秒內開始<span class="xp-cd" data-eta="${at + CTL_ETA}" hidden></span>` : `已等 ${cuSpan(at)} 秒`);
-  const alertLine = n => { const a = alertOf(n); return a ? `<p class="xp-rep-n" style="color:#b3261e;font-weight:700" title="${esc(a.reason || '')}">${esc('需要 Eric 到這一台處理' + (a.cmd ? `（${a.cmd}：主控叫不醒這一台）` : ''))}</p>` : ''; };
+  // 2026-12-03 Eric「不要讓我到這一台處理」「請直接先解決」：叫醒被平台擋下時不再請 Eric 處理；主控自己每 5 分鐘再叫一次，直到那一台回報（快照 alerts 的 tries、next_at）
+  const alertLine = n => { const a = alertOf(n); if (!a) return ''; const nx = Date.parse(a.next_at || ''), t = Math.max(1, +a.tries || 1);
+    return `<p class="xp-rep-n" style="color:#8a5a00" title="${esc(a.reason || '')}">${esc(`主控自動處理中：叫醒被平台擋下，${isFinite(nx) && nx > Date.now() ? hmS(nx) + ' ' : ''}自動再叫（已叫 ${t} 次）`)}</p>`; };
   const ctlAdmin = () => { try { const x = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); return x && x.role === 'admin' ? x : null; } catch (e) { return null; } };
   const hmS = ms => { const z = new Date(ms + 8 * 36e5), p = v => String(v).padStart(2, '0'); return p(z.getUTCHours()) + ':' + p(z.getUTCMinutes()); };
   const ctlMerge = j => {   // 遠端＋這台瀏覽器剛按下的（遠端副本可能慢幾分鐘）：每台取比較新的那一筆
@@ -643,9 +652,21 @@
       CTL = ctlMerge(r.ok ? await r.json() : null);
     } catch (e) { CTL = ctlMerge(null); }
   }
+  // 2026-12-03 Eric「網頁改成每 30 秒更新一次」：管理員一開頁就載入權杖，之後每次重讀都用它（見 sources）；載入失敗 5 分鐘後再試，訪客不做
+  let PAT_TRY = 0;
+  async function ctlPat() {
+    if (CTL_PAT || LOCAL || Date.now() - PAT_TRY < 5 * 60000) return CTL_PAT;
+    const sess = ctlAdmin(); if (!sess) return null;
+    PAT_TRY = Date.now();
+    try {
+      if (!window.BN || !BN.auth) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'assets/auth.js?v=1d55b9b951'; sc.onload = ok; sc.onerror = no; document.body.appendChild(sc); });
+      if (BN.auth && BN.auth.loadPAT) CTL_PAT = (await BN.auth.loadPAT(sess)) || null;
+    } catch (e) { /* 讀不到權杖：照訪客的方式讀 */ }
+    return CTL_PAT;
+  }
   async function ctlSend(n, want, target) {
     const sess = ctlAdmin(); if (!sess) throw new Error('只有管理員登入後可以操作');
-    if (!window.BN || !BN.auth) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'assets/auth.js?v=10e63b39b4'; sc.onload = ok; sc.onerror = () => no(new Error('登入模組載入失敗，請重新整理再試')); document.body.appendChild(sc); });   // 這一頁平常不載入登入模組，按下時才載
+    if (!window.BN || !BN.auth) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'assets/auth.js?v=1d55b9b951'; sc.onload = ok; sc.onerror = () => no(new Error('登入模組載入失敗，請重新整理再試')); document.body.appendChild(sc); });   // 這一頁平常不載入登入模組，按下時才載
     if (!BN.auth || !BN.auth.loadPAT) throw new Error('登入模組載入失敗，請重新整理再試');
     const pat = await BN.auth.loadPAT(sess); if (!pat) throw new Error('管理後台還沒設定寫入權杖（PAT）');
     const url = `https://api.github.com/repos/${REPO}/contents/${CTL_FILE}`, H = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + pat, 'Content-Type': 'application/json' };
@@ -739,7 +760,7 @@
     const lag = Math.max(gen, d.board_read_lag_min || 0);
     const gap = lag > 3 ? `<span class="xp-meta" style="background:#eee;color:#555;padding:2px 8px;border-radius:3px">資料同步延遲 ${Math.round(lag)} 分鐘（各台仍在算，只是這頁數字還沒更新）</span>` : '';
     $('xp-status').innerHTML = `<span class="xp-dot" aria-hidden="true"></span><b>${esc(st.text)}</b>` + gap +
-      `<span class="xp-meta">${!d.machines_total && d.machines > 1 ? d.machines + ' 台 AI Server 同時運算・' : ''}最後更新 ${tpe(d.updated_at)}（台北時間）・${age < 1 ? '不到 1 分鐘前' : age + ' 分鐘前'}・本頁每 1 分鐘自動更新</span>`;
+      `<span class="xp-meta">${!d.machines_total && d.machines > 1 ? d.machines + ' 台 AI Server 同時運算・' : ''}最後更新 ${tpe(d.updated_at)}（台北時間）・${age < 1 ? '不到 1 分鐘前' : age + ' 分鐘前'}・本頁每 30 秒自動更新</span>`;
   }
 
   // a long plain number stays on one line and shrinks only when its tile is too narrow (cqi = 1% of the tile's inner
@@ -906,7 +927,7 @@
     if (LOADING) return;   // 上一次還沒讀完（網路慢）就不重疊
     LOADING = true;
     try {
-      const d = await load(); await ctlLoad();
+      await ctlPat(); const d = await load(); await ctlLoad();
       LAST_READ = Date.now();
       const ts = x => Date.parse(x.generated_at || x.updated_at);
       if (d && DATA && ts(d) < ts(DATA)) { $('xp-err').hidden = true; }   // 這次只讀到比畫面上還舊的副本（例如 raw 的快取）：維持畫面上的數字，不倒退

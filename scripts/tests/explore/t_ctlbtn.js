@@ -101,14 +101,14 @@ const rowOf = (page, k) => page.locator('#xp-stages tbody tr', { hasText: `第 $
   check('逾時顯示實際已等秒數：送出 40 秒還沒處理 → 「已等 40 秒」左右，而且每秒增加', +t1 >= 39 && +t1 <= 45 && +t2 >= +t1 + 1, [t1, t2]);
   await ctx.close();
 
-  // 4. 主控處理完（快照的 ctl_ack）→ 「主控 12 秒處理完」；被平台擋下（快照的 alerts）→ 「需要 Eric 到這一台處理」
+  // 4. 主控處理完（快照的 ctl_ack）→ 「主控 12 秒處理完」；被平台擋下（快照的 alerts）→ 「主控自動處理中…自動再叫（已叫 N 次）」，不再出現「需要 Eric」
   const at20 = new Date(Date.now() - 20000).toISOString();
-  put(snap({ ctl_ack: { cmds: { 10: { at: at20, done_at: new Date(Date.parse(at20) + 12000).toISOString() } } }, alerts: { 10: { at: iso8(Date.now()), reason: '叫醒這一台被平台擋下', cmd: '繼續' } } }));
+  put(snap({ ctl_ack: { cmds: { 10: { at: at20, done_at: new Date(Date.parse(at20) + 12000).toISOString() } } }, alerts: { 10: { at: iso8(Date.now()), reason: '叫醒這一台被平台擋下', cmd: '繼續', tries: 2, next_at: iso8(Date.now() + 240000) } } }));
   ctx = await admin(browser, { 'bn-srvctl': JSON.stringify({ 10: { want: 'run', at: at20, by: 'test' } }) }); await route(ctx); page = await ctx.newPage(); watch(page);
   await page.goto(URL0); await page.waitForSelector('#xp-srv .xp-sv[data-n="10"]');
   const txt = await card(page, 10).innerText();
   check('主控處理完：顯示「主控 12 秒處理完」', /主控 12 秒處理完/.test(txt), txt.slice(0, 200));
-  check('動作被平台擋下：那一台顯示「需要 Eric 到這一台處理」', /需要 Eric 到這一台處理/.test(txt));
+  check('動作被平台擋下：那一台顯示「主控自動處理中…自動再叫（已叫 2 次）」，不出現「需要 Eric」', /主控自動處理中：叫醒被平台擋下，\d\d:\d\d 自動再叫（已叫 2 次）/.test(txt) && !/需要 Eric/.test(txt), txt.slice(0, 300));
   await ctx.close();
 
   // 5. 主控自動要求回報（快照的 autorep）→ 卡片說明；該台有新回報後不再顯示

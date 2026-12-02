@@ -2,7 +2,7 @@
 // 用法：node scripts/tests/explore/t_srvstatus.js（需要 Playwright，路徑同其他測試；BN_PLAYWRIGHT 可改路徑）
 // 快照：snap_20261202_0128.json（各種狀態都有）、snap_20261202_0135.json（有還沒分配的尾段）、snap_20261202_0221.json（10 台都在算）＝live 分支原樣（history 只留最後 40 點）。
 // A. 本機網址（explore.js 只讀 data/explore-live.json）：每台的圓餅數字逐一對「各階段進度」表；台數對頂部那一行；收合；動態走勢。
-// B. 假網域 http://bnasdaq.test（explore.js 會去讀 GitHub API／raw，由測試攔截回應）＋假時鐘：每 60 秒重讀、數字換新、API 額度調節、不倒退、播放中延後換數字。
+// B. 假網域 http://bnasdaq.test（explore.js 會去讀 GitHub API／raw，由測試攔截回應）＋假時鐘：每 30 秒重讀（2026-12-03 Eric）、數字換新、API 額度平均分配、不倒退、播放中延後換數字。
 const { chromium } = require(process.env.BN_PLAYWRIGHT || '/opt/npm-tools/node_modules/playwright');
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
 const REPO = path.resolve(__dirname, '../../..'), PORT = +(process.env.BN_PORT || 8792);
@@ -112,7 +112,7 @@ function cardsMatchTable(r, d, label) {
   check('A1 「各台本段還沒算」＝各台（分到 − 已算）加總', asg && num(asg[1]) === K.kids.reduce((a, c) => a + Math.max(0, c.total - c.done), 0), leg2[2]);
   check('A1 收合列摘要：「（2／10 台運算中・本輪 84.4%）」同頂部與表', r.srv.count === '（2／10 台運算中・本輪 ' + B.parent[2] + '）', r.srv.count);
   check('A1 標題＝表上本輪那一列的名稱', r.srv.title === B.parent[0], [r.srv.title, B.parent[0]]);
-  check('A1 副標寫資料時間（含秒）與每 60 秒重讀', /^資料時間 \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}（台北時間）・網頁每 60 秒重讀一次（上次 \d{2}:\d{2}:\d{2}）$/.test(r.srv.sub), r.srv.sub);
+  check('A1 副標寫資料時間（含秒）與每 30 秒重讀', /^資料時間 \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}（台北時間）・網頁每 30 秒重讀一次（上次 \d{2}:\d{2}:\d{2}）$/.test(r.srv.sub), r.srv.sub);
 
   // ---- A2. 各台帶 reported_at → 卡片也顯示最後回報（同表） ----
   d = clone(SNAP('snap_20261202_0128.json')); K = kids16(d);
@@ -180,11 +180,11 @@ function cardsMatchTable(r, d, label) {
   check('A9 播完：每台的 % 回到表上的數字、弧線完整、副標回到資料時間', JSON.stringify(after.t) === JSON.stringify(finals) && after.d && /^資料時間/.test(after.sub), after);
   await ctxA.close();
 
-  // ---- B. 假網域＋假時鐘：每 60 秒重讀 GitHub API ----
+  // ---- B. 假網域＋假時鐘：每 30 秒重讀；未登入的 API 額度平均分到重置前（剩 58 次、50 分鐘 → 約每 54 秒一次 API，其餘讀 raw） ----
   const T0 = Date.parse('2026-12-02T02:30:00+08:00');
   const snapAt = (ms, bump) => { const x = clone(SNAP('snap_20261202_0221.json')); x.updated_at = iso8(ms).slice(0, 16) + '+08:00'; x.generated_at = iso8(ms);
     const k1 = kids16(x).kids[0]; k1.done += bump; k1.tested += bump * 1096; k1.pct = k1.done / k1.total; return x; };
-  const M = { api: snapAt(T0, 0), raw: snapAt(T0 - 4 * 60e3, -500000), apiCalls: 0, rawCalls: 0, rem: 58, reset: Math.floor(T0 / 1000) + 3000, status: 200 };
+  const M = { api: snapAt(T0, 0), raw: snapAt(T0 - 4 * 60e3, -500000), apiCalls: 0, rawCalls: 0, cmdCalls: 0, rem: 58, reset: Math.floor(T0 / 1000) + 3000, status: 200 };
   const ctxB = await browser.newContext({ viewport: { width: 1400, height: 900 } });
   await ctxB.route('**/*', async route => {
     const u = route.request().url();
@@ -192,6 +192,7 @@ function cardsMatchTable(r, d, label) {
     const cors = { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'ETag, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset', 'content-type': 'application/json' };
     if (u.startsWith('https://api.github.com/')) { M.apiCalls++; M.apiUrl = u; M.accept = route.request().headers()['accept'];
       return route.fulfill({ status: M.status, headers: Object.assign({ 'x-ratelimit-limit': '60', 'x-ratelimit-remaining': String(M.rem), 'x-ratelimit-reset': String(M.reset) }, cors), body: M.status === 200 ? JSON.stringify(M.api) : '{"message":"API rate limit exceeded"}' }); }
+    if (u.startsWith('https://raw.githubusercontent.com/') && /\/srvctl\/cmd\.json/.test(u)) { M.cmdCalls++; return route.fulfill({ status: 200, headers: cors, body: '{"v":1,"cmds":{},"reps":{},"helps":{}}' }); }   // 指令檔另計，不算 raw 的快照讀取
     if (u.startsWith('https://raw.githubusercontent.com/')) { M.rawCalls++; return route.fulfill({ status: 200, headers: cors, body: JSON.stringify(M.raw) }); }
     if (u.startsWith('http://bnasdaq.test/')) { const f = fileOf(new URL(u).pathname); if (!f || !fs.existsSync(f)) return route.fulfill({ status: 404, body: '404' });
       return route.fulfill({ status: 200, headers: { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }, body: fs.readFileSync(f) }); }
@@ -210,29 +211,34 @@ function cardsMatchTable(r, d, label) {
   let c1 = await card1(), s1 = await subB();
   check('B1 開頁：讀 GitHub API 1 次，第 1 台＝API 那一份的數字', M.apiCalls === 1 && c1 && c1.startsWith(nf(k1.done) + ' 種|'), { api: M.apiCalls, c1 });
   check('B1 副標：資料時間 02:30:00、上次 02:30:01', /資料時間 2026-12-02 02:30:00/.test(s1) && /上次 02:30:01/.test(s1), s1);
-  // 一分鐘後：API 那一份換新（第 1 台多算了 120 萬種）
+  // 30 秒後：照樣重讀（副標「上次 02:30:31」），但未登入的 API 額度要平均分到重置前（剩 58 次、50 分鐘 → 約 54 秒一次），這一次讀 raw
+  const rawB2 = M.rawCalls;
+  await pg.clock.runFor(30000);
+  const okB2a = await until(() => /上次 02:30:31/.test((document.querySelector('#xp-srv .fsub') || {}).textContent));
+  check('B2a 30 秒後自動重讀（上次 02:30:31）；API 額度平均分配，這一次不讀 API、改讀 raw', okB2a && M.apiCalls === 1 && M.rawCalls === rawB2 + 1, { okB2a, api: M.apiCalls, raw: [rawB2, M.rawCalls], s: await subB() });
+  // 再 30 秒（開頁後 60 秒）：輪到 API，API 那一份換新（第 1 台多算了 120 萬種）
   M.api = snapAt(T0 + 60e3, 1200000); M.rem = 57;
-  await pg.clock.runFor(60000);
+  await pg.clock.runFor(30000);
   const k1b = kids16(M.api).kids[0];
   const okB2 = await until(w => { const li = document.querySelector('#xp-srv .xp-sv[data-n="1"]'); return li && li.querySelector('dd').textContent.trim() === w; }, nf(k1b.done) + ' 種');
   c1 = await card1(); s1 = await subB();
-  check('B2 60 秒後自動重讀：API 第 2 次、第 1 台的已算／已回測／進度換成新數字（同表）', okB2 && M.apiCalls === 2 && c1.includes(nf(k1b.tested) + ' 組'), { api: M.apiCalls, c1 });
+  check('B2 開頁後 60 秒輪到 API：API 第 2 次、第 1 台的已算／已回測／進度換成新數字（同表）', okB2 && M.apiCalls === 2 && c1.includes(nf(k1b.tested) + ' 組'), { api: M.apiCalls, c1 });
   const ring1 = await pg.evaluate(() => document.querySelector('#xp-srv .xp-sv[data-n="1"] svg .xp-c1').textContent);
   const tbl1 = await pg.evaluate(() => { const tr = [...document.querySelectorAll('#xp-stages tbody tr')].find(t => /第 1 台/.test(t.children[0].innerText)); return tr && tr.children[2].innerText.trim(); });
   check('B2 第 1 台的進度環＝表上那一列的新進度', ring1 === tbl1 && ring1 === (k1b.pct * 100).toFixed(1) + '%', [ring1, tbl1]);
-  check('B2 副標：資料時間 02:31:00、上次 02:31:01（60 秒的計時從開頁 02:30:01 起算）', /資料時間 2026-12-02 02:31:00/.test(s1) && /上次 02:31:01/.test(s1), s1);
+  check('B2 副標：資料時間 02:31:00、上次 02:31:01（30 秒的計時從開頁 02:30:01 起算）', /資料時間 2026-12-02 02:31:00/.test(s1) && /上次 02:31:01/.test(s1), s1);
   // 資料沒變時也重讀，副標的「上次」照樣往前走
   await pg.clock.runFor(60000);
   await until(() => /上次 02:32:01/.test((document.querySelector('#xp-srv .fsub') || {}).textContent));
   s1 = await subB();
-  check('B3 資料沒變：照樣每分鐘重讀（API 第 3 次），副標「上次 02:32:01」、資料時間維持 02:31:00', M.apiCalls === 3 && /上次 02:32:01/.test(s1) && /資料時間 2026-12-02 02:31:00/.test(s1), { api: M.apiCalls, s1 });
+  check('B3 資料沒變：照樣每 30 秒重讀、每分鐘輪到一次 API（第 3 次），副標「上次 02:32:01」、資料時間維持 02:31:00', M.apiCalls === 3 && /上次 02:32:01/.test(s1) && /資料時間 2026-12-02 02:31:00/.test(s1), { api: M.apiCalls, s1 });
   // 額度只剩 3 次：下一分鐘改讀 raw；raw 那一份比畫面上舊 → 數字不倒退
   M.rem = 3; M.reset = Math.floor((T0 + 6 * 60e3) / 1000);   // 02:36:00 重置
   await pg.clock.runFor(60000); await until(() => /上次 02:33:01/.test((document.querySelector('#xp-srv .fsub') || {}).textContent));
   const apiBefore = M.apiCalls, rawBefore = M.rawCalls;
   await pg.clock.runFor(60000); await until(() => /上次 02:34:01/.test((document.querySelector('#xp-srv .fsub') || {}).textContent));
   c1 = await card1(); s1 = await subB();
-  check('B4 API 額度剩 3 次：這一分鐘不讀 API、改讀 raw', M.apiCalls === apiBefore && M.rawCalls === rawBefore + 1, { api: [apiBefore, M.apiCalls], raw: [rawBefore, M.rawCalls] });
+  check('B4 API 額度剩 3 次：這一分鐘（重讀 2 次）都不讀 API、改讀 raw', M.apiCalls === apiBefore && M.rawCalls === rawBefore + 2, { api: [apiBefore, M.apiCalls], raw: [rawBefore, M.rawCalls] });
   check('B4 raw 那一份（02:26）比畫面上（02:31）舊：數字不倒退', c1.startsWith(nf(k1b.done) + ' 種|') && /資料時間 2026-12-02 02:31:00/.test(s1), { c1, s1 });
   // raw 有比畫面上新的那一份 → 換上
   M.raw = snapAt(T0 + 4 * 60e3, 2400000);
@@ -248,7 +254,8 @@ function cardsMatchTable(r, d, label) {
   check('B6 額度重置後恢復讀 API（02:36:01 讀到 02:36 那一份）', okB6 && M.apiCalls === apiBefore + 1 && /資料時間 2026-12-02 02:36:00/.test(await subB()), { api: M.apiCalls, apiBefore, s: await subB() });
   // 被拒（403）→ 等到重置前都不讀 API
   M.status = 403; M.rem = 0; M.reset = Math.floor((T0 + 60 * 60e3) / 1000);
-  await pg.clock.runFor(60000); await sleep(300);
+  const aPre = M.apiCalls;
+  for (let i = 0; i < 6 && M.apiCalls === aPre; i++) { await pg.clock.runFor(30000); await sleep(300); }   // 額度平均分配：等輪到 API 的那一次（被拒 403）
   const a403 = M.apiCalls; await pg.clock.runFor(60000); await sleep(300); await pg.clock.runFor(60000); await sleep(300);
   check('B7 API 回 403（額度用完）：之後不再讀 API，改讀 raw', M.apiCalls === a403 && await pg.evaluate(() => BN.explore.apiOk() === false), { api: [a403, M.apiCalls] });
   M.status = 200;
