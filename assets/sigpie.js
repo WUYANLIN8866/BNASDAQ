@@ -277,7 +277,17 @@
     const pendOf = label => { const t = tpOf(label), r = t && relOf(t.rel); if (!r || !closeMs) return false; const nx = nxOf(r); return (!!nx && nx <= closeMs) || !!waiting(t); };
     // 2026-11-30 站主：歷史機率走勢的條件表右邊要有「更新頻率」「下次更新」，時間和管理後台同步——同一個條件名稱對到的官方公布（名稱、機關、是不是推定時間）
     const infoOf = label => { const t = tpOf(label), r = t && relOf(t.rel); return r ? { name: r.name || '', agency: r.agency || '', approx: !!r.approx } : null; };
-    return { official: fin, price: fin, macro, macroOf, fixedOf, pendOf, infoOf, custom: '無（不會自動更新）' };
+    // 2026-12-03 站主：「下次更新的意思是這個數據什麼時候才會更新，QQQ 價格是每天更新的，所以看 QQQ 價格的條件，下次更新寫每一天的收盤」。
+    //   價格條件＝下一次美股收盤（美東 16:00；提早收盤日 13:00：7/3、感恩節隔天、12/24）的台北時間；official（上個月底正式訊號的下次定案）仍是月底收盤。
+    const halfDay = d => { const [y, mo, dd] = d.split('-').map(Number); if ((mo === 7 && dd === 3) || (mo === 12 && dd === 24)) return true;
+      if (mo !== 11) return false; const w1 = new Date(Date.UTC(y, 10, 1)).getUTCDay(), th4 = 1 + ((4 - w1 + 7) % 7) + 21; return dd === th4 + 1; };
+    let daily = fin;
+    for (let k = 0, d = etDay(now); k < 12; k++, d = addDay(d, 1)) {
+      if (!isTD(d)) continue;
+      const [y, mo, dd] = d.split('-').map(Number), g = Date.UTC(y, mo - 1, dd, halfDay(d) ? 13 : 16), ms = g + etOffset(g) * 36e5;
+      if (ms > now) { daily = '台北 ' + tpe(ms); break; }
+    }
+    return { official: fin, price: daily, macro, macroOf, fixedOf, pendOf, infoOf, custom: '無（不會自動更新）' };
   }
 
   // ---------- 價位帶（2026-12-01 站主：管理後台的推算和會員專區的「最可能」，兩個畫面「不一樣」）----------
