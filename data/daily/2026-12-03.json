@@ -2,9 +2,9 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-03",
  "session": "2026-12-02",
- "generated": "2026-12-03T13:34:31Z",
- "headline": "晚上版：美股盤前普跌——QQQ −0.80%、SPY −0.92%、DIA −0.95%、SOXX −0.38%（台北 21:34，本站快照，以追蹤 ETF 推估，未超過 ±2%）；NSA 等三機關 12/2 要求加速改用後量子加密、8 家科技公司聯名支持，比特幣跌到 2024 年以來最低（本站報價板 51,837 美元、−11.94%），Strategy −17.02%、Coinbase −11.01%，資安股 Cloudflare +9.07%、Palo Alto +8.29%、CrowdStrike +7.38%；輝達盤前 −2.70%：CNBC 引文件報導中國長光衛星的 AI 用 16 顆輝達 A800 訓練、衛星賣給伊朗革命衛隊，黃仁勳今晚 23:00 參院公開聽證；Salesforce −9.31%、Snowflake +3.43%；Challenger 11 月企業宣布裁員 75,321 人、AI 占 28%；歐元區 10 月 PPI 年增 13.1%；日美財長 22:00 線上會談、美元兌日圓 160.32；西德州 −2.45%、黃金 +2.94%",
- "summary": "①美股盤前：本站即時快照台北 21:34（美東 08:34；盤前交易美東 04:00＝台北 17:00 開始，正式開盤台北 22:30），指數本身還沒有報價，以追蹤 ETF 的盤前成交推估、相對 12/2 收盤：那指 100 QQQ 660.95（−0.80%）、標普 500 SPY 732.07（−0.92%）、道瓊 DIA 507.74（−0.95%）、羅素 2000 IWM 274.99（−0.71%）、費半 SOXX 140.62（−0.38%）、那斯達克綜合 ONEQ 96.25（−1.25%，成交時間台北 20:30，成交稀少）；都沒有超過 ±2%，第 2 節仍是 12/2 收盤費半 −2.59% 的原因分析。下午版（台北 16:30）小那指期貨還上漲 98.25 點（富聯網標題），之後轉跌：Yahoo Finance 美東 04:00（台北 17:00）稱道瓊期貨 −0.7%、標普 500 期貨 −0.7%、那指 100 期貨 −0.6%，頁面報價列（約美東 06:36）標普 500 期貨 7,363.75（−0.69%）、道瓊期貨 50,977（−0.69%）、那指期貨 27,270（−0.53%）、羅素 2000 期貨 2,775.40（−0.36%）；CNBC 即時報導的標題在台北 20:43 改為「Stock futures decline on Nvidia drop, encryption security concerns」；VIX 20.82（+13.28%，本站報價板台北 21:18）。本站熱力圖現算（12/2 收盤市值×盤前漲跌，台北 21:34）：那指 100 成分股 98 檔有成交（13 漲 85 跌），市值淨減少約 4,091 億美元、市值加權 −1.07%，減少最多的是輝達（約 −987 億、−2.70%）、微軟（約 −690 億、−1.95%）、亞馬遜（約 −525 億、−1.85%）、Alphabet（約 −380 億、−1.06%）、蘋果（約 −352 億、−0.69%）、Meta（約 −324 億、−1.96%），增加最多的是 Palo Alto（約 +275 億、+8.29%）、思科（約 +194 億、+4.84%）、CrowdStrike（約 +182 億、+7.38%）、美光（約 +156 億、+1.92%）、Fortinet（約 +78 億、+7.22%）；標普 500 有成交的 389 檔（65 漲 317 跌）市值加權 −0.95%，類股跌最多的是金融 −1.95%、非必需消費 −1.42%、通訊服務 −1.32%、能源 −1.06%，跌最少的是原物料 +0.15%、醫療保健 −0.32%、公用事業 −0.46%；費半 29/29 檔有成交（9 漲 20 跌）市值加權 −0.85%，輝達一檔約 −987 億美元（−2.70%），不含輝達的 28 檔反而 +0.05%，美光 +1.92%、Lattice +10.02% 上漲。本站盤前走勢（每 15 分鐘一格、該格有成交的成分股市值加權）：那指 100 由 17:00 那格 −0.08% 一路走低，最低是 20:00 那格 −1.60%，最新一格（21:30 起，未滿 15 分鐘）−1.05%；費半 17:00 那格還是 +0.56%，最低是 20:30 那格 −2.01%，最新一格 −0.87%。跌幅在台北 21:00 那格起收斂，本版沒有找到對應的單一消息。②比特幣與後量子加密：美國國安局（NSA）、網路安全暨基礎設施安全局（CISA）與白宮國家網路總監辦公室 12/2 發布指引，NSA 稱 AI 系統（原文 AI models）解出部分「most complex and previously unsolved」的數學問題、對加密學有「real implications」，但這些進展「do not present an immediate and widespread threat」，並要求國家安全系統立即加速轉向 CNSA 2.0；聯邦目標是高價值系統 2030 年底前、數位簽章 2031 年底前完成遷移（Unbiased Headlines、ByteWire）。亞馬遜、Anthropic、蘋果、Cloudflare、Google、微軟、OpenAI、甲骨文 8 家公司 12/2 晚間發表聯合聲明「strongly support the guidance」，呼籲盡快改用 NIST 後量子演算法；兩份聲明都沒有提到比特幣（Decrypt 經 Yahoo Finance）。比特幣本站報價板台北 21:33 51,837 美元，比前一日 58,868 美元 −11.94%，已跌破 Unbiased Headlines 美東 05:35 引 CoinMetrics 的低點 52,077 美元（當時已是 2024 年 8 月以來最低；Decrypt 稱 2024 年 9 月以來）；CoinGlass 統計 24 小時清算逾 17.9 億美元、九成是多單（Decrypt）。CoinShares 的 Butterfill 對 CNBC 稱賣壓「driven in significant part by fears around cryptographic security following the NSA's call」，QCP 稱「no public evidence that this encryption has been broken」（Unbiased Headlines）。盤前股價（本站快照台北 21:34）：Strategy −17.02%、Coinbase −11.01%、Robinhood −6.71%；資安與加密相關股大漲——Cloudflare +9.07%、Lattice +10.02%、Palo Alto +8.29%、CrowdStrike +7.38%、Zscaler +7.59%、Okta +6.78%、Fortinet +7.22%、F5 +8.53%、IBM +5.66%；TradingView 標題稱量子計算概念股盤前普漲、LAES 漲超過 40%。③輝達與黃仁勳聽證：輝達盤前 147.63 美元（−2.70%，本站快照台北 21:34），市值約 −987 億美元，是那指 100 減少最多的一檔。CNBC 美東 12/3 清晨引其審閱的文件報導：中國長光衛星（Chang Guang Satellite Technology）的衛星 AI 用 16 顆輝達 A800 訓練、用來辨識影像裡的軍事目標，這顆衛星賣給了伊朗革命衛隊（Newsquawk 格林威治 11:01＝台北 19:01、HuggingNews 轉述）；Crypto Briefing 轉述的研究稱衛星編號 TEE-01B，2026 年 3 月前後被用來監看沙烏地 Prince Sultan 空軍基地與巴林美國第五艦隊附近，但也註明目前沒有公開、經獨立驗證的證據直接把輝達零件連到瞄準系統；HuggingNews 轉述輝達稱 A800 依美國出口規定銷售、2023 年起已不再銷售，美國 5 月已制裁長光衛星。黃仁勳台北今晚 23:00（美東 10:00）出席參院銀行委員會公開聽證（The Boston Report 引 NPR、BBC）；事先公布的開場講稿稱自己「did not see clearly enough, until recently, Nvidia's place in geopolitics」、「no company alone can stop smuggling」、從未向黃樂提供敏感或機密資訊（The Boston Report）；Yahoo Finance 引講稿稱輝達沒有把晶片賣給已經或會把晶片轉往中國的客戶，並承諾阻止走私。前一天的閉門作證：眾院外委會主席 Mast 稱法務長 Teter 的說法和黃仁勳矛盾，民主黨首席議員 Meeks 稱 Teter 證實黃樂曾在黃仁勳隨川普出訪時向他要一份在中國的政府關係職位、Teter 建議拒絕，輝達不予置評（The Boston Report 引 NPR；CNBC 標題）。司法部的 Blanche 12/2 在 Fox News 稱輝達「not a target of an investigation and they haven't been」（Bloomberg Law 美東 12/2 14:35 報導，美股收盤前）。接下來：已有議員要求 12/9 眾院情報委員會機密聽證，商務部長盧特尼克 12/17 出席參院銀行委員會（The Boston Report）。④歐洲盤與海外數據：路透稱 STOXX 600 格林威治 08:13（台北 16:13）+0.3% 到 658.02 點，科技 +0.9%、工業 +1%，Daimler Truck +5.7%、Alstom +3.9%（拿下 17 億英鎊英國鐵路合約）、AT&S +4%（KFGO 轉載）；Investing.com（urgent.news 改寫，格林威治 11:29＝台北 19:29）稱 STOXX 600 轉為持平、DAX +0.2%、富時 100 +0.2%、CAC 40 持平，STOXX 600 前五個交易日累計 +4.79%、是 4 月以來最大五日漲幅，投資人對科技股反彈出現疲態。歐元區 10 月生產者物價（PPI）月增 1.7%（預估 1.5%）、年增 13.1%（預估 12.6%、前值 11.1%），能源月增 4.6%、不含能源只 +0.2%（finwire 引 InvestingLive）；歐元區 11 月服務業 PMI 終值 51.4，德國服務業創 63 個月新高（mlq.ai、PiQ 標題），路透標題稱服務業成長受高成本與政治不確定性壓抑。中國 11 月 RatingDog 服務業 PMI 51.4（10 月 50.8），就業 4 月以來首度下降、新業務成長是 7 月以來最慢（PiQ）。歐洲央行總裁拉加德與首席經濟學家連恩今晚稍後發言（urgent.news）。俄烏：CNBC 標題（台北 18:37）稱俄羅斯要求外國外交官撤離基輔，先前的攻擊損及德國大使館與英國大使官邸；德國大使稱不會被嚇離基輔（Interfax-Ukraine 標題）。⑤美國就業數據：Challenger（格林威治 10:19＝台北 18:19 公布）：11 月企業宣布裁員 75,321 人，比 10 月 43,994 人增加 71%、比去年 11 月多 6%，是 2022 年以來最多的 11 月；以 AI 為理由的 20,992 人（28%，10 月只有 1,265 人），今年累計 142,393 人；1～11 月累計裁員 692,510 人、年減 41%；招聘計畫 22,884 人、年增 152%。Andy Challenger：「November broke a run of quiet months.」，原因是企業因應經濟情勢與圍繞自動化和 AI 重組（Challenger 官網、Yahoo Finance）。每週初領失業金（11/28 當週）台北 21:30 公布，本版定稿時還沒有讀到數字；公布前預估 19.5 萬人、前一週 18.9 萬人，持續領取 169.7 萬人（1Trader 預覽）。今晚還有 S&P Global 服務業 PMI 終值（前值 54.7）、23:00 ISM 服務業（預估 54.7、前值 54.5）與 10 月工廠訂單（前值 +1.8%）（Yahoo Finance）；12/4 21:30 11 月非農，預估約 9 萬～9.2 萬人、失業率 4.1%（Saxo、Tickmill）。⑥匯市、債市與商品：美元兌日圓 160.32（−0.24%，本站報價板台北 21:34）；日本財務大臣片山皋月與美國財長貝森特台北 22:00（東京 23:00）線上會談，預期討論日圓走弱（Newsquawk 引朝日電視台）；Saxo 稱日圓 12/3 清晨一度貶過 161，日本 10 年期公債殖利率約 2.76%（+3bp）、30 年期超過 4.01%（+6bp），10 年期公債標售需求疲弱。美元指數 105.004（+0.16%）、歐元兌美元 1.0824（−0.31%）（本站報價板）；Saxo 稱美元指數觸及 105.00、是 2025 年初以來首次，英鎊兌美元跌破 1.30、是 2025 年 4 月以來首次。美債：本站報價板的 10 年期仍是 12/2 收盤 5.076%；CNBC 標題稱 12/3 美債殖利率回落、市場等待就業數據與聯準會決策；Saxo 稱市場已完全反映 3 次各 1 碼的升息，CME FedWatch 12/9 升 1 碼機率 91.3%、其餘押升 2 碼（Saxo Morning Brew）。商品（本站報價板台北 21:24）：黃金 3,787.5（+2.94%）、西德州 84.86（−2.45%）。GazeWire（格林威治 11:55）稱布蘭特與西德州都約 −1.9%，歸因於兩天大漲後的獲利了結、美國商業原油庫存增加 330 萬桶到 4.222 億桶、戰略儲備油約 2.705 億桶是 1982 年 8 月以來最低。本站報價板布蘭特 90.64（相對 12/2 結算 95.33 為 −4.92%），和 GazeWire 的約 −1.9% 對不上，原因本版無法確認，不採用這個跌幅。伊朗：財長貝森特 12/2 接受 Fox News 訪問時稱對伊朗的「Operation Economic Outcast」滿 100 天是「unequivocal success」、「the greatest campaign in the history of the world to isolate a single country economically」，並稱伊朗公務員薪水被砍 30%、德黑蘭有時一天停電兩小時（ANI 經 Tribune India）；JNS 即時新聞標題：盧比歐稱川普目前不認為需要對伊朗採取軍事行動。⑦公司與分析師：Salesforce 第 3 季營收 116.3 億美元（年增 13%）、調整後每股 4.14 美元，都優於預估的 114.6 億、3.45 美元，但第 4 季營收指引 121.4～122.9 億、每股 3.39～3.41 美元，低於預估的 123.4 億、3.56 美元，另宣布擴大與 OpenAI 合作（Yahoo Finance），盤前 −9.31%；Snowflake 盤前 +3.43%（本站快照）。高盛把美光升到「買進」、目標價降到 1,100 美元，理由是 DRAM 供給（Investing.com、StreetInsider 標題），美光盤前 +1.92%；高盛同時把 Seagate 降到「中立」（東芝競爭，Investing.com 標題）、NXP 降到「中立」（TipRanks 標題）；摩根士丹利把應材目標價由 507 降到 375 美元、科林研發由 339 降到 248 美元（MarketScreener 標題），應材盤前 +0.12%、科林 +0.14%。歐盟執委會初步認定 Meta 未依《數位服務法》處理詐騙廣告，最高可罰全球營收 6%（MLex、el-fondo 標題），Meta 盤前 −1.96%。Anthropic 將納入 MSCI 大型股與富時全球指數（Yahoo Finance 標題），盤前 115.46 美元（+3.29%）。盤前公布財報：Dollar General −3.80%、Kroger −2.30%、Hormel −7.81%（本站快照；公布日程見 Saxo、Yahoo Finance）。其他標題：亞馬遜英國負責人將卸任（Investing.com）、特斯拉 11 月德國註冊量年增 257%（Moomoo）、諾和諾德 25 mg 口服 Ozempic 獲 FDA 核准（MarketScreener、StockTitan）。台灣：金管會稱美股 23 小時交易 12/6 上路，國內 4 家複委託券商 12/7 起同步提供、14 家陸續跟進（中央社、經濟日報標題）。⑧亞洲收盤（早上、下午版已寫，只補新數字）：台股加權收 42,043.09 點（+791.08 點、+1.92%），外資買超 363 億元（風傳媒）；新台幣收 32.946 元、升 4.5 分，中央社、經濟日報標題稱台股攻高帶動熱錢回流（中央社）；日經 225 +1.61%、恆生 −0.56%、上證 −0.1%。⑨接下來的時程（台北時間）：22:00 日美財長線上會談、22:30 美股開盤、S&P Global 服務業 PMI 終值、23:00 ISM 服務業與工廠訂單、23:00 黃仁勳參院銀行委員會公開聽證；12/4 05:00 特斯拉股東會、21:30 11 月非農；12/6 美股 23 小時交易上路；12/8 SpaceX 解禁；12/9 眾院情報委員會機密聽證（議員已提出要求）；12/10 03:00 聯準會決策、12/10 清晨博通財報；12/17 盧特尼克出席參院銀行委員會；12/18 日銀決策。⑩本版說明：本版在台北 19:53 開始分析、21:34 定稿，美股還沒開盤（正式開盤台北 22:30），所以只有盤前數字、沒有開盤後的漲跌。指數表、週表、週走勢仍是美股 12/2 收盤。CNBC、鉅亨網等部分報導本版無法讀取內文，標註「標題」的只依標題整理；後量子加密、輝達衛星報導、Challenger、歐股、歐元區 PPI、貝森特談話讀到原文或轉載。",
+ "generated": "2026-12-03T15:36:55Z",
+ "headline": "晚上版：美股盤中費半逆勢上漲 2.00%（台北 23:17，本站即時報價；23:31 擴大到 +2.56%），主因是輝達以外的晶片股普遍走高——29 檔成分股 26 漲，美光獲高盛升評 +4.17%、超微 +4.43%、Marvell +5.44%，後量子加密概念的 Lattice +22.89%；輝達在黃仁勳參院公開聽證時 −2.35%，華倫指控他說謊，但費半權重上限讓輝達只拖累約 0.28 個百分點；大盤偏弱：道瓊 −0.67%、標普 500 −0.47%、那指 100 +0.25%，Salesforce −10.70% 拖累軟體股，比特幣 −9.99%、資安股 Palo Alto +15.12%；初領失業金 18.1 萬人、ISM 服務業 55.8 都優於預期，12 月升息機率近 97%",
+ "summary": "①美股盤中：本站即時快照台北 12/3 23:17（美東 10:17；正式開盤台北 22:30），相對 12/2 收盤：費半 9,819.21（+2.00%）、那指 100 27,436.10（+0.25%）、那斯達克綜合 24,628.63（−0.24%）、標普 500 7,366.82（−0.47%）、道瓊 50,914.11（−0.67%）、羅素 2000 2,759.95（−0.77%，指數報價時間台北 23:02；IWM 23:17 −0.56%）；只有費半達到 ±2%（原因見第 2 節）。截稿前最新快照（台北 23:31）：費半 9,873.45（+2.56%）、那指 100 27,502.76（+0.49%）、那斯達克綜合 −0.06%、標普 500 −0.33%、道瓊 −0.59%、IWM −0.36%，晶片股漲幅擴大、大盤跌幅收斂。開盤前（前一版，台北 21:34）以追蹤 ETF 推估 QQQ −0.80%、SPY −0.92%、SOXX −0.38%。VIX 19.43（+5.71%，台北 23:01）。本站熱力圖現算（12/2 收盤市值×盤中漲跌，台北 23:17）：那指 100 成分股 99 檔 43 漲 56 跌、純市值加權 −0.43%（指數 +0.25%，指數權重和純市值不同），減少最多的是輝達（約 −859 億美元、−2.35%）、微軟（約 −648 億、−1.83%）、蘋果（約 −638 億、−1.25%）、亞馬遜（約 −559 億、−1.97%）、Meta（約 −481 億、−2.91%），增加最多的是 Palo Alto（約 +502 億、+15.12%）、美光（約 +340 億、+4.17%）、超微（約 +336 億、+4.43%）、CrowdStrike（約 +294 億、+11.93%）、思科（約 +251 億、+6.28%）；標普 500 有成交的 498 檔 179 漲 317 跌、市值加權 −0.47%，類股跌最多的是金融 −1.72%、通訊服務 −1.31%、非必需消費 −1.05%，上漲的是原物料 +1.12%、工業 +0.28%、公用事業 +0.26%、資訊科技 +0.16%、房地產 +0.04%。②費半逆勢上漲：費半 29 檔成分股 26 漲 3 跌（台北 23:17），不含輝達的 28 檔市值加權 +1.98%，輝達 −2.35%、博通 −0.07%、高通 −0.71%。費半不是純市值加權：Nasdaq 編製規則規定市值前三大權重上限 12%、10%、8%，其餘每檔上限 4%，每季調整（Nasdaq 費半編製規則）。本站用這個規則套 12/2 市值粗估各股貢獻：Marvell（+5.44%）、Lattice（+22.89%）各約 +0.22 個百分點，超微（+4.43%）+0.18、美光（+4.17%）+0.17、科林研發（+3.44%）+0.14、KLA（+3.35%）+0.13、NXP（+3.59%）+0.13、台積電 ADR（+1.28%）+0.13、MPS（+2.77%）+0.10、英特爾（+2.51%）+0.10，輝達約 −0.28，合計約 +1.85%，和實際 +2.00% 接近（實際權重是上次調整時定的，所以有落差）；同一批股票用純市值加權只 +0.56%。智通財經（台北 22:59）稱費半盤中漲 2.00% 到 9,819.51 點，超微 +4.97%、美光 +4.28%、英特爾 +2.13%、台積電 +1.26%、ASML +2.82%、輝達 −1.49%，文中沒有寫原因。本站盤中走勢（每 15 分鐘一格、該格最後的漲跌、市值加權）：不含輝達的費半成分股 22:30 那格 +1.78%、22:45 +1.83%、23:00 +1.57%、23:15 起（到 23:17）+1.98%，前一版台北 21:34 盤前只有 +0.05%，漲幅在開盤時出現；輝達四格分別 −2.00%、−1.73%、−2.69%、−2.35%，23:00 那格（ISM 服務業公布、黃仁勳聽證開始）跌幅擴大。個股消息：高盛把美光由中立升到買進（TipRanks），其他上漲的成分股本版沒有找到可靠的當日公司消息；12/2 跌最多的成分股今天沒有反彈比較多（12/2 與 12/3 漲跌的等級相關 +0.39，正值代表 12/2 跌越多的今天漲越少，本站現算）。費半 12/2 收 9,626.80（−2.59%），台北 23:31 的 9,873.45 仍低於 12/1 收盤 9,883.19。前一版（台北 21:34）對 12/2 收盤費半 −2.59% 的判斷：輝達的法律與政策風險升高（45%）、兩天大漲後的獲利回吐（30%）、10 年期殖利率站穩 5% 以上與個別弱勢股（25%）。③黃仁勳聽證：參院銀行委員會公開聽證台北 23:05 開始（PC Gamer 即時報導，時間換算成台北）。主席 Tim Scott 開場稱「We are here today, because our national security was jeopardised. It is still being jeopardised.」，並稱「When a company's technology carries profound national security implications, compliance is not an option.」。華倫 23:13 前後指控黃仁勳在中國軍方能否取得晶片、晶片走私，以及是否清點了 Megaspeed 每一顆晶片等問題上說謊，稱「these lies were not accidental」（Boston Globe 即時報導標題：Jensen Huang lied repeatedly, Elizabeth Warren says）；她 23:08 前後在場外被問到是否拆分輝達時稱「maybe it's time to break them up」。黃仁勳 23:15 宣誓，開場陳述超過時限、Scott 一度表示異議後讓他講完，23:22 前後結束時稱「did not see clearly enough until recently Nvidia's place in geopolitics」、「The company and I see more clearly now the methods China and others employ to obtain restricted technology」（PC Gamer）。本版截稿時還沒有讀到問答內容。輝達：Yahoo Finance 美東 09:33（台北 22:33）報 146.76 美元（−3.27%），本站快照 23:17 148.16（−2.35%）、23:31 148.88（−1.87%）。TipRanks 引 Cathie Wood 稱輝達約 83% 的 GPU 市占長期會降到 50% 以下（點名博通、特斯拉 Terafab、Cerebras）；24/7 Wall St. 稱 ARK 一檔基金 12/2 的輝達持股由 134,099 股減到 131,599 股。④數據與升息預期：每週初領失業金（11/28 當週，台北 21:30 公布）18.1 萬人，路透調查預估 19.5 萬人，路透稱比前一週減少 1 萬人、是 1969 年 5 月以來最低；持續領取（11/21 當週）173 萬人、增加 4.4 萬人；4 週平均 19.4 萬人（路透經 KELO、美聯社經 ClickOnDetroit）。路透引花旗的 Veronica Clark 稱「Recent labor market conditions will likely have not reflected the impact of recently tightening financial conditions」。ISM 服務業 11 月（台北 23:00 公布）55.8，高於預估與前值的 54.5（ActionForex；Yahoo Finance 行事曆列預估 54.7），新訂單 61.9（前值 55.9，PiQ 稱是 2021 年 12 月以來最高）、就業 48.9（前值 51.4，回到收縮）、物價 68.5（前值 73.0）（ActionForex、ISM 新聞稿）。智通財經（台北 21:42）稱 12 月升 1 碼機率升到近 97%；路透（台北 19:18）稱市場已大致反映 12/9 升 1 碼，1 月再升 1 碼的機率近 68%。10 年期公債殖利率本站報價 5.058%（台北 23:01），比 12/2 收盤 5.076% 低約 2 bp；BreakingTheNews 標題稱初領失業金公布後美債殖利率下跌。Finexus（美東 09:50）把道瓊開盤跌逾 450 點歸因於 Salesforce 財測與就業數據強勁引發的升息擔憂。Challenger 11 月企業宣布裁員 75,321 人、比 10 月增加 71%，以 AI 為理由的占 28%（前一版）。⑤後量子加密與加密資產：NSA、CISA 與白宮國家網路總監辦公室 12/2 要求國家安全系統加速改用 CNSA 2.0 後量子加密，亞馬遜、Anthropic、蘋果、Cloudflare、Google、微軟、OpenAI、甲骨文 8 家公司聯名支持（前一版）。比特幣本站報價台北 23:17 52,986 美元（−9.99%）、23:31 53,808（−8.60%）；Strategy −14.77%、Coinbase −9.76%、Robinhood −4.29%（本站快照 23:17）。資安與加密相關股大漲：Lattice +22.89%、Palo Alto +15.12%、F5 +13.63%、Cloudflare +13.09%、Zscaler +12.30%、Okta +12.30%、CrowdStrike +11.93%、Fortinet +11.26%、思科 +6.28%、IBM +6.16%（本站快照 23:17）。GuruFocus（美東 07:50）稱是「a sharp rotation out of digital-asset names and into companies that stand to benefit from a shift in cryptography」；Finexus（美東 09:50）稱 NSA 指引後「Cybersecurity and semiconductor stocks linked to encryption surged」，點名 Lattice、F5、Rambus（+13.36%）。Lattice 2025 年 10 月推出支援 CNSA 2.0 與 ML-KEM、ML-DSA 等後量子演算法的 MachXO5-NX TDQ FPGA（Investing.com、Lattice 官網）；GuruFocus 美東 07:15 稱 Lattice 盤前大漲時「No company news, filing or analyst action explained the move」，Finexus（美東 09:37）另稱有收購傳聞但沒有指名來源、公司未證實，本版不採用。⑥軟體、硬體與其他個股：軟體股普遍下跌——Salesforce −10.70%（第 4 季營收指引 121.4～122.9 億美元、調整後每股 3.39～3.41 美元，低於預估的 123.4 億、3.56 美元，Yahoo Finance）、AppLovin −5.35%、Workday −5.19%、ServiceNow −5.16%、Snowflake −4.24%、Intuit −4.15%、Adobe −2.63%、甲骨文 −1.87%；AI 硬體與儲存上漲——Sandisk +8.10%、Nebius +6.66%、Dell +4.95%、Super Micro +3.32%、ASML +3.01%、HPE +2.42%、Vertiv +2.04%；金融股下跌——美國銀行 −2.08%、Mastercard −1.97%、摩根大通 −1.90%、Visa −1.40%（本站快照 23:17）。其他：Anthropic +5.56%（將納入 MSCI 大型股與富時全球指數，前一版）、Hormel −13.89%（盤前公布財報）、Kroger +1.93%、Dollar General −1.63%、Newmont +4.74%。高盛 12/3 同時調整多檔晶片股評等（Investing.com 標題：美光、MKS 升評，NXP、onsemi、Camtek 降評），NXP 盤中仍 +3.59%。⑦匯市與商品：美元指數 105.012（+0.16%，台北 23:06）、歐元兌美元 1.0813（−0.41%）、美元兌日圓 160.686（−0.01%）（本站報價板）；美元兌台幣國際報價 32.946，比前一日國際報價收盤 32.901 +0.14%；新台幣台北收盤 32.946 元、比前一日台北收盤升 4.5 分（中央社，前一版），兩者比較基準不同。黃金 3,787.7 美元（+2.94%）、西德州原油 84.75 美元（−2.58%）（本站報價板台北 23:06）。⑧稍早消息：CNBC 美東 12/3 清晨引文件報導，中國長光衛星的衛星 AI 用 16 顆輝達 A800 訓練、衛星賣給伊朗革命衛隊（Newsquawk、HuggingNews 轉述；輝達稱 A800 依出口規定銷售、2023 年起停售）（前一版）。歐洲：STOXX 600 前五個交易日累計 +4.79%（Investing.com）；歐元區 10 月 PPI 年增 13.1%（預估 12.6%）、11 月服務業 PMI 終值 51.4（前一版）。亞洲：台股加權收 42,043.09 點（+791.08 點、+1.92%），外資買超 363 億元（風傳媒）；日經 225 +1.61%、恆生 −0.56%（前一版）。伊朗與俄烏：財長貝森特稱對伊朗經濟施壓滿 100 天「unequivocal success」（ANI）；CNBC 標題稱俄羅斯要求外國外交官撤離基輔（前一版）。⑨接下來的時程：以下為台北時間；黃仁勳聽證的問答進行中；12/4 05:00 美股收盤、特斯拉股東會；12/4 21:30 11 月非農（預估約 9 萬人、失業率 4.1%：美聯社引 FactSet、智通財經引 LSEG）；12/6 美股 23 小時交易上路；12/8 SpaceX 解禁；12/9 眾院情報委員會機密聽證（議員已提出要求）；12/10 03:00 聯準會決策、12/10 清晨博通財報；12/17 盧特尼克出席參院銀行委員會（前一版）；12/18 日銀決策。⑩本版說明：本版以台北 23:17（美東 10:17）的本站快照分析盤中漲跌，截稿前補上 23:31 快照，盤中數字還會變；本版分析時間台北 23:36（盤中）；指數表、週表的收盤欄仍是 2026-12-02，最新點位看各表『最新』欄。PC Gamer 即時報導只讀到台北 23:22；NBC、NPR、The Hill、Mediaite、Benzinga 本版無法讀取；Investing.com 的高盛晶片股評等只讀到標題；Finexus、PiQ、TipRanks 部分內容由網站自動產生，本版只採用有原始出處或和其他來源一致的內容，並註明來源；第 2 節的機率是主觀估計。",
  "indices": [
   {
    "key": "NDX",
@@ -157,62 +157,72 @@
  "big_move": {
   "triggered": true,
   "threshold": 2,
-  "intro": "美股 12/2（週三）收盤（相對 12/1 收盤）：費半 −2.59%、那指 100 −0.57%、標普 500 −0.04%、道瓊 +0.63%、羅素 2000 +0.55%、那斯達克綜合 −0.45%；只有費半超過 ±2%。費半 29 檔成分股 27 檔下跌，市值減少約 2,725 億美元，其中輝達一檔約 1,193 億美元（44%）；不含輝達的 28 檔市值加權 −1.99%。晚上版檢查 12/3 盤前（本站快照台北 21:34，以追蹤 ETF 推估、相對 12/2 收盤）：QQQ −0.80%、SPY −0.92%、DIA −0.95%、IWM −0.71%、SOXX −0.38%，都沒有超過 ±2%，所以本節仍分析 12/2 收盤費半的跌幅，盤前的漲跌寫在摘要第 ① 點。晚上版新事證：司法部的 Blanche 12/2 稱輝達「not a target」（Bloomberg Law 美東 14:35 報導，美股收盤前），輝達仍收 −3.16%；CNBC 12/3 清晨報導中國長光衛星用輝達 A800 訓練、衛星賣給伊朗，12/3 盤前輝達 −2.70%、不含輝達的費半成分股 +0.05%，輝達仍比其他晶片股弱；高盛把美光升到買進、摩根士丹利大降應材與科林研發目標價。這些消息多數在 12/2 收盤後才出現，只能說明壓力延續或轉向，不能直接解釋 12/2 的跌幅，因此三項比重維持下午版的 45%／30%／25%。機率為本站依新聞證據權重所作的主觀估計（合計 100%），不是統計推論。",
+  "intro": "美股 12/3（週四）盤中漲跌（台北 23:17＝美東 10:17，本站即時報價，相對 12/2 收盤）：費半 +2.00%、那指 100 +0.25%、那斯達克綜合 −0.24%、標普 500 −0.47%、道瓊 −0.67%、羅素 2000 −0.77%（指數報價台北 23:02；IWM 23:17 −0.56%）；只有費半達到 ±2%，台北 23:31 擴大到 +2.56%。費半 29 檔成分股 26 漲 3 跌、不含輝達的 28 檔市值加權 +1.98%，輝達 −2.35%；同時標普 500 有成交的 498 檔 179 漲 317 跌，軟體、金融與加密資產相關股下跌，晶片、資安與 AI 硬體上漲。開盤前（台北 21:34）盤前 SOXX 還是 −0.38%，漲幅在開盤時出現。12/2 收盤費半 −2.59% 的判斷寫在摘要第 ② 點。下面是盤中分析，之後各版會依最新情況再檢視；本報告的指數表、週表仍是 12/2 收盤。機率為本站依新聞證據權重所作的主觀估計（合計 100%），不是統計推論。",
   "causes": [
    {
     "p": 45,
-    "title": "輝達的法律與政策風險升高：法務長眾院閉門訪談後議員批「willful blindness」、稱調查「only the beginning」，司法部傳票、黃仁勳週四參院公開聽證",
+    "title": "輝達以外的晶片股普遍走高：美光獲高盛升評，超微、Marvell、設備股同步上漲，輝達的聽證與出口管制壓力沒有擴散",
     "evidence": [
-     "本站熱力圖以 12/2 收盤現算：輝達 −3.16%、市值約 −1,193 億美元，占費半市值減少（約 2,725 億美元）的 44%；不含輝達的 28 檔市值加權 −1.99%，輝達跌得比其他成分股多",
-     "PBS（美聯社，美東 12/2 15:43）：Meeks 稱「This is only the beginning」「This exoneration that the president talks about does not seem to be in place」，Mast 稱黃仁勳「willful blindness」，Moolenaar 稱「had a hard time believing」；委員會預計很快公布黃仁勳逐字稿",
-     "Yahoo Finance：輝達股價在議員檢視黃仁勳證詞後下跌，並已收到司法部傳票（證人身分）；Motley Fool：輝達下跌「amid renewed scrutiny of U.S. semiconductor exports to China」；STL.News：「Nvidia's weakness remained a notable factor in the broader technology market amid congressional scrutiny of advanced chip exports」",
-     "政策消息還沒結束：黃仁勳台北 12/3 23:00 參院銀行委員會公開聽證，國會考慮把出口管制提案放進年底國防授權法案（PBS）",
-     "下午版新增：自由財經、ETtoday、東森新聞引《紐約時報》，近 400 台輝達 AI 伺服器流向 3 家與黃樂有關的中國公司，VOCO 標題稱其中 28 台搭載 Blackwell；中央社標題：法務長揭黃樂曾求職輝達；盤後到台北 09:00 結束輝達再 −0.86%、SOXX −0.72%（本站快照）。報導公布時間本版未確認，若在收盤後才出，只能說明盤後續跌",
-     "晚上版新增：CNBC 美東 12/3 清晨引文件報導，中國長光衛星的衛星 AI 用 16 顆輝達 A800 訓練、衛星賣給伊朗革命衛隊（Newsquawk、HuggingNews 轉述；輝達稱 A800 依出口規定銷售、2023 年起停售）；12/3 盤前輝達 −2.70%、不含輝達的費半成分股 +0.05%（本站快照台北 21:34），輝達的個別壓力延續到隔天"
+     "本站快照（台北 23:17）：費半 29 檔 26 漲 3 跌，不含輝達的 28 檔市值加權 +1.98%、輝達 −2.35%；依 Nasdaq 費半編製規則（前三大權重上限 12%／10%／8%、其餘 4%）套 12/2 市值粗估，Marvell、Lattice 各貢獻約 +0.22 個百分點，超微 +0.18、美光 +0.17、科林研發 +0.14、KLA +0.13、台積電 ADR +0.13，輝達只拖累約 −0.28，合計約 +1.85%（實際 +2.00%）",
+     "TipRanks（格林威治 12:45 更新）：高盛 James Schneider 把美光由中立升到買進、目標價由 1,250 降到 1,100 美元，理由是 DRAM 供給吃緊與「compelling tactical entry point」；美光盤中 +4.17%（台北 23:17）、23:31 +5.21%（本站快照）",
+     "智通財經（Longbridge，台北 22:59）：費半盤中漲 2.00% 到 9,819.51 點，超微 +4.97%、美光 +4.28%、英特爾 +2.13%、台積電 +1.26%、ASML +2.82%，輝達 −1.49%；24/7 Wall St.（美東 09:11）：超微「moving in the opposite direction from NVIDIA」",
+     "本站盤中走勢（每 15 分鐘一格、市值加權）：不含輝達的費半成分股台北 21:34 盤前 +0.05%（前一版），開盤第一格（22:30）+1.78%、23:15 起 +1.98%；輝達在 23:00（聽證開始）那格由 −1.73% 擴大到 −2.69%，其他晶片股那格只由 +1.83% 降到 +1.57%"
     ],
-    "counter": "輝達是證人、不是調查對象，並稱配合政府所有資訊要求；設備與類比股（Analog Devices −4.72%、應材 −4.15%、Lam Research −3.88%）跌幅比輝達大，這些股票和輝達的出口管制調查沒有直接關係。晚上版補充：司法部的 Blanche 12/2 在 Fox News 稱輝達「not a target of an investigation and they haven't been」（Bloomberg Law 美東 14:35 報導，美股收盤前），輝達仍收 −3.16%，可見當天的賣壓不只來自司法調查。",
+    "counter": "超微、Marvell 與設備股本版沒有找到可靠的當日公司消息（Finexus 稱超微財務長重申 2027 年營收成長逾 80% 等，沒有原始出處，本版不採用）；12/2 跌最多的成分股今天沒有反彈比較多（12/2 與 12/3 漲跌的等級相關 +0.39，本站現算），不像單純的超跌反彈；費半有權重上限，同一批股票用純市值加權只 +0.56%，指數的 2% 有一部分是權重結構造成的。",
     "tags": [
-     "corp",
-     "pol",
-     "trade",
-     "tech"
-    ]
-   },
-   {
-    "p": 30,
-    "title": "11/30、12/1 兩天大漲 7.58% 之後的獲利回吐，資金轉向醫療、支付與傳產：道瓊、羅素上漲，標普 500 有 324 檔上漲",
-    "evidence": [
-     "費半 11/30 +2.74%、12/1 +4.71%，兩天合計 +7.58%（本站報價板）；12/2 回吐 2.59% 後一週仍 +4.79%",
-     "本站熱力圖以 12/2 收盤現算：那指 100 成分股裡 12/1 漲最多的五分之一（平均 +6.39%）12/2 平均 −1.05%，12/1 跌最多的五分之一（平均 −1.94%）12/2 平均 +0.79%",
-     "類股輪動：禮來 +2.54%、聯合健康 +2.49%、安進 +3.38%、Visa +1.92%、Mastercard +1.78%；道瓊 +0.63%、羅素 2000 +0.55%（本站快照）；Motley Fool 標題「Dow Surges While Nasdaq Slides as Investors Flee Tech Stocks」，公用事業、醫療保健領漲",
-     "StockTitan 引路透（美東午後）：AI 股在連三個交易日上漲後拖累那斯達克；JBizNews：投資人在近期 AI 股反彈與油價走高之間權衡",
-     "下午版新增：台股加權 12/3 +1.92%、日經 +1.61%（本站報價板、時事通信），台北 16:30 小那指 100 期貨 +98.25 點（富聯網標題），亞洲晶片股沒有跟著美股費半下跌",
-     "晚上版新增：12/3 盤前賣壓擴散到大型科技與金融股，標普 500 有成交的成分股市值加權 −0.95%、不含輝達的費半成分股反而 +0.05%（本站快照台北 21:34），晶片股沒有比大盤弱；高盛 12/3 把美光升到「買進」（盤前 +1.92%），鉅亨網標題引美銀稱半導體需求沒有放緩跡象"
-    ],
-    "counter": "「回吐」描述的是現象、不是新消息；費半內部 12/1 漲幅與 12/2 跌幅的等級相關係數是 +0.38（12/1 漲越多的反而跌較少，例如超微 12/1 +8.40%、12/2 只 −1.28%），不支持「漲多的跌多」。",
-    "tags": [
-     "mkt",
-     "tech"
-    ]
-   },
-   {
-    "p": 25,
-    "title": "10 年期殖利率站穩 5% 以上壓抑估值，加上個別弱勢股：Astera Labs −8.30%、Skyworks −8.36%、Credo −3.42%",
-    "evidence": [
-     "財政部 12/2 收盤 10 年期 5.07%、2 年期 4.86%（本站 data/treasury.json）；10 年期盤中 5.076%、11/19 以來最高（GSM Global News）",
-     "Motley Fool 把晶片與 AI 股走弱歸因於「elevated valuations, rising Treasury yields, and regulatory uncertainty」，稱 10 年期站上 5% 是科技股估值的「additional challenge」",
-     "Credo 12/1 盤後財報後續跌 3.42%（前一版：毛利率指引低於上季、單一客戶占營收約一半）；Astera Labs −8.30%、Skyworks −8.36%（本站快照）；The Company Chronicle 引 Piper Sandler 的 Craig Johnson：「We've entered a bear market for these semiconductor stocks」，費半比 6/22 高點低約三分之一",
-     "晚上版新增：摩根士丹利把應材目標價由 507 降到 375 美元、科林研發由 339 降到 248 美元（MarketScreener 標題，台北 12/3 19:27），反映設備股估值壓力，但發布時間在 12/2 收盤後；CNBC 標題稱 12/3 美債殖利率回落"
-    ],
-    "counter": "10 年期單日只上升 1 bp，不是新的利率衝擊；Marvell 財報後收盤反而 +0.16%；Astera Labs、Skyworks 本版沒有找到當天公司消息，這幾檔市值小，解釋不了輝達、台積電的跌幅。",
-    "tags": [
-     "bond",
      "mkt",
      "tech",
      "corp"
     ]
+   },
+   {
+    "p": 30,
+    "title": "NSA 後量子加密指引帶動加密相關晶片與資安股：Lattice +22.89% 是費半漲最多的成分股，Palo Alto +15.12%、CrowdStrike +11.93%",
+    "evidence": [
+     "本站快照（台北 23:17）：Lattice +22.89%（費半粗估貢獻約 +0.22 個百分點）、Palo Alto +15.12%、F5 +13.63%、Cloudflare +13.09%、Zscaler +12.30%、Okta +12.30%、CrowdStrike +11.93%、Fortinet +11.26%、思科 +6.28%、IBM +6.16%；比特幣 −9.99%、Strategy −14.77%、Coinbase −9.76%",
+     "GuruFocus（美東 07:50）：資金「a sharp rotation out of digital-asset names and into companies that stand to benefit from a shift in cryptography」，把 Lattice 列為「hardware for post-quantum cryptography」；Finexus（美東 09:50）：NSA 指引後「Cybersecurity and semiconductor stocks linked to encryption surged」，點名 Lattice、F5、Rambus",
+     "Lattice 2025 年 10 月推出支援 CNSA 2.0 與 ML-KEM、ML-DSA 等後量子演算法的 MachXO5-NX TDQ FPGA（Investing.com 2025/10/13、Lattice 官網 2026/6/25），對應 NSA 12/2 要求國家安全系統加速改用 CNSA 2.0（前一版）",
+     "StockTitan（美東 09:08 更新）：資安與量子股盤前上漲、加密股下跌，「a day after the National Security Agency urged a faster move to post-quantum cryptography」"
+    ],
+    "counter": "費半成分股裡只有 Lattice 被報導明確連到後量子加密，它的權重小（粗估約 0.95%）；GuruFocus 美東 07:15 稱 Lattice 盤前大漲時「No company news, filing or analyst action explained the move」；Finexus（美東 09:37）另稱有收購傳聞，但沒有指名來源、公司未證實，本版不採用；大漲的資安股多數是軟體公司，不在費半裡。",
+    "tags": [
+     "tech",
+     "pol",
+     "mkt",
+     "crypto"
+    ]
+   },
+   {
+    "p": 25,
+    "title": "資金撤出軟體、大型網路與金融股，轉向晶片與 AI 硬體：Salesforce 財測後 −10.70%，ServiceNow、Workday 跌逾 5%，Dell、Super Micro 上漲",
+    "evidence": [
+     "本站熱力圖現算（台北 23:17）：標普 500 類股金融 −1.72%、通訊服務 −1.31%、非必需消費 −1.05%，資訊科技 +0.16%；軟體 Salesforce −10.70%、AppLovin −5.35%、Workday −5.19%、ServiceNow −5.16%、Intuit −4.15%、微軟 −1.83%，AI 硬體 Nebius +6.66%、Dell +4.95%、Super Micro +3.32%、HPE +2.42%",
+     "Yahoo Finance：Salesforce 第 4 季營收指引 121.4～122.9 億美元、調整後每股 3.39～3.41 美元，低於預估的 123.4 億、3.56 美元",
+     "Finexus（美東 09:50）：道瓊開盤跌逾 450 點，歸因於 Salesforce 財測與就業數據強勁引發的升息擔憂；聯合新聞網（台北 22:50）、世界新聞網（美東 10:08）：大盤下跌「主因受到輝達下跌拖累，以及人工智慧（AI）可能威脅現有的數位基礎建設」",
+     "初領失業金 18.1 萬人（路透稱 1969 年 5 月以來最低）、ISM 服務業 55.8（預估 54.5），智通財經稱 12 月升 1 碼機率近 97%；10 年期殖利率反而小降到 5.058%（本站報價，台北 23:01），沒有新的利率衝擊"
+    ],
+    "counter": "沒有來源直接說資金由軟體轉進晶片，這是依同一時段的漲跌推論；升息預期升高通常也會壓抑高估值的晶片股，解釋不了晶片為何上漲；軟體股下跌有 Salesforce 財測這個個別原因。",
+    "tags": [
+     "mkt",
+     "corp",
+     "jobs",
+     "rate"
+    ]
    }
-  ]
+  ],
+  "live": {
+   "session": "2026-12-03",
+   "phase": "盤中",
+   "asof": "2026-12-03T15:17:00Z",
+   "moves": {
+    "NDX": 0.25,
+    "SOX": 2.0,
+    "SPX": -0.47,
+    "DJI": -0.67,
+    "RUT": -0.77,
+    "IXIC": -0.24
+   }
+  }
  },
  "weekly": {
   "range": "2026-11-27 → 2026-12-02（本週三；收盤÷上週五 11/27 收盤現算；括號內附 12/2 單日）",
@@ -607,21 +617,18 @@
     "cap": "3.66 兆",
     "px": "151.72",
     "wk": "−3.16%",
-    "news": "12/2 收 151.72（−3.16%）；12/3 盤前 147.63 美元（−2.70%，本站快照台北 21:34），市值約 −987 億美元。CNBC 美東 12/3 清晨引文件報導：中國長光衛星的 AI 用 16 顆 A800 訓練、衛星賣給伊朗革命衛隊（Newsquawk、HuggingNews 轉述；輝達稱依出口規定銷售、2023 年起停售）。黃仁勳台北今晚 23:00 參院銀行委員會公開聽證，講稿稱「no company alone can stop smuggling」（The Boston Report）；司法部的 Blanche 12/2 稱輝達「not a target」（Bloomberg Law）。",
-    "impact": "新報導把輝達晶片和伊朗攻擊連在一起，聽證與國會後續（12/9 情報委員會、12/17 盧特尼克）若推動更嚴的出口管制，可能壓抑 AI 硬體供應鏈；Teter 與黃仁勳說法是否矛盾也是今晚焦點。",
+    "news": "12/2 收 151.72（−3.16%）；12/3 盤中台北 23:17 148.16 美元（−2.35%）、23:31 −1.87%（本站快照），Yahoo Finance 美東 09:33（台北 22:33）報 146.76（−3.27%）。黃仁勳參院銀行委員會公開聽證台北 23:05 開始：主席 Tim Scott 稱「compliance is not an option」，華倫指控黃仁勳在晶片走私、Megaspeed 等問題上說謊（「these lies were not accidental」），場外稱「maybe it's time to break them up」；黃仁勳開場稱「did not see clearly enough until recently Nvidia's place in geopolitics」（PC Gamer 即時報導、Boston Globe 標題）。TipRanks 引 Cathie Wood 稱輝達約 83% 的 GPU 市占長期會降到 50% 以下。CNBC 前一晚報導的長光衛星（伊朗）案仍是背景（前一版）。",
+    "impact": "聽證焦點是國安與出口管制合規，華倫提到拆分；12/9 眾院情報委員會、12/17 盧特尼克出席參院銀行委員會若推動更嚴的管制，可能壓抑輝達與 AI 硬體需求。盤中其他晶片股沒有跟跌（費半不含輝達的成分股 +1.98%，台北 23:17），目前賣壓集中在輝達。",
     "win": [
      "—"
     ],
     "lose": [
-     "NVDA",
-     "SMCI",
-     "TSM"
+     "NVDA"
     ],
     "tags": [
      "corp",
      "pol",
-     "trade",
-     "geo"
+     "trade"
     ]
    },
    {
@@ -870,6 +877,118 @@
   ]
  },
  "sources": [
+  {
+   "t": "本站即時報價：heatmap-live 分支 us.json（台北 12/3 23:17 快照為主，截稿前補 23:31：指數、成分股、比特幣、黃金、原油、美元、VIX、10 年期殖利率）",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+  },
+  {
+   "t": "本站熱力圖 data/heatmap/latest.json（成分股與 12/2 收盤市值；盤中漲跌用台北 23:17 快照現算）",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/main/data/heatmap/latest.json"
+  },
+  {
+   "t": "Nasdaq：PHLX Semiconductor Sector Index（費半）編製規則（修正市值加權；前三大權重上限 12%／10%／8%、其餘 4%；每季調整）",
+   "u": "https://indexes.nasdaq.com/docs/Methodology_SOX.pdf"
+  },
+  {
+   "t": "智通財經（Longbridge，格林威治 12/3 14:59＝台北 22:59）：Philadelphia Semiconductor Index rises 2% intraday",
+   "u": "https://longbridge.com/en/news/307635140"
+  },
+  {
+   "t": "TipRanks（格林威治 12/3 12:45 更新）：Why Micron Stock Is Rising, While Chip Stocks Nvidia, AVGO, and AMD Are Falling in Pre-Market Today（高盛升評美光、Cathie Wood 談輝達市占）",
+   "u": "https://www.tipranks.com/news/why-micron-stock-is-rising-while-chip-stocks-nvidia-avgo-and-amd-are-falling-in-pre-market-today-december-3"
+  },
+  {
+   "t": "Investing.com（12/3）：Goldman shuffles chip ratings: Micron, MKS up; NXP, Onsemi, Camtek down（標題）",
+   "u": "https://www.investing.com/news/stock-market-news/goldman-shuffles-chip-ratings-micron-mks-up-nxp-onsemi-camtek-down-5064440"
+  },
+  {
+   "t": "24/7 Wall St.（美東 12/3 09:11）：NVIDIA Falls 3% Ahead of Jensen Huang's Senate Hearing as Cathie Wood Trims Stake; Broadcom Holds Steady, AMD Little Changed",
+   "u": "https://247wallst.com/investing/2026/12/03/nvidia-falls-3-ahead-of-jensen-huangs-senate-hearing-as-cathie-wood-trims-stake-broadcom-holds-steady-amd-little-changed/"
+  },
+  {
+   "t": "PC Gamer 即時報導（格林威治 12/3 15:05～15:22＝台北 23:05～23:22）：Jensen Huang's public committee hearing（Scott、華倫發言，黃仁勳宣誓與開場陳述）",
+   "u": "https://www.pcgamer.com/hardware/live/news/live-jensen-huangs-public-committee-hearing-is-today/"
+  },
+  {
+   "t": "The Boston Globe 即時報導（12/3）：Jensen Huang lied repeatedly, Elizabeth Warren says, as Nvidia CEO testifies before Senate committee（標題與聽證前背景）",
+   "u": "https://www.bostonglobe.com/2026/12/03/nation/nvidia-jensen-huang-senate-hearing-live-updates/"
+  },
+  {
+   "t": "The National（格林威治 12/3 15:06 更新）：US Senate questions Nvidia's Jensen Huang about China, export laws and espionage",
+   "u": "https://www.thenationalnews.com/future/technology/2026/12/03/us-senate-to-question-nvidias-jensen-huang-about-china-export-laws-and-espionage/"
+  },
+  {
+   "t": "Yahoo Finance 即時報導（美東 12/3 08:53 更新）：Dow, S&P 500, Nasdaq futures drop, crypto plunges amid encryption fears（輝達美東 09:33 −3.27%、Salesforce 指引）",
+   "u": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-3-dow-sp-500-nasdaq-crypto-encryption-135336408.html"
+  },
+  {
+   "t": "路透（KELO 轉載，12/3）：US weekly jobless claims drop to more than 57-year low（初領 18.1 萬、預估 19.5 萬、1969 年 5 月以來最低、持續領取 173 萬）",
+   "u": "https://kelo.com/2026/12/03/us-weekly-jobless-claims-decline-further-3/"
+  },
+  {
+   "t": "美聯社（ClickOnDetroit 轉載，12/3）：US unemployment claims tumble to 181,000 as layoffs remain scarce（4 週平均 19.4 萬、非農預估 9 萬）",
+   "u": "https://www.clickondetroit.com/business/2026/12/03/us-unemployment-claims-tumble-to-181000-as-layoffs-remain-scarce/"
+  },
+  {
+   "t": "智通財經（Longbridge，格林威治 12/3 13:42）：U.S. Initial Jobless Claims Drop to 181,000; Fed Rate Hike Next Week Almost Certain（12 月升息機率近 97%）",
+   "u": "https://longbridge.com/en/news/307624625"
+  },
+  {
+   "t": "路透（Yahoo Finance，美東 12/3 06:18）：Wall St futures fall as investors await Nvidia CEO Huang's Senate hearing（1 月再升 1 碼機率近 68%）",
+   "u": "https://finance.yahoo.com/markets/stocks/articles/wall-st-futures-fall-investors-111841181.html"
+  },
+  {
+   "t": "ISM（PR Newswire，美東 12/3 10:00）：Services PMI at 55.8%; November 2026 ISM Services PMI Report",
+   "u": "https://www.prnewswire.com/news-releases/services-pmi-at-55-8-november-2026-ism-services-pmi-report-302955892.html"
+  },
+  {
+   "t": "ActionForex（格林威治 12/3 15:08）：US ISM Services Rises to 55.8 as New Orders Surge but Employment Contracts",
+   "u": "https://www.actionforex.com/live-comments/662993-us-ism-services-rises-to-55-8-as-new-orders-surge-but-employment-contracts/"
+  },
+  {
+   "t": "PiQ（12/3）：US services PMI rises to 55.8 in November as orders hit near five-year high",
+   "u": "https://piqmarkets.com/story/us-services-pmi-rises-to-55-8-in-november-as-orders-hit-near-five-year-high"
+  },
+  {
+   "t": "BreakingTheNews（12/3）：US Treasury yields fall after jobs data（標題）",
+   "u": "https://breakingthenews.net/Article/US-Treasury-yields-fall-after-job-data/67693625"
+  },
+  {
+   "t": "Finexus（美東 12/3 09:50）：Dow Drops 450 Points as Salesforce Outlook and Strong Jobs Data Fuel Rate Hike Fears",
+   "u": "https://api.finexus.net/api/news/earnings/132388/html"
+  },
+  {
+   "t": "Finexus（美東 12/3 09:37）：Lattice Semiconductor (LSCC) Rockets 19% on Reported Takeover Bid（收購傳聞沒有指名來源、公司未證實，本版不採用）",
+   "u": "https://api.finexus.net/api/news/earnings/132367/html"
+  },
+  {
+   "t": "GuruFocus（美東 12/3 07:50）：MSTR, COIN, IONQ: Crypto Stocks Slide as Quantum and Cybersecurity Shares Surge",
+   "u": "https://www.gurufocus.com/news/9237553/mstr-coin-ionq-crypto-stocks-slide-as-quantum-and-cybersecurity-shares-surge"
+  },
+  {
+   "t": "GuruFocus（美東 12/3 07:15）：Lattice (LSCC) Stock Jumps 9.5% Premarket Without Company News",
+   "u": "https://www.gurufocus.com/news/9237360/lattice-lscc-stock-jumps-95-premarket-without-company-news"
+  },
+  {
+   "t": "StockTitan 即時報導（美東 12/3 09:08 更新）：Cybersecurity Stocks Rise a Day After NSA Encryption Warning",
+   "u": "https://www.stocktitan.net/articles/stock-market-today-live-december-3-2026"
+  },
+  {
+   "t": "Lattice 官網部落格（2026/6/25）：The 2030 PQC Deadline Is Real（MachXO5-NX TDQ 支援 CNSA 2.0、ML-KEM、ML-DSA）",
+   "u": "https://www.latticesemi.com/Blog/2026/06/25/22/17/The-2030-PQC-Deadline-Is-Real-How-the-New-Federal-Mandate-Rewrites-the-PQC-Playbook-and-"
+  },
+  {
+   "t": "Investing.com（2025/10/13）：Lattice introduces first FPGA with post-quantum cryptography support",
+   "u": "https://za.investing.com/news/company-news/lattice-introduces-first-fpga-with-postquantum-cryptography-support-93CH-3916749"
+  },
+  {
+   "t": "聯合新聞網（台北 12/3 22:50）：美股早盤／加密安全性疑慮拖累大盤 資安股噴漲、台積電ADR漲近1%",
+   "u": "https://udn.com/news/story/6811/9918991"
+  },
+  {
+   "t": "世界新聞網（美東 12/3 10:08）：美股早盤／加密安全性疑慮拖累大盤 資安股噴漲",
+   "u": "https://www.worldjournal.com/wj/story/121477/9919028"
+  },
   {
    "t": "本站即時報價：heatmap-live 分支 us.json（台北 12/3 21:34 快照：盤前 ETF 與成分股、比特幣、黃金、原油、美元、日圓、歐元、VIX）",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
@@ -1354,15 +1473,15 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "美元指數 105.004、單日 +0.16%（本站報價板台北 21:24），沒有急拉；10 年期殖利率在報價板仍是 12/2 收盤 5.076%，CNBC 標題稱 12/3 殖利率回落",
-   "美股盤前那指 100（以 QQQ 推估）−0.80%、標普 500（SPY）−0.92%，西德州 −2.45%，但黃金 +2.94% 上漲、美元指數小漲 0.16%，不是美元急拉或恐慌搶現金；美元也沒有下跌，不是資金撤離美元資產。下跌主因是比特幣與加密資產重挫、輝達與軟體股走弱"
+   "美元指數 105.01、單日 +0.16%（本站報價板台北 23:06），沒有急拉；10 年期殖利率 5.058%，比 12/2 收盤 5.076% 低約 2 bp（台北 23:01），初領失業金 18.1 萬人、ISM 服務業 55.8 公布後殖利率沒有上升",
+   "美股盤中那指 100 +0.25%、標普 500 −0.47%（台北 23:17），黃金 +2.94%、西德州原油 −2.58%：美元小漲但殖利率下降、黃金上漲，不是美元急拉或恐慌搶現金；美元沒有下跌，也不是資金撤離美元資產。今天的漲跌主要來自類股輪動（晶片與資安漲、軟體與金融跌）和比特幣重挫"
   ],
   "twd_reasons": [
    "新台幣 12/3 台北收盤 32.946 元、升 4.5 分（中央社）；中央社、經濟日報標題歸因台股攻高帶動熱錢回流",
    "外資 12/3 買超台股 363 億元、三大法人合計買超 526.47 億元（風傳媒、中央社）"
   ],
   "holders": {
-   "etf": "美股 ETF 盤前下跌（QQQ −0.80%、SPY −0.92%，台北 21:34），新台幣台北收盤又升 4.5 分（約 0.14%），換成台幣虧損略為擴大；正式開盤後還可能變動。",
+   "etf": "美股盤中漲跌互見：那指 100（QQQ）+0.24%、標普 500（SPY）−0.48%、費半 ETF（SOXX）+2.14%（台北 23:17）；換成台幣的報酬見上表（用美元兌台幣國際報價現算），收盤前還會變動。",
    "usd": "新台幣 12/3 台北收盤升 4.5 分到 32.946 元（中央社），美元存款換成台幣今天小幅減少。",
    "tw": "台股 12/3 收 42,043.09 點、大漲 791.08 點（+1.92%），外資買超 363 億元（風傳媒），台幣同步升值，股匯雙漲（自由財經標題）。"
   },
@@ -1371,71 +1490,71 @@
    "date": "12/3",
    "src": "風傳媒（三大法人合計買超 526.47 億元，中央社）"
   },
-  "asof": "2026-12-03T13:34:31Z",
+  "asof": "2026-12-03T15:36:55Z",
   "data": {
    "dxy": {
-    "v": 105.004,
+    "v": 105.008,
     "prev": 104.84,
     "wk": 104.01,
     "d1": 0.16,
     "w1": 0.96,
-    "t": "2026-12-03T13:24:00Z"
+    "t": "2026-12-03T15:25:59Z"
    },
    "usdtwd": {
-    "v": 32.963,
+    "v": 32.949,
     "prev": 32.901,
     "wk": 32.9179,
-    "d1": 0.19,
-    "w1": 0.14,
-    "t": "2026-12-03T13:34:00Z"
+    "d1": 0.15,
+    "w1": 0.09,
+    "t": "2026-12-03T15:35:59Z"
    },
    "us10y": {
-    "v": 5.076,
-    "prev": 5.054,
+    "v": 5.06,
+    "prev": 5.076,
     "wk": 4.936,
-    "d1": 0.022,
-    "w1": 0.14,
-    "t": "2026-12-02T19:59:54Z"
+    "d1": -0.016,
+    "w1": 0.124,
+    "t": "2026-12-03T15:20:55Z"
    },
    "gold": {
-    "v": 3787.5,
+    "v": 3782.5,
     "prev": 3679.5,
     "wk": 3639.6,
-    "d1": 2.94,
-    "w1": 4.06,
-    "t": "2026-12-03T13:24:01Z"
+    "d1": 2.8,
+    "w1": 3.93,
+    "t": "2026-12-03T15:25:59Z"
    },
    "wti": {
-    "v": 84.86,
+    "v": 84.93,
     "prev": 86.99,
     "wk": 83.08,
-    "d1": -2.45,
-    "w1": 2.14,
-    "t": "2026-12-03T13:23:59Z"
+    "d1": -2.37,
+    "w1": 2.23,
+    "t": "2026-12-03T15:25:59Z"
    },
    "ndx": {
-    "v": 27367.555,
-    "prev": 27523.77,
+    "v": 27511.078,
+    "prev": 27367.56,
     "wk": 26726.39,
-    "d1": -0.57,
-    "w1": 2.4,
-    "t": "2026-12-02T22:15:59Z"
+    "d1": 0.52,
+    "w1": 2.94,
+    "t": "2026-12-03T15:36:00Z"
    },
    "spx": {
-    "v": 7401.26,
-    "prev": 7404.2,
+    "v": 7381.39,
+    "prev": 7401.26,
     "wk": 7297.49,
-    "d1": -0.04,
-    "w1": 1.42,
-    "t": "2026-12-02T21:29:45Z"
+    "d1": -0.27,
+    "w1": 1.15,
+    "t": "2026-12-03T15:36:00Z"
    },
    "sox": {
-    "v": 9626.798,
-    "prev": 9883.19,
+    "v": 9865.063,
+    "prev": 9626.8,
     "wk": 9186.71,
-    "d1": -2.59,
-    "w1": 4.79,
-    "t": "2026-12-02T22:15:59Z"
+    "d1": 2.47,
+    "w1": 7.38,
+    "t": "2026-12-03T15:35:57Z"
    },
    "twii": {
     "v": 42043.09,
@@ -1445,22 +1564,8 @@
     "w1": null,
     "t": "2026-12-03T05:31:00Z"
    },
-   "ndx_now": {
-    "d1": -0.8,
-    "etf": "QQQ",
-    "phase": "盤前",
-    "px": 660.9533,
-    "base": 666.26,
-    "t": "2026-12-03T13:33:58Z"
-   },
-   "spx_now": {
-    "d1": -0.92,
-    "etf": "SPY",
-    "phase": "盤前",
-    "px": 732.07,
-    "base": 738.86,
-    "t": "2026-12-03T13:33:57Z"
-   }
+   "ndx_now": null,
+   "spx_now": null
   }
  }
 }
