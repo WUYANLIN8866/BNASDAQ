@@ -779,9 +779,10 @@
   // 2026-11-18 15:50 user: 「列表沒有 50% 以上的」——頂部的最佳值來自新一輪搜尋（top），那一輪的候選還沒進入 5 關驗證，所以不在 cands。
   // 把「比 cands 裡最新一輪還新、且年化高於目標」的 top 列成「待驗證」列，數字只用已公開的年化與來源階段。
   const roundOf = t => { const m = /第\s*(\d+)\s*輪/.exec(String(t || '')); return m ? +m[1] : null; };
-  // 2026-12-04 Eric：第 18 輪起改成「1990～2019 訓練、2020 起測試」，目標＝測試集高於現行最佳模型（快照 bar.basis＝'test'）。
-  // 搜尋中的數字是訓練集或全期的，不能拿來和測試集目標比 → 這時不列「待驗證」、不算差距。
-  const testBar = d => !!(d && d.bar && d.bar.basis === 'test');
+  // 2026-12-04 Eric：第 18 輪起改成「1990～2019 訓練、2020 起測試」。快照 bar.basis：'full'（09:43 過關線 v2：1990 年起全期高於現行最佳模型、
+  // 2020 年起測試集不輸 2 倍長抱）或 'test'（v1：測試集高於現行最佳模型）。搜尋中的數字（第 17 輪以前的 2000～2026 全期、第 18 輪起的訓練集）
+  // 不能拿來和這個目標比 → 這時不列「待驗證」、不算差距。
+  const testBar = d => !!(d && d.bar && (d.bar.basis === 'test' || d.bar.basis === 'full'));
   function pendingTop(d) {
     if (testBar(d)) return [];
     const C = Array.isArray(d.cands) ? d.cands : [], T = Array.isArray(d.top) ? d.top : [];
@@ -803,9 +804,10 @@
       tile('本階段進度', pct(d.stage_pct, 1), d.stage ? esc(d.stage) : '—'),
       tile('累計已回測組數', full(d.tested), `涵蓋 ${full(d.types_tested)} 種方法組合`, 'fit'),
       // 2026-11-18 15:50 user: 「還差 -4.50」看不懂 → 超過目標時改寫「已高出」；最佳值來自還沒驗證的新一輪搜尋時一併註明
-      tb ? tile('第 18 輪起的目標', '測試集 > ' + pct(tb.cagr),
-        '2020 年起的年化需高於現行最佳模型同區間，且穩定・' + (tb.tested_n ? `已測 ${nf.format(tb.tested_n)} 個，最高 ${pct(tb.tested_best)}` : '尚無候選完成測試') +
-        (d.best != null ? `・第 17 輪以前最佳 ${pct(d.best)}（全期數字，不能直接比）` : ''))
+      tb ? tile('第 18 輪起的目標', (tb.basis === 'full' ? '全期 > ' : '測試集 > ') + pct(tb.cagr),
+        (tb.basis === 'full' ? `1990 年起全期年化需高於現行最佳模型同區間，2020 年起的測試集不輸 2 倍長抱（${pct(tb.test_floor)}），且參數 ±10% 穩定` : '2020 年起的年化需高於現行最佳模型同區間，且穩定') +
+        '・' + (tb.tested_n ? `已驗收 ${nf.format(tb.tested_n)} 個，最高 ${pct(tb.tested_best)}` : '尚無候選完成驗收') +
+        (d.best != null ? `・第 17 輪以前最佳 ${pct(d.best)}（2000～2026，不能直接比）` : ''))
       : tile('目前最佳候選年化報酬', pct(d.best), `目標 ${pct(d.target)}${d.mdd_target != null ? `（最大回撤需小於 ${pct(-d.mdd_target)}）` : ''}${gap == null ? '' : gap > 0 ? `，還差 ${gap.toFixed(2)} 個百分點` : `，已高出 ${(-gap).toFixed(2)} 個百分點`}${pendingTop(d).length && pendingTop(d)[0].best >= d.best - 1e-12 ? `（第 ${pendingTop(d)[0].round} 輪搜尋中的數字，尚待驗證）` : ''}`),
       // 2026-11-13: pass count as a 5-tuple, one figure per gate in the order of the list at the foot of the page
       // (cumulative: the k-th figure = candidates that passed gates 1..k, so the last one = passed everything)
@@ -819,7 +821,7 @@
         `<div class="v">${full(d.tokens.total)}</div></div>` : '',          // total only (user 12:30: no per-machine figures)
     ].join('');
     // 2026-12-02 站主「最新策略探索進度的所有區塊都改成可以收合」：收合時摘要列照樣看得到重點
-    if ($('xp-kv-count')) $('xp-kv-count').textContent = tb ? `（本階段 ${pct(d.stage_pct, 1)}・第 18 輪起目標：測試集 > ${pct(tb.cagr)}）` : `（本階段 ${pct(d.stage_pct, 1)}・最佳候選年化 ${pct(d.best)}）`;
+    if ($('xp-kv-count')) $('xp-kv-count').textContent = tb ? `（本階段 ${pct(d.stage_pct, 1)}・第 18 輪起目標：${tb.basis === 'full' ? '全期' : '測試集'} > ${pct(tb.cagr)}）` : `（本階段 ${pct(d.stage_pct, 1)}・最佳候選年化 ${pct(d.best)}）`;
     // progress bar of the active stage
     const p = d.stage_pct || 0;
     $('xp-stage').textContent = d.stage || '—';
@@ -841,7 +843,7 @@
     $('c-best').innerHTML = ''; $('c-tested').innerHTML = '';
     if (H.length > 1 && window.BN && BN.charts) {
       BN.charts.line($('c-best'), {
-        title: '目前最佳候選的年化報酬率', sub: (tb ? '第 17 輪以前的全期（2000～2026）數字；第 18 輪起改看 2020 年起的測試集，目標不畫在這張圖上' : '每次發現更好的組合就上升；虛線為新策略必須超過的門檻') + (gapNote ? '；' + gapNote : ''), x, xPos, xTicksAt, bands, xLabel, height: 300,
+        title: '目前最佳候選的年化報酬率', sub: (tb ? '第 17 輪以前的 2000～2026 數字；第 18 輪起改用 1990 年起的資料驗收，目標不畫在這張圖上' : '每次發現更好的組合就上升；虛線為新策略必須超過的門檻') + (gapNote ? '；' + gapNote : ''), x, xPos, xTicksAt, bands, xLabel, height: 300,
         yfmt: v => v.toFixed(1) + '%', tipfmt: v => v.toFixed(2) + '%',
         series: [
           { name: '目前最佳候選', short: '最佳候選', values: H.map(h => h[2] == null ? null : h[2] * 100), color: 'var(--s-fund)', width: 2.5 },

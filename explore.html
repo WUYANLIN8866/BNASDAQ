@@ -186,12 +186,14 @@ button.badge.xp-ctl:disabled { opacity: .6; cursor: progress; }
   <h2 id="bar">新策略必須同時通過的門檻</h2>
   <details class="xp-box" id="xp-bar-box" open>
     <summary><span>五道門檻與運算說明 <span class="xp-box-hint">（點這裡收合／展開）</span></span></summary>
-    <p><b>第 18 輪起（2026-12-04 改）：</b>1990 年 3 月～2019 年 12 月當「訓練集」，門檻、參數與排名只用訓練集決定；2020 年 1 月起當「測試集」，只拿來驗收，每輪最多 20 個候選看一次測試集成績。新策略要同時做到：</p>
+    <p><b>第 18 輪起（2026-12-04 改）：</b>1990 年 3 月～2019 年 12 月當「訓練集」，門檻、參數與排名只用訓練集決定；2020 年 1 月起當「測試集」，只拿來驗收，每輪最多 20 個候選看一次驗收成績。新策略要同時做到：</p>
     <ol class="steps">
-      <li><b>突破：</b>測試集（2020 年 1 月起）的年化報酬率高於現行最佳模型同區間的成績。</li>
-      <li><b>穩定：</b>訓練集與測試集的年化報酬率差距不超過 10 個百分點；所有參數各上下調整 10% 後，兩段的年化報酬率都不崩塌（第 5 百分位高於 QQQ 長期持有、中位數高於 2 倍長期持有）；測試集的日線最大回撤不比現行最佳模型同區間深。</li>
+      <li><b>突破：</b>1990 年起的全期年化報酬率高於現行最佳模型同區間的成績。</li>
+      <li><b>測試集底線：</b>2020 年 1 月起的年化報酬率不低於 2 倍長期持有。</li>
+      <li><b>穩定：</b>所有參數各上下調整 10% 後，全期年化報酬率的第 5 百分位仍高於 QQQ 長期持有、中位數仍高於 2 倍長期持有。</li>
       <li><b>不使用未來資訊：</b>同下方第 4 點。</li>
     </ol>
+    <p>訓練集與測試集各自的成績、兩段差距、測試集的最大回撤一併列出供參考，不作為過關條件。</p>
     <p><b>第 17 輪以前</b>沿用下列五道門檻（全期 2000～2026）：</p>
     <ol class="steps">
       <li><b>報酬更高：</b>回測年化報酬率高於 56%。</li>
@@ -207,7 +209,7 @@ button.badge.xp-ctl:disabled { opacity: .6; cursor: progress; }
 </div></div></div>
 <script src="assets/site.js?v=923c228ee2"></script><script src="assets/charts.js?v=ea174abb93"></script>
 <script src="assets/data.js?v=969d80a426"></script><script src="assets/bt.js?v=4e11cd9315"></script><script src="assets/bt-sat.js?v=670a1af1ce"></script><script src="assets/bt-sat30.js?v=4746283f1f"></script><script src="assets/bt-sat2.js?v=fd94e6eef8"></script><script src="assets/bt-sat2-30.js?v=e7f14ffed0"></script><script src="assets/bt-sat3.js?v=67b2e609b7"></script><script src="assets/bt-sat3-30.js?v=4e77b68d53"></script><script>window.BT_LIVE=true</script><script src="assets/period.js?v=f4affab552"></script>
-<script src="assets/explore.js?v=6f120d0979"></script>
+<script src="assets/explore.js?v=092d5238f1"></script>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-tools"><div class="tools"><form class="search" role="search"><label class="sr-only" for="q">站內搜尋</label><input id="q" type="search" placeholder="搜尋本站（例：最大回撤）"><button type="submit">搜尋</button></form></div></div>
