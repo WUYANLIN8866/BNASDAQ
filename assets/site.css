@@ -932,3 +932,6 @@ html.ed-on .nav ul { display: flex; }
 .fr-sum{font-size:15px;margin:8px 0}
 .ph-ok{color:var(--muted,#667)}
 .ph-stale{display:inline-block;margin-top:4px}
+/* 「最新策略探索進度」只給管理員：導覽與頁尾的連結預設不顯示，site.js 確認是管理員登入後才在 <html> 加 bn-admin（2026-12-04 站主指示） */
+li:has(> a[href="explore.html"]){display:none}
+html.bn-admin li:has(> a[href="explore.html"]){display:list-item}

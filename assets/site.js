@@ -9,6 +9,8 @@
   function setTheme(t) { if (t) root.setAttribute('data-theme', t); else root.removeAttribute('data-theme'); try { if (t) localStorage.setItem('bn-theme', t); else localStorage.removeItem('bn-theme'); } catch (e) { } }
   try { const t = localStorage.getItem('bn-theme'); if (t) root.setAttribute('data-theme', t); } catch (e) { }
   window.BN = window.BN || {};
+  // 管理員登入時在 <html> 加 bn-admin：site.css 用它決定「最新策略探索進度」的連結要不要顯示（只有管理員看得到）
+  try { const s0 = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); if (s0 && s0.user && s0.role === 'admin') root.classList.add('bn-admin'); } catch (e) { }
 
   // ---- 資料備援讀取（2026-12-02 站主：「所有在今天應該有最新資料的地方都要有…啟動至少兩種備援」）----
   // BN.freshJSON(path)：同時讀「網站上的那一份」與「GitHub main 分支的那一份」（raw.githubusercontent.com），回傳比較新的。

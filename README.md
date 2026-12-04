@@ -168,3 +168,4 @@
 - 起因：首頁「定期定額」「個股對比」兩張卡片不放圖例、靠線尾直接標名稱，但直接標名稱只在 6 條以內才畫；加到 7、8 條後名稱整個不見。
 - 保底：`noLegend` 的圖如果線尾也標不出名稱（超過 6 條或 `noEndLabels`，又沒用 `endNames`／`endVals`），`charts.js` 會自動把圖例放回來。
 - 檢查：`node scripts/tests/chart_names/check.js`（自己開本機伺服器；`BN_PLAYWRIGHT`、`BN_CHROME` 同其他腳本）。新增模型、圖上多一條線，或改到 `assets/charts.js` 的折線圖時請重跑。
+- 2026-12-04 站主「把最新策略探索進度改成只有管理員看得到」：(1) `explore.html` 的 `<head>` 先檢查 `sessionStorage` 的 `bn-session`，不是管理員就隱藏整頁並轉到 `login.html?next=explore.html`，另加 `noindex`；(2) 每一頁導覽與頁尾的「最新策略探索進度」連結由 `assets/site.css` 預設隱藏，`assets/site.js` 確認管理員登入後在 `<html>` 加 `bn-admin` 才顯示。限制：這是頁面層的遮蔽；進度資料 `explore-live.json` 仍在公開 repo 的 `live` 分支，知道網址的人讀得到，要完全不公開得改成加密檔。`scripts/tests/explore/` 的 `t_fold.js`、`t_servers.js`、`t_srvstatus.js` 開 `explore.html` 前要先比照 `t_ctlbtn.js` 放入管理員的 `bn-session`。

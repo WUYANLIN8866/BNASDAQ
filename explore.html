@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=6df021d2c3">
+<link rel="stylesheet" href="assets/site.css?v=a0ec07e899">
 <link rel="preload" href="assets/fonts/bn-sans-400.woff2?v=8ddfbd585e" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/bn-serif-600.woff2?v=8f7f593d6d" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/bn-sans-400-s123.woff2?v=322c389431" as="font" type="font/woff2" crossorigin>
 <style>
 /* KPI row: the cumulative count tile is wider so its plain number keeps the full size; it shrinks only if still too narrow */
@@ -118,6 +118,8 @@ button.badge.xp-ctl:disabled { opacity: .6; cursor: progress; }
 /* 手機：各台兩張一排，數字改成標籤在上、數字在下（一排兩張也放得下完整的已回測組數） */
 @container (max-width: 470px) { .xp-srv-grid { grid-template-columns: 1fr 1fr; gap: 8px; } .xp-sv { padding: 8px 9px 9px; } .xp-sv .xp-rg { width: 80px; height: 80px; } .xp-sv dl { grid-template-columns: minmax(0, 1fr); } .xp-sv dt { font-size: 11.5px; } .xp-sv dd { text-align: left; margin-bottom: 2px; } .xp-sv-h b { font-size: 14px; } }
 </style>
+<meta name="robots" content="noindex,nofollow">
+<script>/* 本頁只給管理員（2026-12-04 站主指示）：不是管理員登入就轉到登入頁，頁面內容不顯示 */(function(){var ok=false;try{var s=JSON.parse(sessionStorage.getItem('bn-session')||'null');ok=!!(s&&s.user&&s.role==='admin')}catch(e){}if(!ok){document.documentElement.style.display='none';location.replace('login.html?next=explore.html')}})();</script>
 <script>try{var t=localStorage.getItem('bn-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
@@ -196,7 +198,7 @@ button.badge.xp-ctl:disabled { opacity: .6; cursor: progress; }
 </div>
 <aside><div class="side toc"><h3>本頁內容</h3><ul><li><a href="#servers">Server Status</a></li><li><a href="#cands">初步達標候選</a></li><li><a href="#trend">最佳候選的變化</a></li><li><a href="#stages">各階段進度</a></li><li><a href="#top">5 關全過的策略</a></li><li><a href="#bar">新策略的門檻</a></li></ul></div><div class="side"><h3>相關頁面</h3><ul><li><a href="research.html">研究與回測</a></li><li><a href="risk.html#robust">參數穩健性檢驗</a></li><li><a href="data.html">資料口徑與驗證方法</a></li></ul></div></aside>
 </div></div></div>
-<script src="assets/site.js?v=f74f7da9e6"></script><script src="assets/charts.js?v=ea174abb93"></script>
+<script src="assets/site.js?v=923c228ee2"></script><script src="assets/charts.js?v=ea174abb93"></script>
 <script src="assets/data.js?v=969d80a426"></script><script src="assets/bt.js?v=4e11cd9315"></script><script src="assets/bt-sat.js?v=670a1af1ce"></script><script src="assets/bt-sat30.js?v=4746283f1f"></script><script src="assets/bt-sat2.js?v=fd94e6eef8"></script><script src="assets/bt-sat2-30.js?v=e7f14ffed0"></script><script src="assets/bt-sat3.js?v=67b2e609b7"></script><script src="assets/bt-sat3-30.js?v=4e77b68d53"></script><script>window.BT_LIVE=true</script><script src="assets/period.js?v=f4affab552"></script>
 <script src="assets/explore.js?v=872cb1ac1e"></script>
 </main>
