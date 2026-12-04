@@ -779,7 +779,11 @@
   // 2026-11-18 15:50 user: 「列表沒有 50% 以上的」——頂部的最佳值來自新一輪搜尋（top），那一輪的候選還沒進入 5 關驗證，所以不在 cands。
   // 把「比 cands 裡最新一輪還新、且年化高於目標」的 top 列成「待驗證」列，數字只用已公開的年化與來源階段。
   const roundOf = t => { const m = /第\s*(\d+)\s*輪/.exec(String(t || '')); return m ? +m[1] : null; };
+  // 2026-12-04 Eric：第 18 輪起改成「1990～2019 訓練、2020 起測試」，目標＝測試集高於現行最佳模型（快照 bar.basis＝'test'）。
+  // 搜尋中的數字是訓練集或全期的，不能拿來和測試集目標比 → 這時不列「待驗證」、不算差距。
+  const testBar = d => !!(d && d.bar && d.bar.basis === 'test');
   function pendingTop(d) {
+    if (testBar(d)) return [];
     const C = Array.isArray(d.cands) ? d.cands : [], T = Array.isArray(d.top) ? d.top : [];
     const maxR = C.reduce((a, c) => { const m = /^R(\d+)/.exec(String(c.id || '')); return m ? Math.max(a, +m[1]) : a; }, 0);
     return T.filter(t => t && t.best != null && d.target != null && t.best > d.target && roundOf(t.stage) != null && roundOf(t.stage) > maxR)
@@ -793,12 +797,16 @@
     if (key === lastKey) return;          // same snapshot: only the relative time above needs refreshing
     lastKey = key;
     // 2026-11-21：差距一律由目標與最佳值現算（門檻改過時不依賴快照裡舊的 gap_pp）
-    const gap = d.best != null && d.target != null ? (d.target - d.best) * 100 : (d.gap_pp == null ? null : d.gap_pp);
+    const gap = testBar(d) ? null : d.best != null && d.target != null ? (d.target - d.best) * 100 : (d.gap_pp == null ? null : d.gap_pp);
+    const tb = testBar(d) ? d.bar : null;
     $('xp-kv').innerHTML = [
       tile('本階段進度', pct(d.stage_pct, 1), d.stage ? esc(d.stage) : '—'),
       tile('累計已回測組數', full(d.tested), `涵蓋 ${full(d.types_tested)} 種方法組合`, 'fit'),
       // 2026-11-18 15:50 user: 「還差 -4.50」看不懂 → 超過目標時改寫「已高出」；最佳值來自還沒驗證的新一輪搜尋時一併註明
-      tile('目前最佳候選年化報酬', pct(d.best), `目標 ${pct(d.target)}${d.mdd_target != null ? `（最大回撤需小於 ${pct(-d.mdd_target)}）` : ''}${gap == null ? '' : gap > 0 ? `，還差 ${gap.toFixed(2)} 個百分點` : `，已高出 ${(-gap).toFixed(2)} 個百分點`}${pendingTop(d).length && pendingTop(d)[0].best >= d.best - 1e-12 ? `（第 ${pendingTop(d)[0].round} 輪搜尋中的數字，尚待驗證）` : ''}`),
+      tb ? tile('第 18 輪起的目標', '測試集 > ' + pct(tb.cagr),
+        '2020 年起的年化需高於現行最佳模型同區間，且穩定・' + (tb.tested_n ? `已測 ${nf.format(tb.tested_n)} 個，最高 ${pct(tb.tested_best)}` : '尚無候選完成測試') +
+        (d.best != null ? `・第 17 輪以前最佳 ${pct(d.best)}（全期數字，不能直接比）` : ''))
+      : tile('目前最佳候選年化報酬', pct(d.best), `目標 ${pct(d.target)}${d.mdd_target != null ? `（最大回撤需小於 ${pct(-d.mdd_target)}）` : ''}${gap == null ? '' : gap > 0 ? `，還差 ${gap.toFixed(2)} 個百分點` : `，已高出 ${(-gap).toFixed(2)} 個百分點`}${pendingTop(d).length && pendingTop(d)[0].best >= d.best - 1e-12 ? `（第 ${pendingTop(d)[0].round} 輪搜尋中的數字，尚待驗證）` : ''}`),
       // 2026-11-13: pass count as a 5-tuple, one figure per gate in the order of the list at the foot of the page
       // (cumulative: the k-th figure = candidates that passed gates 1..k, so the last one = passed everything)
       // 2026-11-21：數字變長會撐破格子 → 字不縮小，只在五個數字之間換行（不會從數字中間斷開）
@@ -811,7 +819,7 @@
         `<div class="v">${full(d.tokens.total)}</div></div>` : '',          // total only (user 12:30: no per-machine figures)
     ].join('');
     // 2026-12-02 站主「最新策略探索進度的所有區塊都改成可以收合」：收合時摘要列照樣看得到重點
-    if ($('xp-kv-count')) $('xp-kv-count').textContent = `（本階段 ${pct(d.stage_pct, 1)}・最佳候選年化 ${pct(d.best)}）`;
+    if ($('xp-kv-count')) $('xp-kv-count').textContent = tb ? `（本階段 ${pct(d.stage_pct, 1)}・第 18 輪起目標：測試集 > ${pct(tb.cagr)}）` : `（本階段 ${pct(d.stage_pct, 1)}・最佳候選年化 ${pct(d.best)}）`;
     // progress bar of the active stage
     const p = d.stage_pct || 0;
     $('xp-stage').textContent = d.stage || '—';
@@ -833,13 +841,14 @@
     $('c-best').innerHTML = ''; $('c-tested').innerHTML = '';
     if (H.length > 1 && window.BN && BN.charts) {
       BN.charts.line($('c-best'), {
-        title: '目前最佳候選的年化報酬率', sub: '每次發現更好的組合就上升；虛線為新策略必須超過的門檻' + (gapNote ? '；' + gapNote : ''), x, xPos, xTicksAt, bands, xLabel, height: 300,
+        title: '目前最佳候選的年化報酬率', sub: (tb ? '第 17 輪以前的全期（2000～2026）數字；第 18 輪起改看 2020 年起的測試集，目標不畫在這張圖上' : '每次發現更好的組合就上升；虛線為新策略必須超過的門檻') + (gapNote ? '；' + gapNote : ''), x, xPos, xTicksAt, bands, xLabel, height: 300,
         yfmt: v => v.toFixed(1) + '%', tipfmt: v => v.toFixed(2) + '%',
         series: [
           { name: '目前最佳候選', short: '最佳候選', values: H.map(h => h[2] == null ? null : h[2] * 100), color: 'var(--s-fund)', width: 2.5 },
-          { name: '過關門檻（年化報酬率）', short: '門檻', values: H.map(() => d.target * 100), color: 'var(--bad)', dash: '6 4' },
+          tb ? (tb.old_cagr != null ? { name: '第 17 輪以前的門檻（全期年化）', short: '舊門檻', values: H.map(() => tb.old_cagr * 100), color: 'var(--bad)', dash: '6 4' } : null)
+            : { name: '過關門檻（年化報酬率）', short: '門檻', values: H.map(() => d.target * 100), color: 'var(--bad)', dash: '6 4' },
           { name: '現行最佳模型' + (d.base_name ? '（' + d.base_name + '）' : ''), short: '現行', values: H.map(() => d.base * 100), color: 'var(--s-shv)', dash: '2 4' },
-        ],
+        ].filter(Boolean),
       });
       BN.charts.line($('c-tested'), {   // plain numbers on the axis and in the tooltip (user request 2026-11-07)
         title: '累計已回測的參數組數', sub: gapNote || null, x, xPos, xTicksAt, bands, xLabel, height: 240, zero: true, padL: 124,
