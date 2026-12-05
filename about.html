@@ -23,11 +23,11 @@
 </div></header>
 <nav class="nav" aria-label="主導覽"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="mainmenu" aria-label="選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><ul id="mainmenu"><li><a href="index.html">首頁</a></li><li><a href="daily.html">每日市場分析</a></li><li><a href="taiwan.html">個股對比</a></li><li><a href="valuation.html">個股目標價試算</a></li><li><a href="lookthrough.html">投資組合透視</a></li><li><a href="research.html">研究與回測</a></li><li><a href="dca.html">定期定額與退休</a></li><li><a href="calculator.html">目標資產試算</a></li><li><a href="explore.html">最新策略探索進度</a></li><li><a href="risk.html">風險與代價</a></li><li><a href="plans.html">會員方案</a></li><li><a href="about.html" aria-current=page>關於 BNASDAQ</a></li><li><a href="faq.html">常見問題</a></li><li><a class="acct" href="login.html" data-acct>登入／會員專區</a></li></ul></div></nav>
 <main id="main">
-<div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">首頁</a> › 關於 BNASDAQ</div><h1>關於 BNASDAQ</h1><p class="lede">BNASDAQ-26110、BNASDAQ-26111、BNASDAQ-26112 與 <span data-mo>會員專屬</span> 以那斯達克100指數為核心，由 AI 模型探勘、驗證與回測交易規則，經實際資金執行後再回饋優化，週而復始、持續演進。</p></div></div>
+<div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">首頁</a> › 關於 BNASDAQ</div><h1>關於 BNASDAQ</h1><p class="lede">BNASDAQ-26110、BNASDAQ-26111、BNASDAQ-26112 與 <span data-mo>會員專屬</span> 都跟著那斯達克100指數操作。交易規則由 AI 模型找出來，先驗證、再回測，用實際資金跑過以後，把結果拿回去修正下一輪。</p></div></div>
 <div class="main"><div class="wrap"><div class="cols-full">
 <div>
   <h2 id="loop">研究流程：持續迭代的 AI 循環</h2>
-  <p>BNASDAQ 的交易規則並非一次定案，而是由 AI 模型依序執行<b>探勘交易策略 → 驗證交易策略 → 回測交易策略 → 進入市場驗證 → 優化交易策略 → 回到第一步</b>，無限循環。每一輪都將上一輪的實際執行結果回饋模型，使策略隨市場持續演進。</p>
+  <p>BNASDAQ 的交易規則會一直修正。AI 模型照這個順序一輪一輪跑：<b>探勘交易策略 → 驗證交易策略 → 回測交易策略 → 進入市場驗證 → 優化交易策略 → 回到第一步</b>。上一輪實際執行的結果，會當成下一輪的輸入。</p>
   <p>各階段的把關重點：驗證階段以參數鄰域、決策日偏移與逐步前推三項檢驗，評估規則對參數設定、執行日期與樣本外期間的敏感度；回測階段計入交易成本，並一律以次一交易日開盤價執行，不以判斷當日的收盤價回頭成交。</p>
   <div class="fig" id="ring"></div>
   <div class="loop"><div class="step"><b>探勘交易策略</b><span>AI 模型在 QQQ 月線上搜尋規則</span></div><div class="step"><b>驗證交易策略</b><span>參數鄰域、決策日偏移、逐步前推</span></div><div class="step"><b>回測交易策略</b><span>26 年回測，含成本、次日開盤執行</span></div><div class="step"><b>進入市場驗證</b><span>以實際資金依規則執行</span></div><div class="step"><b>優化交易策略</b><span>將實際執行結果回饋模型</span></div><div class="step"><b>回到第一步</b><span>無限循環，持續改進</span></div></div>
