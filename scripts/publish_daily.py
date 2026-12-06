@@ -8,6 +8,7 @@ date、generated 不用填，填了也會被覆寫——日期由本程式決定
   date      ＝現在的台北日期（固定 UTC+8 計算，不依賴系統時區；排程台北 06:46 執行時 UTC 還是前一天）
   generated ＝現在時間（UTC）
 寫入 data/daily/<date>.json，更新 index.json（今天這筆已存在就更新，否則加在最前面；latest＝date），
+報告必須有 plain（白話重點與因果鏈，2026-12-06 起；格式見 scripts/daily_plain.py），
 最後跑 scripts/check_daily.py 的全部檢查（含 --today）；任何一項不通過就還原、不留下半套檔案。
 
 拒絕發布（結束碼 1，檔案不變）：
@@ -28,6 +29,7 @@ sys.dont_write_bytecode = True  # 不產生 scripts/__pycache__，排程提交�
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_daily as cd  # noqa: E402
 import daily_fx as dfx  # noqa: E402
+import daily_plain as dpl  # noqa: E402
 
 SCHEMA = 'bnasdaq-daily/1'
 REQUIRED = ['session', 'headline', 'summary', 'indices', 'sources']
@@ -142,6 +144,15 @@ def main():
         print(dfx.table(fxres))
         sys.exit(1)
     rep['fx'] = dict(rep['fx'], asof=fxres['asof'], data=fxres['data'])
+    # 「白話重點與因果鏈」（2026-12-06 起每一版都要有；說明見 scripts/daily_plain.md）
+    perrs = dpl.validate(rep.get('plain'))
+    if perrs:
+        print('不發布：報告的 plain 欄位（「白話重點與因果鏈」）要補上或修正——')
+        for e in perrs:
+            print('  ❌ ' + e)
+        print('做法：照 scripts/daily_plain.md，把今天的新聞接成因果鏈、標出現在走到第幾步與停下來的條件，用國中生聽得懂的話寫，加進報告 JSON 後重跑本程式。格式：')
+        print(dpl.FORMAT)
+        sys.exit(1)
     n_news, n_tagged, tag_warns = check_tags(rep)   # 可能拿掉對不上的 events tags，所以要在寫檔之前
     out = {'schema': SCHEMA, 'date': day, 'session': s, 'generated': now.strftime('%Y-%m-%dT%H:%M:%SZ')}
     out.update({k: v for k, v in rep.items() if k not in out})

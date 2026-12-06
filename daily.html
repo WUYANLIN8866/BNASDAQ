@@ -27,6 +27,29 @@
 .fxv-h div{background:var(--paper);border:1px solid var(--line-2);border-left:3px solid var(--gold-hi);padding:9px 14px;font-size:15px;line-height:1.7}
 .fxv-h b{display:inline-block;min-width:6.2em;font-size:13px;color:var(--gold);letter-spacing:.04em}
 .fxv-sub{font-size:13px;color:var(--muted);margin:6px 0 0;max-width:86ch}
+.pl{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold-hi);padding:16px 18px;margin:14px 0 18px}
+.pl>h3{margin:0 0 4px;font-size:13px;letter-spacing:.1em;color:var(--gold);font-family:var(--sans);font-weight:600}
+.pl-one{font-family:var(--serif);font-size:21px;line-height:1.5;margin:0 0 6px;font-weight:600}
+.pl-leg{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+.pl-tg{display:inline-block;font-size:11.5px;border:1px solid var(--line);border-radius:3px;padding:0 6px;margin-left:6px;white-space:nowrap;color:var(--muted);vertical-align:1px}
+.pl-tg.v{color:var(--good);border-color:var(--good)}.pl-tg.s{border-style:dashed}
+.pl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.pl-c{border:1px solid var(--line-2);background:var(--band);padding:12px 14px;min-width:0}
+.pl-c h4{margin:0 0 6px;font-size:17px;line-height:1.4}
+.pl-k{display:inline-block;font-size:11.5px;letter-spacing:.08em;color:var(--gold);border:1px solid var(--gold-hi);padding:0 6px;margin-right:8px;vertical-align:2px;font-weight:400}
+.pl-p{font-size:15px;line-height:1.7;margin:0 0 10px}
+.pl-st{list-style:none;margin:0 0 10px;padding:0;counter-reset:pl}
+.pl-st li{counter-increment:pl;position:relative;padding:7px 10px 7px 34px;border:1px solid var(--line-2);background:var(--paper);font-size:14.5px;line-height:1.55;margin:0 0 16px}
+.pl-st li::before{content:counter(pl);position:absolute;left:9px;top:7px;width:18px;height:18px;border-radius:50%;background:var(--line);color:var(--ink);font-size:11.5px;line-height:18px;text-align:center}
+.pl-st li::after{content:"↓";position:absolute;left:50%;bottom:-17px;font-size:13px;line-height:1;color:var(--muted)}
+.pl-st li:last-child{margin-bottom:0}.pl-st li:last-child::after{content:none}
+.pl-st li.fut{border-style:dashed;color:var(--muted);background:transparent}
+.pl-st li.now{border:2px solid var(--gold-hi)}.pl-st li.now::before{background:var(--gold-hi);color:#fff}
+.pl-here{display:block;font-size:12px;color:var(--gold);font-weight:600;margin-top:2px}
+.pl-f{font-size:14px;line-height:1.6;margin:0;border-top:1px dashed var(--line);padding-top:8px}
+.pl-f b{color:var(--muted);font-weight:400;font-size:12.5px;letter-spacing:.06em;margin-right:6px}
+.pl-d{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.pl-d li{border:1px solid var(--line-2);padding:5px 10px;font-size:14px;background:var(--paper)}.pl-d li b{margin-right:8px}
 .dl-ed{display:inline-block;font-size:12.5px;letter-spacing:.08em;color:var(--gold);border:1px solid var(--gold-hi);padding:1px 8px;margin-right:10px;vertical-align:middle;font-family:var(--sans);font-weight:600}
 .dl-keys{list-style:none;margin:10px 0 16px;padding:0;display:grid;gap:6px;max-width:78ch}
 .dl-keys li{position:relative;padding:8px 12px 8px 26px;background:var(--band);border:1px solid var(--line-2);font-size:15.5px;line-height:1.6}
@@ -265,6 +288,7 @@ a.dm-mo:hover{border-color:var(--gold);color:var(--gold)}
 <div id="report"><div class="loading">載入中…</div></div>
 <aside>
   <div class="side toc"><h3>本頁內容</h3><ul>
+    <li><a href="#plain">白話重點與因果鏈</a></li>
     <li><a href="#idx">1. 美股主要指數</a></li>
     <li><a href="#why">2. 大漲大跌主因</a></li>
     <li><a href="#week">3. 股匯債一週趨勢</a></li>
@@ -586,6 +610,14 @@ function fxSplit(t,seps){const out=[];let cur='',dep=0;for(const ch of String(t|
 const fxList=(t,seps,cls)=>{const a=fxSplit(t,seps);return a.length?`<ul class="fx-l${cls?' '+cls:''}">${a.map(x=>`<li>${fx(x)}</li>`).join('')}</ul>`:'';};
 function headHTML(t){let ed='';const m=/^([^：；，。]{1,8}版)：/.exec(t=String(t||''));if(m){ed=`<span class="dl-ed">${esc(m[1])}</span>`;t=t.slice(m[0].length);}
   const a=fxSplit(t,'；');return `<h2 style="margin-top:.4em">${ed}${fx(a[0]||'')}</h2>`+(a.length>1?`<ul class="dl-keys">${a.slice(1).map(x=>`<li>${fx(x)}</li>`).join('')}</ul>`:'');}
+function plainHTML(p){if(!p||!Array.isArray(p.chains)||!p.chains.length) return '';
+  const tg=t=>`<span class="pl-tg ${t==='已查'?'v':t==='推演'?'s':''}">${esc(t||'')}</span>`;
+  let h=`<section class="pl" id="plain"><h3>白話重點與因果鏈</h3><p class="pl-one">${esc(p.one||'')}</p><p class="pl-leg">每一步的標記：${tg('已查')} 另外查過來源　${tg('報導')} 只有媒體這樣寫　${tg('推演')} 還沒發生，照道理往下推，不是預測</p><div class="pl-grid">`;
+  p.chains.forEach(c=>{const st=c.steps||[],n=+c.now||0;
+    h+=`<div class="pl-c"><h4><span class="pl-k">${esc(c.kind||'')}</span>${esc(c.title||'')}</h4><p class="pl-p">${esc(c.plain||'')}</p><ol class="pl-st">`+st.map((s,i)=>`<li class="${i+1===n?'now':i+1>n?'fut':''}">${esc(s.t||'')}${tg(s.tag)}${i+1===n?`<span class="pl-here">▲ 現在走到這裡（第 ${n} 步，共 ${st.length} 步）</span>`:''}</li>`).join('')+`</ol><p class="pl-f"><b>什麼情況會停下來</b>${esc(c.stop||'')}</p><p class="pl-f" style="border-top:0;padding-top:4px"><b>接下來看</b>${esc(c.watch||'')}</p></div>`;});
+  h+='</div>';
+  if(Array.isArray(p.dates)&&p.dates.length) h+=`<ul class="pl-d">${p.dates.map(x=>`<li><b>${esc(x.d||'')}</b>${esc(x.t||'')}</li>`).join('')}</ul>`;
+  return h+'</section>';}
 function sumHTML(t){t=String(t||'');const parts=t.split(/[\u2460-\u2473]/);
   if(parts.length<2) return fxList(t,'。','dl-intro-l')||`<p class="dl-sum">${esc(t)}</p>`;
   let h=parts[0].trim()?`<p class="dl-intro">${fx(parts[0].trim())}</p>`:'';h+='<div class="dl-pts">';
@@ -640,7 +672,7 @@ function render(d){
   const S=f=>{try{return f()||'';}catch(e){try{console.error('[daily] 有一節畫不出來，已略過',e);}catch(_){}return '';}};
   if(DM) DM.begin();
   h+=`<div class="dl-head"><span class="date">${esc(d.date)}</span><span class="tag">美股 ${esc(d.session)} 收盤</span><span class="tag">台北 ${esc(tpeTime(d.generated))} 產出</span><span class="tag lvtag" id="lv-tag" hidden></span><span id="pick"></span></div>`;
-  h+=headHTML(d.headline)+sumHTML(d.summary);
+  h+=headHTML(d.headline)+S(()=>plainHTML(d.plain))+sumHTML(d.summary);
   if(LVOK) h+=`<div class="news-top" id="news-top" hidden></div>`;
   // 1. indices（tiles／長條圖／表的內容由 ixTiles、ixBar、ixTbl 產生；有即時快照時 lvApply 換成最新數字）
   h+=S(()=>{let h='';
