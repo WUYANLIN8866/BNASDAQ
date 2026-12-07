@@ -110,6 +110,8 @@ const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 0.006 : tol) + Mat
   console.log('【6】例外');
   { await p.goto(BASE + 'valuation.html#code=MSFT&v=dp'); await p.waitForSelector('#dpv .dp-chk'); const t = await p.textContent('#dpv'); check('報告解不開：顯示原因並退回量化體檢', /AI 深度研究報告暫時讀不到/.test(t) && /量化體檢/.test(t));
     await p.goto(BASE + 'valuation.html#code=0050&v=dp'); await p.waitForSelector('#dpv .msg.err'); check('不在公司範圍（ETF）：說明沒有專屬 Agent', /不在本站的公司資料範圍內/.test(await p.textContent('#dpv')));
+    for (const [code, re] of [['AMD', /美股 1 兆美元以上/], ['2345', /台股 1 兆新台幣以上/]]) { await p.goto(BASE + 'valuation.html#code=' + code + '&v=dp'); await p.waitForSelector('#dpv #dp-cap'); const tc = await p.textContent('#dpv');
+      check(code + ' 市值沒到一兆：只顯示門檻說明，沒有報告也沒有量化體檢', re.test(tc) && /還沒到門檻/.test(tc) && await p.locator('#dpv .dp-chk, #dpv .dp-verdict, #dpv .dp-kpis').count() === 0, tc); }
     await p.goto(BASE + 'valuation.html#code=TSLA&v=dp'); await p.waitForSelector('#dpv .dp-top'); const t2 = await p.textContent('#dpv'); check('TSLA 有畫面且沒有錯誤', /三類投資人的做法|本益比法不適用/.test(t2)); }
   // ---------- 7. 會員專區：深度報告搜尋 ----------
   console.log('【7】會員專區搜尋');

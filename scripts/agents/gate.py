@@ -8,6 +8,7 @@ Claude 排程任務（Agent 的大腦）每次啟動先跑這支：最後一行�
        ・一輪最多 config.json 的 integrate_per_run 家；重大事件多的排前面
   --mode line（深度報告產線）：取前 new_per_run 家做新的 AI 深度研究。順序＝config.json 的 pin 最優先；其餘一份照 queue（市值順位）、一份取 queue 前 60 家裡「巡檢有重大新事件」的那一家，兩種輪流
   config.json 的 paused＝true 時兩種都 SKIP。
+  兩種模式都只處理市值達門檻的公司（美股 ≥ 一兆美元、台股 ≥ 一兆新台幣；規則在 research_queue.py 的 eligible）。
 
 用法：python3 scripts/agents/gate.py --mode duty|line --agents <agents 分支的工作目錄> --live <agents-live 分支的工作目錄> [--plan <輸出的計畫 JSON 路徑>]
 GO 時把計畫寫到 --plan（預設 /tmp/agents_plan.json）：
@@ -32,6 +33,11 @@ def main():
     cfg = load(os.path.join(a.agents, 'config.json'), {}); idx = load(os.path.join(a.agents, 'index.json'), {}); ack = load(os.path.join(a.agents, 'ack.json'), {}).get('co') or {}
     st = load(os.path.join(a.live, 'status.json'), {}); co = idx.get('co') or {}
     names = {r[0]: r for r in load(os.path.join(a.repo, 'data', 'agents', 'universe.json'), {}).get('list') or []}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import research_queue as RQ
+    elig = set(RQ.eligible(RQ.universe(a.repo), cfg)); mc = RQ.min_cap(cfg)          # 2026-12-07 站主：只分析市值一兆以上的公司（美股一兆美元、台股一兆新台幣）
+    drop = sorted(c for c in co if c not in elig); co = {c: v for c, v in co.items() if c in elig}
+    print('市值門檻：美股 ≥ %g 十億美元、台股 ≥ %g 十億新台幣｜達門檻 %d 家｜已有報告但沒達門檻、不再更新 %d 家：%s' % (mc['US'], mc['TW'], len(elig), len(drop), '、'.join(drop) or '無'))
     stale = round((now - (st.get('at') or 0)) / 60) if st.get('at') else None
     bad = [v.get('name', k) for k, v in (st.get('src') or {}).items() if not v.get('ok')]
     print('巡檢：%s｜上一輪新事件 %s｜來源異常：%s' % ('%d 分鐘前' % stale if stale is not None else '還沒有結果', json.dumps(st.get('new') or {}, ensure_ascii=False), '、'.join(bad) or '無'))
@@ -52,12 +58,14 @@ def main():
         print('有新事件待整合的公司 %d 家：%s' % (len(cand), '、'.join('%s（重大 %d、一般 %d）' % (c['code'], c['hi'], c['mid']) for c in cand[:12]) or '無'))
         if not plan['integrate']: print('SKIP 沒有需要整合的新事件'); return 0
     else:
-        q = [c for c in (idx.get('queue') or []) if c not in co]
-        pin = [str(c).upper() for c in cfg.get('pin') or [] if str(c).upper() not in co and str(c).upper() in names]
+        done = idx.get('co') or {}
+        q = [c for c in (idx.get('queue') or []) if c not in done and c in elig]
+        q += [c for c in RQ.order(RQ.universe(a.repo), set(done), [], cfg) if c not in q]          # index.json 的 queue 還沒重排時，補上剛達門檻的公司
+        pin = [str(c).upper() for c in cfg.get('pin') or [] if str(c).upper() not in done and str(c).upper() in names and str(c).upper() in elig]
         pend = load(os.path.join(a.live, 'pending.json'), {}).get('co') or {}
         head = [c for c in q if c not in pin][:60]; hot = [c for c in head if (pend.get(c) or {}).get('hi')]          # 前 60 順位裡有重大新事件的公司先做（「有新消息、還沒有報告 → 直接做一份」），小型股不會因此插隊到大型股前面
         rest = [c for c in q if c not in pin]
-        if len(co) % 2 == 0 and hot: order = pin + hot[:1] + [c for c in rest if c != hot[0]]      # 一份照事件、一份照市值順位，輪流（用已完成的份數決定輪到誰，不必另外記狀態）
+        if len(done) % 2 == 0 and hot: order = pin + hot[:1] + [c for c in rest if c != hot[0]]      # 一份照事件、一份照市值順位，輪流（用已完成的份數決定輪到誰，不必另外記狀態）
         else: order = pin + rest
         print('排在最前面：%s｜其中因為有重大新事件而提前：%s' % ('、'.join(order[:8]), '、'.join(hot[:8]) or '無'))
         for code in order[:max(0, int(cfg.get('new_per_run', 1)))]:
