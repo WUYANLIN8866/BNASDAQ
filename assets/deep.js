@@ -474,8 +474,8 @@
     if (my !== SEQ) return;
     if (!D) { host.innerHTML = '<div class="panel"><p class="msg err" style="margin:0">' + esc(code) + ' 不在本站的公司資料範圍內（目前涵蓋美股 S&P 500、那斯達克 100、費城半導體成分股與台股上市、上櫃公司），所以還沒有專屬 Agent。</p></div>'; return; }
     const name = (F && F.name) || o.name || D.name || code, mk = D.market === 'TW' ? 'TW' : 'US', cur = D.cur || (mk === 'TW' ? 'TWD' : 'USD');
-    // 2026-12-07 站主：只分析市值一兆以上的公司（美股一兆美元、台股一兆新台幣）。名單以 agents 分支 index.json 的 elig 為準（和排程同一份）；讀不到時用公司資料的市值自己算
-    { const mc = (IDX && IDX.min_cap && +IDX.min_cap[mk]) || 1000, cap = +D.cap_bn || 0, ok = IDX && Array.isArray(IDX.elig) ? IDX.elig.indexOf(code) >= 0 : cap >= mc;
+    // 2026-12-07 站主：只分析市值一兆以上的公司（美股一兆美元、台股一兆新台幣）。和排程（gate.py）一樣用 data/company 的市值判斷，每週公司資料更新後自動跟著變；門檻讀 agents 分支 index.json 的 min_cap，讀不到用 1000（十億）
+    { const mc = (IDX && IDX.min_cap && +IDX.min_cap[mk]) || 1000, cap = +D.cap_bn || 0, ok = cap >= mc;
       if (!ok) { const u = mk === 'TW' ? '新台幣' : '美元', f = v => v >= 1000 ? (v / 1000).toFixed(2).replace(/\.?0+$/, '') + ' 兆' : Math.round(v * 10).toLocaleString('en-US') + ' 億';
         host.innerHTML = '<div class="panel" id="dp-cap"><p class="msg info" style="margin:0"><b>公司深度分析只做市值一兆以上的公司</b>：美股 ' + f(((IDX && IDX.min_cap && +IDX.min_cap.US) || 1000)) + '美元以上、台股 ' + f(((IDX && IDX.min_cap && +IDX.min_cap.TW) || 1000)) + '新台幣以上。' + esc(name) + '（' + esc(code) + '）' + (cap > 0 ? '目前市值約 ' + f(cap) + u + '，' : '') + '還沒到門檻，所以沒有深度分析；市值站上門檻後會自動排進製作。財報、估值與同業比較請看「個股詳細分析」。</p></div>'; return; } }
     const ent = IDX && IDX.co && IDX.co[code]; let REP = null, repErr = '';
