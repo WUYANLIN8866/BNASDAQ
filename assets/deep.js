@@ -6,7 +6,8 @@
    兩層內容：
      A＝AI 深度研究：每家公司的專屬 Agent 寫的報告。全文加密後放在 agents 分支的 deep/<代號>.enc.json
         （一次性 AES-256-GCM 金鑰，再用會員規則公鑰 RSA-OAEP 包裝；私鑰以會員主金鑰加密在 data/rules-key.json，所以只有登入的會員解得開；公開 repo 裡只有密文）。
-     範圍（2026-12-07 站主）：只有市值一兆以上的公司才分析——美股一兆美元、台股一兆新台幣；沒到門檻的公司只顯示說明，不顯示 A 也不顯示 Q。
+     範圍（2026-12-11 站主修正：「深度報告的篩選條件是市值一兆台幣以上」）：市值換成新台幣 ≥ 一兆的公司才分析——台股看 data/company 的 cap_bn（十億新台幣）；
+        美股（含存託憑證）＝cap_bn（十億美元）× data/tw/latest.json 的美元兌台幣匯率；和排程（scripts/agents/research_queue.py 的 eligible、gate.py）同一個算法。沒到門檻的公司只顯示說明，不顯示 A 也不顯示 Q。
      Q＝量化體檢：達門檻但還沒輪到 AI 深度研究的公司，用本站公開資料（data/fund、data/company、data/treasury.json）在瀏覽器即時計算，登入後才顯示。
    價值區間：和「個股目標價試算」同一個公式（合理價＝EPS×(1+g)^N×出場本益比÷(1+r)^N；g、本益比各 11 點、N 每年一點，排序取百分位），用最新股價與最新殖利率即時重算。
      A：用 Agent 研究後寫明理由的一組假設——價值買進區間＝第 5～25 百分位、價值賣出區間＝第 75～95 百分位。
@@ -460,7 +461,7 @@
     const back = location.pathname.split('/').pop() || 'index.html';
     try { sessionStorage.setItem('bn-deep-next', JSON.stringify({ code, at: Date.now(), page: back })); } catch (e) { }
     return '<div class="dp-lock">' + LOCK + '<h3>公司深度分析僅開放會員瀏覽</h3><p>' + esc(name || code) + ' 的專屬 AI Agent 每小時巡檢新聞、申報、財報與專利，並把結果整合進這份深度分析。登入後即可閱讀。</p>' +
-      '<ul><li>價值買進區間與價值賣出區間（可逆向驗算）</li><li>零持股、部分持股、重倉三類投資人的做法</li><li>過去表現 → 市場定位與商業模式 → 未來展望與專案進度</li><li>每小時更新的事件整合</li><li>分析範圍：市值一兆以上的公司（美股一兆美元、台股一兆新台幣）</li></ul>' +
+      '<ul><li>價值買進區間與價值賣出區間（可逆向驗算）</li><li>零持股、部分持股、重倉三類投資人的做法</li><li>過去表現 → 市場定位與商業模式 → 未來展望與專案進度</li><li>每小時更新的事件整合</li><li>分析範圍：市值一兆新台幣以上的公司（美股依美元兌台幣匯率換算）</li></ul>' +
       '<p><a class="btn primary" href="login.html?next=' + encodeURIComponent(/^[a-z]+\.html$/.test(back) ? back : 'member.html') + '">會員登入</a></p><p class="small" style="margin:0">會員資格採邀請制，方案見 <a href="plans.html">會員方案</a>。</p></div>';
   }
   async function open(host, o) {
@@ -469,15 +470,20 @@
     if (!sess) { host.innerHTML = lockHTML(code, o.name); return; }
     guard(); host.innerHTML = '<p class="msg info">' + esc(o.name || code) + ' 的深度分析載入中…</p>';
     if (BN.liveq) BN.liveq.want([/^\d/.test(code) ? 'TW' : 'US']);
-    const [D, F, TSY, IDX, ST, EV] = await Promise.all([getJ('data/company/' + encodeURIComponent(code) + '.json', { cache: 'no-store' }), getJ('data/fund/' + encodeURIComponent(code) + '.json'), getJ('data/treasury.json'),
-      branchJ(RAW_A, 'agents', 'index.json'), branchJ(RAW_L, 'agents-live', 'status.json'), getJ(RAW_L + 'ev/' + encodeURIComponent(code) + '.json', { cache: 'no-store' })]);
+    const [D, F, TSY, IDX, ST, EV, LT] = await Promise.all([getJ('data/company/' + encodeURIComponent(code) + '.json', { cache: 'no-store' }), getJ('data/fund/' + encodeURIComponent(code) + '.json'), getJ('data/treasury.json'),
+      branchJ(RAW_A, 'agents', 'index.json'), branchJ(RAW_L, 'agents-live', 'status.json'), getJ(RAW_L + 'ev/' + encodeURIComponent(code) + '.json', { cache: 'no-store' }), getJ('data/tw/latest.json')]);
     if (my !== SEQ) return;
     if (!D) { host.innerHTML = '<div class="panel"><p class="msg err" style="margin:0">' + esc(code) + ' 不在本站的公司資料範圍內（目前涵蓋美股 S&P 500、那斯達克 100、費城半導體成分股與台股上市、上櫃公司），所以還沒有專屬 Agent。</p></div>'; return; }
     const name = (F && F.name) || o.name || D.name || code, mk = D.market === 'TW' ? 'TW' : 'US', cur = D.cur || (mk === 'TW' ? 'TWD' : 'USD');
-    // 2026-12-07 站主：只分析市值一兆以上的公司（美股一兆美元、台股一兆新台幣）。和排程（gate.py）一樣用 data/company 的市值判斷，每週公司資料更新後自動跟著變；門檻讀 agents 分支 index.json 的 min_cap，讀不到用 1000（十億）
-    { const mc = (IDX && IDX.min_cap && +IDX.min_cap[mk]) || 1000, cap = +D.cap_bn || 0, ok = cap >= mc;
-      if (!ok) { const u = mk === 'TW' ? '新台幣' : '美元', f = v => v >= 1000 ? (v / 1000).toFixed(2).replace(/\.?0+$/, '') + ' 兆' : Math.round(v * 10).toLocaleString('en-US') + ' 億';
-        host.innerHTML = '<div class="panel" id="dp-cap"><p class="msg info" style="margin:0"><b>公司深度分析只做市值一兆以上的公司</b>：美股 ' + f(((IDX && IDX.min_cap && +IDX.min_cap.US) || 1000)) + '美元以上、台股 ' + f(((IDX && IDX.min_cap && +IDX.min_cap.TW) || 1000)) + '新台幣以上。' + esc(name) + '（' + esc(code) + '）' + (cap > 0 ? '目前市值約 ' + f(cap) + u + '，' : '') + '還沒到門檻，所以沒有深度分析；市值站上門檻後會自動排進製作。財報、估值與同業比較請看「個股詳細分析」。</p></div>'; return; } }
+    // 2026-12-11 站主修正：「深度報告的篩選條件是市值一兆台幣以上」（取代 12-07 的「美股一兆美元」）。和排程（research_queue.py 的 eligible、gate.py）同一個算法：
+    //   台股＝data/company 的 cap_bn（十億新台幣）；美股＝cap_bn（十億美元）× data/tw/latest.json 的美元兌台幣匯率（讀不到改用 agents 分支 index.json 的 fx）；≥ 門檻（index.json 的 min_cap.TWD，讀不到用 1000＝一兆）才分析。
+    //   美股讀不到任何匯率時不擋（照常顯示），不猜匯率。
+    { const T = (IDX && IDX.min_cap && +IDX.min_cap.TWD) || 1000, okR = x => x && +x.rate > 20 && +x.rate < 60, fx = okR(LT && LT.fx) ? LT.fx : okR(IDX && IDX.fx) ? IDX.fx : null;
+      const cap = +D.cap_bn || 0, twd = mk === 'TW' ? cap : fx ? cap * +fx.rate : null;
+      if (twd != null && !(twd >= T)) { const f = v => v >= 1000 ? (v / 1000).toFixed(2).replace(/\.?0+$/, '') + ' 兆' : Math.round(v * 10).toLocaleString('en-US') + ' 億';
+        const conv = fx ? '美股以 1 美元＝' + (+fx.rate).toFixed(2) + ' 新台幣換算，約 ' + f(T / +fx.rate) + '美元以上' + (fx.date ? '（匯率 ' + esc(String(fx.date)) + '）' : '') : '';
+        host.innerHTML = '<div class="panel" id="dp-cap"><p class="msg info" style="margin:0"><b>公司深度分析只做市值 ' + f(T) + '新台幣以上的公司</b>' + (conv ? '：' + conv : '') + '。' + esc(name) + '（' + esc(code) + '）' +
+          (cap > 0 ? '目前市值約 ' + f(twd) + '新台幣' + (mk === 'TW' ? '' : '（約 ' + f(cap) + '美元）') + '，' : '') + '還沒到門檻，所以沒有深度分析；市值站上門檻後會自動排進製作。財報、估值與同業比較請看「個股詳細分析」。</p></div>'; return; } }
     const ent = IDX && IDX.co && IDX.co[code]; let REP = null, repErr = '';
     if (ent && ent[0] === 'A') { try { const env = await branchJ(RAW_A, 'agents', 'deep/' + encodeURIComponent(code) + '.enc.json'); if (!env || !env.ek || !env.ek.member) throw new Error('讀不到報告檔'); REP = await openEnv(env, sess); if (!REP || REP.code !== code) throw new Error('報告內容不符'); } catch (e) { REP = null; repErr = String(e && e.message || e); } }
     if (my !== SEQ) return;

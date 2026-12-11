@@ -8,7 +8,8 @@ Claude 排程任務（Agent 的大腦）每次啟動先跑這支：最後一行�
        ・一輪最多 config.json 的 integrate_per_run 家；重大事件多的排前面
   --mode line（深度報告產線）：取前 new_per_run 家做新的 AI 深度研究。順序＝config.json 的 pin 最優先；其餘一份照 queue（市值順位）、一份取 queue 前 60 家裡「巡檢有重大新事件」的那一家，兩種輪流
   config.json 的 paused＝true 時兩種都 SKIP。
-  兩種模式都只處理市值達門檻的公司（美股 ≥ 一兆美元、台股 ≥ 一兆新台幣；規則在 research_queue.py 的 eligible）。
+  兩種模式都只處理市值 ≥ 一兆新台幣的公司（2026-12-11 站主修正；美股以 data/tw/latest.json 的美元兌台幣匯率換算；規則在 research_queue.py 的 eligible）。
+  讀不到匯率時 SKIP（不猜匯率）。
 
 用法：python3 scripts/agents/gate.py --mode duty|line --agents <agents 分支的工作目錄> --live <agents-live 分支的工作目錄> [--plan <輸出的計畫 JSON 路徑>]
 GO 時把計畫寫到 --plan（預設 /tmp/agents_plan.json）：
@@ -35,9 +36,13 @@ def main():
     names = {r[0]: r for r in load(os.path.join(a.repo, 'data', 'agents', 'universe.json'), {}).get('list') or []}
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import research_queue as RQ
-    elig = set(RQ.eligible(RQ.universe(a.repo), cfg)); mc = RQ.min_cap(cfg)          # 2026-12-07 站主：只分析市值一兆以上的公司（美股一兆美元、台股一兆新台幣）
+    fx = RQ.fx_usdtwd(a.repo)          # 2026-12-11 站主修正：「深度報告的篩選條件是市值一兆台幣以上」（美股換成新台幣再比）
+    if not fx: print('SKIP 讀不到美元兌台幣匯率（data/tw/latest.json、data/tw/_fx.json），無法判斷美股市值是否達一兆新台幣'); return 0
+    U = RQ.universe(a.repo); mkt = {u['code']: u['mk'] for u in U}
+    elig = set(RQ.eligible(U, cfg, fx)); mc = RQ.min_cap(cfg, fx)
     drop = sorted(c for c in co if c not in elig); co = {c: v for c, v in co.items() if c in elig}
-    print('市值門檻：美股 ≥ %g 十億美元、台股 ≥ %g 十億新台幣｜達門檻 %d 家｜已有報告但沒達門檻、不再更新 %d 家：%s' % (mc['US'], mc['TW'], len(elig), len(drop), '、'.join(drop) or '無'))
+    print('市值門檻：≥ %g 十億新台幣（美股以 1 美元＝%.4f 新台幣〔%s，%s〕換算＝≥ %.2f 十億美元）｜達門檻 %d 家（美股 %d、台股 %d）｜已有報告但沒達門檻、不再更新 %d 家：%s' % (
+        mc['TWD'], fx['rate'], fx['date'], fx['src'], mc['US'], len(elig), sum(mkt.get(c) == 'US' for c in elig), sum(mkt.get(c) == 'TW' for c in elig), len(drop), '、'.join(drop) or '無'))
     stale = round((now - (st.get('at') or 0)) / 60) if st.get('at') else None
     bad = [v.get('name', k) for k, v in (st.get('src') or {}).items() if not v.get('ok')]
     print('巡檢：%s｜上一輪新事件 %s｜來源異常：%s' % ('%d 分鐘前' % stale if stale is not None else '還沒有結果', json.dumps(st.get('new') or {}, ensure_ascii=False), '、'.join(bad) or '無'))
@@ -60,7 +65,7 @@ def main():
     else:
         done = idx.get('co') or {}
         q = [c for c in (idx.get('queue') or []) if c not in done and c in elig]
-        q += [c for c in RQ.order(RQ.universe(a.repo), set(done), [], cfg) if c not in q]          # index.json 的 queue 還沒重排時，補上剛達門檻的公司
+        q += [c for c in RQ.order(U, set(done), [], cfg, fx) if c not in q]          # index.json 的 queue 還沒重排時，補上剛達門檻的公司
         pin = [str(c).upper() for c in cfg.get('pin') or [] if str(c).upper() not in done and str(c).upper() in names and str(c).upper() in elig]
         pend = load(os.path.join(a.live, 'pending.json'), {}).get('co') or {}
         head = [c for c in q if c not in pin][:60]; hot = [c for c in head if (pend.get(c) or {}).get('hi')]          # 前 60 順位裡有重大新事件的公司先做（「有新消息、還沒有報告 → 直接做一份」），小型股不會因此插隊到大型股前面

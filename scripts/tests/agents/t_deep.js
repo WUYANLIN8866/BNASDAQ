@@ -110,8 +110,13 @@ const near = (a, b, tol) => Math.abs(a - b) <= (tol == null ? 0.006 : tol) + Mat
   console.log('【6】例外');
   { await p.goto(BASE + 'valuation.html#code=MSFT&v=dp'); await p.waitForSelector('#dpv .dp-chk'); const t = await p.textContent('#dpv'); check('報告解不開：顯示原因並退回量化體檢', /AI 深度研究報告暫時讀不到/.test(t) && /量化體檢/.test(t));
     await p.goto(BASE + 'valuation.html#code=0050&v=dp'); await p.waitForSelector('#dpv .msg.err'); check('不在公司範圍（ETF）：說明沒有專屬 Agent', /不在本站的公司資料範圍內/.test(await p.textContent('#dpv')));
-    for (const [code, re] of [['AMD', /美股 1 兆美元以上/], ['2345', /台股 1 兆新台幣以上/]]) { await p.goto(BASE + 'valuation.html#code=' + code + '&v=dp'); await p.waitForSelector('#dpv #dp-cap'); const tc = await p.textContent('#dpv');
-      check(code + ' 市值沒到一兆：只顯示門檻說明，沒有報告也沒有量化體檢', re.test(tc) && /還沒到門檻/.test(tc) && await p.locator('#dpv .dp-chk, #dpv .dp-verdict, #dpv .dp-kpis').count() === 0, tc); }
+    // 2026-12-11 站主修正：門檻＝市值一兆新台幣（美股用 data/tw/latest.json 的匯率換算）。GIS（約 179 億美元）、2345（約 8,782 億新台幣）沒到；AMD（約 7,472 億美元）到了
+    const fxR = JSON.parse(fs.readFileSync(path.join(SITE, 'data/tw/latest.json'), 'utf8')).fx.rate, capOf = c => JSON.parse(fs.readFileSync(path.join(SITE, 'data/company/' + c + '.json'), 'utf8')).cap_bn;
+    check('測試前提：GIS×匯率 < 1000、2345 < 1000、AMD×匯率 ≥ 1000（十億新台幣）', capOf('GIS') * fxR < 1000 && capOf('2345') < 1000 && capOf('AMD') * fxR >= 1000, { fxR, GIS: capOf('GIS'), s2345: capOf('2345'), AMD: capOf('AMD') });
+    for (const [code, re] of [['GIS', /市值 1 兆新台幣以上[\s\S]*美股以 1 美元＝[\d.]+ 新台幣換算[\s\S]*億新台幣（約 [\d,]+ 億美元）/], ['2345', /市值 1 兆新台幣以上[\s\S]*目前市值約 [\d,]+ 億新台幣，/]]) { await p.goto(BASE + 'valuation.html#code=' + code + '&v=dp'); await p.waitForSelector('#dpv #dp-cap'); const tc = await p.textContent('#dpv');
+      check(code + ' 市值沒到一兆新台幣：只顯示門檻說明，沒有報告也沒有量化體檢', re.test(tc) && /還沒到門檻/.test(tc) && await p.locator('#dpv .dp-chk, #dpv .dp-verdict, #dpv .dp-kpis').count() === 0, tc); }
+    { await p.goto(BASE + 'valuation.html#code=AMD&v=dp'); await p.waitForSelector('#dpv .dp-top'); const ta = await p.textContent('#dpv');
+      check('AMD 市值換成新台幣超過一兆：不顯示門檻說明、有量化體檢', await p.locator('#dpv #dp-cap').count() === 0 && /量化體檢/.test(ta), ta.slice(0, 200)); }
     await p.goto(BASE + 'valuation.html#code=TSLA&v=dp'); await p.waitForSelector('#dpv .dp-top'); const t2 = await p.textContent('#dpv'); check('TSLA 有畫面且沒有錯誤', /三類投資人的做法|本益比法不適用/.test(t2)); }
   // ---------- 7. 會員專區：深度報告搜尋 ----------
   console.log('【7】會員專區搜尋');

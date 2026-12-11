@@ -286,7 +286,7 @@ body.am .snav+.snav+.main,body.am .snav+.main{padding-top:26px}
 .nw-list li.loose a{font-weight:400}
 .nw-src{margin-top:16px;max-width:none}
 </style>
-<script src="assets/rt.js?v=1ff189721e"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/company.js?v=66e4ef466a"></script><script src="assets/deep.js?v=0dd0ba937f"></script><script src="assets/site.js?v=923c228ee2"></script><script src="assets/data.js?v=969d80a426"></script><script src="assets/charts.js?v=ea174abb93"></script>
+<script src="assets/rt.js?v=1ff189721e"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/company.js?v=66e4ef466a"></script><script src="assets/deep.js?v=69b4da28e9"></script><script src="assets/site.js?v=923c228ee2"></script><script src="assets/data.js?v=969d80a426"></script><script src="assets/charts.js?v=ea174abb93"></script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
@@ -412,7 +412,7 @@ function headFor(){
   if(cr)cr.innerHTML='<a href="index.html">首頁</a> › <a href="daily.html">每日市場分析</a> › '+VNAME[VIEW];
   if(ld)ld.textContent=VIEW==='rt'?(/^\d/.test(CODE)?'即時價、當日走勢、K 線與技術指標、五檔與內外盤、成交明細、分價量、法人與資券；盤中每 5 秒更新。':'即時價（含盤前、盤後）、當日走勢、K 線與技術指標、基本數據；正規時段每 5 秒更新。')+'下方橫列可以切到即時新聞、試算結論與完整公司分析。'
     :VIEW==='nw'?'這家公司的新聞由新到舊排列，可以切換 2 小時、1 天、1 週、1 個月、1 季、1 年；每 3 分鐘自動更新。'
-    :VIEW==='dp'?'會員專屬。這家公司的專屬 AI Agent 每小時巡檢新聞、申報、財報與專利，整合成價值買進／賣出區間、三類投資人的做法，以及從過去表現、現在定位到未來專案進度的深度分析。只做市值一兆以上的公司（美股一兆美元、台股一兆新台幣）。僅供線上閱讀，不提供下載。'
+    :VIEW==='dp'?'會員專屬。這家公司的專屬 AI Agent 每小時巡檢新聞、申報、財報與專利，整合成價值買進／賣出區間、三類投資人的做法，以及從過去表現、現在定位到未來專案進度的深度分析。只做市值一兆新台幣以上的公司（美股依美元兌台幣匯率換算）。僅供線上閱讀，不提供下載。'
     :'試算結論在最上方；下方是完整公司分析：股東結構、營收結構、市占與競爭力、財務體質、估值與預期、與主要對手比較。所有數字附資料來源與算法。';
   document.title=(CNAME||CODE)+' '+VNAME[VIEW]+'｜BNASDAQ';
 }
