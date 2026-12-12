@@ -41,37 +41,9 @@ def _get(url, timeout=30):
 
 
 # ------------------------------------------------------------------ sources
-def parse_treasury_xml(raw):
-    """回傳 (asof, tenors)；取 feed 裡日期最新的一筆。"""
-    root = ET.fromstring(raw)
-    best = None
-    for props in root.iter():
-        if not props.tag.endswith('}properties'):
-            continue
-        rec = {}
-        date = None
-        for ch in props:
-            tag = ch.tag.split('}')[-1]
-            val = (ch.text or '').strip()
-            if tag == 'NEW_DATE':
-                date = val[:10]
-            elif tag in TREASURY_FIELDS and val:
-                try:
-                    rec[TREASURY_FIELDS[tag]] = float(val)
-                except ValueError:
-                    pass
-        if date and rec and (best is None or date > best[0]):
-            best = (date, rec)
-    if not best:
-        raise RuntimeError('no yield rows in treasury xml')
-    return best
-
-
-def parse_treasury_rows(raw):
-    """回傳 {日期: {期別: 殖利率}}（feed 裡的每一天；期別少於 8 個的列不要）。"""
-    root = ET.fromstring(raw)
-    rows = {}
-    for props in root.iter():
+def _treasury_records(raw):
+    """逐筆產生 feed 裡的 (日期, {期別: 殖利率})；沒有日期的列日期是 None。"""
+    for props in ET.fromstring(raw).iter():
         if not props.tag.endswith('}properties'):
             continue
         rec, date = {}, None
@@ -85,6 +57,24 @@ def parse_treasury_rows(raw):
                     rec[TREASURY_FIELDS[tag]] = float(val)
                 except ValueError:
                     pass
+        yield date, rec
+
+
+def parse_treasury_xml(raw):
+    """回傳 (asof, tenors)；取 feed 裡日期最新的一筆。"""
+    best = None
+    for date, rec in _treasury_records(raw):
+        if date and rec and (best is None or date > best[0]):
+            best = (date, rec)
+    if not best:
+        raise RuntimeError('no yield rows in treasury xml')
+    return best
+
+
+def parse_treasury_rows(raw):
+    """回傳 {日期: {期別: 殖利率}}（feed 裡的每一天；期別少於 8 個的列不要）。"""
+    rows = {}
+    for date, rec in _treasury_records(raw):
         if date and len(rec) >= 8 and all(-1.0 < v < 25.0 for v in rec.values()):
             rows[date] = rec
     return rows

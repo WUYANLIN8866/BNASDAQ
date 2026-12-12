@@ -6,7 +6,8 @@
 失敗、數值超出合理範圍或月份變少時保留原檔；內容沒變不重寫。
 用法：python3 scripts/fetch_tb3ms.py
 """
-import os, sys, json, csv, io, urllib.request, datetime as dt
+import os, sys, json, datetime as dt
+from fetch_macro import _get, parse_csv, parse_txt   # 同一組 FRED 下載與解析（同資料夾）
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'tb3ms.json')
@@ -15,36 +16,6 @@ KEEP_FROM = '2020-01'
 
 def log(*a):
     print('[fetch_tb3ms]', *a, flush=True)
-
-
-def _get(url):
-    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (BNASDAQ data fetch)'})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return r.read().decode('utf-8', 'replace')
-
-
-def parse_csv(txt):
-    out = {}
-    for row in csv.reader(io.StringIO(txt)):
-        if len(row) < 2 or not row[0][:4].isdigit():
-            continue
-        try:
-            out[row[0][:7]] = float(row[1])
-        except ValueError:
-            pass
-    return out
-
-
-def parse_txt(txt):
-    out = {}
-    for line in txt.splitlines():
-        p = line.split()
-        if len(p) == 2 and len(p[0]) == 10 and p[0][:4].isdigit():
-            try:
-                out[p[0][:7]] = float(p[1])
-            except ValueError:
-                pass
-    return out
 
 
 def main():
