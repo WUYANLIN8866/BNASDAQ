@@ -4,16 +4,13 @@
 參數規則（全部寫進 JSON 的 why，頁面照抄顯示）：
   EPS＝近 12 個月 EPS；成長率區間＝{分析師明年 EPS 成長、5 年長期成長、近 3 年淨利年化、最近一季獲利年增}的最小～最大（夾在 0～60%）；
   成長年數＝依成長率高低 3～10 年；退出本益比＝同產業（本站清單內）本益比第 25～75 百分位（樣本 < 5 用同類股），夾在 5～60。"""
-import json, os, sys, time, re, argparse, statistics, datetime as dt, urllib.request, urllib.parse, http.cookiejar
+import json, os, sys, time, re, argparse, datetime as dt, urllib.request, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'fund')
 IDX = os.path.join(ROOT, 'data', 'tw', 'index.json')
 UA = 'Mozilla/5.0 (BNASDAQ stocks fetch)'
-MODS = 'price,summaryDetail,defaultKeyStatistics,financialData,earningsTrend,assetProfile,earnings'
-cj = http.cookiejar.CookieJar()
 op = urllib.request.build_opener()
-CRUMB = None
 
 
 def log(*a): print('[fund]', *a, flush=True)
@@ -27,21 +24,6 @@ def get(url, timeout=30):
 DIAG = []
 LATEST = {}
 PX = {}
-
-
-def crumb():
-    global CRUMB
-    for u in ('https://fc.yahoo.com', 'https://finance.yahoo.com/quote/AAPL/'):
-        try: get(u)
-        except Exception as e: DIAG.append(f'cookie {u}: {e!r}'[:200])
-    for u in ('https://query1.finance.yahoo.com/v1/test/getcrumb', 'https://query2.finance.yahoo.com/v1/test/getcrumb'):
-        try:
-            CRUMB = get(u).decode().strip()
-            if CRUMB and '<' not in CRUMB: break
-        except Exception as e:
-            DIAG.append(f'crumb {u}: {e!r}'[:200])
-    DIAG.append(f'crumb={bool(CRUMB)} cookies={[c.name for c in cj]}')
-    log(DIAG)
 
 
 def raw(x):
@@ -224,7 +206,6 @@ def twse_eps_history():
                     if pe > 0: out.setdefault(r[0].strip(), []).append((dd.isoformat(), px / pe))
                 except Exception: pass
             break
-            time.sleep(1)
         time.sleep(2)
     try:
         for r in _twse_json('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_peratio_analysis'):
@@ -285,8 +266,6 @@ def params(o, peers):
     p = dict()
     p['px'] = o['price']; p['eps'] = o['eps_ttm']
     why.append(f"股價＝最新收盤 {o['price']}；EPS＝近四季每股盈餘 {round(o['eps_ttm'],2)}（" + (f"來源 Nasdaq，{o.get('eps_asof','')}" if o['market'] == 'US' else f"{o.get('eps_asof','')}，由證交所／櫃買中心公布的本益比反推") + '）')
-    if False:
-        why.append(f"注意：財報幣別 {o['fin_currency']} 與股價幣別 {o['currency']} 不同（常見於 ADR），EPS 可能需換算")
     gs = [v for v in o['growth_inputs'].values() if v is not None]
     lab = dict(analyst_this_year='分析師本年度 EPS 預估 ÷ 近四季 EPS', analyst_next_year='分析師明年度 EPS 預估成長', hist_eps_cagr='近幾年 EPS 年化成長', latest_quarter_yoy='最近一季 EPS 年增', ttm_yoy='近 12 個月 EPS 年增')
     if gs:

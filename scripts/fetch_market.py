@@ -14,7 +14,7 @@
 用法：python3 scripts/fetch_market.py            （自動抓資料）
       python3 scripts/fetch_market.py --manual rows.csv   （手動提供 date,open,high,low,close,adjclose 列，供初次建站）
 """
-import json, os, sys, datetime as dt, urllib.request, io, csv, math
+import json, os, sys, datetime as dt, urllib.request, io, csv
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

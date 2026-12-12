@@ -423,7 +423,7 @@ def series_ratio(A, k1, k2):
 def metrics(A, T, px, cap, sector):
     """A＝年度表、T＝近四季、px＝價格統計、cap＝市值（報表幣別）。所有比率以小數表示。"""
     m = {}
-    rev, ni, gp, opi = A.get('rev'), A.get('ni'), A.get('gp'), A.get('opi')
+    rev, ni, opi = A.get('rev'), A.get('ni'), A.get('opi')
     r0, r1 = last(rev), last(rev, 2)
     m['rev_yoy'] = sdiv(r0, r1) - 1 if sdiv(r0, r1) else None
     rv = [x for x in (rev or []) if x]

@@ -14,7 +14,7 @@
   python3 scripts/fetch_stocks.py --codes 0050,2330,QQQ,AAPL
   python3 scripts/fetch_stocks.py --all [--budget-sec N] [--force]
 """
-import json, os, re, sys, time, math, csv, io, datetime as dt, urllib.request, urllib.error, argparse
+import json, os, re, sys, time, csv, io, datetime as dt, urllib.request, urllib.error, argparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, 'data', 'tw')

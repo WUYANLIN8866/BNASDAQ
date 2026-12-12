@@ -236,7 +236,6 @@ def run_checks(now, S):
     # --- 每日市場分析（Claude 排程產生，不是 GitHub 流程）---
     ix = S.local('data/daily/index.json') or {}
     t = now.astimezone(TPE)
-    today = t.date().isoformat()
     ed, ed_start = edition(now)
     rep_day = ed_start.astimezone(TPE).date().isoformat() if ed != '晚上版' or t.hour >= 20 else (t.date() - dt.timedelta(days=1)).isoformat()
     latest = ix.get('latest') or ''

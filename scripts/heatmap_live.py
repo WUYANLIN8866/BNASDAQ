@@ -681,7 +681,7 @@ def fetch_news(now=None):
         out[lang] = keep[:cap]
     try:
         co, more = fetch_co_news(now, extra=True)
-    except Exception as e:  # noqa
+    except Exception:  # noqa
         co, more = {}, {}
     srcs.append({'n': 'Google 新聞（兆元企業）', 'ok': bool(co), 'k': sum(len(v) for v in co.values()), 'co': len(co)})
     srcs.append({'n': 'Google 新聞（那斯達克 100、台灣 50 成分股）', 'ok': bool(more), 'k': sum(len(v) for v in more.values()), 'co': len(more)})

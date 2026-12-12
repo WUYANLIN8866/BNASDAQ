@@ -14,7 +14,7 @@
 字型沒收錄的字（例如使用者新加入的個股名稱）：site.js 的「字型補字」會向 Google Fonts 只下載那幾個字，外觀一樣；
 改了網頁文字後重跑本腳本，就能把新字收進來、少一次外部下載。
 """
-import glob, io, json, os, re, subprocess, sys, tarfile, tempfile, unicodedata
+import glob, json, os, re, subprocess, sys, tarfile, tempfile
 from fontTools.ttLib import TTFont
 from fontTools import subset
 from fontTools.merge import Merger, Options as MergeOptions
@@ -65,26 +65,12 @@ def is_punct(c):
     o = ord(c)
     return 0x2010 <= o <= 0x2027 or 0x3000 <= o <= 0x303F or 0xFF00 <= o <= 0xFF65 or 0xFE10 <= o <= 0xFE1F or 0xFE30 <= o <= 0xFE4F
 
-def parse_ranges(r):
-    out = []
-    for part in r.split(','):
-        a, _, b = part.strip()[2:].partition('-'); a = int(a, 16); b = int(b, 16) if b else a; out.append((a, b))
-    return out
-
 def fmt_ranges(rs):
     rs = sorted(rs); m = []
     for a, b in rs:
         if m and a <= m[-1][1] + 1: m[-1] = (m[-1][0], max(m[-1][1], b))
         else: m.append((a, b))
     return ','.join('U+%x' % a if a == b else 'U+%x-%x' % (a, b) for a, b in m)
-
-def complement(rs, lo=0, hi=0x10FFFF):
-    out, cur = [], lo
-    for a, b in sorted(rs):
-        if a > cur: out.append((cur, a - 1))
-        cur = max(cur, b + 1)
-    if cur <= hi: out.append((cur, hi))
-    return out
 
 def copy_metrics(font, ref):
     for k in ('xAvgCharWidth', 'yStrikeoutSize', 'yStrikeoutPosition', 'ySubscriptXSize', 'ySubscriptYSize', 'ySubscriptXOffset', 'ySubscriptYOffset',
@@ -104,8 +90,6 @@ def main():
         d = src_dir(fam); base = os.path.join(d, 'files', '%s-chinese-traditional-%d-normal.woff2' % (fam, w))
         want = {c for c in set(obs.get(ok, '')) | ASCII | (src if key == 'n4' else set()) if not c.isspace() or c == ' '}
         smap = slice_map(d, fam, w)
-        css_src = open(os.path.join(d, '%d.css' % w), encoding='utf-8').read()
-        srange = {g.group(1): g.group(2) for g in re.finditer(r'/\* ' + fam + r'-\[(\d+)\]-' + str(w) + r'-normal \*/.*?unicode-range: ([^;]+);', css_src, re.S)}
         sp_of = lambda i: os.path.join(d, 'files', '%s-%s-%d-normal.woff2' % (fam, i, w))
         seg = {smap[0x20]} | {smap[ord(c)] for c in want if is_punct(c) and ord(c) in smap}
         ref = TTFont(sp_of(smap[0x20])); faces_css = []; got = set()
