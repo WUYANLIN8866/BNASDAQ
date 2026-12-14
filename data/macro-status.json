@@ -1,10 +1,10 @@
 {
  "schema": "bnasdaq-macro-status/1",
- "checked": "2026-12-14T05:34:41Z",
+ "checked": "2026-12-14T21:13:03Z",
  "ok": true,
  "n_series": 126,
  "failed": [],
- "last_ok": "2026-12-14T05:34:41Z",
+ "last_ok": "2026-12-14T21:13:03Z",
  "note": "",
  "frozen": null,
  "data_at": "2026-12-12T12:00:56Z",
