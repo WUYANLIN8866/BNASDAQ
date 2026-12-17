@@ -74,6 +74,7 @@
 - 策略比較：沒有策略商品（QLD／00670L／SHV）時，列出各模型本月目標，並用「試算金額」（預設＝總市值，可以改；只留在這一頁、不儲存）算出多方／避險應有的金額與約略股數。有策略商品時照舊顯示差額表。
 - 資料：`009800 中信NASDAQ`（和 QQQ 追蹤同一指數）、`BOXX`（短期票券型，不持有股票）補上拆解資料——`scripts/fetch_lookthrough.py` 的 `SAME_INDEX`、`CASH_LIKE`；`assets/lt-engine.js` 的 `LT.kindOf` 把「短期票券型」歸在債券。「資產全貌」圖例不再顯示內部代碼 `_bond`，改列 ETF 代號與占比。
 - 手機：`.mh-two>div{min-width:0}`——欄內的寬表格在自己的 `.tblwrap` 左右捲動，不再把整頁撐寬（原本有策略差額表時，手機整頁會被縮小）。
+- 輸入表（2026-12-18）：隱藏單一列（`h`，只是不顯示、照樣計算）、群組（`g`＝群組名稱；可改名、收合、整組移動、「本群不列入計算」、「解除群組」）、焦點列下方新增／複製、每一筆選「資產配置」畫在主圖或副圖（`sub`）。欄位都在 `mh-core.js` 的 `canon`，跟著加密保存與同步；群組收合狀態只記在瀏覽器。測試：`scripts/tests/holdings_group/t_group.js`（35 項，用法同 `scripts/tests/pwchange`）。
 - 測試：`scripts/tests/holdings_empty/t_empty.js`（22 項，用法同 `scripts/tests/pwchange`）。改到 `assets/mh.js` 的 `render`、`strategy`、`noLook`、`noStrat` 時請重跑，並同時跑 `scripts/tests/holdings_order/t_order.js`。
 
 ### 換月：每月 1 日 00:00（台北）自動更新本月持有與下月預測（2026-12-01）

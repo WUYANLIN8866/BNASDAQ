@@ -61,7 +61,12 @@
     // 2026-11-30：圓餅顏色（#rrggbb）、圓餅顯示文字（最多 30 字）、m＝會員拖曳排過順序（圓餅與明細跟著這個順序；沒有 m＝預設依市值）
     if (typeof r.color === 'string' && /^#[0-9a-f]{6}$/i.test(r.color)) o.color = r.color.toLowerCase();
     const lb = String(r.label == null ? '' : r.label).trim().slice(0, 30); if (lb) o.label = lb;
-    if (r.m) o.m = 1; return o; }).filter(o => o.code || +o.v));
+    if (r.m) o.m = 1;
+    // 2026-12-18：g＝群組名稱（最多 20 字；同名的列是同一組）、h＝在輸入表隱藏這一列（只是不顯示，照樣計算）
+    const g = String(r.g == null ? '' : r.g).trim().slice(0, 20); if (g) o.g = g;
+    if (r.h) o.h = 1;
+    if (r.sub) o.sub = 1;   // 2026-12-18：這一筆在「資產配置」畫在副圖（沒有＝主圖）
+    return o; }).filter(o => o.code || +o.v));
   const rowsHash = async rows => hex(await sha256('bnasdaq-rows|', enc.encode(C.canon(rows))));
 
   let CFG, repoSeen = false, KEYS = null;

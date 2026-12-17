@@ -30,6 +30,20 @@
   //   每一列多三個選填欄位：color（#rrggbb）、label（顯示文字）、m（1＝排過順序；只要有一列有 m，就照輸入表的順序）——都跟著加密保存與跨裝置同步（mh-core.js 的 canon）。
   const manual = () => st.rows.some(r => r.m);
   const okColor = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
+  // 2026-12-18 站主：輸入表可以 (1) 隱藏單一列 (2) 把多筆設成可自訂名稱的群組（可整組不列入計算、解除群組） (3) 在焦點列下方新增／複製。
+  //   每一列多兩個選填欄位：g（群組名稱，同名＝同一組，同組的列一定排在一起）、h（1＝在輸入表隱藏；只是不顯示，照樣計算）——跟著加密保存與同步。
+  //   焦點列（cur）＝最後一次點到或輸入的那一列；勾選（sel）只用來設群組；群組收合與否記在這個瀏覽器。
+  let cur = null, showHid = false, ghs = []; const sel = new Set();
+  const gname = r => String(r.g == null ? '' : r.g).trim().slice(0, 20);
+  const ui = () => { try { return JSON.parse(localStorage.getItem(UIKEY) || '{}') || {}; } catch (e) { return {}; } };
+  const uiSet = o => { try { localStorage.setItem(UIKEY, JSON.stringify(Object.assign(ui(), o))); } catch (e) { /* 略過 */ } };
+  const closed = () => new Set(ui().gc || []);
+  // 同組的列排在一起（位置＝這一組第一筆所在的位置）
+  function normalize() {
+    const out = [], done = new Set();
+    st.rows.forEach(r => { const g = gname(r); if (!g) { delete r.g; out.push(r); return; } if (done.has(g)) return; done.add(g); st.rows.forEach(x => { if (gname(x) === g) { x.g = g; out.push(x); } }); });
+    st.rows = out;
+  }
 
   // ---------- 加密存取與同步（mh-core.js）----------
   let lastCanon = '[]', localOk = true, syncSt = { state: 'init' }, drawn = false;
@@ -50,13 +64,14 @@
     try { const o = await MH.load(sess); if (o) { st.rows = o.rows || []; st.saved = o.saved || ''; } } catch (e) { /* 這台存的那份解不開：當作沒有，啟用同步時會改用雲端那份 */ }
     lastCanon = MH.canon(st.rows);
     if (!st.rows.length) st.rows = [blank(), blank(), blank()];
+    normalize();
   }
   // 改用另一份資料（雲端傳來的、或還原備份）：換掉畫面上的列，重算
   async function adopt(doc) {
     st.rows = doc.rows && doc.rows.length ? doc.rows.map(r => Object.assign({}, r)) : [blank(), blank(), blank()];
-    st.saved = doc.saved || ''; lastCanon = MH.canon(st.rows);
+    st.saved = doc.saved || ''; lastCanon = MH.canon(st.rows); normalize(); cur = null; sel.clear();
     if (!drawn) return;
-    drawRows(); if (U) render(await MH.compute(st.rows));
+    drawRows(); await redraw();
   }
   // 一行狀態：這台存了沒、同步到哪了
   function status() {
@@ -91,13 +106,13 @@
   // 輸入表收合：狀態記在這個瀏覽器；摘要顯示幾筆、幾筆不列入計算
   function fold() {
     const f = $('mh-fold'); if (!f) return;
-    try { if ((JSON.parse(localStorage.getItem(UIKEY) || '{}')).fold) f.open = false; } catch (e) { /* 略過 */ }
-    f.addEventListener('toggle', () => { try { localStorage.setItem(UIKEY, JSON.stringify({ fold: !f.open })); } catch (e) { /* 略過 */ } });
+    if (ui().fold) f.open = false;
+    f.addEventListener('toggle', () => uiSet({ fold: !f.open }));
   }
   function sumText() {
     const s = $('mh-sum'); if (!s) return;
-    const n = st.rows.filter(filled).length, k = st.rows.filter(r => filled(r) && r.off).length;
-    s.textContent = n ? '｜' + n + ' 筆' + (k ? '，' + k + ' 筆不列入計算' : '') : '';
+    const n = st.rows.filter(filled).length, k = st.rows.filter(r => filled(r) && r.off).length, hn = st.rows.filter(r => r.h).length;
+    s.textContent = n ? '｜' + n + ' 筆' + (k ? '，' + k + ' 筆不列入計算' : '') + (hn ? '，' + hn + ' 筆已隱藏' : '') : '';
   }
   function suggest(q) {
     const s = LT.norm(q), low = String(q || '').trim().toLowerCase(), out = [];
@@ -111,23 +126,55 @@
 
   // ---------- 輸入表 ----------
   function drawRows() {
-    $('mh-rows').innerHTML = st.rows.map((r, i) => '<tr data-i="' + i + '"' + (r.off ? ' class="off"' : '') + '><td class="c hd"><button type="button" class="grip" title="拖曳調整順序（鍵盤：↑ ↓）" aria-label="第 ' + (i + 1) + ' 列：拖曳或按上下鍵調整順序">⠿</button></td><td class="l"><label class="sr-only" for="mc' + i + '">第 ' + (i + 1) + ' 列代號</label><input id="mc' + i + '" class="code" list="mh-list" autocomplete="off" spellcheck="false" placeholder="例：QLD、0050、2330、現金" value="' + esc(r.code) + '"></td>' +
+    const gc = closed(); let prev = ''; ghs = [];
+    $('mh-rows').innerHTML = st.rows.map((r, i) => { const g = r.g || ''; let head = '';
+      if (g && g !== prev) { const mem = st.rows.filter(x => x.g === g), fm = mem.filter(filled), allOff = fm.length > 0 && fm.every(x => x.off), k = ghs.push(g) - 1, shut = gc.has(g);
+        head = '<tr class="gh' + (allOff ? ' off' : '') + '" data-g="' + esc(g) + '"><td colspan="8"><div class="ghw"><button type="button" class="gtg" aria-expanded="' + !shut + '" title="' + (shut ? '展開這一組' : '收起這一組') + '" aria-label="' + (shut ? '展開' : '收起') + '群組 ' + esc(g) + '">' + (shut ? '▸' : '▾') + '</button>' +
+          '<label class="sr-only" for="mg' + k + '">群組名稱</label><input id="mg' + k + '" class="gn" type="text" maxlength="20" autocomplete="off" spellcheck="false" title="點這裡改群組名稱" value="' + esc(g) + '"><span class="small gs" id="mgs' + k + '">' + mem.length + ' 筆</span>' +
+          '<span class="gact"><button type="button" class="gmv gup" title="整組往上移" aria-label="群組 ' + esc(g) + ' 整組往上移">▲</button><button type="button" class="gmv gdn" title="整組往下移" aria-label="群組 ' + esc(g) + ' 整組往下移">▼</button>' +
+          '<label class="tog gtog" title="打開後，這一組的每一筆在下方所有計算都不算（仍會保存）"><input type="checkbox" class="goff"' + (allOff ? ' checked' : '') + '><span class="tr" aria-hidden="true"></span><span class="gl">本群不列入計算</span></label>' +
+          '<button type="button" class="sm gun" title="這一組的列都留著，只是不再是一組">解除群組</button></span></div></td></tr>'; }
+      prev = g;
+      if ((r.h && !showHid) || (g && gc.has(g))) return head;
+      return head + '<tr data-i="' + i + '" class="' + [r.off ? 'off' : '', r.h ? 'hid' : '', g ? 'ing' : '', r === cur ? 'cur' : ''].filter(Boolean).join(' ') + '"><td class="c hd"><input type="checkbox" class="pick" title="勾選後可設成群組" aria-label="勾選第 ' + (i + 1) + ' 列"' + (sel.has(r) ? ' checked' : '') + '><button type="button" class="grip" title="拖曳調整順序（鍵盤：↑ ↓）" aria-label="第 ' + (i + 1) + ' 列：拖曳或按上下鍵調整順序">⠿</button></td><td class="l"><label class="sr-only" for="mc' + i + '">第 ' + (i + 1) + ' 列代號</label><input id="mc' + i + '" class="code" list="mh-list" autocomplete="off" spellcheck="false" placeholder="例：QLD、0050、2330、現金" value="' + esc(r.code) + '"></td>' +
       '<td><label class="sr-only" for="mv' + i + '">股數或金額</label><input id="mv' + i + '" class="v" type="number" inputmode="decimal" min="0" step="any" placeholder="股數（現金填金額）" value="' + esc(r.v) + '"></td>' +
       '<td><label class="sr-only" for="mk' + i + '">平均成本</label><input id="mk' + i + '" class="cost" type="number" inputmode="decimal" min="0" step="any" placeholder="平均成本（選填）" value="' + esc(r.cost || '') + '"></td>' +
       '<td class="l info" id="mi' + i + '"></td>' +
-      '<td class="l pc"><div class="pcw"><label class="sr-only" for="mp' + i + '">第 ' + (i + 1) + ' 列圓餅顏色</label><input id="mp' + i + '" type="color" class="pcol' + (okColor(r.color) ? '' : ' auto') + '" title="' + (okColor(r.color) ? '圓餅顏色（自訂）' : '圓餅顏色：目前自動配色，點一下自訂') + '" value="' + (okColor(r.color) ? esc(r.color) : '#888888') + '">' +
+      '<td class="l pc"><div class="pcw"><label class="sr-only" for="ms' + i + '">第 ' + (i + 1) + ' 列畫在資產配置的主圖或副圖</label><select id="ms' + i + '" class="pchart" title="這一筆在「資產配置」圓餅畫在主圖還是副圖"><option value="">主圖</option><option value="1"' + (r.sub ? ' selected' : '') + '>副圖</option></select><label class="sr-only" for="mp' + i + '">第 ' + (i + 1) + ' 列圓餅顏色</label><input id="mp' + i + '" type="color" class="pcol' + (okColor(r.color) ? '' : ' auto') + '" title="' + (okColor(r.color) ? '圓餅顏色（自訂）' : '圓餅顏色：目前自動配色，點一下自訂') + '" value="' + (okColor(r.color) ? esc(r.color) : '#888888') + '">' +
       '<label class="sr-only" for="ml' + i + '">第 ' + (i + 1) + ' 列圓餅顯示文字</label><input id="ml' + i + '" class="plabel" type="text" maxlength="30" autocomplete="off" placeholder="圓餅顯示文字（選填）" value="' + esc(r.label || '') + '">' +
       '<button type="button" class="pauto" title="顏色改回自動配色"' + (okColor(r.color) ? '' : ' hidden') + '>自動</button></div></td>' +
       '<td class="c"><label class="tog" title="打開後，這一列在下方所有計算都不算（仍會保存）"><input type="checkbox" class="off"' + (r.off ? ' checked' : '') + '><span class="tr" aria-hidden="true"></span><span class="sr-only">第 ' + (i + 1) + ' 列不列入計算</span></label></td>' +
-      '<td class="c"><button type="button" class="sm danger del" aria-label="刪除第 ' + (i + 1) + ' 列">刪除</button></td></tr>').join('');
+      '<td class="c"><button type="button" class="sm danger del" aria-label="刪除第 ' + (i + 1) + ' 列">刪除</button></td></tr>'; }).join('');
     st.rows.forEach((r, i) => info(i));
+    $('mh-rows').querySelectorAll('.goff').forEach(c => { const m = st.rows.filter(x => x.g === c.closest('tr').dataset.g && filled(x)); c.indeterminate = !c.checked && m.some(x => x.off); });
     sumText(); drawn = true; const ob = $('mh-ord'); if (ob) ob.hidden = !manual();
+    tools(); gsub();
+  }
+  // 工具列：焦點列是誰、哪些按鈕能按
+  function tools() {
+    if (!$('mh-ins')) return;
+    if (cur && !st.rows.includes(cur)) cur = null;
+    [...sel].forEach(r => { if (!st.rows.includes(r)) sel.delete(r); });
+    const i = cur ? st.rows.indexOf(cur) : -1, hn = st.rows.filter(r => r.h).length;
+    $('mh-cur').textContent = cur ? '焦點列：第 ' + (i + 1) + ' 列' + (String(cur.code || '').trim() ? '（' + String(cur.code).trim() + '）' : '') : '焦點列：尚未選取（點任何一列）';
+    $('mh-ins').textContent = cur ? '＋ 在焦點列下方新增' : '＋ 新增一列（最下方）';
+    $('mh-dup').disabled = !cur; $('mh-hide').disabled = !cur;
+    $('mh-hide').textContent = cur && cur.h ? '取消隱藏焦點列' : '隱藏焦點列';
+    $('mh-grp').disabled = sel.size < 2; $('mh-grp').textContent = '將勾選的' + (sel.size ? ' ' + sel.size + ' 筆' : '列') + '設成群組';
+    const sh = $('mh-showhid'); sh.hidden = !hn; sh.textContent = (showHid ? '收起已隱藏的 ' : '顯示已隱藏的 ') + hn + ' 筆'; sh.setAttribute('aria-pressed', String(showHid));
+  }
+  // 群組標題列的小計：幾筆、市值小計、占總資產（不列入計算的不算）
+  function gsub() {
+    ghs.forEach((g, k) => { const el = $('mgs' + k); if (!el) return; const n = st.rows.filter(x => x.g === g).length, hn = st.rows.filter(x => x.g === g && x.h).length;
+      let t = n + ' 筆' + (hn ? '（' + hn + ' 筆已隱藏）' : '');
+      if (lastR && lastR.assets && lastR.total > 0) { const rows = lastR._rows || st.rows, A = lastR.assets.filter(a => rows[a.row] && rows[a.row].g === g), v = A.reduce((x, a) => x + a.value, 0); t += '｜小計 ' + twd(v) + '（占 ' + pc(v / lastR.total) + '）'; }
+      el.textContent = t; });
   }
   function info(i) {
     const r = st.rows[i], cell = $('mi' + i); if (!cell) return;
     if (!U) { cell.textContent = '載入中…'; return; }
     if (!filled(r)) { cell.textContent = ''; return; }
-    const u = LT.resolve(r.code, U), off = r.off ? ' <small class="muted">｜不列入計算</small>' : '';
+    const u = LT.resolve(r.code, U), off = (r.off ? ' <small class="muted">｜不列入計算</small>' : '') + (r.h ? ' <small class="muted">｜已隱藏</small>' : '');
     if (!u) { cell.innerHTML = '<span class="neg">找不到這個代號</span>' + off; return; }
     if (u.k === 'C') { cell.innerHTML = '<b>' + esc(u.n) + '</b> <small>填金額' + (u.cur === 'USD' ? '（美元，依匯率 ' + (FX ? nf(FX, 3) : '—') + ' 換算）' : '（元）') + '</small>' + off; return; }
     cell.innerHTML = '<b>' + esc(u.n) + '</b> <small>' + esc((MK[u.m] || u.m) + (u.k === 'E' ? ' ETF' : '') + '｜' + (u.p ? nf(u.p, u.p < 10 ? 3 : 2) + (u.m === 'US' ? ' 美元' : ' 元') + '（' + MH.when(u) + '）' : '沒有價格')) + '</small>' + off;
@@ -136,7 +183,7 @@
   // ---------- 分析 ----------
   function schedule() { clearTimeout(timer); timer = setTimeout(run, 300); }
   let seq = 0;   // 只畫最後一次要求的結果（使用者修改與即時報價更新可能同時在算）
-  async function redraw() { if (!U) return; const k = ++seq, R = await MH.compute(st.rows); if (k === seq) render(R); }
+  async function redraw() { if (!U) return; const k = ++seq, snap = st.rows.slice(), R = await MH.compute(snap); R._rows = snap; if (k === seq) render(R); }
   async function run() {
     if (manual()) st.rows.forEach(r => { r.m = 1; });
     await save();
@@ -152,12 +199,18 @@
     const exp = cos.reduce((t, c) => t + c.w, 0), neg = R.cos.reduce((t, c) => t + Math.min(c.w, 0), 0);
     const negNote = neg < -0.0005 ? '反向 ETF 的放空曝險（' + pc(neg) + '）不能畫成圓餅，未列入。' : null;
     const coItems = cos.map(c => ({ key: c.key, name: c.key + ' ' + short(c.name, 20), w: c.w, d: { t: c.w } }));
-    if ($('mh-p-alloc')) P.cat($('mh-p-alloc'), {
-      items: lines.map(x => { const r = st.rows[x.a.row] || {}, lb = String(r.label || '').trim();
-        return { key: x.a.code, name: lb || (x.a.kind === 'C' ? x.a.name : x.a.code + ' ' + short(x.a.name, 18)), w: x.a.w, d: { v: x.a.value }, color: okColor(r.color) ? r.color : null }; }),
-      keepOrder: manual(), names: true,   // 圖上直接標出每一塊的文字（自訂的顯示文字或預設名稱）
-      head: '資產', share: '占總資產', cols: [{ head: '市值（台幣）', cell: s => twd(s.d.v) }], otherName: '其他資產', otherTag: k => '含 ' + k + ' 項',
-      sub: '依你輸入的持有計算；' + (manual() ? '順序＝你在輸入表排的順序' : '順序依市值由大到小') + '；超過 8 項時，其餘併入「其他資產」' });
+    // 資產配置：每一筆可以選畫在主圖（預設）或副圖（2026-12-18 站主）。沒有任何一筆選副圖時，和原本一樣只有一張圖。
+    const item = x => { const r = st.rows[x.a.row] || {}, lb = String(r.label || '').trim();
+      return { key: x.a.code, name: lb || (x.a.kind === 'C' ? x.a.name : x.a.code + ' ' + short(x.a.name, 18)), w: x.a.w, d: { v: x.a.value, t: x.a.w }, color: okColor(r.color) ? r.color : null }; };
+    const isSub = x => !!(st.rows[x.a.row] || {}).sub, split = lines.some(isSub), ord = manual() ? '順序＝你在輸入表排的順序' : '順序依市值由大到小';
+    const alloc = (host, list, which) => { if (!host) return;
+      if (!list.length) { host.innerHTML = '<p class="small">目前沒有任何一筆資產放在' + which + '。</p>'; return; }
+      const sw = list.reduce((t, x) => t + x.a.w, 0);
+      P.cat(host, { items: list.map(item), keepOrder: manual(), names: true,   // 圖上直接標出每一塊的文字（自訂的顯示文字或預設名稱）
+        head: '資產', share: split ? '占' + which : '占總資產', cols: (split ? [{ head: '占總資產', cell: s => pc(s.d.t) }] : []).concat([{ head: '市值（台幣）', cell: s => twd(s.d.v) }]), otherName: '其他資產', otherTag: k => '含 ' + k + ' 項',
+        sub: (split ? which + '＝你在輸入表選「' + which + '」的資產，合計占總資產 ' + pc(sw) + '；' : '依你輸入的持有計算；') + ord + '；超過 8 項時，其餘併入「其他資產」' }); };
+    alloc($('mh-p-alloc'), split ? lines.filter(x => !isSub(x)) : lines, '主圖');
+    if (split) alloc($('mh-p-alloc2'), lines.filter(isSub), '副圖');
     // 資產全貌：現金＋透視後的每一家公司（以投入的資金計，合計 100%）；前 8 家和「透視」圓餅同一家同一色
     if ($('mh-p-mix')) {
       const M = LT.mix(R, { top: 0, min: 1 }), K = M.cls, col = P.colorsFor(coItems, 8), cw = new Map(R.cos.map(c => [c.key, c.cw || 0]));
@@ -222,8 +275,8 @@
       lines.map(x => { const a = x.a, u = U.get(a.code) || {}; return '<tr><td class="l"><b>' + esc(a.code) + '</b></td><td class="l">' + esc(a.name) + '</td><td>' + qty(a.v) + '</td><td>' + (a.kind === 'C' ? '—' : nf(a.px, a.px < 10 ? 3 : 2) + (a.cur === 'USD' ? ' 美元' : ' 元') + '<br><small>' + esc(MH.when(u)) + '</small>') + '</td><td>' + twd(a.value) + '</td><td>' + pc(a.w) + '</td><td>' + (x.c > 0 ? nf(x.c, 2) : '—') + '</td><td class="' + (x.pl > 0 ? 'pos' : x.pl < 0 ? 'neg' : '') + '">' + (x.pl == null ? '—' : (x.pl >= 0 ? '+' : '−') + nf(Math.abs(Math.round(x.pl))) + '<br><small>' + sg(x.plp) + '</small>') + '</td></tr>'; }).join('') +
       '</tbody></table></div>';
     // 左：配置＋透視；右：資產全貌；下一排：產業、策略對照。每一區都是 3D 圓餅（out.innerHTML 之後由 pies() 畫）
-    const hasCo = R.cos.some(c => c.w > 0), hasSec = R.sectors.some(s => s[1] > 0);
-    h += '<div class="mh-two"><div><h3>資產配置</h3><div id="mh-p-alloc"></div><h3>透視：實際持有的公司</h3>' + (hasCo ? '<div id="mh-p-top"></div>' + undecNote(R) : noLook(R)) + '</div>';
+    const hasSub = lines.some(x => (st.rows[x.a.row] || {}).sub), hasCo = R.cos.some(c => c.w > 0), hasSec = R.sectors.some(s => s[1] > 0);
+    h += '<div class="mh-two"><div><h3>資產配置' + (hasSub ? '（主圖）' : '') + '</h3><div id="mh-p-alloc"></div>' + (hasSub ? '<h3>資產配置（副圖）</h3><div id="mh-p-alloc2"></div>' : '') + '<h3>透視：實際持有的公司</h3>' + (hasCo ? '<div id="mh-p-top"></div>' + undecNote(R) : noLook(R)) + '</div>';
     h += '<div><h3>資產全貌：現金＋透視後的公司</h3><div id="mh-p-mix"></div></div></div>';
     // 沒有股票曝險時不留一個只有標題的「產業分布」（原因已寫在上面的「透視」）：這一排整個給策略比較
     h += '<div class="mh-two' + (hasSec ? '' : ' mh-solo') + '">' + (hasSec ? '<div><h3>產業分布（股票曝險）</h3><div id="mh-p-sec"></div></div>' : '');
@@ -233,7 +286,7 @@
     const ae = document.activeElement, typing = ae && ae.id === 'mh-wi-amt' ? { v: ae.value, a: ae.selectionStart, b: ae.selectionEnd } : null;
     lastR = R; out.innerHTML = h;
     if (typing) { const el = $('mh-wi-amt'); if (el) { el.value = typing.v; el.focus(); try { el.setSelectionRange(typing.a, typing.b); } catch (e) { /* 略過 */ } } }
-    pies(R, lines);
+    pies(R, lines); gsub();
   }
   // ---------- 分析區塊沒有內容時的說明與試算 ----------
   const uniqA = list => { const seen = new Set(); return list.filter(a => !seen.has(a.code) && seen.add(a.code)); };
@@ -291,41 +344,94 @@
   function move(from, to, focus) {
     if (from === to || to < 0 || to >= st.rows.length) return;
     const [r] = st.rows.splice(from, 1); st.rows.splice(to, 0, r); st.rows.forEach(x => { x.m = 1; });
-    drawRows(); if (focus) { const g = $('mh-rows').children[to] && $('mh-rows').children[to].querySelector('.grip'); if (g) g.focus(); }
+    // 群組跟著落點走：落在同一組的兩列之間＝加入那一組；仍貼著自己那一組＝留在組內；其餘＝離開群組
+    const pg = (st.rows[to - 1] || {}).g || '', ng = (st.rows[to + 1] || {}).g || '';
+    if (pg && pg === ng) r.g = pg; else if (!(r.g && (pg === r.g || ng === r.g))) delete r.g;
+    drawRows(); if (focus) { const g = $('mh-rows').querySelector('tr[data-i="' + to + '"] .grip'); if (g) g.focus(); }
+    schedule();
+  }
+  // 整組往上／往下：和相鄰的一列或另一組交換位置
+  function gmove(g, d) {
+    const u = []; st.rows.forEach(r => { const l = u[u.length - 1]; if (r.g && l && l.g === r.g) l.rows.push(r); else u.push({ g: r.g || '', rows: [r] }); });
+    const k = u.findIndex(x => x.g === g), j = k + d; if (k < 0 || j < 0 || j >= u.length) return;
+    [u[k], u[j]] = [u[j], u[k]]; st.rows = u.flatMap(x => x.rows); st.rows.forEach(x => { x.m = 1; });
+    drawRows(); const b = [...$('mh-rows').querySelectorAll('tr.gh')].find(t => t.dataset.g === g); if (b) b.querySelector(d < 0 ? '.gup' : '.gdn').focus();
     schedule();
   }
   function dragInit() {
     const tb = $('mh-rows'); let d = null;
+    const data = () => [...tb.querySelectorAll('tr[data-i]')];
     const clear = () => tb.querySelectorAll('.drag,.drop-a,.drop-b').forEach(x => x.classList.remove('drag', 'drop-a', 'drop-b'));
     tb.addEventListener('pointerdown', e => { const g = e.target.closest('.grip'); if (!g || e.button > 0) return; const tr = g.closest('tr'); d = { from: +tr.dataset.i, to: null, id: e.pointerId }; tr.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (err) { /* 略過 */ } e.preventDefault(); });
-    tb.addEventListener('pointermove', e => { if (!d || e.pointerId !== d.id) return; const trs = [...tb.children]; let to = trs.length;
-      for (let i = 0; i < trs.length; i++) { const r = trs[i].getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { to = i; break; } }
-      d.to = to; trs.forEach(x => x.classList.remove('drop-a', 'drop-b')); if (to < trs.length) trs[to].classList.add('drop-b'); else trs[trs.length - 1].classList.add('drop-a');
+    tb.addEventListener('pointermove', e => { if (!d || e.pointerId !== d.id) return; const trs = data(); let k = trs.length;
+      for (let i = 0; i < trs.length; i++) { const r = trs[i].getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { k = i; break; } }
+      d.to = k < trs.length ? +trs[k].dataset.i : +trs[trs.length - 1].dataset.i + 1;   // 只畫得出來的列當落點（隱藏的列、收起的群組不算）
+      trs.forEach(x => x.classList.remove('drop-a', 'drop-b')); if (k < trs.length) trs[k].classList.add('drop-b'); else trs[trs.length - 1].classList.add('drop-a');
       if (e.clientY < 70) window.scrollBy(0, -14); else if (e.clientY > window.innerHeight - 70) window.scrollBy(0, 14); });
     const end = e => { if (!d || e.pointerId !== d.id) return; const from = d.from, to = d.to; d = null; clear(); if (e.type === 'pointerup' && to != null) move(from, to > from ? to - 1 : to); };
     tb.addEventListener('pointerup', end); tb.addEventListener('pointercancel', end);
-    tb.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.grip'); if (!g || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; e.preventDefault(); const i = +g.closest('tr').dataset.i; move(i, e.key === 'ArrowUp' ? i - 1 : i + 1, true); });
+    tb.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.grip'); if (!g || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; e.preventDefault();
+      const i = +g.closest('tr').dataset.i, vis = data().map(t => +t.dataset.i), to = vis[vis.indexOf(i) + (e.key === 'ArrowUp' ? -1 : 1)]; if (to != null) move(i, to, true); });
+  }
+  // ---------- 焦點列下方新增／複製、隱藏、群組 ----------
+  function insertBelow(copy) {
+    if (copy && !cur) return;
+    const at = cur ? st.rows.indexOf(cur) + 1 : st.rows.length, nr = copy ? Object.assign({}, cur) : blank();
+    delete nr.h; if (!copy && cur && cur.g) nr.g = cur.g; if (manual()) nr.m = 1;
+    st.rows.splice(at, 0, nr); cur = nr; drawRows();
+    const c = $('mc' + at); if (c) { c.focus(); if (copy) c.select(); }
+    if (copy) schedule();
+  }
+  function toggleHide() { if (!cur) return; if (cur.h) delete cur.h; else { cur.h = 1; sel.delete(cur); if (!showHid) cur = null; } drawRows(); schedule(); }
+  function makeGroup() {
+    const rows = st.rows.filter(r => sel.has(r)); if (rows.length < 2) return;
+    const had = [...new Set(rows.map(r => r.g).filter(Boolean))]; let g = had.length === 1 ? had[0] : '';   // 勾選的列裡只有一個既有群組：其餘的加入那一組
+    const fresh = !g; if (fresh) { const used = new Set(st.rows.map(r => r.g).filter(Boolean)); let n = 1; while (used.has('群組 ' + n)) n++; g = '群組 ' + n; }
+    rows.forEach(r => { r.g = g; }); sel.clear(); normalize(); uiSet({ gc: [...closed()].filter(x => x !== g) }); drawRows();
+    const k = ghs.indexOf(g), el = $('mg' + k); if (el) { el.focus(); if (fresh) el.select(); }
+    schedule();
+  }
+  function groupEvents() {
+    const tb = $('mh-rows'), of = e => { const tr = e.target.closest('tr.gh'); return tr ? tr.dataset.g : null; };
+    tb.addEventListener('focusin', e => { const tr = e.target.closest('tr[data-i]'); if (!tr) return; const r = st.rows[+tr.dataset.i]; if (!r || r === cur) return; cur = r; tb.querySelectorAll('tr.cur').forEach(x => x.classList.remove('cur')); tr.classList.add('cur'); tools(); });
+    tb.addEventListener('change', e => { const t = e.target;
+      if (t.classList.contains('pick')) { const r = st.rows[+t.closest('tr').dataset.i]; if (t.checked) sel.add(r); else sel.delete(r); tools(); return; }
+      const g = of(e); if (g == null) return;
+      if (t.classList.contains('goff')) { st.rows.forEach(r => { if (r.g !== g) return; if (t.checked) r.off = true; else delete r.off; }); drawRows(); schedule(); }
+      else if (t.classList.contains('gn')) { const n = t.value.trim().slice(0, 20); if (!n || n === g) { t.value = g; return; }
+        st.rows.forEach(r => { if (r.g === g) r.g = n; }); normalize(); const gc = closed(); if (gc.delete(g)) gc.add(n); uiSet({ gc: [...gc] }); drawRows(); schedule(); } });
+    tb.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('gn')) e.target.blur(); });
+    tb.addEventListener('click', e => { const g = of(e); if (g == null) return; const b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('gtg')) { const gc = closed(); if (!gc.delete(g)) gc.add(g); uiSet({ gc: [...gc] }); if (cur && cur.g === g) cur = null; drawRows(); const h = [...tb.querySelectorAll('tr.gh')].find(t => t.dataset.g === g); if (h) h.querySelector('.gtg').focus(); }
+      else if (b.classList.contains('gun')) { st.rows.forEach(r => { if (r.g === g) delete r.g; }); uiSet({ gc: [...closed()].filter(x => x !== g) }); drawRows(); schedule(); }
+      else if (b.classList.contains('gup')) gmove(g, -1); else if (b.classList.contains('gdn')) gmove(g, 1); });
+    $('mh-ins').addEventListener('click', () => insertBelow(false));
+    $('mh-dup').addEventListener('click', () => insertBelow(true));
+    $('mh-hide').addEventListener('click', toggleHide);
+    $('mh-grp').addEventListener('click', makeGroup);
+    $('mh-showhid').addEventListener('click', () => { showHid = !showHid; if (!showHid && cur && cur.h) cur = null; drawRows(); });
   }
 
   // ---------- 事件 ----------
   function bind() {
-    $('mh-rows').addEventListener('input', e => { const tr = e.target.closest('tr'); if (!tr) return; const i = +tr.dataset.i, r = st.rows[i];
+    $('mh-rows').addEventListener('input', e => { const tr = e.target.closest('tr[data-i]'); if (!tr || e.target.classList.contains('pick')) return; const i = +tr.dataset.i, r = st.rows[i];
       if (e.target.classList.contains('code')) { r.code = e.target.value; const dl = $('mh-list'); dl.innerHTML = suggest(e.target.value).map(([c, u]) => '<option value="' + esc(c) + '">' + esc(u.n + '｜' + (u.k === 'C' ? '現金' : (MK[u.m] || u.m) + (u.k === 'E' ? ' ETF' : ''))) + '</option>').join(''); info(i); }
       else if (e.target.classList.contains('v')) r.v = e.target.value; else if (e.target.classList.contains('cost')) r.cost = e.target.value;
       else if (e.target.classList.contains('pcol')) { r.color = e.target.value; e.target.classList.remove('auto'); const b = tr.querySelector('.pauto'); if (b) b.hidden = false; }
       else if (e.target.classList.contains('plabel')) r.label = e.target.value;
-      else if (e.target.classList.contains('off')) { r.off = e.target.checked; if (!r.off) delete r.off; tr.classList.toggle('off', !!r.off); info(i); sumText(); }
+      else if (e.target.classList.contains('pchart')) { if (e.target.value) r.sub = 1; else delete r.sub; }
+      else if (e.target.classList.contains('off')) { r.off = e.target.checked; if (!r.off) delete r.off; if (r.g) drawRows(); else { tr.classList.toggle('off', !!r.off); info(i); sumText(); } }
       schedule(); });
     $('mh-rows').addEventListener('click', e => { const pa = e.target.closest('.pauto'); if (pa) { const r = st.rows[+pa.closest('tr').dataset.i]; delete r.color; drawRows(); schedule(); return; }
       const b = e.target.closest('.del'); if (!b) return; st.rows.splice(+b.closest('tr').dataset.i, 1); if (!st.rows.length) st.rows.push(blank()); drawRows(); schedule(); });
-    dragInit();
+    dragInit(); groupEvents();
     $('mh-ord').addEventListener('click', () => { st.rows.forEach(r => { delete r.m; }); drawRows(); schedule(); });
     $('mh-add').addEventListener('click', () => { st.rows.push(blank()); drawRows(); const c = $('mc' + (st.rows.length - 1)); if (c) c.focus(); });
     $('mh-clear').addEventListener('click', () => { if (!confirm(syncSt.state === 'synced' ? '清空你的持有資產？你所有裝置上的資料都會一起清空（建議先匯出備份）' : '清空這台裝置裡儲存的持有資產？（建議先匯出備份）')) return; st.rows = [blank()]; drawRows(); run(); });
     $('mh-export').addEventListener('click', async () => { const env = await MH.seal(sess, { rows: st.rows.filter(filled), saved: new Date().toISOString() });
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(env)], { type: 'application/json' })); a.download = 'BNASDAQ-holdings-' + sess.user.replace(/[^A-Za-z0-9_.-]/g, '_') + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); });
     $('mh-import').addEventListener('change', async e => { const f = e.target.files && e.target.files[0]; if (!f) return;
-      try { const o = await MH.open(sess, JSON.parse(await f.text())); st.rows = o.rows && o.rows.length ? o.rows : st.rows; drawRows(); await run(); }
+      try { const o = await MH.open(sess, JSON.parse(await f.text())); st.rows = o.rows && o.rows.length ? o.rows : st.rows; normalize(); drawRows(); await run(); }
       catch (err) { alert('匯入失敗：' + (err.message || err)); } e.target.value = ''; });
     document.addEventListener('bn:targets', e => { targets = e.detail; run(); });
     // 策略比較的「試算金額」：只改那張表與旁邊的說明，不整塊重畫（打字時不會跳掉）
@@ -338,7 +444,7 @@
     });
     $('mh-note').addEventListener('click', async e => {
       if (e.target.id === 'mh-bak-drop') { MH.syncBackupDrop(sess); note(); }
-      if (e.target.id === 'mh-bak-use') { const b = await MH.syncBackup(sess); if (!b) return note(); MH.syncBackupDrop(sess); st.rows = b.doc.rows && b.doc.rows.length ? b.doc.rows : [blank()]; drawRows(); await run(); note(); }
+      if (e.target.id === 'mh-bak-use') { const b = await MH.syncBackup(sess); if (!b) return note(); MH.syncBackupDrop(sess); st.rows = b.doc.rows && b.doc.rows.length ? b.doc.rows : [blank()]; normalize(); drawRows(); await run(); note(); }
     });
     // 同一台裝置的另一個分頁改了資料 → 這個分頁跟著換（自己正在改就不動）
     window.addEventListener('storage', async e => { if (e.key !== STORE) return; try { const o = await MH.load(sess), rows = (o && o.rows) || []; if (MH.canon(rows) !== lastCanon && MH.canon(kept()) === lastCanon) await adopt({ rows, saved: o && o.saved }); status(); } catch (err) { /* 略過 */ } });
