@@ -276,8 +276,10 @@
       '</tbody></table></div>';
     // 左：配置＋透視；右：資產全貌；下一排：產業、策略對照。每一區都是 3D 圓餅（out.innerHTML 之後由 pies() 畫）
     const hasSub = lines.some(x => (st.rows[x.a.row] || {}).sub), hasCo = R.cos.some(c => c.w > 0), hasSec = R.sectors.some(s => s[1] > 0);
-    h += '<div class="mh-two"><div><h3>資產配置' + (hasSub ? '（主圖）' : '') + '</h3><div id="mh-p-alloc"></div>' + (hasSub ? '<h3>資產配置（副圖）</h3><div id="mh-p-alloc2"></div>' : '') + '<h3>透視：實際持有的公司</h3>' + (hasCo ? '<div id="mh-p-top"></div>' + undecNote(R) : noLook(R)) + '</div>';
-    h += '<div><h3>資產全貌：現金＋透視後的公司</h3><div id="mh-p-mix"></div></div></div>';
+    // 2026-12-18 站主：左右排滿、不留空白——兩欄一列一列排：主圖｜副圖（沒有副圖時 主圖｜資產全貌）、資產全貌｜透視；剩單獨一塊時佔滿整列
+    const cAlloc = '<div><h3>資產配置' + (hasSub ? '（主圖）' : '') + '</h3><div id="mh-p-alloc"></div></div>', cSub = hasSub ? '<div><h3>資產配置（副圖）</h3><div id="mh-p-alloc2"></div></div>' : '';
+    const cMix = '<div><h3>資產全貌：現金＋透視後的公司</h3><div id="mh-p-mix"></div></div>', cTop = '<div><h3>透視：實際持有的公司</h3>' + (hasCo ? '<div id="mh-p-top"></div>' + undecNote(R) : noLook(R)) + '</div>';
+    h += '<div class="mh-two mh-fill">' + cAlloc + cSub + cMix + cTop + '</div>';
     // 沒有股票曝險時不留一個只有標題的「產業分布」（原因已寫在上面的「透視」）：這一排整個給策略比較
     h += '<div class="mh-two' + (hasSec ? '' : ' mh-solo') + '">' + (hasSec ? '<div><h3>產業分布（股票曝險）</h3><div id="mh-p-sec"></div></div>' : '');
     h += '<div><h3>' + (targets && targets.list && targets.list.length ? '和 ' + targets.list.map(t => esc(t.id)).join('、') + ' 本月目標比較' : '和策略本月目標比較') + '</h3>' + strategy(R) + '</div></div>';

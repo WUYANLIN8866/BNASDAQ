@@ -96,9 +96,14 @@ const { check, summary, SITE, SHOTS } = L;
   check('副圖的表有「占副圖」與「占總資產」兩欄', C.heads.includes('占副圖') && C.heads.includes('占總資產'), C.heads);
   await p.reload(); await p.waitForSelector('#mh-p-alloc2 .p3-tbl'); await p.waitForFunction(() => !document.querySelector('#mh').inert);
   check('重新整理後副圖設定還在', (await p.inputValue('#ms' + iT)) === '1' && (await charts()).b.length === 1);
-  await p.locator('#mh-p-alloc2').scrollIntoViewIfNeeded(); await p.screenshot({ path: SHOTS + 'hg_charts.png' });
+  { const g = await p.evaluate(() => { const b = id => document.getElementById(id).closest('.mh-fill > div').getBoundingClientRect(), a = b('mh-p-alloc'), s2 = b('mh-p-alloc2'), m = b('mh-p-mix'), t = b('mh-p-top'), f = document.querySelector('.mh-fill').getBoundingClientRect();
+      return { row1: Math.abs(a.top - s2.top) < 2 && s2.left > a.right, row2: Math.abs(m.top - t.top) < 2 && t.left > m.right && m.top >= a.bottom, fill: Math.abs(a.left - f.left) < 2 && Math.abs(s2.right - f.right) < 2 && Math.abs(t.right - f.right) < 2 }; });
+    check('有副圖時左右排滿：主圖｜副圖 同一列、資產全貌｜透視 同一列，左右都貼齊', g.row1 && g.row2 && g.fill, g); }
+  await p.locator('.mh-fill').scrollIntoViewIfNeeded(); await p.locator('.mh-fill').screenshot({ path: SHOTS + 'hg_charts.png' });
   await p.selectOption('#ms' + iT, ''); await settle(); C = await charts();
   check('改回主圖：回到一張圖', C.h.join() === '資產配置' && C.a.length === nAll, C);
+  check('沒有副圖時：資產配置｜資產全貌 同一列，透視佔滿整列', await p.evaluate(() => { const b = id => document.getElementById(id).closest('.mh-fill > div').getBoundingClientRect(), a = b('mh-p-alloc'), m = b('mh-p-mix'), t = b('mh-p-top'), f = document.querySelector('.mh-fill').getBoundingClientRect(); return Math.abs(a.top - m.top) < 2 && m.left > a.right && Math.abs(t.width - f.width) < 2; }));
+  await p.locator('.mh-fill').screenshot({ path: SHOTS + 'hg_charts1.png' });
   // 手機
   const c3 = await B.ctx({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true }), m = await B.page(c3, 'phone'); await B.login(m, 'M_ALL', 'MemberAll#1'); await m.waitForSelector('#mh-p-alloc .p3-tbl', { timeout: 30000 });
   await m.check('#mh-rows tr[data-i="0"] .pick'); await m.check('#mh-rows tr[data-i="1"] .pick'); await m.click('#mh-grp'); await m.waitForTimeout(900);
