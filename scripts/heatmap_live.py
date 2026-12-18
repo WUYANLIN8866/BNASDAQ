@@ -112,7 +112,7 @@ MARKETS = {
     # pre／post＝盤前開始、盤後結束（2026-11-23 起美股加盤前盤後）；xtail＝盤後結束後再抓幾秒（最後幾筆成交到齊）；xpstep＝盤前盤後走勢幾秒一點
     # lead＝最多提早多久進場等（沒寫用 LEAD）：排程固定台北 15:10 啟動，冬令是美東 02:10、離盤前 04:00 有 110 分鐘
     'US': dict(tz='America/New_York', open=(9, 30), close=(16, 0), tail=10 * 60, after=10 * 60, sets=('ndx', 'spx', 'sox'), file='us', step=60, pstep=900, src='Yahoo Finance',
-               pre=(4, 0), post=(20, 0), xtail=6 * 60, xpstep=900, lead=120 * 60),
+               pre=(4, 0), post=(20, 0), night=8 * 3600, xtail=6 * 60, xpstep=900, lead=120 * 60),
 }
 README = ('# heatmap-live\n\n這個分支由 `.github/workflows/heatmap-live.yml` 在開盤期間定時自動覆寫（只留最新一筆 commit），'
           '內容是市值熱力圖的盤中報價、每日市場分析頁的報價板（us.json 的 mb）與每小時更新的新聞標題（news.json）。'
@@ -142,6 +142,8 @@ def session(mk, now):
     s = {'date': d.strftime('%Y-%m-%d'), 'open': at(c['open']), 'close': at(c['close'])}
     if c.get('pre'):
         s['pre'], s['post'] = at(c['pre']), at(c['post'])
+        if c.get('night'):   # 2026-12-18 站主：美股 23 小時交易 → 盤前從前一天晚上 20:00 的夜盤就開始（週一＝週日晚上 20:00）
+            s['pre'] -= c['night']
     return s
 
 
@@ -153,11 +155,13 @@ def span(mk, s):
 
 def active(mk, now):
     """開始前 lead（沒寫用 LEAD）秒到結束之間 → 回傳時段；否則 None。"""
-    s = session(mk, now)
-    if not s:
-        return None
-    a, b = span(mk, s)
-    return s if a - MARKETS[mk].get('lead', LEAD) <= now < b else None
+    for t in (now, now + 8 * 3600):   # 美股夜盤：晚上 20:00 以後算隔天那個交易日
+        s = session(mk, t)
+        if s:
+            a, b = span(mk, s)
+            if a - MARKETS[mk].get('lead', LEAD) <= now < b:
+                return s
+    return None
 
 
 # ---------- HTTP ----------
@@ -1153,7 +1157,7 @@ class Session:
         if votes:
             per, n = max(votes.items(), key=lambda kv: kv[1])
             if n >= 20:
-                for k, v in (('pre', per[0]), ('close', per[2]), ('post', per[3])):
+                for k, v in ((('pre', per[0]),) if not MARKETS[self.mk].get('night') else ()) + (('close', per[2]), ('post', per[3])):   # 有夜盤時盤前開始不跟 Yahoo（Yahoo 只算到 04:00）
                     if s.get(k) != v:
                         log('依行情來源調整', {'pre': '盤前開始', 'close': '收盤', 'post': '盤後結束'}[k], s.get(k), '→', v)
                         s[k] = v
@@ -1376,7 +1380,11 @@ class Session:
         r = self.run_regular()
         if not self.ext or r != 'closed':
             return r
-        return self.run_ext('post')
+        r = self.run_ext('post')
+        if r == 'done' and MARKETS[self.mk].get('night') and session(self.mk, time.time() + 8 * 3600):
+            log('盤後結束，隔天有交易：接著啟動夜盤')
+            self.relay()
+        return r
 
     def relay(self):
         """這個 job 跑滿了：啟動下一棒（同一個市場）。成功回 True；失敗 10 分鐘後再試（離 6 小時上限還有餘裕）。"""
@@ -1430,7 +1438,7 @@ class Session:
                 return 'done'
             fin = now >= stop()
             if not self.x:
-                if kind == 'pre' and now - lo() > HOLIDAY and self.xok >= 3:
+                if kind == 'pre' and now - (s['open'] - 330 * 60) > HOLIDAY and self.xok >= 3:   # 休市判斷從 04:00 正式盤前算（夜盤成交稀少）
                     # 2026-11-27：Yahoo 整個盤前沒有當天的 K 棒，但那天有開盤 → 不能只憑 Yahoo 判休市。
                     # CNBC 也有回應、也沒有當天成交 → 休市；CNBC 讀不到時，Yahoo 的交易時段也不是今天才算休市，否則繼續等（到開盤交給正規時段）。
                     if self.cok >= 3 or self.tday < 20:
