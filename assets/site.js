@@ -389,8 +389,57 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && active) leave(); });
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (active && !(document.fullscreenElement || document.webkitFullscreenElement)) leave(true); }));
   function later() { clearTimeout(timer); timer = setTimeout(scan, 150); }
-  function start() { scan(); const main = document.querySelector('main'); if (main && window.MutationObserver) new MutationObserver(later).observe(main, { childList: true, subtree: true }); }
+  function start() { scan(); const main = document.querySelector('main'); if (main && window.MutationObserver) new MutationObserver(later).observe(main, { childList: true, subtree: true });
+    // 自動換新版（見下方「新版自動重新載入」）前如果正在全螢幕看某一塊，重新載入後回到那一塊（瀏覽器原生全螢幕要使用者手勢，還原的是鋪滿視窗的版面）
+    try { const j = JSON.parse(sessionStorage.getItem('bn-ver-fs') || 'null'); sessionStorage.removeItem('bn-ver-fs'); const el = j && Date.now() - j.t < 60000 && document.getElementById(j.id); if (el) enter([el]); } catch (e) {} }
+  (window.BN = window.BN || {}).fs = { activeId: () => (active && active.length === 1 && active[0].id) || '', on: () => !!active };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+// ---- 新版自動重新載入（2026-12-19 站主：「偵測到網站有新版且沒有輸入持有資產時就自動重新載入」）----
+// 起因：分頁開很久時行情會自己更新，但頁面程式不會換，站主看到的是前一天的舊版面。
+// 新版的定義＝這一頁的 HTML 變了（改程式一定會動到 HTML：引用檔案的 ?v= 版本號或頁內程式；每小時的行情、每日報告只動 data/，不算新版）。
+// 做法：載入後抓一次這一頁的 HTML 當基準，之後每 5 分鐘、以及分頁回到前景時再抓一次比對；不一樣就等「可以換」的時候重新載入。
+// 不換的時候：游標在輸入欄位、60 秒內有打字或改過欄位、持有資產還在同步、編輯者模式、有對話框開著。同一個新版只自動換一次，避免一直重載。
+(function () {
+  'use strict';
+  const BN = window.BN = window.BN || {}, cfg = { every: 5 * 60e3, quiet: 60e3, tick: 15e3 };
+  if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+  const URL0 = location.pathname, KEY = 'bn-ver-done';
+  let base = null, want = '', lastInput = 0, busy = false, tk = 0;
+  const fp = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return t.length + ':' + (h >>> 0).toString(36); };
+  const stamps = t => (t.match(/assets\/[A-Za-z0-9_.\/-]+\.(?:css|js)\?v=[A-Za-z0-9]+/g) || []).filter((x, i, a) => a.indexOf(x) === i).sort().join(',');
+  const domStamps = () => stamps([...document.querySelectorAll('script[src],link[href]')].map(e => e.getAttribute('src') || e.getAttribute('href') || '').join(' '));
+  const typing = () => { const a = document.activeElement; return !!a && a !== document.body && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable); };
+  function blocked() {
+    if (typing()) return '游標在輸入欄位';
+    if (Date.now() - lastInput < cfg.quiet) return '剛輸入過';
+    if (document.documentElement.classList.contains('ed-on')) return '編輯者模式';
+    const sv = document.getElementById('mh-saved'); if (sv && /同步中|儲存中/.test(sv.textContent)) return '持有資產同步中';
+    if (document.querySelector('dialog[open]')) return '對話框開著';
+    return '';
+  }
+  function tryReload() {
+    if (!want || blocked()) return false;
+    try { if (sessionStorage.getItem(KEY) === want) { want = ''; return false; } sessionStorage.setItem(KEY, want);   // 這個新版已經自動換過一次（例如 CDN 還在給舊檔）：不再重載
+      const id = BN.fs && BN.fs.activeId(); if (id) sessionStorage.setItem('bn-ver-fs', JSON.stringify({ id, t: Date.now() })); } catch (e) { return false; }
+    location.reload(); return true;
+  }
+  async function check() {
+    if (busy) return want; busy = true;
+    try { const r = await fetch(URL0, { cache: 'no-store', credentials: 'same-origin' }); if (!r.ok) return want;
+      const t = await r.text(); if (!/<html[\s>]/i.test(t)) return want; const f = fp(t);
+      if (base === null) { base = f; if (stamps(t) !== domStamps()) want = f; }   // 第一次：順便比對畫面上實際載入的檔案版本，這一頁本身就是舊快取時也抓得到
+      else if (f !== base) want = f;
+    } catch (e) { /* 離線、被擋：下次再試 */ } finally { busy = false; }
+    if (want) { tryReload(); if (!tk) tk = setInterval(() => { if (!want) { clearInterval(tk); tk = 0; } else tryReload(); }, cfg.tick); }
+    return want;
+  }
+  ['keydown', 'input', 'change', 'paste'].forEach(ev => document.addEventListener(ev, e => { const t = e.target; if (t && t.closest && t.closest('input,textarea,select,[contenteditable]')) lastInput = Date.now(); }, true));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+  document.addEventListener('focusout', () => { if (want) setTimeout(tryReload, 300); }, true);
+  setTimeout(check, 4000); setInterval(check, cfg.every);
+  BN.ver = { check, cfg, state: () => ({ base, want, blocked: blocked() }) };
 })();
 
 // ---- 「本頁內容」目錄可以收合（2026-12-02 站主：「每個功能的 本頁內容 也要可以收合」）----
