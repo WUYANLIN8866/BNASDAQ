@@ -68,7 +68,9 @@
 @media (max-width:420px){.pwc-dlg{padding:18px 16px}.pwc-row{flex-wrap:wrap}.pwc-row input{flex-basis:100%}}
 @media (max-width:760px){.mh-two{grid-template-columns:1fr}.mh-in .tbl td.info{min-width:140px}}
 /* 手機：輸入表一列一張卡（代號／股數／成本排一行，名稱與價格在下一行，再來是「不列入計算」和刪除）；原本六欄擠在一起，輸入框窄到看不到自己打的字 */
-@media (max-width:640px){
+/* 2026-12-18：輸入表欄位變多，寬度不到 1100 時表格會把代號／數量／成本欄擠到看不到完整數字（站主手機截圖），所以 1100 以下一律用卡片排法 */
+@media (min-width:1101px){.mh-in .tbl td:nth-child(2) input,.mh-in .tbl td:nth-child(3) input,.mh-in .tbl td:nth-child(4) input{min-width:92px}}
+@media (max-width:1100px){
 .mh-in .tblwrap{overflow:visible}
 .mh-in .tbl,.mh-in .tbl tbody{display:block}.mh-in .tbl{margin:0 0 6px}
 .mh-in .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}

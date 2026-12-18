@@ -111,6 +111,13 @@ const { check, summary, SITE, SHOTS } = L;
   check('手機 390：可設群組、按鈕都在畫面內、整頁沒有被撐寬', ph.gh === 1 && ph.fit && ph.w <= ph.vw + 1, ph);
   await m.locator('#mh').screenshot({ path: SHOTS + 'hg_phone.png' });
   await c3.close();
+  // 中等寬度（大手機橫放、平板、手機的電腦版網站）：數字要看得到完整
+  for (const w of [700, 820, 1000, 1280]) { const cw = await B.ctx({ viewport: { width: w, height: 900 } }), t = await B.page(cw, 'w' + w); await B.login(t, 'M_ALL', 'MemberAll#1'); await t.waitForSelector('#mh-p-alloc .p3-tbl', { timeout: 30000 });
+    await t.fill('#mc0', '00670L'); await t.fill('#mv0', '123456.789'); await t.fill('#mk0', '1234.56');
+    const r = await t.evaluate(() => ({ fit: ['mc0', 'mv0', 'mk0'].map(id => { const e = document.getElementById(id); return e.scrollWidth <= e.clientWidth + 1 ? Math.round(e.clientWidth) : -Math.round(e.clientWidth); }), sw: document.documentElement.scrollWidth, vw: innerWidth }));
+    check('寬 ' + w + '：代號、數量、成本看得到完整數字，整頁沒有被撐寬', r.fit.every(x => x > 0) && r.sw <= r.vw + 1, r);
+    if (w === 820) await t.locator('#mh').screenshot({ path: SHOTS + 'hg_w820.png' });
+    await cw.close(); }
   check('整個流程 0 程式錯誤', errs.length === 0, errs);
   await B.close(); srv.close(); summary();
 })().catch(e => { console.error(e); process.exit(1); });
