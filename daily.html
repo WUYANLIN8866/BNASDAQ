@@ -571,7 +571,7 @@ function bmLive(d,L){const th=+((d.big_move||{}).threshold)||2,bl=(d.big_move||{
     return `<div class="bm-live done"><b>下面是美股 ${esc(mdd(bl.session))} ${esc(bl.phase||'盤中')}的主因分析</b>${isFinite(at)?'（台北 '+esc(tpeAt(at/1000))+' 分析）':''}。最新漲跌：${list}（${esc(lvWhat(L))}）。</div>`;}
   if(!big.length) return '';
   const up=big.filter(o=>o.c>0).length*2>=big.length,nm=ph==='pre'?'盤前':ph==='open'||ph==='settle'?'盤中':'';
-  return `<div class="bm-live"><b>美股 ${esc(mdd(L.session))} ${nm}${up?'大漲':'大跌'}</b>：${list}（${esc(lvWhat(L))}，對前一交易日收盤${ph==='pre'||ph==='post'?'；盤前盤後的指數以追蹤 ETF 推估':''}）。<br>下面的主因分析還是美股 ${esc(mdd(d.session))} 收盤的；這個交易日的主因分析會自動更新（每天台北 04:00 早上版、12:00 下午版、20:00 晚上版；盤前、盤中、盤後每小時檢查漲跌是否超過 ±${th}%）。</div>`;}
+  return `<div class="bm-live"><b>美股 ${esc(mdd(L.session))} ${nm}${up?'大漲':'大跌'}</b>：${list}（${esc(lvWhat(L))}，對前一交易日收盤${ph==='pre'||ph==='post'?'；盤前盤後的指數以追蹤 ETF 推估':''}）。<br>下面的主因分析還是美股 ${esc(mdd(d.session))} 收盤的；這個交易日的主因分析會自動更新（每天台北 00、03、06、09、12、15、18、21 點各更新一次；盤前、盤中、盤後每小時檢查漲跌是否超過 ±${th}%）。</div>`;}
 function lvHead(){const el=document.getElementById('lv-tag');if(!el)return;const L=lvSnap();if(!L){el.hidden=true;return;}
   el.hidden=false;el.classList.toggle('on',lvActive(L)&&!lvStale(L));el.innerHTML='<i></i>即時報價：'+esc(lvWhat(L));}
 function lvApply(){if(!RPT)return;lvHead();const L=lvSnap(),d=RPT;if(!L)return;
@@ -608,7 +608,9 @@ function fx(t){return esc(t).replace(/（([^（）]*)）/g,(m,a)=>/^[\s]*[+−\-
 // 依分隔符號切句；全形括號裡的分隔符號不切
 function fxSplit(t,seps){const out=[];let cur='',dep=0;for(const ch of String(t||'')){if(ch==='（')dep++;else if(ch==='）')dep=Math.max(0,dep-1);if(!dep&&seps.includes(ch)){if(cur.trim())out.push(cur.trim());cur='';}else cur+=ch;}if(cur.trim())out.push(cur.trim());return out;}
 const fxList=(t,seps,cls)=>{const a=fxSplit(t,seps);return a.length?`<ul class="fx-l${cls?' '+cls:''}">${a.map(x=>`<li>${fx(x)}</li>`).join('')}</ul>`:'';};
-function headHTML(t){let ed='';const m=/^([^：；，。]{1,8}版)：/.exec(t=String(t||''));if(m){ed=`<span class="dl-ed">${esc(m[1])}</span>`;t=t.slice(m[0].length);}
+function headHTML(t,g){let ed='';const m=/^([^：；，。]{1,8}版)：/.exec(t=String(t||''));if(m){t=t.slice(m[0].length);}
+  // 2026-12-19 站主要求：版別標籤直接寫產出時間（台北 HH:MM），不再寫早上版／下午版／晚上版
+  const hm=g?tpeTime(g).slice(11,16):'';if(/^\d\d:\d\d$/.test(hm))ed=`<span class="dl-ed">${esc(hm)}</span>`;else if(m)ed=`<span class="dl-ed">${esc(m[1])}</span>`;
   const a=fxSplit(t,'；');return `<h2 style="margin-top:.4em">${ed}${fx(a[0]||'')}</h2>`+(a.length>1?`<ul class="dl-keys">${a.slice(1).map(x=>`<li>${fx(x)}</li>`).join('')}</ul>`:'');}
 function plainHTML(p){if(!p||!Array.isArray(p.chains)||!p.chains.length) return '';
   const tg=t=>`<span class="pl-tg ${t==='已查'?'v':t==='推演'?'s':''}">${esc(t||'')}</span>`;
@@ -647,7 +649,7 @@ function fxHTML(d){
   const twd2=twd+(a==null||x==null?'':when);
   const lead=(f.scenario==='none'||!SC[f.scenario]?'<b>今天不是美元主導。</b>':`今天的情境：<b>${SC[f.scenario]}</b>。`)+twd2;
   const ROWS=[['dxy','美元指數（DXY）',2,'%'],['usdtwd','美元兌台幣',3,'%'],['us10y','美國 10 年期公債殖利率',3,' 個百分點'],['gold','黃金',1,'%'],['wti','西德州原油',2,'%'],['ndx','那斯達克 100',2,'%'],['spx','標普 500',2,'%'],['sox','費城半導體',2,'%'],['twii','台股加權指數',2,'%']];
-  let h=`<h2 id="fx">美元與台幣視角</h2><div class="fxv"><p class="fxv-lead">${lead}</p><p class="fxv-time">本節資料時間：台北 ${t8(f.asof)}${ed?'（'+ed+'）':''}；各項報價時間見表。美元兌台幣上漲＝台幣貶值。</p>`;
+  let h=`<h2 id="fx">美元與台幣視角</h2><div class="fxv"><p class="fxv-lead">${lead}</p><p class="fxv-time">本節資料時間：台北 ${t8(f.asof)}；各項報價時間見表。美元兌台幣上漲＝台幣貶值。</p>`;
   h+=`<div class="tblwrap"><table class="tbl"><thead><tr><th class="l">項目</th><th>最新</th><th>單日</th><th>近一週</th><th>報價時間（台北）</th></tr></thead><tbody>`;
   ROWS.forEach(([k,n,dg,u])=>{const r=v(k);if(k==='twii'&&!r)return;const y=k==='us10y';
     h+=`<tr><td class="l">${n}</td><td>${r?num(r.v,dg)+(y?'%':''):NA}</td><td>${r?sg(r.d1,u,y?3:2):NA}</td><td>${r?sg(r.w1,u,y?3:2):NA}</td><td>${r?t8(r.t):'—'}</td></tr>`;});
@@ -672,7 +674,7 @@ function render(d){
   const S=f=>{try{return f()||'';}catch(e){try{console.error('[daily] 有一節畫不出來，已略過',e);}catch(_){}return '';}};
   if(DM) DM.begin();
   h+=`<div class="dl-head"><span class="date">${esc(d.date)}</span><span class="tag">美股 ${esc(d.session)} 收盤</span><span class="tag">台北 ${esc(tpeTime(d.generated))} 產出</span><span class="tag lvtag" id="lv-tag" hidden></span><span id="pick"></span></div>`;
-  h+=headHTML(d.headline)+S(()=>plainHTML(d.plain))+sumHTML(d.summary);
+  h+=headHTML(d.headline,d.generated)+S(()=>plainHTML(d.plain))+sumHTML(d.summary);
   if(LVOK) h+=`<div class="news-top" id="news-top" hidden></div>`;
   // 1. indices（tiles／長條圖／表的內容由 ixTiles、ixBar、ixTbl 產生；有即時快照時 lvApply 換成最新數字）
   h+=S(()=>{let h='';
