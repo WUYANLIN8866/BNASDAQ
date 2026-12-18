@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=a0ec07e899">
+<link rel="stylesheet" href="assets/site.css?v=8218aa7ca7">
 <link rel="preload" href="assets/fonts/bn-sans-400.woff2?v=8ddfbd585e" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/bn-serif-600.woff2?v=8f7f593d6d" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/bn-sans-400-s123.woff2?v=322c389431" as="font" type="font/woff2" crossorigin>
 <style>
 .dl-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 6px}
@@ -937,7 +937,9 @@ function draw(){
   // 走勢：盤前／盤後用該時段的走勢（xpp，每 15 分鐘一點）；其他時候用當日（正規時段）走勢，而且只用同一個交易日的快照
   const LL=LIVE[mkOf(S)], PP=X?{pp:(L.xpp&&typeof L.xpp==='object')?L.xpp:{},pn:L.xpn,ps:L.xps,session:L.session,at:L.at,x:X,start:L.xopen,end:L.xclose}
     :(LL&&LL.pp&&typeof LL.pp==='object'&&LL.session===(L?L.session:(S.session||D.session)))?LL:null;
-  const W=box.clientWidth, H=Math.round(W<640?Math.max(420,W*1.25):Math.min(720,Math.max(380,W*0.5)));
+  // 2026-12-18 站主：熱力圖全螢幕時只看得到公司方塊（標題、分頁、圖例、列表都藏），方塊鋪滿整個畫面高度；要換指數先離開全螢幕
+  const FS=document.documentElement.classList.contains('fs-on')&&hmSec&&hmSec.classList.contains('fs-keep');
+  const W=box.clientWidth, H=FS?Math.max(300,window.innerHeight-56):Math.round(W<640?Math.max(420,W*1.25):Math.min(720,Math.max(380,W*0.5)));
   box.style.height=H+'px';
   const bySec=new Map(); T.forEach(t=>{if(!bySec.has(t[2]))bySec.set(t[2],[]);bySec.get(t[2]).push(t);});
   const secs=[...bySec].map(([name,ts])=>({name,ts,v:ts.reduce((s,t)=>s+t[3],0)})).sort((a,b)=>b.v-a.v);
@@ -1032,7 +1034,8 @@ document.querySelectorAll('#hm-ses button').forEach(b=>b.addEventListener('click
   if(SES==='pre'||SES==='post') xsLoad(SES,true); draw();}));
 if(SES==='pre'||SES==='post') xsLoad(SES,true);
 document.querySelectorAll('.hm-tabs button').forEach(b=>b.addEventListener('click',()=>{if(RP&&window.BN&&BN.play)BN.play.detach(hmSec);cur=b.dataset.set;document.querySelectorAll('.hm-tabs button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));draw();liveAll().then(liveLoop);}));
-let rt=0; if('ResizeObserver' in window) new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(draw,120);}).observe(box); else window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120);});
+let rt=0; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120);});   // 進出全螢幕高度會變，寬度不一定變
+if('ResizeObserver' in window) new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(draw,120);}).observe(box); else window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120);});
 fetch('data/heatmap/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);
   const sv=Date.parse(r.headers.get('date')||''); if(isFinite(sv)&&Math.abs(sv+500-Date.now())>2500) skew=sv+500-Date.now();   // 回應標頭的時間只到秒，差 2.5 秒以上才校正
   return r.json();}).then(d=>{D=d;

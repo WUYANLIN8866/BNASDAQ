@@ -935,3 +935,7 @@ html.ed-on .nav ul { display: flex; }
 /* 「最新策略探索進度」只給管理員：導覽與頁尾的連結預設不顯示，site.js 確認是管理員登入後才在 <html> 加 bn-admin（2026-12-04 站主指示） */
 li:has(> a[href="explore.html"]){display:none}
 html.bn-admin li:has(> a[href="explore.html"]){display:list-item}
+
+/* 2026-12-18 站主：熱力圖全螢幕只留公司方塊；標題、指數分頁、時段、圖例、看列表都藏起來 */
+html.fs-on #heatmap.fs-keep .hm-head, html.fs-on #heatmap.fs-keep .hm-foot, html.fs-on #heatmap.fs-keep #hm-list { display: none !important; }
+html.fs-on #heatmap.fs-keep { padding-top: 48px !important; padding-bottom: 0 !important; }
