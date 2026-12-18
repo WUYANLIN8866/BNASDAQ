@@ -55,7 +55,7 @@
 .dl-keys li{position:relative;padding:8px 12px 8px 26px;background:var(--band);border:1px solid var(--line-2);font-size:15.5px;line-height:1.6}
 .dl-keys li::before{content:"";position:absolute;left:11px;top:1.05em;width:6px;height:6px;background:var(--gold-hi);border-radius:50%}
 .dl-intro{font-size:15.5px;color:var(--ink-2);max-width:78ch;line-height:1.75;margin:0 0 12px}
-.dl-pts{display:grid;gap:10px;margin:0 0 18px;max-width:86ch}
+.dl-pts{display:grid;gap:10px;margin:0 0 18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));align-items:start}
 .dl-pt{display:grid;grid-template-columns:30px 1fr;gap:12px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold-hi);padding:12px 14px}
 .dl-pt .no{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .dl-pt h4{margin:2px 0 6px;font-size:16px;font-family:var(--sans);font-weight:700}
@@ -607,7 +607,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NEWS&&now
 function fx(t){return esc(t).replace(/（([^（）]*)）/g,(m,a)=>/^[\s]*[+−\-\d]/.test(a)?m:`<span class="fx-s">${m}</span>`).replace(/([+−])(\d[\d,.]*\s?%)/g,(m,g,n)=>`<span class="${g==='+'?'fx-p':'fx-n'}">${m}</span>`);}
 // 依分隔符號切句；全形括號裡的分隔符號不切
 function fxSplit(t,seps){const out=[];let cur='',dep=0;for(const ch of String(t||'')){if(ch==='（')dep++;else if(ch==='）')dep=Math.max(0,dep-1);if(!dep&&seps.includes(ch)){if(cur.trim())out.push(cur.trim());cur='';}else cur+=ch;}if(cur.trim())out.push(cur.trim());return out;}
-const fxList=(t,seps,cls)=>{const a=fxSplit(t,seps);return a.length?`<ul class="fx-l${cls?' '+cls:''}">${a.map(x=>`<li>${fx(x)}</li>`).join('')}</ul>`:'';};
+const fxList=(t,seps,cls)=>{const a=fxSplit(t,seps).filter(x=>/[^\s，,、。；;：:]/.test(String(x)));return a.length?`<ul class="fx-l${cls?' '+cls:''}">${a.map(x=>`<li>${fx(x)}</li>`).join('')}</ul>`:'';};
 function headHTML(t,g){let ed='';const m=/^([^：；，。]{1,8}版)：/.exec(t=String(t||''));if(m){t=t.slice(m[0].length);}
   // 2026-12-19 站主要求：版別標籤直接寫產出時間（台北 HH:MM），不再寫早上版／下午版／晚上版
   const hm=g?tpeTime(g).slice(11,16):'';if(/^\d\d:\d\d$/.test(hm))ed=`<span class="dl-ed">${esc(hm)}</span>`;else if(m)ed=`<span class="dl-ed">${esc(m[1])}</span>`;
