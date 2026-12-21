@@ -10,6 +10,8 @@ on:
   schedule:
     # 價格與清單：週一～週五 22:20 UTC（台北 06:20），在每日部署（22:45 UTC）之前
     - cron: '20 22 * * 1-5'
+    # 熱力圖指數 ETF 成分股（QQQ、IVV、SOXQ）：週二～週六 03:40 UTC（台北 11:40）再抓一次——發行商的持股檔在美股收盤後幾小時才換日（2026-12-21 18:34 UTC 實測還是 12-20 的持股），抓到新的就重新部署、重做熱力圖
+    - cron: '40 3 * * 2-6'
     # 成分股：每月 3 日 21:17 UTC（台北 4 日 05:17）；成分股權重變化慢，每月一次即可，也避免網站資料庫每週膨脹
     - cron: '17 21 3 * *'
 
@@ -42,6 +44,7 @@ jobs:
         run: |
           ONLY="${{ github.event.inputs.only }}"
           if [ "${{ github.event.schedule }}" = "20 22 * * 1-5" ]; then ONLY=universe,heat; fi   # heat＝熱力圖用的指數 ETF（QQQ、IVV、SOXQ）成分股每天重抓
+          if [ "${{ github.event.schedule }}" = "40 3 * * 2-6" ]; then ONLY=heat; fi
           if [ -n "$ONLY" ]; then python3 scripts/fetch_lookthrough.py --only "$ONLY"; else python3 scripts/fetch_lookthrough.py; fi
       - name: Commit if changed, then redeploy the site
         env:
