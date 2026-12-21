@@ -30,6 +30,24 @@ IND = {'01': '水泥工業', '02': '食品工業', '03': '塑膠工業', '04': '
        '34': '電子商務', '35': '綠能環保', '36': '數位雲端', '37': '運動休閒', '38': '居家生活', '80': '管理股票', '91': '存託憑證'}   # 證交所／櫃買中心共用的產業別代碼
 
 
+# 2026-12-22 使用者：「熱力圖沒有 ANT」「還是沒有」。那斯達克 100 年度調整 2026-12-21 開盤前生效，但 Invesco 持股檔 12-21 18:34 UTC 實測還是調整前的 99 檔。
+# 指數公司已公告、ETF 持股檔還沒換日的那幾天，先照公告增刪成分股；持股檔的持股日 ≥ effective 之後這一段自動失效，完全照持股檔。
+# 來源：Nasdaq 2026-12-11 公告（Nasdaq Announces Annual Reconstitution of the Nasdaq-100 Index）。
+INDEX_PATCH = {'ndx': dict(effective='2026-12-21',
+                           add=[('ANT', 'Anthropic, PBC', '資訊科技'), ('GM', 'General Motors Company', ''), ('HLT', 'Hilton Worldwide Holdings Inc.', ''),
+                                ('KMB', 'Kimberly-Clark Corporation', ''), ('MDLN', 'Medline Inc.', '醫療保健')],
+                           drop=['ALNY', 'CRWV', 'DXCM', 'MCHP', 'ODFL'])}
+# 篩選器與上一份熱力圖都沒有市值的新上市代號：流通股數 × 當日價格（依該交易日收盤再換算）。{代號: (流通股數, 價格, 日期, 來源)}
+CAP_BASIS = {'ANT': (13.37e9, 155.07, '2026-12-18', 'stockanalysis.com：IPO 後流通股數 13.37B'),
+             'MDLN': (1.315e9, 40.20, '2026-12-11', 'Schwab：Shares Outstanding 1.315B')}
+
+
+def patch_of(key, asof):
+    """這個分頁現在要不要套用 INDEX_PATCH：持股檔的持股日還在生效日之前才套用。"""
+    p = INDEX_PATCH.get(key)
+    return p if (p and (asof or '') < p['effective']) else None
+
+
 def log(*a):
     print('[heatmap]', *a, flush=True)
 
@@ -390,7 +408,8 @@ def main():
                     return None
         return None
     # 2026-12-22：成分股檔換了新的持股日（例：指數年度調整）也要重做，不然同一個交易日已有檔案就一直用舊成分股
-    hold_same = all((osets.get(k) or {}).get('holdings_asof') == hold_asof(etfs) for k, _, etfs in SETS)
+    hold_same = all((osets.get(k) or {}).get('holdings_asof') == hold_asof(etfs) and
+                    (osets.get(k) or {}).get('index_patch') == ((patch_of(k, hold_asof(etfs)) or {}).get('effective')) for k, _, etfs in SETS)
     us_fresh = bool(old) and old.get('session') == session and all(k in osets for k, _, _ in SETS) and hold_same and not force
     tw_fresh = bool(old) and TW[0] in osets and all(k in osets for k, _ in TWALL) and (tw_day is None or all(osets[k].get('session') == tw_day[0] for k in [TW[0]] + [k for k, _ in TWALL])) and not force
     if us_fresh and tw_fresh:
@@ -430,6 +449,11 @@ def main():
             code = adr.get(code, code)
             if code and float(h[1]) > 0:
                 hs.append((norm(code), float(h[1]), clean(h[2]), h[3] or ''))
+        pt = patch_of(key, j.get('asof'))
+        if pt:
+            have_s = {x[0] for x in hs}
+            hs = [x for x in hs if x[0] not in pt['drop']] + [(sym, 0.0, nm, sec) for sym, nm, sec in pt['add'] if sym not in have_s]
+            log(etf, '持股日', j.get('asof'), '早於指數調整生效日', pt['effective'], '→ 照公告增刪後', len(hs), '檔')
         hold[key] = (j.get('asof'), etf, hs)
         log(etf, '成分股', len(hs), '持股日', j.get('asof'), '沒有產業', sum(1 for x in hs if not x[3]))
 
@@ -452,6 +476,13 @@ def main():
     for s in sorted({s for k in hold for s, *_ in hold[k][2]}):
         if s not in scr and s in roll:
             scr[s] = roll[s]; rolled.add(s)
+    based = set()
+    for s in sorted({s for k in hold for s, *_ in hold[k][2]}):
+        if s not in scr and s in CAP_BASIS:
+            sh, p0, d0, _ = CAP_BASIS[s]
+            scr[s] = (sh * p0, s, '', p0); based.add(s)
+    if based:
+        log('篩選器與上一份都沒有市值', sorted(based), '→ 流通股數 × 價格')
     if rolled:
         log('篩選器缺', len(rolled), '檔，改用上一份熱力圖市值換算（基準日', basis, '）')
     if not scr:
@@ -506,7 +537,7 @@ def main():
     sets, notes = {}, set()
     for key, label, _ in SETS:
         asof, etf, hs = hold[key]
-        ratio = [cap_of(s)[0] / w for s, w, *_ in hs if cap_of(s)[0]]
+        ratio = [cap_of(s)[0] / w for s, w, *_ in hs if cap_of(s)[0] and w > 0]
         ratio.sort()
         mid = ratio[len(ratio) // 2] if ratio else None
         tiles, est, have = [], 0, 0
@@ -517,8 +548,10 @@ def main():
             sec = sec or '其他'
             c, note = cap_of(s)
             e = 0
-            if not c and mid:
+            if not c and mid and w > 0:
                 c, e = w * mid, 1; est += 1
+            if not c:
+                log(label, s, '沒有市值也沒有權重，這一檔先不列'); continue
             if note:
                 notes.add(s + '：' + note)
             if s in px and s in scr and scr[s][3] and not e:
@@ -537,6 +570,9 @@ def main():
         sets[key] = dict(name=label, etf=etf, holdings_asof=asof, n=len(tiles), cap_total_bn=round(sum(t[3] for t in tiles), 1), tiles=tiles,
                          session=session, market='US', cur='USD', cap_unit='十億美元',
                          cap_asof=basis if nroll else session, cap_rolled=nroll)
+        if patch_of(key, asof):
+            sets[key]['index_patch'] = INDEX_PATCH[key]['effective']
+            notes.add(f"{label}：成分股已照 Nasdaq 公告的 {INDEX_PATCH[key]['effective']} 年度調整增刪（{etf} 持股檔 {asof} 還沒反映）")
     tw = build_tw(tw_day) if tw_day else None
     if tw:
         sets[TW[0]] = tw
@@ -549,6 +585,8 @@ def main():
         elif k in osets:
             sets[k] = osets[k]; log(k, '沿用舊分頁', osets[k].get('session'))
 
+    for s_ in sorted(based):
+        notes.add(f'{s_} 市值＝流通股數 × 收盤（{CAP_BASIS[s_][3]}）')
     if rolled:
         notes.add(f'市值：Nasdaq 篩選器這次沒有 {len(rolled)} 檔的市值，改用 {basis} 的市值依收盤變動換算')
     out = dict(schema='bnasdaq-heatmap/1', session=session, updated=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
