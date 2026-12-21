@@ -253,6 +253,13 @@ def num(x):
 
 
 # ---------- 美股：Yahoo spark ----------
+# 2026-12-22 站主：資金輪動泡泡圖要用真正的成交金額（價 × 量）。每一輪報價順便記下「當日累計成交」：
+#   美股＝Yahoo spark 回應 meta.regularMarketVolume（當日累計股數；2026-12-21 15:45 美東從 GitHub runner 實測有這一欄，spark 的每根 K 棒沒有成交量）
+#   台股＝Yahoo奇摩股市 turnoverM（當日累計成交金額，百萬台幣；同一次實測）
+# VOL：代號 → ('v', 累計股數) 或 ('t', 累計成交金額〔百萬〕)；Session.track() 讀它，換算成每個時間格的累計成交金額（快照的 pv）。
+VOL = {}
+
+
 def yahoo_batch(batch, nonce=None, rng='5d', week=None):
     """回傳 (狀態碼, {代號: (現價, 上一個交易日收盤, 報價時間, (正規時段開始, 結束) 或 None)})
 
@@ -301,6 +308,9 @@ def yahoo_batch(batch, nonce=None, rng='5d', week=None):
                     reg = (m.get('currentTradingPeriod') or {}).get('regular') or {}
                     per = (int(reg['start']), int(reg['end'])) if num(reg.get('start')) and num(reg.get('end')) else None
                     out[str(r['symbol']).upper()] = (p, prev, int(t), per)
+                    rv = num(m.get('regularMarketVolume'))
+                    if rv is not None and rv >= 0:
+                        VOL[str(r['symbol']).upper()] = ('v', rv)
             except Exception:
                 pass
         return 200, out
@@ -743,6 +753,9 @@ def ytw(codes):
             ref = (p - ch) if (p is not None and ch is not None) else prev
             if c and p and ref and t and p > 0 and ref > 0:
                 out[c] = (p, ref, t)
+                tm = raw(a.get('turnoverM'))
+                if tm is not None and tm >= 0:
+                    VOL[c] = ('t', tm)
         except Exception:
             pass
     return out
@@ -972,6 +985,9 @@ class Session:
         self.after_done = False
         self.pstep = MARKETS[mk]['pstep']
         self.path = {}       # 代號 → {時間格: 漲跌（0.01%）}；時間格＝(報價時間 − 開盤) ÷ pstep，同一格留最後一筆
+        self.tpath = {}      # 代號 → {時間格: 當日累計成交金額（百萬；美股美元、台股台幣）}；同一格留最後一筆（2026-12-22 資金輪動泡泡圖）
+        self.turn = {}       # 代號 → 當日累計成交金額（元）：美股每一輪用「這一輪新增的股數 × 這一輪的價格」累加
+        self.lastvol = {}    # 代號 → 上一輪的當日累計股數（美股）
         # 美股盤前／盤後（2026-11-23）
         self.ext = 'pre' in self.sess        # 這個市場有沒有盤前盤後
         self.xkind = None    # 目前在哪個延長時段：'pre'／'post'；None＝正規時段
@@ -1002,6 +1018,26 @@ class Session:
                 continue
             k = min(int((t - o) // self.pstep), max(0, int((c - o - 1) // self.pstep)))
             self.path.setdefault(s_, {})[k] = int(round((p / prev - 1) * 10000))
+            vv = VOL.get(s_)
+            if not vv:
+                continue
+            if vv[0] == 't':   # 來源直接給累計成交金額（百萬）
+                self.tpath.setdefault(s_, {})[k] = round(vv[1], 1)
+                continue
+            vol, lv = vv[1], self.lastvol.get(s_)
+            if lv is None or vol < lv:   # 這個時段第一次看到（或來源的累計歸零）：到目前為止的量都用現在的價格算（開盤第一輪就看到時誤差很小）
+                self.turn[s_] = vol * p
+            else:
+                self.turn[s_] = self.turn.get(s_, 0.0) + (vol - lv) * p
+            self.lastvol[s_] = vol
+            self.tpath.setdefault(s_, {})[k] = round(self.turn[s_] / 1e6, 1)
+
+    def turn_out(self):
+        out = {}
+        for s_, d in self.tpath.items():
+            if d:
+                out[s_] = [d.get(k) for k in range(0, max(d) + 1)]
+        return out
 
     def path_out(self):
         n = max(1, int(-(-(self.sess['close'] - self.sess['open']) // self.pstep)))
@@ -1065,6 +1101,16 @@ class Session:
                 if isinstance(arr, list):
                     self.path[s_] = {k: int(v) for k, v in enumerate(arr) if isinstance(v, (int, float))}
             log('接續當日走勢：', len(self.path), '檔')
+            if isinstance(j.get('pv'), dict):   # 當日累計成交金額也接著用；美股另外接回上一輪的累計股數（vv），交棒那幾分鐘的成交才不會漏掉
+                for s_, arr in j['pv'].items():
+                    if isinstance(arr, list):
+                        d = {k: float(v) for k, v in enumerate(arr) if isinstance(v, (int, float))}
+                        if d:
+                            self.tpath[s_] = d; self.turn[s_] = d[max(d)] * 1e6
+                for s_, v in (j.get('vv') or {}).items() if isinstance(j.get('vv'), dict) else ():
+                    if isinstance(v, (int, float)) and s_ in self.turn:
+                        self.lastvol[s_] = v
+                log('接續當日累計成交金額：', len(self.tpath), '檔')
             # 美股盤後交棒：正規時段的收盤報價也接著用（盤後那幾份快照的 q 仍是當天收盤；前收由漲跌反推，誤差在四捨五入以內）
             if self.ext and isinstance(j.get('q'), dict) and isinstance(j.get('at'), (int, float)):
                 for s_, v in j['q'].items():
@@ -1328,6 +1374,11 @@ class Session:
         snap = {'schema': SCHEMA, 'market': self.mk, 'session': self.sess['date'], 'state': state, 'at': int(now), 'slot': slot, 'every': self.every,
                 'step': self.step, 'open': self.sess['open'], 'close': self.sess['close'], 'src': self.src, 'n': len(self.syms), 'have': len(q), 'q': q,
                 'ps': self.pstep, 'pn': pn, 'pp': pp}
+        pv = self.turn_out()
+        if pv:   # 當日累計成交金額（百萬；和 pp 同一組時間格）；vv＝美股上一輪的當日累計股數（交棒接續用）
+            snap['pv'] = pv
+            if self.lastvol:
+                snap['vv'] = {s_: int(v) for s_, v in self.lastvol.items() if s_ in pv}
         if self.xkind:   # 美股盤前／盤後
             s = self.sess
             lo, hi = (s['pre'], s['open']) if self.xkind == 'pre' else (s['close'], s['post'])

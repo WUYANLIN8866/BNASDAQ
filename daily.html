@@ -299,7 +299,7 @@ a.dm-mo:hover{border-color:var(--gold);color:var(--gold)}
   <details id="hm-list"><summary><span>看列表（依市值排序）</span><span id="hm-sum" aria-live="polite"></span></summary><div class="tblwrap"><table class="tbl" id="hm-tbl"></table></div></details>
 </div></section>
 <section class="hm rb" id="rotation" aria-labelledby="rb-h"><div class="wrap">
-  <div class="hm-head"><h2 id="rb-h">當日資金輪動泡泡圖</h2><div class="hm-ses" id="rb-mode" role="group" aria-label="泡泡代表什麼"><button type="button" data-m="sec" aria-pressed="true">產業板塊</button><button type="button" data-m="co" aria-pressed="false">公司</button></div><span class="hm-meta" id="rb-meta"></span></div>
+  <div class="hm-head"><h2 id="rb-h">當日資金輪動泡泡圖</h2><div class="hm-ses" id="rb-mode" role="group" aria-label="泡泡代表什麼"><button type="button" data-m="sec" aria-pressed="true">產業板塊</button><button type="button" data-m="co" aria-pressed="false">公司</button></div><div class="hm-ses" id="rb-alg" role="group" aria-label="金額算法"><button type="button" data-a="vol" aria-pressed="true" title="每一格的成交金額（價 × 量）× 方向：這一格上漲算流入、下跌算流出">成交金額流向</button><button type="button" data-a="cap" aria-pressed="false" title="前一交易日市值 × 當日累計漲跌">市值變動</button></div><span class="hm-meta" id="rb-meta"></span></div>
   <div class="rb-ctl"><button type="button" class="rb-play" id="rb-play">▶ 回放</button><input type="range" id="rb-rng" min="0" max="0" value="0" step="1" aria-label="回放時間"><span class="rb-t" id="rb-t"></span></div>
   <div class="rb-box" id="rb-box" role="img" aria-label="當日資金輪動泡泡圖"></div>
   <p class="hm-src" id="rb-src" style="margin-top:10px"></p>
@@ -1042,24 +1042,41 @@ function setupReplay(S,T,PP){
 //   橫軸＝當日累計漲跌%（右＝流入、左＝流出）；縱軸＝最近一格的變化%（上＝這一格在流入、下＝這一格在流出）
 //   → 右上：流入而且還在流入＝加速流入；左上：流出但這一格回流＝放緩流出；左下：流出而且還在流出＝加速流出；右下：流入但這一格回吐＝放緩流入
 //   產業板塊＝板塊內公司的金額加總 ÷ 板塊前一交易日市值合計。公司模式最多畫前一交易日市值最大的 150 家（太多會看不清楚）。
-const RB={mode:'sec',f:-1,key:'',timer:0,data:null}; try{const m=localStorage.getItem('bn-rb-mode'); if(m==='co'||m==='sec') RB.mode=m;}catch(e){}
+// 2026-12-22 站主同意改用真正的成交金額：快照新增 pv（每個時間格的當日累計成交金額，百萬；scripts/heatmap_live.py）。金額算法兩種可切換：
+//   vol 成交金額流向（預設；快照有 pv 才能用）：每一格的資金流＝這一格的成交金額 × 方向（這一格收盤比上一格高＝流入、低＝流出、一樣＝0；第一格和前一交易日收盤比），當日淨流入＝各格加總。
+//       橫軸＝當日淨流入 ÷ 當日成交金額（%），縱軸＝這個比例最近一格的變化，泡泡大小＝|當日淨流入金額|。盤中更新比開盤晚開始時，第一筆之前的成交不知道方向，不計入淨流入。
+//   cap 市值變動：原本的算法（前一交易日市值 × 當日累計漲跌）。
+const RB={mode:'sec',alg:'vol',f:-1,key:'',timer:0,data:null}; try{const m=localStorage.getItem('bn-rb-mode'); if(m==='co'||m==='sec') RB.mode=m; const a=localStorage.getItem('bn-rb-alg'); if(a==='cap'||a==='vol') RB.alg=a;}catch(e){}
 function rbData(){
   if(!D) return null; const S=D.sets[cur]; if(!S||!Array.isArray(S.tiles)) return null;
   const mk=mkOf(S), L=LIVE[mk]; if(!L||!L.pp||typeof L.pp!=='object') return {S,why:'還沒有當日盤中走勢資料（開盤後才會有；資料來自盤中快照）'};
   const ses=S.session||D.session, same=L.session===ses; if(L.session<ses) return {S,why:'盤中快照比正式收盤資料舊，等下一個交易時段'};
   const rows=[]; S.tiles.forEach(t=>{const a=L.pp[t[0]]; if(!Array.isArray(a)||!(t[3]>0)) return;
     const P=same?(t[4]!=null&&isFinite(t[4])?t[3]/(1+t[4]/100):null):t[3]; if(!(P>0)) return;   // P＝前一交易日市值（十億）
-    rows.push({id:t[0],name:S.market==='TW'?t[1]:t[0],full:t[1],sec:t[2]||'其他',P,a});});
+    rows.push({id:t[0],name:S.market==='TW'?t[1]:t[0],full:t[1],sec:t[2]||'其他',P,a,v:L.pv&&Array.isArray(L.pv[t[0]])?L.pv[t[0]]:null});});
   const n=Math.max(0,...rows.map(r=>r.a.length)); if(rows.length<1||n<2) return {S,why:'當日盤中走勢還不到兩個時間點'};
+  const okV=r=>!!r.v&&r.v.some(x=>x!=null&&isFinite(x)), hasV=rows.filter(okV).length, canV=hasV>=Math.max(1,rows.length*0.5), alg=RB.alg==='vol'&&canV?'vol':'cap', allRows=rows.length;
+  if(alg==='vol') rows.splice(0,rows.length,...rows.filter(okV));
   const cum=(a,f)=>{for(let k=Math.min(f,a.length-1);k>=0;k--) if(a[k]!=null&&isFinite(a[k])) return a[k]/100; return 0;};   // 累計漲跌%（沒有資料的格子沿用前一格；開盤前＝0）
   let items;
-  if(RB.mode==='sec'){const g=new Map(); rows.forEach(r=>{if(!g.has(r.sec))g.set(r.sec,[]);g.get(r.sec).push(r);});
+  if(alg==='vol'){   // 成交金額流向：每家公司先算 N（累計淨流入）、T（累計成交金額），單位十億
+    rows.forEach(r=>{const k0=r.v.findIndex(x=>x!=null&&isFinite(x)); let N=0,lastT=0,lastC=0; r.N=[];r.T=[];
+      for(let f=0;f<n;f++){const tv=f<r.v.length&&r.v[f]!=null&&isFinite(r.v[f])?Math.max(lastT,r.v[f]/1000):lastT, c=cum(r.a,f), dT=tv-lastT, sg=Math.sign(c-lastC);
+        if(!(f===k0&&k0>0)) N+=dT*sg;   // 晚開始：第一筆之前的成交方向不明，不計入
+        lastT=tv; lastC=c; r.N.push(N); r.T.push(tv);}});
+    const mk1=(id,name,full,rs)=>({id,name,full,P:rs.reduce((x,r)=>x+r.P,0),F:Array.from({length:n},(_,f)=>rs.reduce((x,r)=>x+r.N[f],0)),T:Array.from({length:n},(_,f)=>rs.reduce((x,r)=>x+r.T[f],0))});
+    if(RB.mode==='sec'){const g=new Map(); rows.forEach(r=>{if(!g.has(r.sec))g.set(r.sec,[]);g.get(r.sec).push(r);}); items=[...g].map(([name,rs])=>mk1(name,name,name+'（'+rs.length+' 家）',rs));}
+    else items=rows.sort((x,y)=>y.T[n-1]-x.T[n-1]).slice(0,150).map(r=>mk1(r.id,r.name,r.id===r.full?r.id:r.id+' '+r.full,[r]));
+    items.forEach(it=>{it.x=it.F.map((v,f)=>it.T[f]>0?v/it.T[f]*100:0); it.y=it.x.map((v,f)=>v-(f?it.x[f-1]:0));});
+  }
+  else if(RB.mode==='sec'){const g=new Map(); rows.forEach(r=>{if(!g.has(r.sec))g.set(r.sec,[]);g.get(r.sec).push(r);});
     items=[...g].map(([name,rs])=>({id:name,name,full:name+'（'+rs.length+' 家）',P:rs.reduce((x,r)=>x+r.P,0),F:Array.from({length:n},(_,f)=>rs.reduce((x,r)=>x+r.P*cum(r.a,f)/100,0))}));}
   else items=rows.sort((x,y)=>y.P-x.P).slice(0,150).map(r=>({id:r.id,name:r.name,full:r.id===r.full?r.id:r.id+' '+r.full,P:r.P,F:Array.from({length:n},(_,f)=>r.P*cum(r.a,f)/100)}));
-  items.forEach(it=>{it.x=it.F.map(v=>v/it.P*100); it.y=it.x.map((v,f)=>v-(f?it.x[f-1]:0));});
+  if(alg!=='vol') items.forEach(it=>{it.x=it.F.map(v=>v/it.P*100); it.y=it.x.map((v,f)=>v-(f?it.x[f-1]:0));});
   const q=(arr,p)=>{const v=arr.map(Math.abs).filter(isFinite).sort((a,b)=>a-b); return v.length?v[Math.min(v.length-1,Math.floor(v.length*p))]:0;};
-  const X=Math.max(0.2,q(items.flatMap(i=>i.x),0.98)), Y=Math.max(0.1,q(items.flatMap(i=>i.y),0.98)), FM=Math.max(1e-9,...items.flatMap(i=>i.F.map(Math.abs)));
-  return {S,L,mk,n,items,X,Y,FM,used:rows.length,ps:L.ps>0?L.ps:(mk==='TW'?600:900)};
+  const sk=alg==='vol'&&n>6?2:0, X=Math.max(0.2,q(items.flatMap(i=>i.x.slice(sk)),0.98)), Y=Math.max(0.1,q(items.flatMap(i=>i.y.slice(sk)),0.98)),   // 成交金額流向：開盤前兩格的比例常是 ±100%，定刻度時不看
+     FM=Math.max(1e-9,...items.flatMap(i=>i.F.map(Math.abs)));
+  return {S,L,mk,n,items,X,Y,FM,alg,canV,allRows,used:rows.length,ps:L.ps>0?L.ps:(mk==='TW'?600:900)};
 }
 function rbTime(d,f){const M=MKT[d.mk],m=Math.min(M.close,M.open+Math.round((f+1)*d.ps/60)),two=v=>String(v).padStart(2,'0');return (d.mk==='TW'?'台北 ':'美東 ')+two(Math.floor(m/60))+':'+two(m%60);}
 function rbFrame(f){
@@ -1071,7 +1088,7 @@ function rbFrame(f){
     const c=g.firstChild; c.setAttribute('r',r.toFixed(1)); c.style.r=r.toFixed(1)+'px'; c.setAttribute('fill',F>0?'rgb(31,143,74)':F<0?'rgb(214,58,58)':'rgb(91,95,104)');
     const tx=g.querySelector('text'); if(tx){const sec=RB.mode==='sec', show=sec||r>13, out=sec&&r<22; tx.style.display=show?'':'none'; tx.setAttribute('font-size',(out?11:Math.max(9.5,Math.min(15,r/2.1))).toFixed(1)); tx.setAttribute('y',out?(-r-8).toFixed(1):'0');}
     const qd=x>=0?(y>=0?0:3):(y>=0?1:2); cnt[qd]++; if(F>0)inF+=F;else outF-=F;
-    g.querySelector('title').textContent=it.full+'｜'+['加速流入','放緩流出','加速流出','放緩流入'][qd]+'\n當日累計 '+pct(x)+'（'+(F>=0?'流入 ':'流出 ')+capAbs(Math.abs(F))+(d.S.cur==='TWD'?'台幣':'美元')+'）\n最近一格 '+pct(y);});
+    g.querySelector('title').textContent=it.full+'｜'+['加速流入','放緩流出','加速流出','放緩流入'][qd]+(d.alg==='vol'?'\n當日淨'+(F>=0?'流入 ':'流出 ')+capAbs(Math.abs(F))+(d.S.cur==='TWD'?'台幣':'美元')+'（成交金額 '+capAbs(it.T[f])+' 的 '+pct(x)+'）\n最近一格變化 '+pct(y):'\n當日累計 '+pct(x)+'（'+(F>=0?'流入 ':'流出 ')+capAbs(Math.abs(F))+(d.S.cur==='TWD'?'台幣':'美元')+'）\n最近一格 '+pct(y));});
   const u=d.S.cur==='TWD'?'台幣':'美元';
   $('rb-rng').value=f; $('rb-t').textContent=rbTime(d,f)+'（第 '+(f+1)+'／'+d.n+' 格）｜流入合計 '+capAbs(inF)+u+'、流出合計 '+capAbs(outF)+u+'｜加速流入 '+cnt[0]+'、放緩流出 '+cnt[1]+'、加速流出 '+cnt[2]+'、放緩流入 '+cnt[3];
 }
@@ -1082,9 +1099,10 @@ function rbPlay(){const d=RB.data; if(!d||!d.items) return; if(RB.timer){rbStop(
 function rbSetup(force){
   const bx=$('rb-box'); if(!bx||!D) return; const d=rbData(); if(!d) return; const S=d.S;
   document.querySelectorAll('#rb-mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===RB.mode)));
+  document.querySelectorAll('#rb-alg button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.a===(d.alg||RB.alg))); if(b.dataset.a==='vol'){b.disabled=!!d.items&&!d.canV; b.title=b.disabled?'這個交易日的盤中快照沒有成交量資料（2026-12-22 起的交易時段才有）':'每一格的成交金額（價 × 量）× 方向：這一格上漲算流入、下跌算流出';}});
   const W=bx.clientWidth||800, H=Math.round(W<640?Math.max(380,W*1.05):Math.min(600,Math.max(380,W*0.5)));
   if(!d.items){rbStop();RB.data=null;RB.key='';bx.style.height='auto';bx.innerHTML='<div class="rb-empty">'+esc(S.name)+'：'+esc(d.why)+'</div>';$('rb-meta').textContent='';$('rb-t').textContent='';$('rb-src').textContent='';$('rb-play').disabled=true;$('rb-rng').disabled=true;return;}
-  const key=cur+'|'+RB.mode+'|'+d.L.session+'|'+d.n+'|'+d.items.length+'|'+W; if(key===RB.key&&!force&&RB.el&&RB.el.size) return; if(RB.timer&&!force&&key.split('|').slice(0,3).join('|')===RB.key.split('|').slice(0,3).join('|')) return;   // 回放中不重畫（等播完）
+  const key=cur+'|'+RB.mode+d.alg+'|'+d.L.session+'|'+d.n+'|'+d.items.length+'|'+W; if(key===RB.key&&!force&&RB.el&&RB.el.size) return; if(RB.timer&&!force&&key.split('|').slice(0,3).join('|')===RB.key.split('|').slice(0,3).join('|')) return;   // 回放中不重畫（等播完）
   const atEnd=!RB.data||RB.f>=RB.data.n-1||key.split('|').slice(0,3).join('|')!==RB.key.split('|').slice(0,3).join('|');
   rbStop(); RB.data=d; RB.key=key; RB.W=W; RB.H=H; bx.style.height=H+'px';
   const pl=46,pr=14,pt=14,pb=34, x0=pl,x1=W-pr,y0=pt,y1=H-pb, cx=(x0+x1)/2, cy=(y0+y1)/2, fx=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(Math.abs(v)<1?2:1)+'%';
@@ -1095,17 +1113,22 @@ function rbSetup(force){
     '<line x1="'+x0+'" x2="'+x1+'" y1="'+cy+'" y2="'+cy+'" stroke="#fff" stroke-opacity=".5"/><line x1="'+cx+'" x2="'+cx+'" y1="'+y0+'" y2="'+y1+'" stroke="#fff" stroke-opacity=".5"/>'+
     '<text class="q" text-anchor="end" x="'+(x1-10)+'" y="'+(y0+22)+'">加速流入</text><text class="q" x="'+(x0+10)+'" y="'+(y0+22)+'">放緩流出</text><text class="q" x="'+(x0+10)+'" y="'+(y1-10)+'">加速流出</text><text class="q" text-anchor="end" x="'+(x1-10)+'" y="'+(y1-10)+'">放緩流入</text>'+
     [-1,-0.5,0.5,1].map(k=>tick(k*d.X,d.X,'x')+tick(k*d.Y,d.Y,'y')).join('')+
-    '<text class="ax" text-anchor="middle" x="'+cx+'" y="'+(H-5)+'">← 流出｜當日累計漲跌｜流入 →</text><text class="ax" text-anchor="middle" transform="translate(11,'+cy+') rotate(-90)">↓ 轉弱｜最近一格變化｜轉強 ↑</text>';
+    '<text class="ax" text-anchor="middle" x="'+cx+'" y="'+(H-5)+'">← 流出｜'+(d.alg==='vol'?'當日淨流入 ÷ 成交金額':'當日累計漲跌')+'｜流入 →</text><text class="ax" text-anchor="middle" transform="translate(11,'+cy+') rotate(-90)">↓ 轉弱｜最近一格變化｜轉強 ↑</text>';
   d.items.slice().sort((a,b)=>b.P-a.P).forEach(it=>{h+='<g class="b" data-id="'+esc(it.id)+'"><circle r="3" fill-opacity=".82" stroke="#fff" stroke-opacity=".55" stroke-width="1"/><text dy=".35em">'+esc(it.name)+'</text><title></title></g>';});
   bx.innerHTML=h+'</svg>'; RB.el=new Map([...bx.querySelectorAll('g.b')].map(g=>[g.dataset.id,g]));
   const rng=$('rb-rng'); rng.max=d.n-1; rng.disabled=false; $('rb-play').disabled=false;
   const live=d.L.state!=='closed', min=Math.round(d.ps/60);
-  $('rb-meta').textContent=S.name+'｜'+MKT[d.mk].name+' '+d.L.session+(live?' 盤中':' 收盤')+'｜'+(RB.mode==='sec'?d.items.length+' 個產業板塊（'+d.used+' 家公司）':d.items.length+' 家公司'+(d.used>d.items.length?'（市值最大的 '+d.items.length+' 家，共 '+d.used+' 家有走勢）':''))+'｜每 '+min+' 分鐘一格';
-  $('rb-src').innerHTML='怎麼看：泡泡大小＝流入流出金額（<b>市值變動額</b>＝前一交易日市值 × 當日累計漲跌，和熱力圖方塊上的市值增減同一個算法；盤中快照沒有成交量，所以不是成交金額），綠色＝流入、紅色＝流出。橫軸＝當日累計漲跌（右邊流入、左邊流出），縱軸＝最近 '+min+' 分鐘的變化（上面轉強、下面轉弱）：右上「加速流入」、左上「放緩流出」、左下「加速流出」、右下「放緩流入」。產業板塊＝板塊內公司金額加總 ÷ 板塊前一交易日市值。超出刻度的泡泡貼在邊緣（刻度取全天 98% 的範圍）。按「回放」從開盤播到最新，或拖拉時間軸；滑鼠停在泡泡上看數字。資料：'+esc(d.L.src||'')+' 盤中快照（正規交易時段）。';
+  $('rb-meta').textContent=S.name+'｜'+MKT[d.mk].name+' '+d.L.session+(live?' 盤中':' 收盤')+'｜'+(RB.mode==='sec'?d.items.length+' 個產業板塊（'+d.used+' 家公司）':d.items.length+' 家公司'+(d.used>d.items.length?'（市值最大的 '+d.items.length+' 家，共 '+d.used+' 家有走勢）':''))+'｜每 '+min+' 分鐘一格｜金額＝'+(d.alg==='vol'?'成交金額流向':'市值變動'+(RB.alg==='vol'&&!d.canV?'（這個交易日沒有成交量資料）':''));
+  const cu=S.cur==='TWD'?'台幣':'美元';
+  $('rb-src').innerHTML=(d.alg==='vol'
+    ?'怎麼看：每 '+min+' 分鐘一格，每一格的資金流＝<b>這一格的成交金額（價 × 量）× 方向</b>（這一格收盤比上一格高算流入、低算流出、一樣不算；第一格和前一交易日收盤比），當日淨流入＝各格加總。泡泡大小＝當日淨流入金額（'+cu+'），綠色＝淨流入、紅色＝淨流出。橫軸＝當日淨流入 ÷ 當日成交金額（右邊流入、左邊流出），縱軸＝這個比例最近 '+min+' 分鐘的變化（上面轉強、下面轉弱）。這是用價格方向推估的資金流向，不是交易所公布的買賣超；'+(d.mk==='TW'?'成交金額取自來源的當日累計成交金額。':'成交金額＝每分鐘新增成交股數 × 當時價格的累計；多種股別合併的公司（如 GOOGL）只算該代號的成交。')
+    :'怎麼看：泡泡大小＝<b>市值變動額</b>（前一交易日市值 × 當日累計漲跌，和熱力圖方塊上的市值增減同一個算法；不是成交金額），綠色＝流入、紅色＝流出。橫軸＝當日累計漲跌（右邊流入、左邊流出），縱軸＝最近 '+min+' 分鐘的變化（上面轉強、下面轉弱）。產業板塊＝板塊內公司金額加總 ÷ 板塊前一交易日市值。')
+    +'四個象限：右上「加速流入」、左上「放緩流出」、左下「加速流出」、右下「放緩流入」。超出刻度的泡泡貼在邊緣（刻度取全天 98% 的範圍）。按「回放」從開盤播到最新，或拖拉時間軸；滑鼠停在泡泡上看數字。資料：'+esc(d.L.src||'')+' 盤中快照（正規交易時段）。';
   rbFrame(atEnd?d.n-1:Math.min(RB.f,d.n-1));
 }
 (()=>{const pb=$('rb-play'), rg=$('rb-rng'); if(!pb||!rg) return;
   pb.addEventListener('click',rbPlay); rg.addEventListener('input',()=>{rbStop();rbFrame(+rg.value);});
+  document.querySelectorAll('#rb-alg button').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;RB.alg=b.dataset.a;try{localStorage.setItem('bn-rb-alg',RB.alg);}catch(e){} rbSetup(true);}));
   document.querySelectorAll('#rb-mode button').forEach(b=>b.addEventListener('click',()=>{RB.mode=b.dataset.m;try{localStorage.setItem('bn-rb-mode',RB.mode);}catch(e){} rbSetup(true);}));
   window.addEventListener('bn-live',()=>{try{rbSetup();}catch(e){}});})();
 function show(el,ev){
