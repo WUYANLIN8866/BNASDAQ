@@ -912,6 +912,9 @@ def run_derived(U, report):
             report['bond_guess'].append(c)
 
 
+HEAT_ETFS = ('QQQ', 'IVV', 'SOXQ')   # scripts/fetch_heatmap.py 的 SETS 用的指數 ETF（那斯達克 100、標普 500、費城半導體）
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='universe,us,tw')
@@ -924,6 +927,11 @@ def main():
     report = dict(ok={}, fail={}, empty={}, derived={}, derived_missing={}, bond_guess=[])
     if 'us' in only:
         run_us(U, codes, a.max, report)
+    elif 'heat' in only:
+        # 2026-12-22：成分股原本每月 3 日才重抓，那斯達克 100 年度調整（2026-12-21 生效，納入 ANT 等 5 檔）後熱力圖整整缺到下個月。
+        # 熱力圖用的三檔指數 ETF 改成每天跟著價格一起重抓（只有 3 個請求），其餘 ETF 仍然每月一次；不改寫 meta.json 的每月抓取紀錄。
+        run_us(U, set(HEAT_ETFS), 0, report)
+        log('heat', {c: report['ok'].get(c) or report['fail'].get(c) or report['empty'].get(c) for c in HEAT_ETFS})
     if 'tw' in only:
         run_tw(U, codes, report)
     run_derived(U, report)

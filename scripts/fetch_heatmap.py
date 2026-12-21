@@ -380,7 +380,18 @@ def main():
     except Exception as e:  # noqa
         log('TWSE 收盤失敗', repr(e)[:160]); tw_day = None
     osets = (old or {}).get('sets') or {}
-    us_fresh = bool(old) and old.get('session') == session and all(k in osets for k, _, _ in SETS) and not force
+    def hold_asof(etfs):
+        for etf in etfs:
+            f = os.path.join(ROOT, 'data', 'lt', 'etf', etf + '.json')
+            if os.path.isfile(f):
+                try:
+                    return json.load(open(f, encoding='utf-8')).get('asof')
+                except Exception:
+                    return None
+        return None
+    # 2026-12-22：成分股檔換了新的持股日（例：指數年度調整）也要重做，不然同一個交易日已有檔案就一直用舊成分股
+    hold_same = all((osets.get(k) or {}).get('holdings_asof') == hold_asof(etfs) for k, _, etfs in SETS)
+    us_fresh = bool(old) and old.get('session') == session and all(k in osets for k, _, _ in SETS) and hold_same and not force
     tw_fresh = bool(old) and TW[0] in osets and all(k in osets for k, _ in TWALL) and (tw_day is None or all(osets[k].get('session') == tw_day[0] for k in [TW[0]] + [k for k, _ in TWALL])) and not force
     if us_fresh and tw_fresh:
         log('已是最新交易日', session, '台股', osets[TW[0]].get('session'), '不重抓'); return 0

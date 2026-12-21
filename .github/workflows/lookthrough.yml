@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: 'universe＝只更新價格與清單；留空＝全部（含成分股）'
+        description: 'universe＝只更新價格與清單；universe,heat＝再加熱力圖指數 ETF 成分股；留空＝全部（含成分股）'
         required: false
         default: ''
   schedule:
@@ -41,7 +41,7 @@ jobs:
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
           ONLY="${{ github.event.inputs.only }}"
-          if [ "${{ github.event.schedule }}" = "20 22 * * 1-5" ]; then ONLY=universe; fi
+          if [ "${{ github.event.schedule }}" = "20 22 * * 1-5" ]; then ONLY=universe,heat; fi   # heat＝熱力圖用的指數 ETF（QQQ、IVV、SOXQ）成分股每天重抓
           if [ -n "$ONLY" ]; then python3 scripts/fetch_lookthrough.py --only "$ONLY"; else python3 scripts/fetch_lookthrough.py; fi
       - name: Commit if changed, then redeploy the site
         env:
