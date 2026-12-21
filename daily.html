@@ -1084,9 +1084,14 @@ function rbFrame(f){
   const W=RB.W,H=RB.H,pl=46,pr=14,pt=14,pb=34, cx=pl+(W-pl-pr)/2, cy=pt+(H-pt-pb)/2, hx=(W-pl-pr)/2, hy=(H-pt-pb)/2, R=RB.mode==='sec'?Math.min(64,W/11):Math.min(40,W/18);
   const cl=(v,m)=>Math.max(-1.04,Math.min(1.04,v/m)); let inF=0,outF=0; const cnt=[0,0,0,0];
   d.items.forEach(it=>{const g=RB.el.get(it.id); if(!g) return; const x=it.x[f],y=it.y[f],F=it.F[f], r=Math.max(3,R*Math.sqrt(Math.abs(F)/d.FM));
-    g.style.transform='translate('+(cx+cl(x,d.X)*hx).toFixed(1)+'px,'+(cy-cl(y,d.Y)*hy).toFixed(1)+'px)';
+    // 2026-12-22 站主（附圖：最右邊的泡泡被切掉、看不到名稱）：「我要看到每個泡泡代表的完整名稱」→ 泡泡整顆留在圖內（貼邊時往內推一個半徑）、每個泡泡都標名稱
+    const px=Math.max(pl+r+1,Math.min(W-pr-r-1,cx+cl(x,d.X)*hx)), py=Math.max(pt+r+1,Math.min(H-pb-r-1,cy-cl(y,d.Y)*hy));
+    g.style.transform='translate('+px.toFixed(1)+'px,'+py.toFixed(1)+'px)';
     const c=g.firstChild; c.setAttribute('r',r.toFixed(1)); c.style.r=r.toFixed(1)+'px'; c.setAttribute('fill',F>0?'rgb(31,143,74)':F<0?'rgb(214,58,58)':'rgb(91,95,104)');
-    const tx=g.querySelector('text'); if(tx){const sec=RB.mode==='sec', show=sec||r>13, out=sec&&r<22; tx.style.display=show?'':'none'; tx.setAttribute('font-size',(out?11:Math.max(9.5,Math.min(15,r/2.1))).toFixed(1)); tx.setAttribute('y',out?(-r-8).toFixed(1):'0');}
+    const tx=g.querySelector('text'); if(tx){const sec=RB.mode==='sec', fs0=sec?11:9.5, tw=(tx._w||(tx._w=it.name.replace(/[\u0000-\u00ff]/g,'').length+it.name.replace(/[^\u0000-\u00ff]/g,'').length*0.6)), fit=Math.min(15,r/2.1,(2*r-4)/Math.max(1,tw)), out=fit<fs0, fs=out?fs0:Math.max(fs0,fit), half=tw*fs/2+2;
+      const up=py-r-fs-4>=pt;   // 名稱放不進泡泡裡：標在泡泡上方，太靠上緣就改標在下方；左右超出圖框時往內移
+      tx.style.display=''; tx.setAttribute('font-size',fs.toFixed(1)); tx.setAttribute('y',out?(up?(-r-fs*0.5-3):(r+fs*0.5+3)).toFixed(1):'0');
+      tx.setAttribute('x',(Math.max(pl+half,Math.min(W-pr-half,px))-px).toFixed(1)); tx.style.fillOpacity=out&&!sec?'.85':'1';}
     const qd=x>=0?(y>=0?0:3):(y>=0?1:2); cnt[qd]++; if(F>0)inF+=F;else outF-=F;
     g.querySelector('title').textContent=it.full+'｜'+['加速流入','放緩流出','加速流出','放緩流入'][qd]+(d.alg==='vol'?'\n當日淨'+(F>=0?'流入 ':'流出 ')+capAbs(Math.abs(F))+(d.S.cur==='TWD'?'台幣':'美元')+'（成交金額 '+capAbs(it.T[f])+' 的 '+pct(x)+'）\n最近一格變化 '+pct(y):'\n當日累計 '+pct(x)+'（'+(F>=0?'流入 ':'流出 ')+capAbs(Math.abs(F))+(d.S.cur==='TWD'?'台幣':'美元')+'）\n最近一格 '+pct(y));});
   const u=d.S.cur==='TWD'?'台幣':'美元';
