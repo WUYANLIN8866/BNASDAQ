@@ -1,6 +1,6 @@
 {
  "schema": "bnasdaq-macro-status/1",
- "checked": "2026-12-21T10:04:09Z",
+ "checked": "2026-12-21T10:43:57Z",
  "ok": false,
  "n_series": 126,
  "failed": [
@@ -61,7 +61,6 @@
   "HOUSTNE",
   "HOUSTS",
   "HOUSTW",
-  "INDPRO",
   "INVEST",
   "IPB51222S",
   "IPBUSEQ",
@@ -84,7 +83,7 @@
   "NDMANEMP",
   "NONBORRES",
   "NONREVSL",
-  "PCEPI",
+  "PAYEMS",
   "PCEPILFE",
   "PERMIT",
   "PERMITMW",
