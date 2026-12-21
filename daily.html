@@ -1105,9 +1105,11 @@ function rbSetup(force){
   const bx=$('rb-box'); if(!bx||!D) return; const d=rbData(); if(!d) return; const S=d.S;
   document.querySelectorAll('#rb-mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===RB.mode)));
   document.querySelectorAll('#rb-alg button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.a===(d.alg||RB.alg))); if(b.dataset.a==='vol'){b.disabled=!!d.items&&!d.canV; b.title=b.disabled?'這個交易日的盤中快照沒有成交量資料（2026-12-22 起的交易時段才有）':'每一格的成交金額（價 × 量）× 方向：這一格上漲算流入、下跌算流出';}});
-  const W=bx.clientWidth||800, H=Math.round(W<640?Math.max(380,W*1.05):Math.min(600,Math.max(380,W*0.5)));
+  // 2026-12-22 站主（附圖：全螢幕時圖只佔上半、下面一大片空白）：這個區塊全螢幕時，圖的高度撐滿到畫面底（扣掉圖下說明）
+  const rbSec=document.getElementById('rotation'), FS=document.documentElement.classList.contains('fs-on')&&!!rbSec&&rbSec.classList.contains('fs-keep');
+  const W=bx.clientWidth||800, H=FS?Math.max(320,Math.round(window.innerHeight-bx.getBoundingClientRect().top-($('rb-src').offsetHeight||40)-28)):Math.round(W<640?Math.max(380,W*1.05):Math.min(600,Math.max(380,W*0.5)));
   if(!d.items){rbStop();RB.data=null;RB.key='';bx.style.height='auto';bx.innerHTML='<div class="rb-empty">'+esc(S.name)+'：'+esc(d.why)+'</div>';$('rb-meta').textContent='';$('rb-t').textContent='';$('rb-src').textContent='';$('rb-play').disabled=true;$('rb-rng').disabled=true;return;}
-  const key=cur+'|'+RB.mode+d.alg+'|'+d.L.session+'|'+d.n+'|'+d.items.length+'|'+W; if(key===RB.key&&!force&&RB.el&&RB.el.size) return; if(RB.timer&&!force&&key.split('|').slice(0,3).join('|')===RB.key.split('|').slice(0,3).join('|')) return;   // 回放中不重畫（等播完）
+  const key=cur+'|'+RB.mode+d.alg+'|'+d.L.session+'|'+d.n+'|'+d.items.length+'|'+W+'x'+H; if(key===RB.key&&!force&&RB.el&&RB.el.size) return; if(RB.timer&&!force&&key.split('|').slice(0,3).join('|')===RB.key.split('|').slice(0,3).join('|')) return;   // 回放中不重畫（等播完）
   const atEnd=!RB.data||RB.f>=RB.data.n-1||key.split('|').slice(0,3).join('|')!==RB.key.split('|').slice(0,3).join('|');
   rbStop(); RB.data=d; RB.key=key; RB.W=W; RB.H=H; bx.style.height=H+'px';
   const pl=46,pr=14,pt=14,pb=34, x0=pl,x1=W-pr,y0=pt,y1=H-pb, cx=(x0+x1)/2, cy=(y0+y1)/2, fx=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(Math.abs(v)<1?2:1)+'%';
@@ -1135,7 +1137,11 @@ function rbSetup(force){
   pb.addEventListener('click',rbPlay); rg.addEventListener('input',()=>{rbStop();rbFrame(+rg.value);});
   document.querySelectorAll('#rb-alg button').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;RB.alg=b.dataset.a;try{localStorage.setItem('bn-rb-alg',RB.alg);}catch(e){} rbSetup(true);}));
   document.querySelectorAll('#rb-mode button').forEach(b=>b.addEventListener('click',()=>{RB.mode=b.dataset.m;try{localStorage.setItem('bn-rb-mode',RB.mode);}catch(e){} rbSetup(true);}));
-  window.addEventListener('bn-live',()=>{try{rbSetup();}catch(e){}});})();
+  window.addEventListener('bn-live',()=>{try{rbSetup();}catch(e){}});
+  // 進出全螢幕、視窗大小改變：重新排版（熱力圖被藏起來時它自己的重畫不一定會帶到這裡）
+  let rt2=0; const again=()=>{clearTimeout(rt2);rt2=setTimeout(()=>{try{rbSetup();}catch(e){}},140);}, sec=document.getElementById('rotation'), bx=$('rb-box');
+  window.addEventListener('resize',again); if('ResizeObserver' in window&&bx) new ResizeObserver(again).observe(bx);
+  if('MutationObserver' in window&&sec) new MutationObserver(again).observe(sec,{attributes:true,attributeFilter:['class']});})();
 function show(el,ev){
   if(!D) return; const t=shown.find(x=>x[0]===el.dataset.s); if(!t) return;
   tipSym=t[0]; tipXY=ev?{clientX:ev.clientX,clientY:ev.clientY}:null;
