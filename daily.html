@@ -214,6 +214,8 @@ td .lvs{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
 .hm-src{font-size:12px;color:var(--muted);margin:0;max-width:none}
 .hm details{margin:10px 0 0;font-size:13.5px}
 .hm details table{font-size:13px}
+/* 2026-12-22 站主（附圖圈起熱力圖標題下的狀態列與圖下的資料來源說明，前一則同樣圈法是「移除」）：這兩段不顯示；元素留著，熱力圖程式照常寫入，輔助工具仍讀得到狀態 */
+#hm-meta{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0}#hm-src{display:none!important}
 /* 2026-12-22 站主：熱力圖下方新增「當日資金輪動泡泡圖回放」 */
 .rb{padding-top:6px}.rb .hm-head h2{font-size:22px}
 .rb-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
