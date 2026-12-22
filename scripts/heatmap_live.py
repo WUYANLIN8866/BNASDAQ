@@ -31,6 +31,9 @@
 放哪裡（heatmap-live 分支，只留最新一筆 commit，不會越積越多）：
   tw.json、us.json                 各市場「最新一份」；收盤後就是收盤那一份
   tw-<時間格>.json、us-<時間格>.json   時間格＝UNIX 秒 ÷ 該市場的間隔（台股 30、美股 60）取整數；每個時間格一個不會再變的檔名，只留最近 8 個。
+  us_pre.json、us_post.json        美股盤前、盤後的最後一份（網頁過了那個時段還要看時讀）
+  tw_day.json、us_day.json         正規時段收盤那一份的走勢（pp、pv 與時間格設定，不含報價），留到下一個交易日收盤才換（2026-12-22）：
+                                   新的交易日還沒開盤時（美股從前一晚 20:00 夜盤起快照的 pp 就是空的），網頁的「當日資金輪動圖」讀這一份畫上一個交易日。
   為什麼要時間格檔：raw.githubusercontent.com 同一個網址會被快取 5 分鐘（網址加參數也沒用，2026-11-16 實測），
   檔名每一格換一個，網頁才讀得到最新的資料；新檔名推上去後立刻讀得到（實測 0.2～0.3 秒）。
   間隔為什麼不能更短：每次發布要對 GitHub 寫 3 次（tree、commit、ref），GitHub 文件規定寫入類請求每小時不超過 500 次、
@@ -1399,6 +1402,12 @@ class Session:
                 snap['mb']['w'] = {s: round(v, 6) for s, v in self.mb_w.items()}
         return snap
 
+    @staticmethod
+    def day_text(snap):
+        """<市場>_day.json 的內容：正規時段收盤那一份裡「當日資金輪動圖」用得到的欄位（走勢 pp、累計成交金額 pv、時間格設定），不含報價。"""
+        keep = ('schema', 'market', 'session', 'state', 'at', 'step', 'open', 'close', 'src', 'ps', 'pn', 'pp', 'pv')
+        return json.dumps({k: snap[k] for k in keep if k in snap}, ensure_ascii=False, separators=(',', ':'))
+
     def publish(self, state, slot, now):
         snap = self.snapshot(state, slot, now)
         hm = dt.datetime.fromtimestamp(now, ZoneInfo(MARKETS[self.mk]['tz'])).strftime('%Y-%m-%d %H:%M')
@@ -1410,6 +1419,11 @@ class Session:
         extra = dict(self.extra)
         if snap.get('ext'):
             extra[f'{MARKETS[self.mk]["file"]}_{snap["ext"]}.json'] = text
+        elif state == 'closed':
+            # 2026-12-22 站主（附圖：美股還沒開盤，「當日資金輪動圖」是空的）：「還沒開盤就顯示昨天的」
+            # → 正規時段收盤那一份的走勢另外留成 <市場>_day.json，留到下一個交易日收盤才換。
+            #   美股從當晚 20:00 的夜盤起，最新快照就是隔天那個交易日的盤前（pp 是空的），網頁改讀這一份畫上一個交易日整天的回放。
+            extra[f'{MARKETS[self.mk]["file"]}_day.json'] = self.day_text(snap)
         ok = self.pub.publish(self.mk, slot, text, msg, extra=extra) if extra else self.pub.publish(self.mk, slot, text, msg)
         if ok:
             self.extra = {}

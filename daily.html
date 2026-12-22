@@ -222,6 +222,7 @@ td .lvs{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
 .rb-ctl .rb-play{font:inherit;font-size:13.5px;padding:5px 14px;border:1px solid var(--gold,#b8954a);border-radius:2px;background:var(--paper);color:var(--ink);cursor:pointer;font-weight:600}
 .rb-ctl input[type=range]{flex:1 1 180px;max-width:420px;accent-color:#b8954a}
 .rb-ctl .rb-t{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rb-ctl .rb-day{flex:0 0 100%;font-size:13.5px;font-weight:600;color:var(--ink);border-left:3px solid var(--gold,#b8954a);padding:2px 0 2px 10px}.rb-ctl .rb-day[hidden]{display:none}.rb-ctl .rb-play:disabled{opacity:.45;cursor:default}
 .rb-box{position:relative;width:100%;background:#262931;border-radius:2px;overflow:hidden}
 .rb-box svg{display:block;width:100%;height:100%}
 .rb-box .b{transition:transform .45s ease}.rb-box .b circle{transition:r .45s ease,fill .45s ease}
@@ -303,7 +304,7 @@ a.dm-mo:hover{border-color:var(--gold);color:var(--gold)}
 </div></section>
 <section class="hm rb" id="rotation" aria-labelledby="rb-h"><div class="wrap">
   <div class="hm-head"><h2 id="rb-h">當日資金輪動圖</h2><div class="hm-ses" id="rb-mode" role="group" aria-label="泡泡代表什麼"><button type="button" data-m="sec" aria-pressed="true">產業板塊</button><button type="button" data-m="co" aria-pressed="false">公司</button></div><div class="hm-ses" id="rb-alg" role="group" aria-label="金額算法"><button type="button" data-a="vol" aria-pressed="true" title="每一格的成交金額（價 × 量）× 方向：這一格上漲算流入、下跌算流出">成交金額流向</button><button type="button" data-a="cap" aria-pressed="false" title="前一交易日市值 × 當日累計漲跌">市值變動</button></div><span class="hm-meta" id="rb-meta"></span></div>
-  <div class="rb-ctl"><button type="button" class="rb-play" id="rb-play">▶ 回放</button><input type="range" id="rb-rng" min="0" max="0" value="0" step="1" aria-label="回放時間"><span class="rb-t" id="rb-t"></span></div>
+  <div class="rb-ctl"><span class="rb-day" id="rb-day" hidden></span><button type="button" class="rb-play" id="rb-play">▶ 回放</button><input type="range" id="rb-rng" min="0" max="0" value="0" step="1" aria-label="回放時間"><span class="rb-t" id="rb-t"></span></div>
   <div class="rb-box" id="rb-box" role="img" aria-label="當日資金輪動圖"></div>
   <p class="hm-src" id="rb-src" style="margin-top:10px"></p>
 </div></section>
@@ -1050,14 +1051,54 @@ function setupReplay(S,T,PP){
 //       橫軸＝當日淨流入 ÷ 當日成交金額（%），縱軸＝這個比例最近一格的變化，泡泡大小＝|當日淨流入金額|。盤中更新比開盤晚開始時，第一筆之前的成交不知道方向，不計入淨流入。
 //   cap 市值變動：原本的算法（前一交易日市值 × 當日累計漲跌）。
 const RB={mode:'sec',alg:'vol',f:-1,key:'',timer:0,data:null}; try{const m=localStorage.getItem('bn-rb-mode'); if(m==='co'||m==='sec') RB.mode=m; const a=localStorage.getItem('bn-rb-alg'); if(a==='cap'||a==='vol') RB.alg=a;}catch(e){}
+// 2026-12-22 站主（附圖：美股還沒開盤，圖是空的「當日盤中走勢還不到兩個時間點」）：「還沒開盤就顯示昨天的」
+//   最新快照還沒有正規時段的走勢時（美股：前一晚 20:00 夜盤開始到 09:30 開盤前，快照是隔天那個交易日的盤前、pp 是空的；休市日整天也是）
+//   → 改畫上一個交易日整天的回放，圖上方標明是哪一天、幾點開盤後換成當日；開盤後第一格一有資料就自動換回當日（只有一格時還不能回放）。
+//   上一個交易日的走勢讀 heatmap-live 分支的兩個檔，都有時用交易日較新的（一樣新先用有成交金額的）：
+//     <市場>_day.json（scripts/heatmap_live.py 在正規時段收盤那一份另外留的，留到下一次收盤才換）、us_post.json（美股盤後最後一份，裡面的 pp／pv 就是當天正規時段的走勢）
+const RBP={}, RBPAT={}, RBPK={}, RBPB={};   // 市場 → 讀到的候選快照、上次去讀的時間、那時最新快照的交易日、是不是正在讀
+const okDay=(j,mk)=>!!j&&j.schema==='bnasdaq-heatmap-live/1'&&j.market===mk&&/^\d{4}-\d{2}-\d{2}$/.test(j.session||'')&&!!j.pp&&typeof j.pp==='object';
+function rbRows(S,J,ses){   // 這一份快照裡，這個分頁有正規時段走勢的公司
+  const same=J.session===ses, rows=[];
+  S.tiles.forEach(t=>{const a=J.pp[t[0]]; if(!Array.isArray(a)||!a.length||!(t[3]>0)) return;
+    const P=same?(t[4]!=null&&isFinite(t[4])?t[3]/(1+t[4]/100):null):t[3]; if(!(P>0)) return;   // P＝前一交易日市值（十億）
+    rows.push({id:t[0],name:S.market==='TW'?t[1]:t[0],full:t[1],sec:t[2]||'其他',P,a,v:J.pv&&Array.isArray(J.pv[t[0]])?J.pv[t[0]]:null});});
+  return rows;
+}
+async function rbPrevLoad(mk,key){
+  if(RBPB[mk]) return; RBPB[mk]=true; RBPAT[mk]=Date.now(); RBPK[mk]=key;
+  try{const got=(await Promise.all([MKT[mk].file+'_day.json'].concat(mk==='US'?['us_post.json']:[]).map(f=>getJ(RAW+f).catch(()=>null)))).filter(j=>okDay(j,mk));
+    if(got.length||!RBP[mk]) RBP[mk]=got;   // 這一次都讀不到：留著上一次讀到的
+  }catch(e){}
+  finally{RBPB[mk]=false; try{rbSetup();}catch(e){}}
+}
+function rbPrev(S,mk,ses,LV){   // 上一個交易日的走勢 {J,rows}（沒有回 null）；還沒讀過、最新快照換了交易日、或隔太久就重讀（讀完會再呼叫 rbSetup）
+  const pool=(RBP[mk]||[]).slice(); if(mk==='US'&&okDay(XS.post,mk)) pool.push(XS.post);   // XS.post＝熱力圖「盤前」分頁讀過的 us_post.json
+  const c=pool.filter(J=>J!==LV&&!(J.session<ses)).map(J=>({J,rows:rbRows(S,J,ses)})).filter(x=>x.rows.length)
+    .sort((a,b)=>(b.J.session>a.J.session)-(b.J.session<a.J.session)||(+!!b.J.pv)-(+!!a.J.pv)||(b.J.at||0)-(a.J.at||0))[0]||null;
+  if(RBPK[mk]!==LV.session||Date.now()-(RBPAT[mk]||0)>(c?1800e3:300e3)) rbPrevLoad(mk,LV.session);
+  return c;
+}
+function rbNote(d){   // 畫的是上一個交易日時：為什麼、什麼時候換成當日（畫的是當日就回空字串）
+  const V=d.LV; if(!d.prev||!V||!(V.session>d.L.session)) return '';
+  const nm=MKT[d.mk].name+' '+V.session, t=now()/1000;
+  return V.state==='pre'&&V.open>t?nm+' 還沒開盤，台北 '+hhmm(V.open)+' 開盤後自動換成當日'
+    :V.state!=='pre'||t<V.open+1800?nm+' 剛開盤，等第一筆盤中資料':nm+' 沒有盤中走勢（休市，或盤中更新還沒開始）';
+}
+function rbTag(d){   // 圖上方那一行「上一個交易日 …」：畫的是上一個交易日才顯示（要在量圖的高度之前更新，全螢幕時圖高才算得準）
+  const tg=$('rb-day'); if(!tg) return; const on=!!(d&&d.items&&d.prev), nt=on?rbNote(d):'';
+  tg.hidden=!on; tg.textContent=on?'上一個交易日 '+d.L.session+(nt?'（'+nt+'）':''):'';
+}
 function rbData(){
   if(!D) return null; const S=D.sets[cur]; if(!S||!Array.isArray(S.tiles)) return null;
-  const mk=mkOf(S), L=LIVE[mk]; if(!L||!L.pp||typeof L.pp!=='object') return {S,why:'還沒有當日盤中走勢資料（開盤後才會有；資料來自盤中快照）'};
-  const ses=S.session||D.session, same=L.session===ses; if(L.session<ses) return {S,why:'盤中快照比正式收盤資料舊，等下一個交易時段'};
-  const rows=[]; S.tiles.forEach(t=>{const a=L.pp[t[0]]; if(!Array.isArray(a)||!(t[3]>0)) return;
-    const P=same?(t[4]!=null&&isFinite(t[4])?t[3]/(1+t[4]/100):null):t[3]; if(!(P>0)) return;   // P＝前一交易日市值（十億）
-    rows.push({id:t[0],name:S.market==='TW'?t[1]:t[0],full:t[1],sec:t[2]||'其他',P,a,v:L.pv&&Array.isArray(L.pv[t[0]])?L.pv[t[0]]:null});});
-  const n=Math.max(0,...rows.map(r=>r.a.length)); if(rows.length<1||n<2) return {S,why:'當日盤中走勢還不到兩個時間點'};
+  const mk=mkOf(S), LV=LIVE[mk]; if(!LV||!LV.pp||typeof LV.pp!=='object') return {S,why:'還沒有當日盤中走勢資料（開盤後才會有；資料來自盤中快照）'};
+  const ses=S.session||D.session; if(LV.session<ses) return {S,why:'盤中快照比正式收盤資料舊，等下一個交易時段'};
+  let L=LV, rows=rbRows(S,LV,ses), prev=false;
+  if(!rows.length){   // 當日還沒有走勢：上一個交易日
+    const c=rbPrev(S,mk,ses,LV), wait=LV.state==='pre'&&LV.open>now()/1000;
+    if(!c) return {S,why:(wait?MKT[mk].name+' '+LV.session+' 還沒開盤（台北 '+hhmm(LV.open)+' 開盤）':'還沒有當日盤中走勢')+'；'+(RBPB[mk]?'正在讀取上一個交易日的走勢…':'上一個交易日的盤中走勢沒有留存，'+(wait?'開盤後這裡會顯示當日':'有資料就會顯示'))};
+    L=c.J; rows=c.rows; prev=true;}
+  const n=Math.max(0,...rows.map(r=>r.a.length));
   const okV=r=>!!r.v&&r.v.some(x=>x!=null&&isFinite(x)), hasV=rows.filter(okV).length, canV=hasV>=Math.max(1,rows.length*0.5), alg=RB.alg==='vol'&&canV?'vol':'cap', allRows=rows.length;
   if(alg==='vol') rows.splice(0,rows.length,...rows.filter(okV));
   const cum=(a,f)=>{for(let k=Math.min(f,a.length-1);k>=0;k--) if(a[k]!=null&&isFinite(a[k])) return a[k]/100; return 0;};   // 累計漲跌%（沒有資料的格子沿用前一格；開盤前＝0）
@@ -1079,7 +1120,7 @@ function rbData(){
   const q=(arr,p)=>{const v=arr.map(Math.abs).filter(isFinite).sort((a,b)=>a-b); return v.length?v[Math.min(v.length-1,Math.floor(v.length*p))]:0;};
   const sk=alg==='vol'&&n>6?2:0, X=Math.max(0.2,q(items.flatMap(i=>i.x.slice(sk)),0.98)), Y=Math.max(0.1,q(items.flatMap(i=>i.y.slice(sk)),0.98)),   // 成交金額流向：開盤前兩格的比例常是 ±100%，定刻度時不看
      FM=Math.max(1e-9,...items.flatMap(i=>i.F.map(Math.abs)));
-  return {S,L,mk,n,items,X,Y,FM,alg,canV,allRows,used:rows.length,ps:L.ps>0?L.ps:(mk==='TW'?600:900)};
+  return {S,L,LV,prev,mk,n,items,X,Y,FM,alg,canV,allRows,used:rows.length,ps:L.ps>0?L.ps:(mk==='TW'?600:900)};
 }
 function rbTime(d,f){const M=MKT[d.mk],m=Math.min(M.close,M.open+Math.round((f+1)*d.ps/60)),two=v=>String(v).padStart(2,'0');return (d.mk==='TW'?'台北 ':'美東 ')+two(Math.floor(m/60))+':'+two(m%60);}
 function rbFrame(f){
@@ -1101,7 +1142,7 @@ function rbFrame(f){
   const liveNow=d.L.state!=='closed'&&f===d.n-1; $('rb-rng').value=f; $('rb-t').textContent=(liveNow?'● 即時　':'')+rbTime(d,f)+'（第 '+(f+1)+'／'+d.n+' 格'+(liveNow?'，這一格還在走':'')+'）｜流入合計 '+capAbs(inF)+u+'、流出合計 '+capAbs(outF)+u+'｜加速流入 '+cnt[0]+'、放緩流出 '+cnt[1]+'、加速流出 '+cnt[2]+'、放緩流入 '+cnt[3];
 }
 function rbStop(){clearInterval(RB.timer);RB.timer=0;const b=$('rb-play');if(b)b.textContent='▶ 回放';}
-function rbPlay(){const d=RB.data; if(!d||!d.items) return; if(RB.timer){rbStop();return;}
+function rbPlay(){const d=RB.data; if(!d||!d.items||d.n<2) return; if(RB.timer){rbStop();return;}
   let f=RB.f>=d.n-1?0:RB.f+1; rbFrame(f); $('rb-play').textContent='❚❚ 暫停';
   RB.timer=setInterval(()=>{if(f>=d.n-1){rbStop();return;} rbFrame(++f);},Math.max(420,Math.min(900,Math.round(18000/d.n))));}
 function rbTicks(d){   // 刻度（盤中資料更新後範圍會變，所以獨立出來）
@@ -1110,17 +1151,17 @@ function rbTicks(d){   // 刻度（盤中資料更新後範圍會變，所以獨
   g.innerHTML=[-1,-0.5,0.5,1].map(k=>tick(k*d.X,d.X,'x')+tick(k*d.Y,d.Y,'y')).join('');
 }
 function rbInfo(d){   // 標題列與圖下說明
-  const S=d.S, rng=$('rb-rng'); rng.max=d.n-1; rng.disabled=false; $('rb-play').disabled=false;
-  const live=d.L.state!=='closed', min=Math.round(d.ps/60);
-  $('rb-meta').textContent=S.name+'｜'+MKT[d.mk].name+' '+d.L.session+(live?' 盤中（台北 '+(d.L.at>0?new Date(d.L.at*1000+8*36e5).toISOString().slice(11,16):'')+' 更新，約每分鐘更新一次）':' 收盤')+'｜'+(RB.mode==='sec'?d.items.length+' 個產業板塊（'+d.used+' 家公司）':d.items.length+' 家公司'+(d.used>d.items.length?'（市值最大的 '+d.items.length+' 家，共 '+d.used+' 家有走勢）':''))+'｜每 '+min+' 分鐘一格｜金額＝'+(d.alg==='vol'?'成交金額流向':'市值變動'+(RB.alg==='vol'&&!d.canV?'（這個交易日沒有成交量資料）':''));
+  const S=d.S, rng=$('rb-rng'), one=d.n<2; rng.max=d.n-1; rng.disabled=one; $('rb-play').disabled=one; $('rb-play').title=one?'剛開盤只有一格，下一個時間格開始才能回放':'';
+  const live=d.L.state!=='closed', min=Math.round(d.ps/60), nt=rbNote(d);
+  $('rb-meta').textContent=S.name+'｜'+MKT[d.mk].name+' '+d.L.session+(live?' 盤中（台北 '+(d.L.at>0?new Date(d.L.at*1000+8*36e5).toISOString().slice(11,16):'')+' 更新，約每分鐘更新一次）':' 收盤')+(d.prev?'（上一個交易日）':'')+'｜'+(RB.mode==='sec'?d.items.length+' 個產業板塊（'+d.used+' 家公司）':d.items.length+' 家公司'+(d.used>d.items.length?'（市值最大的 '+d.items.length+' 家，共 '+d.used+' 家有走勢）':''))+'｜每 '+min+' 分鐘一格｜金額＝'+(d.alg==='vol'?'成交金額流向':'市值變動'+(RB.alg==='vol'&&!d.canV?'（這個交易日沒有成交量資料）':''));
   const cu=S.cur==='TWD'?'台幣':'美元';
-  $('rb-src').innerHTML=(d.alg==='vol'
+  $('rb-src').innerHTML=(d.prev?'<b>現在畫的是上一個交易日（'+esc(d.L.session)+'）整天的回放</b>'+(nt?'：'+esc(nt):'')+'。下面說的「當日」指 '+esc(d.L.session)+'。':'')+(d.alg==='vol'
     ?'怎麼看：每 '+min+' 分鐘一格，每一格的資金流＝<b>這一格的成交金額（價 × 量）× 方向</b>（這一格收盤比上一格高算流入、低算流出、一樣不算；第一格和前一交易日收盤比），當日淨流入＝各格加總。泡泡大小＝當日淨流入金額（'+cu+'），綠色＝淨流入、紅色＝淨流出。橫軸＝當日淨流入 ÷ 當日成交金額（右邊流入、左邊流出），縱軸＝這個比例最近 '+min+' 分鐘的變化（上面轉強、下面轉弱）。這是用價格方向推估的資金流向，不是交易所公布的買賣超；'+(d.mk==='TW'?'成交金額取自來源的當日累計成交金額。':'成交金額＝每分鐘新增成交股數 × 當時價格的累計；多種股別合併的公司（如 GOOGL）只算該代號的成交。')
     :'怎麼看：泡泡大小＝<b>市值變動額</b>（前一交易日市值 × 當日累計漲跌，和熱力圖方塊上的市值增減同一個算法；不是成交金額），綠色＝流入、紅色＝流出。橫軸＝當日累計漲跌（右邊流入、左邊流出），縱軸＝最近 '+min+' 分鐘的變化（上面轉強、下面轉弱）。產業板塊＝板塊內公司金額加總 ÷ 板塊前一交易日市值。')
     +'四個象限：右上「加速流入」、左上「放緩流出」、左下「加速流出」、右下「放緩流入」。超出刻度的泡泡貼在邊緣（刻度取全天 98% 的範圍）。按「回放」從開盤播到最新，或拖拉時間軸；滑鼠停在泡泡上看數字。資料：'+esc(d.L.src||'')+' 盤中快照（正規交易時段）。';
 }
 function rbSetup(force){
-  const bx=$('rb-box'); if(!bx||!D) return; const d=rbData(); if(!d) return; const S=d.S;
+  const bx=$('rb-box'); if(!bx||!D) return; const d=rbData(); if(!d) return; const S=d.S; rbTag(d);
   document.querySelectorAll('#rb-mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===RB.mode)));
   document.querySelectorAll('#rb-alg button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.a===(d.alg||RB.alg))); if(b.dataset.a==='vol'){b.disabled=!!d.items&&!d.canV; b.title=b.disabled?'這個交易日的盤中快照沒有成交量資料（2026-12-22 起的交易時段才有）':'每一格的成交金額（價 × 量）× 方向：這一格上漲算流入、下跌算流出';}});
   // 2026-12-22 站主（附圖：全螢幕時圖只佔上半、下面一大片空白）：這個區塊全螢幕時，圖的高度撐滿到畫面底（扣掉圖下說明）
@@ -1130,7 +1171,7 @@ function rbSetup(force){
   // 2026-12-22 站主：名稱改「當日資金輪動圖」並支援盤中即時變化。盤中每分鐘讀到新快照（bn-live）時：
   //   版面沒變（同分頁、同模式、同算法、同一批泡泡、同尺寸）→ 不重畫，只換資料、刻度與說明，泡泡用動畫移到新位置；正在看最新一格就跟著走，正在回放或拉到較早的時間就不打斷（播完／拉回最新才跟上）
   //   版面變了 → 整張重畫
-  const skey=cur+'|'+RB.mode+d.alg+'|'+d.L.session+'|'+W+'x'+H+'|'+d.items.map(i=>i.id).join(','), key=skey+'|'+d.n+'|'+(d.L.at||'');
+  const skey=cur+'|'+RB.mode+d.alg+'|'+d.L.session+'|'+W+'x'+H+'|'+d.items.map(i=>i.id).join(','), key=skey+'|'+d.n+'|'+(d.L.at||'')+'|'+rbNote(d);
   if(key===RB.key&&!force&&RB.el&&RB.el.size) return; const same=skey===RB.skey&&!!RB.el&&RB.el.size>0&&!!RB.data;
   if(RB.timer&&!force&&same) return;   // 回放中不打斷（播完後下一次快照再跟上）
   const atEnd=!RB.data||RB.f>=RB.data.n-1||!same;

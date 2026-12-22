@@ -11,6 +11,7 @@
   4. 回歸：台股整個時段、美股正規時段的快照（q、pp、state…）和加盤前盤後之前的程式（commit c2ce227 的版本，或 --old 指定的檔案）逐份相同。
   5. 每日市場分析頁（2026-11-23 加）：美股快照的報價板 mb（盤前／盤後 ETF 成交對前收／當天收盤、正規時段指數現價）、
      新聞 news.json 一小時更新一次（和快照同一個 commit；台股 session 也會更新；來源全掛時 10 分鐘後重試）。
+  10. <市場>_day.json（2026-12-22 加）：正規時段收盤那一份的走勢另外留一份，隔天盤前還在、隔天收盤才換（網頁的「當日資金輪動圖」還沒開盤時用它畫上一個交易日）。
 """
 import base64
 import datetime as dt
@@ -586,6 +587,89 @@ def test_post_base(hm, fails):
     check(not off, f'快照的盤後漲跌＝盤後價 ÷ 當天收盤 − 1（逐檔逆算，容許 0.006 個百分點的四捨五入）；不符 {off}', fails)
 
 
+def test_day_file(mk, fails):
+    """2026-12-22 站主（美股還沒開盤時「當日資金輪動圖」是空的）：「還沒開盤就顯示昨天的」
+    → 正規時段收盤那一份的走勢另外留成 <市場>_day.json（pp、pv 與時間格設定，不含報價），留到下一個交易日收盤才換。"""
+    print('【10】<市場>_day.json：收盤時留一份當天走勢；隔天盤前（最新快照的 pp 是空的）還在，隔天收盤才換')
+    hm = mk('hm_d1')
+    d1, d2 = dt.date(2026, 11, 23), dt.date(2026, 11, 24)
+    syms = [f'S{i:02d}' for i in range(30)]
+    clock = Clock(ts(d1, 2, 10)); pub = MemPub(hm, clock)
+    hm.PATHSET = None; hm.yahoo_intraday = lambda b, ysym=None: {}; hm.fetch_news = lambda now=None: None
+
+    def use(day):
+        fake = FakeUS(day, syms); yb = fake.batch(clock)
+
+        def batch(b, nonce=None):   # 另外給當日累計股數（開盤後每秒 100 股），快照才會有 pv
+            st, out = yb(b, nonce)
+            for s_ in out:
+                hm.VOL[s_] = ('v', max(0.0, min(clock(), fake.close) - fake.open) * 100.0)
+            return st, out
+        hm.yahoo_batch = batch; hm.yahoo_ext = fake.ext(clock)
+        return fake
+
+    def go(stop_at=None, budget=None):
+        if budget:
+            os.environ['HM_BUDGET'] = str(budget)
+        res = None
+        while True:
+            now = clock()
+            sess = hm.active('US', now) or hm.session('US', now)
+            if not sess or now >= hm.span('US', sess)[1]:
+                break
+            res = hm.Session('US', sess, syms, pub, clock=clock, sleep=clock.sleep, t0=now).run()
+            if res != 'relay' or (stop_at and clock() >= stop_at):
+                break
+            clock.t += 25
+        os.environ.pop('HM_BUDGET', None)
+        return res
+    day = lambda: json.loads(pub.files.get('us_day.json') or 'null')
+    wrote = lambda: [t for t, f in pub.puts if 'us_day.json' in f]
+    closed = lambda d: next((s for t, s in pub.log if s['state'] == 'closed' and 'ext' not in s and s['session'] == d.isoformat()), None)
+    # 第一天整天
+    f1 = use(d1); res = go()
+    j, c1 = day(), closed(d1)
+    check(res == 'done' and c1 is not None, f'第一天跑完（{res}），有正規時段 closed 那一份', fails)
+    check(len(wrote()) == 1 and abs(wrote()[0] - (f1.close + 600)) < 61, f'us_day.json 只在正規時段收盤那一份寫一次（盤前、盤中、盤後都不寫），實際 {len(wrote())} 次', fails)
+    check(bool(j) and j['schema'] == hm.SCHEMA and j['market'] == 'US' and j['session'] == d1.isoformat() and j['state'] == 'closed', 'us_day.json：schema、market、session＝當天、state＝closed', fails)
+    check(bool(j) and j['pp'] == c1['pp'] and len(j['pp']) == len(syms) and max(len(v) for v in j['pp'].values()) == 26 and j['ps'] == 900 and j['pn'] == 26, 'us_day.json 的走勢 pp＝收盤那一份（30 檔、26 點）', fails)
+    check(bool(j) and bool(c1.get('pv')) and j.get('pv') == c1['pv'] and len(j['pv']) == len(syms), 'us_day.json 的累計成交金額 pv＝收盤那一份', fails)
+    check(bool(j) and not any(k in j for k in ('q', 'x', 'xpp', 'mb', 'vv', 'ext')), 'us_day.json 不含報價、盤前盤後與報價板', fails)
+    check(bool(j) and j['open'] == f1.open and j['close'] == f1.close and j['src'] == c1['src'], 'us_day.json 帶著開收盤時間與來源', fails)
+    # 第二天盤前跑到 05:10 左右就停
+    clock.t = float(ts(d2, 2, 10)); f2 = use(d2); res = go(stop_at=ts(d2, 5, 0), budget=3 * 3600)
+    live = json.loads(pub.files['us.json'])
+    check(live['session'] == d2.isoformat() and live['state'] == 'pre' and live['pp'] == {}, f'第二天盤前：最新快照是 {d2} 的盤前、pp 是空的（{live["session"]} {live["state"]} pp {len(live["pp"])} 檔）', fails)
+    check(day() == j and len(wrote()) == 1, '第二天盤前：us_day.json 還是第一天那一份（網頁用它畫上一個交易日）', fails)
+    # 第二天跑完
+    res = go(); j2, c2 = day(), closed(d2)
+    check(res == 'done' and c2 is not None and len(wrote()) == 2, f'第二天跑完（{res}），us_day.json 又寫一次（共 {len(wrote())} 次）', fails)
+    check(bool(j2) and j2['session'] == d2.isoformat() and j2['pp'] == c2['pp'] and j2['at'] > j['at'] and j2['open'] == f2.open, '第二天收盤後：us_day.json 換成第二天那一份（假行情每天走勢相同，所以比交易日與時間）', fails)
+    # 台股
+    hm = mk('hm_d2')
+    tday = dt.date(2026, 11, 24); codes = [str(2300 + i) for i in range(40)]
+    o, c = ts(tday, 9, 0, TPE), ts(tday, 13, 30, TPE)
+    clock = Clock(ts(tday, 8, 10, TPE)); pub = MemPub(hm, clock)
+
+    def fetch_tw(cs):
+        now = clock(); out = {}
+        for i, s_ in enumerate(codes):
+            if now >= o:
+                t = min(int(now), c)
+                out[s_] = (round(100 * (1 + 0.05 * math.sin((t - o) / 3000 + i)), 2), 100.0, t)
+                hm.VOL[s_] = ('t', round((t - o) / 60.0 * (i + 1), 2))   # 來源直接給當日累計成交金額（百萬）
+        return out, 'Yahoo奇摩股市'
+    hm.PATHSET = None; hm.fetch_tw = fetch_tw; hm.yahoo_intraday = lambda b, ysym=None: {}; hm.fetch_news = lambda now=None: None
+    hm.BOARDS = {'US': hm.BOARD}   # 台股報價板（匯率、加權指數）要連網路，這裡不測
+    res = hm.Session('TW', hm.session('TW', clock()), codes, pub, clock=clock, sleep=clock.sleep, t0=clock()).run()
+    jt = json.loads(pub.files.get('tw_day.json') or 'null')
+    ct = next((s for t, s in pub.log if s['state'] == 'closed'), None)
+    wt = [t for t, f in pub.puts if 'tw_day.json' in f]
+    check(res == 'closed' and ct is not None and len(wt) == 1, f'台股跑完（{res}），tw_day.json 只在收盤那一份寫一次（{len(wt)} 次）', fails)
+    check(bool(jt) and jt['market'] == 'TW' and jt['session'] == tday.isoformat() and jt['pp'] == ct['pp'] and jt.get('pv') == ct.get('pv') and bool(jt.get('pv'))
+          and max(len(v) for v in jt['pp'].values()) == 27 and 'q' not in jt, 'tw_day.json＝台股收盤那一份的走勢與累計成交金額（27 點、不含報價）', fails)
+
+
 def tw_regression(hm_new, hm_old, fails):
     print('【4a】回歸：台股一整個時段，新舊程式的快照逐份相同')
     day = dt.date(2026, 11, 24)
@@ -654,6 +738,7 @@ def main():
     test_news_co(load(os.path.join(ROOT, 'scripts', 'heatmap_live.py'), 'hm_new8'), fails)
     test_post_base(load(os.path.join(ROOT, 'scripts', 'heatmap_live.py'), 'hm_new9'), fails)
     test_cnbc_backup(lambda name: load(os.path.join(ROOT, 'scripts', 'heatmap_live.py'), name), fails)
+    test_day_file(lambda name: load(os.path.join(ROOT, 'scripts', 'heatmap_live.py'), name), fails)
     old = load(old_path, 'hm_old')
     if hasattr(old, 'yahoo_ext'):
         print('（--old 指的檔案已經是盤前盤後版，略過回歸比對）')
