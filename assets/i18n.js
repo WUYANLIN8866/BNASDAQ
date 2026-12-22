@@ -193,7 +193,7 @@
   I.t = function (s) { return typeof s === 'string' ? String(s).split('\n').map(tr).join('\n') : s; };
 
   // ---------- 套到畫面 ----------
-  var RAW = /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT|TEMPLATE|CODE|PRE)$/, ATTRS = ['title', 'aria-label', 'placeholder', 'alt', 'data-tip', 'label'];
+  var RAW = /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT|TEMPLATE|CODE|PRE)$/, ATTRS = ['title', 'aria-label', 'placeholder', 'alt', 'data-tip', 'label', 'data-c'];   // data-c：首頁指標卡用 CSS 顯示的模型名稱
   // 管理後台（admin.html）的主內容維持中文：只有站主使用、內容多為策略與帳號管理的操作說明；頁首、選單、頁尾照樣換成英文
   var ADMIN = /(^|\/)admin\.html$/.test(location.pathname), SKIPSEL = '[data-i18n-skip],[contenteditable="true"],[translate="no"],.ed-bar,.ed-dlg' + (ADMIN ? ',main' : '');
   var skipEl = function (el) { return !!(el && el.closest && el.closest(SKIPSEL)); };
