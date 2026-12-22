@@ -38,7 +38,8 @@
   // 靜態文字：頁面原始碼就寫「會員專屬」並標 data-mo，登入後在這裡換回原名。
   // 程式產生的文字（圖表、表格、提示框、下拉選單、公告…）：沒登入時由 MutationObserver 即時把原名換成「會員專屬」。
   (function () {
-    const CODE = 'BNASDAQ-26113', LABEL = '會員專屬', ATTRS = ['title', 'aria-label', 'alt', 'placeholder'];
+    // LABEL：英文畫面（assets/i18n.js）用字典裡的英文，中文畫面是「會員專屬」；ZH＝頁面原始碼裡寫的那個字
+    const CODE = 'BNASDAQ-26113', ZH = '會員專屬', LABEL = (BN.i18n && BN.i18n.t) ? BN.i18n.t(ZH) : ZH, ATTRS = ['title', 'aria-label', 'alt', 'placeholder'];
     const sessNow = () => { try { const s = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); return s && s.user ? s : null; } catch (e) { return null; } };
     const member = () => !!sessNow();
     // 2026-11-22 站主：每個帳號可以看到哪些模型由管理後台設定（預設只有入門模型）。登入但沒有開通這個模型的會員，和沒登入的訪客看到的一樣（「會員專屬」）。
@@ -50,7 +51,7 @@
     if (can(CODE)) {
       const show = () => document.querySelectorAll('[data-mo]').forEach(el => {
         const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
-        while ((n = w.nextNode())) if (n.nodeValue.indexOf(LABEL) >= 0) n.nodeValue = n.nodeValue.split(LABEL).join(CODE);
+        while ((n = w.nextNode())) for (const L of (LABEL === ZH ? [ZH] : [ZH, LABEL])) if (n.nodeValue.indexOf(L) >= 0) n.nodeValue = n.nodeValue.split(L).join(CODE);
       });
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
       return;
