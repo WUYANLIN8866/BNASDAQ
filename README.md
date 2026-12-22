@@ -189,3 +189,8 @@
 - 每份報告多一個 `data/daily/<日期>.en.json`（結構、數字、`generated` 和中文版相同，文字是英文）；`data/daily/tm.en.json` 是譯文記憶，沒改過的句子下一版直接沿用。
 - 由 `scripts/publish_daily_en.py` 產生：`--todo` 列出還沒有英文的句子，`--apply` 驗證（不能留中文、數字要一致）後寫檔。排程在 `publish_daily.py` 之後跑（`scripts/daily_schedule.md`【四】1b；每 3 小時版的排程提示詞也有同一步）。
 - `daily.html` 在英文畫面讀 `.en.json`；沒有、或它的 `generated` 和中文版不同（英文還沒跟上最新一版）就顯示中文版並在上方註明。即時新聞標題照原文顯示。
+
+### 只有登入後能改中文（2026-12-23）
+- 沒登入的訪客一律英文：頁首沒有語言切換鈕，`?lang=zh` 與瀏覽器裡舊的 `bn-lang` 記錄都不算。
+- 登入後頁首出現切換鈕，設定記在帳號名下（`bn-lang:<帳號>`＋同步 repo），登出就回到英文。
+- 測試用 `bn-lang-dev`，只有 localhost／127.0.0.1 才讀。

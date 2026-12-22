@@ -95,8 +95,8 @@ async function boot(opt) {
   const errors = [];
   async function ctx(o) {
     const oo = Object.assign({}, o || {}); delete oo.lang; const c = await browser.newContext(Object.assign({ viewport: { width: 1280, height: 900 }, locale: 'zh-TW' }, oo));
-    // 網站預設英文（assets/i18n.js）；既有測試比對的是中文畫面，所以測試預設用中文。要測英文畫面：BN_LANG=en，或 ctx({ lang: 'en' })
-    const lang = (o && o.lang) || process.env.BN_LANG || 'zh'; await c.addInitScript(l => { try { if (!localStorage.getItem('bn-lang')) localStorage.setItem('bn-lang', l); } catch (e) { } }, lang);
+    // 網站預設英文（assets/i18n.js）；既有測試比對的是中文畫面，所以測試預設用中文。測試用 'bn-lang-dev'（只有 localhost 讀）。要測英文畫面：BN_LANG=en，或 ctx({ lang: 'en' })
+    const lang = (o && o.lang) || process.env.BN_LANG || 'zh'; await c.addInitScript(l => { try { if (!localStorage.getItem('bn-lang-dev')) localStorage.setItem('bn-lang-dev', l); } catch (e) { } }, lang);
     await c.route('**/*', route => { const u = route.request().url(); if (u.startsWith(BASE)) return route.continue(); if (u.startsWith('https://api.github.com/')) return gh.handle(route); return route.abort(); });
     return c;
   }

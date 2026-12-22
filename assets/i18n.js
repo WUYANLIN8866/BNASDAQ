@@ -1,7 +1,7 @@
 /* BNASDAQ 語言（2026-12-23 站主：「整個 BNASDAQ 預設語言設成英文，並且每個帳號都要可以個別設定顯示的英文或中文」）
    - 預設英文；頁首有切換鈕（英文畫面顯示「中文」、中文畫面顯示「EN」）。
    - 記在哪裡：登入的帳號記在這台瀏覽器的 localStorage 'bn-lang:<帳號>'，並寫到同步用的私人 repo（lang1/<檔名>.json，和會員資產同步共用 data/sync-key.json），
-     所以同一個帳號換裝置登入也是同一個語言；沒登入的訪客記在 'bn-lang'。網址加 ?lang=zh 或 ?lang=en 也可以切換（會記住）。
+     所以同一個帳號換裝置登入也是同一個語言；2026-12-23 站主要求：只有登入後才能改中文——沒登入的訪客一律英文、沒有切換鈕，?lang= 也只對登入的帳號有效（會記住）。
      帳號沒設定過 → 用這台瀏覽器訪客的設定 → 都沒有就是英文。
    - 做法：頁面原始碼維持中文（中文畫面和改版前逐字相同）。英文畫面由這支程式在瀏覽器裡把中文文字換成英文：
      字典 assets/i18n/en-<頁面>.js（scripts/i18n/build.py 由 scripts/i18n/en.json 產生）。
@@ -17,8 +17,10 @@
   var ok = function (v) { return v === 'en' || v === 'zh'; };
   var S = sess(), KEY = 'bn-lang';
   // 網址參數 ?lang=：切換並記住
-  try { var q = new URLSearchParams(location.search).get('lang'); if (ok(q)) { ls(S ? KEY + ':' + S.user : KEY, q); if (S) ls('bn-lang-at:' + S.user, String(Date.now())); } } catch (e) { }
-  function resolve() { var v = S ? ls(KEY + ':' + S.user) : null; if (!ok(v)) v = ls(KEY); return ok(v) ? v : 'en'; }
+  try { var q = new URLSearchParams(location.search).get('lang'); if (S && ok(q)) { ls(KEY + ':' + S.user, q); ls('bn-lang-at:' + S.user, String(Date.now())); } } catch (e) { }
+  // 本機測試用：只有在 localhost／127.0.0.1 才讀 'bn-lang-dev'（既有測試比對中文畫面）；正式網站不讀，訪客一律英文
+  var DEV = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ls('bn-lang-dev') : null;
+  function resolve() { var v = S ? ls(KEY + ':' + S.user) : null; if (!ok(v)) v = DEV; return ok(v) ? v : 'en'; }
   var lang = resolve();
   root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hant');
   root.classList.add('lang-' + lang);
@@ -64,7 +66,7 @@
   I.set = function (v) {
     if (!ok(v)) return;
     var s = sess(), at = Date.now(), go = function () { try { var u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); location.replace(u.toString()); return; } } catch (e) { } location.reload(); };
-    if (!s) { ls(KEY, v); go(); return; }
+    if (!s) return;   // 沒登入不能改語言
     ls(KEY + ':' + s.user, v); ls('bn-lang-at:' + s.user, String(at));
     var done = false, fin = function () { if (!done) { done = true; go(); } };
     push(v, at).then(fin, fin); setTimeout(fin, 2500);   // 雲端寫入最多等 2.5 秒（keepalive：換頁後請求仍會送完）
@@ -72,6 +74,7 @@
 
   // ---------- 切換鈕 ----------
   function button() {
+    if (!sess()) return true;   // 沒登入：不放切換鈕
     var box = document.querySelector('.brand .htools'); if (!box || !box.querySelector('.themebtn') || box.querySelector('.langbtn')) return !!box && !!box.querySelector('.langbtn');
     var b = document.createElement('button'); b.type = 'button'; b.className = 'themebtn langbtn'; b.setAttribute('translate', 'no'); b.setAttribute('data-i18n-skip', '');
     b.textContent = lang === 'en' ? '中文' : 'EN';
@@ -274,14 +277,14 @@
   }
   // 編輯者模式以中文原文為準（文字的鍵是原文雜湊）：英文畫面進入編輯者模式時改回中文
   var edOnce = false;
-  function editorOn() { if (edOnce) return; edOnce = true; var s = sess(); if (s) { ls(KEY + ':' + s.user, 'zh'); ls('bn-lang-at:' + s.user, String(Date.now())); } else ls(KEY, 'zh'); try { sessionStorage.setItem('bn-lang-editor', '1'); } catch (e) { } location.reload(); }
+  function editorOn() { if (edOnce) return; edOnce = true; var s = sess(); if (s) { ls(KEY + ':' + s.user, 'zh'); ls('bn-lang-at:' + s.user, String(Date.now())); } else return; try { sessionStorage.setItem('bn-lang-editor', '1'); } catch (e) { } location.reload(); }
 
   // 每日市場分析：報告內文由排程以中文產生，英文畫面在報告上方註明
   ready(function () {
     var rep = document.getElementById('report'); if (!rep || document.getElementById('i18n-note')) return;
     var n = document.createElement('p'); n.id = 'i18n-note'; n.className = 'small'; n.setAttribute('data-i18n-skip', '');
     n.style.cssText = 'margin:0 0 14px;padding:10px 14px;border:1px solid var(--line,#d9d6cf);border-radius:4px;opacity:.85';
-    n.textContent = 'The analysis text of each report is currently produced in Chinese only. Charts, tables, quotes and labels are shown in English; switch to 中文 at the top right for the full Chinese page.';
+    n.textContent = 'The analysis text of each report is currently produced in Chinese only. Charts, tables, quotes and labels are shown in English; ' + (sess() ? 'switch to 中文 at the top right for the full Chinese page.' : 'the full Chinese page is available after login.');
     var host = rep.closest('.cols') || rep; host.parentNode.insertBefore(n, host);   // 放在兩欄版面的外面（放進去會多佔一格）
   });
 

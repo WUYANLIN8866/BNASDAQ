@@ -14,18 +14,15 @@ const st = p => p.evaluate(() => ({ lang: document.documentElement.lang, title: 
     check('訪客第一次來：<html lang="en">', s.lang === 'en', s.lang);
     check('分頁標題是英文', s.title === 'Home | BNASDAQ', s.title);
     check('主選單第一項是 Home', s.nav === 'Home', s.nav);
-    check('切換鈕顯示「中文」', s.btn === '中文', s.btn);
+    check('訪客沒有語言切換鈕（只有登入後能改中文）', !s.btn, s.btn);
     check('大標題沒有中文', !CJK.test(s.h1), s.h1);
     check('訪客看到 Members only、看不到 BNASDAQ-26113', /Members only/.test(s.body) && !/BNASDAQ-26113/.test(s.body));
     check('首頁金額換算成 M／B（沒有「萬」「億」）', !/[萬億]/.test(await p.evaluate(() => document.querySelector('.hero').innerText)));
-    // 2. 按切換鈕 → 中文，而且記住
-    await Promise.all([p.waitForNavigation(), p.click('.langbtn')]); await p.waitForTimeout(1200); s = await st(p);
-    check('按「中文」後：zh-Hant、標題與選單回到中文', s.lang === 'zh-Hant' && s.title === '首頁｜BNASDAQ' && s.nav === '首頁' && s.btn === 'EN', [s.lang, s.title, s.nav, s.btn]);
-    check('中文畫面不載入英文字典', await p.evaluate(() => !document.querySelector('script[src*="i18n/en-"]')));
-    await p.goto(L.BASE + 'faq.html'); await p.waitForTimeout(600); s = await st(p);
-    check('換頁後仍是中文（訪客記在這台瀏覽器）', s.lang === 'zh-Hant' && s.title === '常見問題｜BNASDAQ', s.title);
-    await p.goto(L.BASE + 'faq.html?lang=en'); await p.waitForTimeout(800); s = await st(p);
-    check('網址 ?lang=en 切回英文', s.lang === 'en' && s.title === 'FAQ | BNASDAQ', s.title);
+    // 2. 訪客改不了中文：網址 ?lang=zh、舊的 bn-lang 記錄都不算
+    await p.goto(L.BASE + 'faq.html?lang=zh'); await p.waitForTimeout(800); s = await st(p);
+    check('訪客用 ?lang=zh：仍是英文', s.lang === 'en' && s.title === 'FAQ | BNASDAQ', [s.lang, s.title]);
+    await p.evaluate(() => localStorage.setItem('bn-lang', 'zh')); await p.goto(L.BASE + 'faq.html'); await p.waitForTimeout(800); s = await st(p);
+    check('訪客瀏覽器留有舊的中文設定（bn-lang＝zh）：仍是英文、沒有切換鈕', s.lang === 'en' && !s.btn, [s.lang, s.btn]);
     await c.close();
     // 2b. 不會被「新版自動重新載入」誤判而多載一次（中文不載入字典、英文多載一支字典，兩種都不能被當成舊版）
     for (const lg of ['zh', 'en']) { c = await E.ctx({ lang: lg }); p = await E.page(c, 'nav-' + lg); let nav = 0; p.on('framenavigated', f => { if (f === p.mainFrame()) nav++; });
@@ -33,16 +30,16 @@ const st = p => p.evaluate(() => ({ lang: document.documentElement.lang, title: 
     // 3. 帳號各自設定：M_DEF 設中文、M_TWO 維持英文（同一台瀏覽器）
     c = await E.ctx({ lang: 'en' }); p = await E.page(c, 'M_DEF');
     await E.login(p, 'M_DEF', PW.M_DEF); await p.waitForTimeout(2500); s = await st(p);
-    check('M_DEF 登入：預設英文', s.lang === 'en' && /Member Area/.test(s.title), [s.lang, s.title]);
+    check('M_DEF 登入：預設英文、出現切換鈕「中文」', s.lang === 'en' && /Member Area/.test(s.title) && s.btn === '中文', [s.lang, s.title, s.btn]);
     const n0 = E.gh.list(L.PRIV, 'lang1').length;
     await Promise.all([p.waitForNavigation(), p.click('.langbtn')]); await p.waitForTimeout(2500); s = await st(p);
     check('M_DEF 切到中文', s.lang === 'zh-Hant' && /會員專區/.test(s.title), [s.lang, s.title]);
-    check('記在帳號名下（bn-lang:M_DEF＝zh），訪客設定不變', await p.evaluate(() => localStorage.getItem('bn-lang:M_DEF') === 'zh' && localStorage.getItem('bn-lang') === 'en'));
+    check('記在帳號名下（bn-lang:M_DEF＝zh）', await p.evaluate(() => localStorage.getItem('bn-lang:M_DEF') === 'zh'));
     const files = E.gh.list(L.PRIV, 'lang1');
     check('寫到同步用的私人 repo（lang1/ 多一個檔）', files.length === n0 + 1, files);
     check('雲端內容＝{lang:"zh"}', files.length && JSON.parse(E.gh.get(L.PRIV, files[0])).lang === 'zh');
     await p.evaluate(() => BN.auth.logout()); await p.waitForURL(/login\.html/); await p.waitForTimeout(500); s = await st(p);
-    check('登出後回到這台瀏覽器的訪客設定（英文）', s.lang === 'en', s.lang);
+    check('登出後變回英文、沒有切換鈕', s.lang === 'en' && !s.btn, [s.lang, s.btn]);
     await E.login(p, 'M_TWO', PW.M_TWO); await p.waitForTimeout(2000); s = await st(p);
     check('同一台瀏覽器換 M_TWO 登入：英文（不受 M_DEF 影響）', s.lang === 'en', s.lang);
     await p.evaluate(() => BN.auth.logout()); await p.waitForURL(/login\.html/);
