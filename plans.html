@@ -7,7 +7,7 @@
 <title>會員方案｜BNASDAQ</title>
 <meta name="description" content="BNASDAQ 會員方案：依模型分級與客戶資產等級試算月費；會員專屬 採邀請制，不公開報價。本頁費用試算僅供參考，實際費用請以正式報價為準。">
 
-<script src="assets/i18n.js?v=34f56368c1" data-dict="en-plans" data-dv="64891c0429"></script>
+<script src="assets/i18n.js?v=34f56368c1" data-dict="en-plans" data-dv="dad54792e3"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -29,15 +29,16 @@
 <div>
   <div class="note warn" id="ref"><p><b>特別說明：本頁的費用試算功能僅供參考，實際費用請以正式報價為準。</b></p></div>
   <h2 id="quote">依資產等級試算月費</h2>
-  <p>拖曳滑桿選擇客戶資產等級，即可查看各模型的月費與相當的年費率。</p>
+  <p>拖曳滑桿或直接輸入金額選擇客戶資產（以 1 萬元為單位），即可查看各模型的月費與相當的年費率。</p>
   <div class="plan-tool" style="background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold-hi);padding:20px 22px;margin:18px 0 22px;">
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px;">
       <label for="plan-lv" style="font-size:15px;color:var(--ink-2);">客戶資產</label>
-      <input type="range" id="plan-lv" min="0" max="5" step="1" value="1" style="flex:1;min-width:180px;accent-color:var(--gold);">
-      <output id="plan-lv-txt" for="plan-lv" style="font-size:17px;font-weight:600;min-width:150px;text-align:right;color:var(--ink);">300 萬～500 萬元</output>
+      <input type="range" id="plan-lv" min="0" max="1000" step="1" value="200" style="flex:1;min-width:180px;accent-color:var(--gold);">
+      <span style="display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap;font-size:17px;font-weight:600;color:var(--ink);"><span id="plan-amt-pre" data-i18n-skip></span><input type="number" id="plan-amt" inputmode="numeric" min="100" step="1" value="300" aria-label="客戶資產金額" style="width:112px;font:inherit;text-align:right;padding:4px 6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);"><span id="plan-amt-unit">萬元</span></span>
     </div>
+    <p style="margin:-10px 0 18px;text-align:right;font-size:14px;color:var(--ink-2);"><output id="plan-lv-txt" for="plan-lv plan-amt">300 萬元｜級距 300 萬～500 萬元</output></p>
     <div id="plan-rows" aria-live="polite"></div>
-    <p style="font-size:13.5px;color:var(--muted);margin:16px 0 0;line-height:1.7;">月費為年繳折算，年繳＝月費 × 12；價格已四捨五入至千元；年費率以各級距的資產下限計算。</p>
+    <p style="font-size:13.5px;color:var(--muted);margin:16px 0 0;line-height:1.7;">月費為年繳折算，年繳＝月費 × 12；價格已四捨五入至千元；年費率以所選的資產金額計算（月費 × 12 ÷ 資產）。</p>
   </div>
   <div class="note warn"><p>以上試算僅供參考，不構成要約；實際費用、方案內容與申請資格，請以本站提供的正式報價與合約為準。</p></div>
   <h2 id="how">計費方式</h2>
@@ -59,33 +60,48 @@
     {code:'BNASDAQ-26112',tier:'專業',color:'var(--s-sat2)',min:5e7,f:[12000,13000,14000,16000,22000,41000]},
     {code:'BNASDAQ-26111',tier:'進階',color:'var(--s-sat)',min:1e7,f:[8000,8000,9000,10000,14000,26000]},
     {code:'BNASDAQ-26110',tier:'入門',color:'var(--s-fund)',min:1e6,f:[5000,6000,6000,7000,10000,19000]}];
-  var box=document.getElementById('plan-rows'), out=document.getElementById('plan-lv-txt'), sl=document.getElementById('plan-lv');
+  var box=document.getElementById('plan-rows'), out=document.getElementById('plan-lv-txt'), sl=document.getElementById('plan-lv'), amt=document.getElementById('plan-amt');
+  // 2026-12-23 站主：資產不要以 100 萬的級距為單位，改以 1 萬元為單位（滑桿＋輸入框）；月費仍照級距，年費率改用所選金額算
+  var EN=!!(window.BN&&BN.i18n&&BN.i18n.lang==='en'), U=1e4, VMIN=1e6, VMAX=1e10, SEG=200, V=3e6;
   function wan(v){return v>=1e8?(v/1e8)+' 億':(v/1e4).toLocaleString('zh-TW')+' 萬';}
+  function usd(v){return 'NT$'+v.toLocaleString('en-US');}
+  function band(i){return EN?(HI[i]===Infinity?usd(LO[i])+' and above':usd(LO[i])+'–'+HI[i].toLocaleString('en-US')):LV[i];}
+  function idx(v){for(var i=LO.length-1;i>0;i--) if(v>=LO[i]) return i; return 0;}
+  function pos2v(p){if(p>=SEG*5) return 1e8; var g=Math.floor(p/SEG); return Math.round((LO[g]+(p-g*SEG)/SEG*(HI[g]-LO[g]))/U)*U;}
+  function v2pos(v){if(v>=1e8) return SEG*5; var g=idx(v); return g*SEG+Math.round((v-LO[g])/(HI[g]-LO[g])*SEG);}
+  if(EN){amt.min=String(VMIN);amt.step=String(U);amt.style.width='150px';document.getElementById('plan-amt-pre').textContent='NT$';var un=document.getElementById('plan-amt-unit');un.textContent='';un.setAttribute('data-i18n-skip','');out.setAttribute('data-i18n-skip','');}
   function status(m,i){
     if(m.invite) return ['僅限受邀','var(--gold)',true];
     if(m.closed) return ['暫不單獨開放','var(--muted)',false];
-    if(LO[i]>=m.min) return ['達入門資產','var(--good)',true];
-    if(HI[i]>m.min) return ['資產達 '+wan(m.min)+'元起可申請','var(--warn)',true];
+    if(V>=m.min) return ['達入門資產','var(--good)',true];
     return ['未達入門資產','var(--muted)',false];
   }
-  function draw(i){
-    out.textContent=LV[i]; sl.setAttribute('aria-valuetext','客戶資產 '+LV[i]);
+  function draw(){
+    var i=idx(V);
+    out.textContent=EN?(usd(V)+' · band '+band(i)):(wan(V)+'元｜級距 '+LV[i]); sl.setAttribute('aria-valuetext',EN?('Client assets '+usd(V)):('客戶資產 '+wan(V)+'元'));
     var mx=0; M.forEach(function(m){ if(m.f) mx=Math.max(mx,m.f[i]); });
     box.innerHTML=M.map(function(m){
       var s=status(m,i), head='<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px;font-size:15px;"><span style="color:var(--ink);font-weight:600;">'+m.code+' <span style="font-weight:400;color:var(--ink-2);">'+m.tier+'</span></span><span style="font-size:13.5px;color:'+s[1]+';">'+s[0]+'</span></div>';
       if(m.invite) return '<div style="margin:0 0 16px;">'+head+'<div style="display:flex;align-items:center;gap:10px;"><div style="height:20px;flex:1;border:1px dashed var(--line);"></div><span style="font-size:16px;font-weight:600;white-space:nowrap;color:var(--ink);">邀請制・不公開報價</span></div></div>';
-      var w=Math.max(8,Math.round(m.f[i]/mx*100)), rate=(m.f[i]*12/LO[i]*100).toFixed(2);
+      var w=Math.max(8,Math.round(m.f[i]/mx*100)), rate=(m.f[i]*12/V*100).toFixed(2);
       return '<div style="margin:0 0 16px;">'+head+'<div style="display:flex;align-items:center;gap:10px;"><div style="height:20px;width:'+w+'%;max-width:70%;background:'+m.color+';opacity:'+(s[2]?1:.4)+';"></div><span style="font-size:16px;font-weight:600;white-space:nowrap;color:var(--ink);">NT$'+m.f[i].toLocaleString('en-US')+'／月</span><span style="font-size:13.5px;color:var(--muted);white-space:nowrap;">年費率約 '+rate+'%</span></div></div>';
     }).join('');
   }
-  sl.addEventListener('input',function(e){draw(+e.target.value);});
-  draw(+sl.value);
-  // 動態走勢（2026-11-21 站主：所有功能都要）：從最低的資產級距依序播到最高（每格約 1.3 秒），看月費怎麼隨資產變化；播完回到原本選的級距
+  // src：'s'＝滑桿在動（不回寫滑桿）、'a'＝輸入框正在打字（不回寫輸入框）
+  function setV(v,src){v=Math.round(v/U)*U; V=Math.min(VMAX,Math.max(VMIN,v));
+    if(src!=='s') sl.value=String(v2pos(V));
+    if(src!=='a') amt.value=String(EN?V:V/U);
+    draw();}
+  sl.addEventListener('input',function(){setV(pos2v(+sl.value),'s');});
+  amt.addEventListener('input',function(){var n=parseFloat(amt.value); if(!isFinite(n)) return; n=EN?n:n*U; if(n>=VMIN) setV(n,'a');});
+  amt.addEventListener('change',function(){var n=parseFloat(amt.value); setV(isFinite(n)?(EN?n:n*U):V);});
+  setV(V);
+  // 動態走勢（2026-11-21 站主：所有功能都要）：從最低的資產級距依序播到最高（每格約 1.3 秒），看月費怎麼隨資產變化；播完回到原本選的金額
   if(window.BN&&BN.play){var keep=null,tool=document.querySelector('.plan-tool');
-    BN.play.attach(tool,{n:LV.length,ms:1300,target:sl,onStart:function(){keep=sl.value;},
-      frame:function(i){sl.value=String(i);draw(i);return null;},
-      label:function(i){return '資產 '+LV[i]+'（第 '+(i+1)+'／'+LV.length+' 級）';},
-      onEnd:function(){if(keep!=null){sl.value=keep;draw(+keep);keep=null;}}});}
+    BN.play.attach(tool,{n:LV.length,ms:1300,target:sl,onStart:function(){keep=V;},
+      frame:function(i){setV(LO[i]);return null;},
+      label:function(i){return EN?('Assets '+band(i)+' (level '+(i+1)+'/'+LV.length+')'):('資產 '+LV[i]+'（第 '+(i+1)+'／'+LV.length+' 級）');},
+      onEnd:function(){if(keep!=null){setV(keep);keep=null;}}});}
 })();
 </script>
 </main>
