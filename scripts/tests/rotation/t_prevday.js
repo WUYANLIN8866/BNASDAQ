@@ -116,6 +116,14 @@ const twSnap = (session, state, k, at, ps) => Object.assign(base('TW', session, 
   ({ ctx, page, st } = await open({ 'us.json': usPre(preAt), 'us_post.json': usPost(SES.US, false), 'us_day.json': dayFile('US', SES.US, true) }, preAt + 20));
   check('圖畫出來了', await drawn(page), await rb(page)); r = await rb(page);
   check('成交金額流向可用', r.meta.includes('金額＝成交金額流向') && !r.volOff && r.tag.startsWith('上一個交易日 ' + SES.US), r.meta);
+  check('盤中程式記的那一天：說明寫每分鐘累計、資料來自盤中快照', r.src.includes('每分鐘新增成交股數') && r.src.includes('盤中快照') && !r.meta.includes('重算'), r.src.slice(-120));
+  await ctx.close();
+  // 那一天盤中沒有記成交量，事後用 K 棒重算的檔（scripts/heatmap_live.py 的 day 指令；rebuilt＝1）：說明要寫明是重算
+  const rb5 = Object.assign(dayFile('US', SES.US, true, 23, 300), { rebuilt: 1, src: 'Yahoo Finance（5 分鐘 K 棒重算）' });
+  ({ ctx, page, st } = await open({ 'us.json': usPre(preAt), 'us_post.json': usPost(SES.US, false), 'us_day.json': rb5 }, preAt + 20));
+  check('重算的檔：圖畫出來了', await drawn(page), await rb(page)); r = await rb(page);
+  check('重算的檔：78 格、成交金額流向可用、標題列標「K 棒重算」', r.max === 77 && !r.volOff && r.meta.includes('金額＝成交金額流向（K 棒重算）'), r.meta);
+  check('重算的檔：說明寫 K 棒算法與來源，不寫「每分鐘新增成交股數」「盤中快照」', r.src.includes('每根 5 分鐘 K 棒「(最高＋最低＋收盤)÷3 × 成交量」的累計') && r.src.includes('資料：Yahoo Finance（5 分鐘 K 棒重算，正規交易時段）。') && !r.src.includes('每分鐘新增成交股數') && !r.src.includes('盤中快照'), r.src.slice(-200));
   await ctx.close();
 
   console.log('【4】us_post.json 是更早的交易日（那天盤後沒跑）、us_day.json 是上一個交易日：用 us_day.json');
