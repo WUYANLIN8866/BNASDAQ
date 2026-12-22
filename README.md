@@ -184,3 +184,8 @@
 - 保底：`noLegend` 的圖如果線尾也標不出名稱（超過 6 條或 `noEndLabels`，又沒用 `endNames`／`endVals`），`charts.js` 會自動把圖例放回來。
 - 檢查：`node scripts/tests/chart_names/check.js`（自己開本機伺服器；`BN_PLAYWRIGHT`、`BN_CHROME` 同其他腳本）。新增模型、圖上多一條線，或改到 `assets/charts.js` 的折線圖時請重跑。
 - 2026-12-04 站主「把最新策略探索進度改成只有管理員看得到」：(1) `explore.html` 的 `<head>` 先檢查 `sessionStorage` 的 `bn-session`，不是管理員就隱藏整頁並轉到 `login.html?next=explore.html`，另加 `noindex`；(2) 每一頁導覽與頁尾的「最新策略探索進度」連結由 `assets/site.css` 預設隱藏，`assets/site.js` 確認管理員登入後在 `<html>` 加 `bn-admin` 才顯示。限制：這是頁面層的遮蔽；進度資料 `explore-live.json` 仍在公開 repo 的 `live` 分支，知道網址的人讀得到，要完全不公開得改成加密檔。`scripts/tests/explore/` 的 `t_fold.js`、`t_servers.js`、`t_srvstatus.js` 開 `explore.html` 前要先比照 `t_ctlbtn.js` 放入管理員的 `bn-session`。
+
+### 每日市場分析英文版（2026-12-23）
+- 每份報告多一個 `data/daily/<日期>.en.json`（結構、數字、`generated` 和中文版相同，文字是英文）；`data/daily/tm.en.json` 是譯文記憶，沒改過的句子下一版直接沿用。
+- 由 `scripts/publish_daily_en.py` 產生：`--todo` 列出還沒有英文的句子，`--apply` 驗證（不能留中文、數字要一致）後寫檔。排程在 `publish_daily.py` 之後跑（`scripts/daily_schedule.md`【四】1b；每 3 小時版的排程提示詞也有同一步）。
+- `daily.html` 在英文畫面讀 `.en.json`；沒有、或它的 `generated` 和中文版不同（英文還沒跟上最新一版）就顯示中文版並在上方註明。即時新聞標題照原文顯示。
