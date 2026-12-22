@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <title>每日市場分析｜BNASDAQ</title>
 <meta name="description" content="BNASDAQ 每日市場分析：美股五大指數、大漲大跌主因、股匯債一週趨勢、24 小時國際大事、兆元企業新聞與影響。">
-<script src="assets/i18n.js?v=5f69a7c0b9" data-dict="en-daily" data-dv="a3e56851b5"></script>
+<script src="assets/i18n.js?v=4557cb43b3" data-dict="en-daily" data-dv="a3e56851b5"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -769,18 +769,25 @@ function rptNotice(){const el=document.getElementById('report');if(!el||!NEWRPT)
 async function rptCheck(){if(document.hidden||!RPT||!LVOK)return;
   try{const idx=await (await fetch('data/daily/index.json?t='+Date.now(),{cache:'no-store'})).json();
     const it=(idx.items||[]).find(x=>x.date===idx.latest)||{};
-    if(idx.latest===RPT.date&&it.headline===RPT.headline&&!NEWRPT)return;
+    if(idx.latest===RPT.date&&it.headline===(RPT._zhHead||RPT.headline)&&!NEWRPT)return;
     const r=await fetch('data/daily/'+idx.latest+'.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
     const d=await r.json();
     if(!d||d.schema!=='bnasdaq-daily/1'||(d.date===RPT.date&&!(String(d.generated)>String(RPT.generated))))return;
-    NEWRPT=d;rptNotice();
+    NEWRPT=await enOf(d);rptNotice();
   }catch(e){}}
 function pickDate(){const q=new URLSearchParams(location.search).get('d');return q&&/^\d{4}-\d{2}-\d{2}$/.test(q)?q:null;}
 const nc='?t='+Date.now();   // 加時間參數：GitHub Pages 的 CDN 快取最多 10 分鐘，報告一上線就要看得到
 const dmReady=DM?DM.ready().catch(()=>{}):Promise.resolve();   // 登入後要先知道模型名稱才畫得出「模型影響」；沒登入不用等
 // 2026-11-28 備援二：最新一份整份畫不出來（檔案讀不到、不是 JSON、欄位嚴重缺漏）時，自動改顯示前一份並在最上面說明，10 分鐘後自動再試；
 // 只有連續幾份都畫不出來才顯示「目前沒有可顯示的市場分析」。指定日期（?d=）時只試那一天。
-const getRpt=date=>fetch('data/daily/'+date+'.json'+nc,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('no report');return r.json();}).then(d=>{if(!d||d.schema!=='bnasdaq-daily/1')throw new Error('bad report');return d;});
+// 2026-12-23 英文畫面：同一份報告有英文版（<日期>.en.json，generated 和中文版相同）就顯示英文版；沒有、還沒跟上最新一版或讀不到，就照舊顯示中文版
+const EN=!!(window.BN&&BN.i18n&&BN.i18n.lang==='en');
+const enOf=async d=>{const H=document.documentElement;if(!EN||!d)return d;
+  try{const r=await fetch('data/daily/'+d.date+'.en.json?t='+Date.now(),{cache:'no-store'});
+    if(r.ok){const e=await r.json();if(e&&e.schema==='bnasdaq-daily/1'&&e.date===d.date&&e.generated===d.generated){e._zhHead=d.headline;H.classList.add('daily-en');return e;}}
+  }catch(_){}
+  H.classList.remove('daily-en');return d;};
+const getRpt=date=>fetch('data/daily/'+date+'.json'+nc,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('no report');return r.json();}).then(d=>{if(!d||d.schema!=='bnasdaq-daily/1')throw new Error('bad report');return d;}).then(enOf);
 fetch('data/daily/index.json'+nc,{cache:'no-store'}).then(r=>r.json()).then(async idx=>{
   const picked=pickDate(),want=picked||idx.latest;
   const list=picked?[want]:[want].concat((idx.items||[]).map(it=>it.date).filter(x=>x!==want)).slice(0,4);

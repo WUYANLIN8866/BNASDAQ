@@ -80,7 +80,7 @@
     box.insertBefore(b, box.querySelector('.themebtn')); return true;
   }
   // 頁首多了一顆語言鈕：窄螢幕把三顆按鈕縮小，免得蓋到商標
-  try { var st = document.createElement('style'); st.textContent = '@media (max-width:560px){.brand .wrap>.htools{gap:6px}.brand .htools .themebtn,.brand .htools .hlogin{padding:6px 8px;font-size:12.5px;line-height:1.5}}@media print{.langbtn{display:none!important}}html.lang-en .cols>*{min-width:0}'; (document.head || root).appendChild(st); } catch (e) { }
+  try { var st = document.createElement('style'); st.textContent = '@media (max-width:560px){.brand .wrap>.htools{gap:6px}.brand .htools .themebtn,.brand .htools .hlogin{padding:6px 8px;font-size:12.5px;line-height:1.5}}@media print{.langbtn{display:none!important}}html.lang-en .cols>*{min-width:0}html.daily-en #i18n-note{display:none}'; (document.head || root).appendChild(st); } catch (e) { }
   function ready(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
   // 頁首一出現就放上切換鈕（不等整頁載完，免得按鈕晚一步才跳出來）
   if (!button() && window.MutationObserver) { var bo = new MutationObserver(function () { if (button()) bo.disconnect(); }); bo.observe(root, { childList: true, subtree: true }); ready(function () { button(); bo.disconnect(); }); }
