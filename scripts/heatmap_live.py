@@ -109,12 +109,17 @@ YUA = 'Mozilla/5.0 (BNASDAQ heatmap fetch)'   # Yahoo：瀏覽器 UA 會被回 4
 BUA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 MARKETS = {
     # after＝收盤後幾秒啟動「最新收盤價更新」：台股 13:30 集合競價撮合完就是收盤價，等 150 秒；美股等 10 分鐘（fetch_latest.py 只收 16:10 美東之後的當天 K 棒）
-    # pstep＝當日走勢（2026-11-20 使用者：熱力圖每格加當日走勢圖）幾秒一點；美股 6.5 小時 26 點、台股 4.5 小時 27 點，快照多約 60 KB
-    'TW': dict(tz='Asia/Taipei', open=(9, 0), close=(13, 30), tail=6 * 60, after=150, sets=('tw50', 'twse', 'tpex'), file='tw', step=30, pstep=600, src='Yahoo奇摩股市'),
+    # pstep＝當日走勢（2026-11-20 使用者：熱力圖每格加當日走勢圖）幾秒一點。
+    #   2026-12-22 站主：「為何當日資金輪動圖只有 26 格，我要更多」→ 兩個市場都改成 5 分鐘一點：美股 6.5 小時 78 點、台股 4.5 小時 54 點
+    #   （原本美股 15 分鐘 26 點、台股 10 分鐘 27 點）。走勢 pp 與累計成交金額 pv 跟著變成約 3 倍／2 倍：
+    #   依 2026-12-21 實際快照的每點位元組數推算，美股收盤時整份快照約 450 KB（gzip 後約 180 KB）、台股約 225 KB（gzip 後約 85 KB）。
+    #   再細就不能整份放在每分鐘的快照裡了（1 分鐘一點＝美股 390 點，整份約 2.2 MB、每分鐘都要重新下載），要改成分段檔案。
+    #   交棒時上一棒的快照格距不同（ps 對不上）：resume 會把舊格換算到新格距接著用。
+    'TW': dict(tz='Asia/Taipei', open=(9, 0), close=(13, 30), tail=6 * 60, after=150, sets=('tw50', 'twse', 'tpex'), file='tw', step=30, pstep=300, src='Yahoo奇摩股市'),
     # step＝一個時間格幾秒（＝多久發布一次）。美股一輪要對 Yahoo 發 27 個請求，先維持 60 秒
     # pre／post＝盤前開始、盤後結束（2026-11-23 起美股加盤前盤後）；xtail＝盤後結束後再抓幾秒（最後幾筆成交到齊）；xpstep＝盤前盤後走勢幾秒一點
     # lead＝最多提早多久進場等（沒寫用 LEAD）：排程固定台北 15:10 啟動，冬令是美東 02:10、離盤前 04:00 有 110 分鐘
-    'US': dict(tz='America/New_York', open=(9, 30), close=(16, 0), tail=10 * 60, after=10 * 60, sets=('ndx', 'spx', 'sox'), file='us', step=60, pstep=900, src='Yahoo Finance',
+    'US': dict(tz='America/New_York', open=(9, 30), close=(16, 0), tail=10 * 60, after=10 * 60, sets=('ndx', 'spx', 'sox'), file='us', step=60, pstep=300, src='Yahoo Finance',
                pre=(4, 0), post=(20, 0), night=8 * 3600, xtail=6 * 60, xpstep=900, lead=120 * 60),
 }
 README = ('# heatmap-live\n\n這個分支由 `.github/workflows/heatmap-live.yml` 在開盤期間定時自動覆寫（只留最新一筆 commit），'
@@ -1098,16 +1103,24 @@ class Session:
             j = json.loads(base64.b64decode(b.get('content') or '').decode('utf-8'))
             if j.get('session') == self.sess['date']:
                 self.prev = j
-            if j.get('session') != self.sess['date'] or j.get('ps') != self.pstep or not isinstance(j.get('pp'), dict):
+            ops = j.get('ps')
+            if j.get('session') != self.sess['date'] or not isinstance(j.get('pp'), dict) or not isinstance(ops, (int, float)) or ops <= 0:
                 return
+            # 上一棒的格距和現在不同（2026-12-22 格距改成 5 分鐘：交棒時上一棒可能還是 15／10 分鐘一格；以後再調格距也一樣）：
+            # 舊的每一格換算到新格距，值放在它涵蓋的最後一個新格（15 分鐘 → 5 分鐘：第 k 格 → 第 3k＋2 格；還沒走完的那一格放在快照當時所在的新格），
+            # 同一個新格留最後一筆。這樣走勢和累計成交金額都接得上，不必從交棒那一刻重新記。
+            o, c = self.sess['open'], self.sess['close']
+            last = max(0, int((c - o - 1) // self.pstep))
+            know = min(last, max(0, int((min(j['at'], c) - o) // self.pstep))) if isinstance(j.get('at'), (int, float)) else last
+            at = (lambda k: k) if ops == self.pstep else (lambda k: min(know, int(((k + 1) * ops - 1) // self.pstep)))
             for s_, arr in j['pp'].items():
                 if isinstance(arr, list):
-                    self.path[s_] = {k: int(v) for k, v in enumerate(arr) if isinstance(v, (int, float))}
-            log('接續當日走勢：', len(self.path), '檔')
+                    self.path[s_] = {at(k): int(v) for k, v in enumerate(arr) if isinstance(v, (int, float))}
+            log('接續當日走勢：', len(self.path), '檔' + ('' if ops == self.pstep else f'（上一棒每 {int(ops)} 秒一格，換算成每 {self.pstep} 秒一格）'))
             if isinstance(j.get('pv'), dict):   # 當日累計成交金額也接著用；美股另外接回上一輪的累計股數（vv），交棒那幾分鐘的成交才不會漏掉
                 for s_, arr in j['pv'].items():
                     if isinstance(arr, list):
-                        d = {k: float(v) for k, v in enumerate(arr) if isinstance(v, (int, float))}
+                        d = {at(k): float(v) for k, v in enumerate(arr) if isinstance(v, (int, float))}
                         if d:
                             self.tpath[s_] = d; self.turn[s_] = d[max(d)] * 1e6
                 for s_, v in (j.get('vv') or {}).items() if isinstance(j.get('vv'), dict) else ():

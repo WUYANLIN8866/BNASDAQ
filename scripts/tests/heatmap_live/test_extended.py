@@ -12,6 +12,7 @@
   5. 每日市場分析頁（2026-11-23 加）：美股快照的報價板 mb（盤前／盤後 ETF 成交對前收／當天收盤、正規時段指數現價）、
      新聞 news.json 一小時更新一次（和快照同一個 commit；台股 session 也會更新；來源全掛時 10 分鐘後重試）。
   10. <市場>_day.json（2026-12-22 加）：正規時段收盤那一份的走勢另外留一份，隔天盤前還在、隔天收盤才換（網頁的「當日資金輪動圖」還沒開盤時用它畫上一個交易日）。
+  11. 走勢格距（2026-12-22 加）：美股、台股都是 5 分鐘一格（78／54 格）；交棒時上一棒的格距不同就換算到新格距接著用。
 """
 import base64
 import datetime as dt
@@ -300,7 +301,7 @@ def test_full_day(hm, fails):
     check(qok, '盤後快照的 q＝當天收盤價', fails)
     lp = post[-1][1]
     check(lp['xpn'] == 16 and lp['xopen'] == fake.close and lp['xclose'] == fake.post, f'盤後走勢 16 點、起訖 16:00～20:00，實際 {lp["xpn"]}', fails)
-    check(max(len(v) for v in lp['pp'].values()) == 26, '正規時段走勢 26 點（交棒後接得上）', fails)
+    check(max(len(v) for v in lp['pp'].values()) == 78 and lp['ps'] == 300 and lp['pn'] == 78, '正規時段走勢 78 點（2026-12-22 起 5 分鐘一點；交棒後接得上）', fails)
     # 2026-11-24：盤前、盤後另留一份（網頁切換 盤前／盤中／盤後 用；過了那個時段還讀得到）
     xp, xq = json.loads(pub.files.get('us_pre.json') or 'null'), json.loads(pub.files.get('us_post.json') or 'null')
     check(xp and xp['ext'] == 'pre' and xp['xstate'] == 'closed' and xp['x'] == pre[-1][1]['x'], 'us_pre.json＝盤前最後一份（xstate＝closed），盤中、盤後都還在', fails)
@@ -632,7 +633,7 @@ def test_day_file(mk, fails):
     check(res == 'done' and c1 is not None, f'第一天跑完（{res}），有正規時段 closed 那一份', fails)
     check(len(wrote()) == 1 and abs(wrote()[0] - (f1.close + 600)) < 61, f'us_day.json 只在正規時段收盤那一份寫一次（盤前、盤中、盤後都不寫），實際 {len(wrote())} 次', fails)
     check(bool(j) and j['schema'] == hm.SCHEMA and j['market'] == 'US' and j['session'] == d1.isoformat() and j['state'] == 'closed', 'us_day.json：schema、market、session＝當天、state＝closed', fails)
-    check(bool(j) and j['pp'] == c1['pp'] and len(j['pp']) == len(syms) and max(len(v) for v in j['pp'].values()) == 26 and j['ps'] == 900 and j['pn'] == 26, 'us_day.json 的走勢 pp＝收盤那一份（30 檔、26 點）', fails)
+    check(bool(j) and j['pp'] == c1['pp'] and len(j['pp']) == len(syms) and max(len(v) for v in j['pp'].values()) == 78 and j['ps'] == 300 and j['pn'] == 78, 'us_day.json 的走勢 pp＝收盤那一份（30 檔、78 點＝5 分鐘一點）', fails)
     check(bool(j) and bool(c1.get('pv')) and j.get('pv') == c1['pv'] and len(j['pv']) == len(syms), 'us_day.json 的累計成交金額 pv＝收盤那一份', fails)
     check(bool(j) and not any(k in j for k in ('q', 'x', 'xpp', 'mb', 'vv', 'ext')), 'us_day.json 不含報價、盤前盤後與報價板', fails)
     check(bool(j) and j['open'] == f1.open and j['close'] == f1.close and j['src'] == c1['src'], 'us_day.json 帶著開收盤時間與來源', fails)
@@ -667,7 +668,52 @@ def test_day_file(mk, fails):
     wt = [t for t, f in pub.puts if 'tw_day.json' in f]
     check(res == 'closed' and ct is not None and len(wt) == 1, f'台股跑完（{res}），tw_day.json 只在收盤那一份寫一次（{len(wt)} 次）', fails)
     check(bool(jt) and jt['market'] == 'TW' and jt['session'] == tday.isoformat() and jt['pp'] == ct['pp'] and jt.get('pv') == ct.get('pv') and bool(jt.get('pv'))
-          and max(len(v) for v in jt['pp'].values()) == 27 and 'q' not in jt, 'tw_day.json＝台股收盤那一份的走勢與累計成交金額（27 點、不含報價）', fails)
+          and max(len(v) for v in jt['pp'].values()) == 54 and jt['ps'] == 300 and jt['pn'] == 54 and 'q' not in jt, 'tw_day.json＝台股收盤那一份的走勢與累計成交金額（54 點＝5 分鐘一點、不含報價）', fails)
+
+
+def test_ps_change(mk, fails):
+    """2026-12-22 走勢格距改成 5 分鐘：改的當天，交棒時上一棒的快照還是 15 分鐘一格 → 換算到新格距接著用（走勢、累計成交金額都接得上）。"""
+    print('【11】交棒時格距不同：上一棒 15 分鐘一格 → 這一棒 5 分鐘一格，走勢與累計成交金額換算後接得上')
+    day = dt.date(2026, 11, 24)
+    syms = [f'S{i:02d}' for i in range(30)]
+
+    def run(first_ps, hm):
+        fake = FakeUS(day, syms); clock = Clock(ts(day, 9, 20)); pub = MemPub(hm, clock); yb = fake.batch(clock)
+
+        def batch(b, nonce=None):
+            st, out = yb(b, nonce)
+            for s_ in out:
+                hm.VOL[s_] = ('v', max(0.0, min(clock(), fake.close) - fake.open) * 100.0)
+            return st, out
+        hm.PATHSET = None; hm.yahoo_batch = batch; hm.yahoo_ext = fake.ext(clock); hm.yahoo_intraday = lambda b, ysym=None: {}; hm.fetch_news = lambda now=None: None
+        os.environ['HM_BUDGET'] = str(2 * 3600 + 13 * 60)   # 09:20 啟動 → 11:34 交棒（15 分鐘格的第 9 格〔11:30～11:45〕才剛開始）
+        hm.MARKETS['US']['pstep'] = first_ps
+        res = hm.Session('US', hm.session('US', clock()), syms, pub, clock=clock, sleep=clock.sleep, t0=clock()).run()
+        os.environ.pop('HM_BUDGET', None)
+        mid = json.loads(pub.files['us.json']); relay_at = clock()
+        clock.t += 25; hm.MARKETS['US']['pstep'] = 300
+        S2 = hm.Session('US', hm.session('US', clock()), syms, pub, clock=clock, sleep=clock.sleep, t0=clock())
+        pub.load(); S2.resume()   # 同 Session.run() 的開頭（這裡只跑到正規時段收盤，不跑盤後）
+        res2 = S2.run_regular()
+        closed = next(s for t, s in pub.log if s['state'] == 'closed')
+        return fake, res, res2, mid, relay_at, closed
+    fake, res, res2, mid, relay_at, c = run(900, mk('hm_p1'))
+    _, _, _, _, _, ref = run(300, mk('hm_p2'))   # 對照：整天都是 5 分鐘一格（一樣在同一時間交棒）
+    k_old = int((relay_at - fake.open) // 900)   # 交棒時 15 分鐘格走到第幾格（還沒走完）
+    check(res == 'relay' and res2 == 'closed' and mid['ps'] == 900 and c['ps'] == 300 and c['pn'] == 78, f'上一棒 {res}（快照 ps={mid["ps"]}）、這一棒 {res2}（ps={c["ps"]}、pn={c["pn"]}）', fails)
+    check(all(len(c['pp'][s_]) == 78 and len(c['pv'][s_]) == 78 for s_ in syms), '收盤那一份：每一檔走勢與累計成交金額都是 78 格', fails)
+    bad = [s_ for s_ in syms if any(c['pp'][s_][3 * k + 2] != mid['pp'][s_][k] or c['pv'][s_][3 * k + 2] != mid['pv'][s_][k] for k in range(k_old))]
+    check(k_old == 8 and not bad, f'交棒前走完的 {k_old} 格：舊第 k 格的值在新第 3k＋2 格（走勢、累計成交金額逐檔相同）；不符 {bad[:3]}', fails)
+    gap = [s_ for s_ in syms if any(c['pp'][s_][3 * k + i] is not None for k in range(k_old) for i in (0, 1))]
+    check(not gap, '交棒前那幾格中間沒有記錄的新格是空的（網頁沿用前一格），沒有編數字', fails)
+    know = int((mid['at'] - fake.open) // 300)
+    check(all(len(mid['pp'][s_]) == k_old + 1 for s_ in syms) and know < 3 * k_old + 2, f'交棒時還沒走完的那一格（舊第 {k_old} 格）不會被放到還沒到的時間（新第 {3 * k_old + 2} 格），而是當時所在的新第 {know} 格', fails)
+    tail = [s_ for s_ in syms if c['pp'][s_][know + 1:] != ref['pp'][s_][know + 1:]]
+    check(not tail, f'交棒之後的每一格和「整天都是 5 分鐘一格」逐檔相同；不符 {tail[:3]}', fails)
+    mono = [s_ for s_ in syms if any(b < a for a, b in zip([v for v in c['pv'][s_] if v is not None], [v for v in c['pv'][s_] if v is not None][1:]))]
+    check(not mono, '累計成交金額一路遞增（交棒時沒有歸零或重算）', fails)
+    off = [s_ for s_ in syms if abs(c['pv'][s_][-1] - ref['pv'][s_][-1]) > 0.11]
+    check(not off, f'收盤時的當日累計成交金額和對照相同（差 0.1 百萬以內）；不符 {[(s_, c["pv"][s_][-1], ref["pv"][s_][-1]) for s_ in off[:3]]}', fails)
 
 
 def tw_regression(hm_new, hm_old, fails):
@@ -688,6 +734,7 @@ def tw_regression(hm_new, hm_old, fails):
             return out, 'Yahoo奇摩股市'
         return f
     logs = []
+    hm_new.MARKETS['TW']['pstep'] = hm_old.MARKETS['TW']['pstep']   # 2026-12-22 走勢格距由 10 分鐘改成 5 分鐘（刻意的改動）：比對時調回舊值，其餘邏輯仍逐份比對
     for hm in (hm_new, hm_old):
         clock = Clock(ts(day, 8, 10, TPE)); pub = MemPub(hm, clock)
         hm.PATHSET = None; hm.fetch_tw = fake_tw(clock); hm.yahoo_intraday = lambda b, ysym=None: {}; hm.fetch_news = lambda now=None: None
@@ -706,6 +753,7 @@ def us_regular_regression(hm_new, hm_old, fails):
     day = dt.date(2026, 11, 24)
     syms = [f'S{i:02d}' for i in range(30)]
     out = []
+    hm_new.MARKETS['US']['pstep'] = hm_old.MARKETS['US']['pstep']   # 同上：美股格距由 15 分鐘改成 5 分鐘，比對時調回舊值
     for hm in (hm_new, hm_old):
         fake = FakeUS(day, syms)
         clock = Clock(ts(day, 8, 10)); pub = MemPub(hm, clock)
@@ -739,6 +787,7 @@ def main():
     test_post_base(load(os.path.join(ROOT, 'scripts', 'heatmap_live.py'), 'hm_new9'), fails)
     test_cnbc_backup(lambda name: load(os.path.join(ROOT, 'scripts', 'heatmap_live.py'), name), fails)
     test_day_file(lambda name: load(os.path.join(ROOT, 'scripts', 'heatmap_live.py'), name), fails)
+    test_ps_change(lambda name: load(os.path.join(ROOT, 'scripts', 'heatmap_live.py'), name), fails)
     old = load(old_path, 'hm_old')
     if hasattr(old, 'yahoo_ext'):
         print('（--old 指的檔案已經是盤前盤後版，略過回歸比對）')

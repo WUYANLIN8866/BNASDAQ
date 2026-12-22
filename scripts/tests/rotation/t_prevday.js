@@ -1,4 +1,5 @@
 // 當日資金輪動圖（daily.html）：還沒開盤時顯示上一個交易日（2026-12-22 站主：「還沒開盤就顯示昨天的」）
+//   ＋格距改成 5 分鐘（同日站主：「為何當日資金輪動圖只有 26 格，我要更多」）：美股 78 格、台股 54 格，縱軸仍看最近 15 分鐘（台股 10 分鐘）；【1】～【9】用舊格距的假快照（舊資料照舊），【10】用新格距
 //   node scripts/tests/rotation/t_prevday.js            # 假快照（由 data/heatmap/latest.json 的成分股產生），不連網路
 //   BN_REAL=<資料夾> node scripts/tests/rotation/t_prevday.js   # 另外用 heatmap-live 分支實際的 us.json／us_post.json／tw.json 畫一次並截圖
 // 不需要測試站與金鑰：整個 repo 由這支程式直接餵給瀏覽器（http://bn.test/），heatmap-live 分支的檔案用記憶體裡的假快照代替，瀏覽器時鐘用假時鐘。
@@ -24,18 +25,18 @@ function trace(syms, n, seed, vol) {   // pp：累計漲跌（0.01%）；pv：�
   syms.forEach(s => { let c = 0, t = 0; pp[s] = []; pv[s] = []; for (let k = 0; k < n; k++) { c += Math.round((r() - 0.5) * 60); t += 5 + r() * 200; pp[s].push(c); pv[s].push(+t.toFixed(1)); } });
   return vol ? { pp, pv } : { pp };
 }
-const base = (mk, session, state, at) => ({ schema: 'bnasdaq-heatmap-live/1', market: mk, session, state, at, slot: Math.floor(at / (mk === 'TW' ? 30 : 60)), every: mk === 'TW' ? 30 : 60, step: mk === 'TW' ? 30 : 60,
-  open: mk === 'TW' ? twOpen(session) : etOpen(session), close: (mk === 'TW' ? twOpen(session) + 4.5 * 3600 : etOpen(session) + 6.5 * 3600), src: mk === 'TW' ? 'Yahoo奇摩股市' : 'Yahoo Finance', ps: mk === 'TW' ? 600 : 900, pn: mk === 'TW' ? 27 : 26 });
+const base = (mk, session, state, at, ps) => { ps = ps || (mk === 'TW' ? 600 : 900); return { schema: 'bnasdaq-heatmap-live/1', market: mk, session, state, at, slot: Math.floor(at / (mk === 'TW' ? 30 : 60)), every: mk === 'TW' ? 30 : 60, step: mk === 'TW' ? 30 : 60,
+  open: mk === 'TW' ? twOpen(session) : etOpen(session), close: (mk === 'TW' ? twOpen(session) + 4.5 * 3600 : etOpen(session) + 6.5 * 3600), src: mk === 'TW' ? 'Yahoo奇摩股市' : 'Yahoo Finance', ps, pn: Math.ceil((mk === 'TW' ? 4.5 : 6.5) * 3600 / ps) }; };   // ps＝格距秒數：沒給＝2026-12-22 以前的格距（美股 15 分鐘 26 格、台股 10 分鐘 27 格）
 const quotes = (syms, seed) => { const r = rnd(seed), q = {}; syms.forEach(s => { q[s] = [+(50 + r() * 300).toFixed(2), +((r() - 0.5) * 4).toFixed(2), 5]; }); return q; };
 // 美股盤前（隔天那個交易日；pp 是空的）
 const usPre = at => Object.assign(base('US', TODAY.US, 'pre', at), { n: US.length, have: 0, q: {}, pp: {}, ext: 'pre', xstate: 'open', xopen: etOpen(TODAY.US) - 13.5 * 3600, xclose: etOpen(TODAY.US), xsrc: 'Yahoo Finance', xn: US.length, x: quotes(US, 7), xps: 900, xpn: 54, xpp: {} });
 // 美股盤後最後一份（us_post.json；pp＝當天正規時段走勢）
 const usPost = (session, vol, seed) => { const b = base('US', session, 'closed', etOpen(session) + 10.5 * 3600 + 360); return Object.assign(b, { n: US.length, have: US.length, q: quotes(US, 3) }, trace(US, 26, seed || 11, vol), { ext: 'post', xstate: 'closed', xopen: b.close, xclose: b.close + 4 * 3600, xsrc: 'Yahoo Finance', xn: US.length, x: quotes(US, 5), xps: 900, xpn: 16, xpp: {} }); };
 // <市場>_day.json（scripts/heatmap_live.py 的 Session.day_text：收盤那一份的走勢，不含報價）
-const dayFile = (mk, session, vol, seed) => { const b = base(mk, session, 'closed', (mk === 'TW' ? twOpen(session) + 4.5 * 3600 : etOpen(session) + 6.5 * 3600) + 600); delete b.slot; delete b.every; return Object.assign(b, trace(mk === 'TW' ? TW : US, mk === 'TW' ? 27 : 26, seed || 23, vol)); };
+const dayFile = (mk, session, vol, seed, ps) => { const b = base(mk, session, 'closed', (mk === 'TW' ? twOpen(session) + 4.5 * 3600 : etOpen(session) + 6.5 * 3600) + 600, ps); delete b.slot; delete b.every; return Object.assign(b, trace(mk === 'TW' ? TW : US, b.pn, seed || 23, vol)); };
 // 開盤後的快照（k 個時間格）
-const usOpen = (k, at) => Object.assign(base('US', TODAY.US, 'open', at), { n: US.length, have: US.length, q: quotes(US, 9) }, trace(US, k, 31, true));
-const twSnap = (session, state, k, at) => Object.assign(base('TW', session, state, at), { n: TW.length, have: TW.length, q: quotes(TW, 13) }, trace(TW, k, 41, true));
+const usOpen = (k, at, ps) => Object.assign(base('US', TODAY.US, 'open', at, ps), { n: US.length, have: US.length, q: quotes(US, 9) }, trace(US, k, 31, true));
+const twSnap = (session, state, k, at, ps) => Object.assign(base('TW', session, state, at, ps), { n: TW.length, have: TW.length, q: quotes(TW, 13) }, trace(TW, k, 41, true));
 
 (async () => {
   const br = await chromium.launch({ executablePath: process.env.BN_CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
@@ -63,7 +64,10 @@ const twSnap = (session, state, k, at) => Object.assign(base('TW', session, stat
   }
   const rb = page => page.evaluate(() => { const $ = id => document.getElementById(id), tg = $('rb-day'), bx = $('rb-box');
     return { n: bx.querySelectorAll('g.b').length, empty: (bx.querySelector('.rb-empty') || {}).textContent || '', tag: tg.hidden ? '' : tg.textContent, meta: $('rb-meta').textContent, t: $('rb-t').textContent, src: $('rb-src').textContent,
-      max: +$('rb-rng').max, val: +$('rb-rng').value, rngOff: $('rb-rng').disabled, playOff: $('rb-play').disabled, play: $('rb-play').textContent, volOff: document.querySelector('#rb-alg [data-a=vol]').disabled, volOn: document.querySelector('#rb-alg [data-a=vol]').getAttribute('aria-pressed') }; });
+      max: +$('rb-rng').max, val: +$('rb-rng').value, rngOff: $('rb-rng').disabled, playOff: $('rb-play').disabled, play: $('rb-play').textContent, volOff: document.querySelector('#rb-alg [data-a=vol]').disabled, volOn: document.querySelector('#rb-alg [data-a=vol]').getAttribute('aria-pressed'),
+      ax: [...bx.querySelectorAll('text.ax')].map(t => t.textContent).join('｜'), fast: bx.classList.contains('fast'), rbt: bx.style.getPropertyValue('--rb-t') }; });
+  const tipOf = (page, id) => page.evaluate(id => { const g = [...document.querySelectorAll('#rb-box g.b')].find(g => g.dataset.id === id); return g ? g.querySelector('title').textContent : null; }, id);
+  const pct = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%';
   const settle = async (page, fn, ms) => { try { await page.waitForFunction(fn, null, { timeout: ms || 15000 }); return true; } catch (e) { return false; } };
   const drawn = page => settle(page, () => document.querySelectorAll('#rb-box g.b').length > 0);
   const kick = async (page, sec) => { await page.clock.fastForward(sec * 1000); await page.evaluate(() => window.BN.liveKick()); };   // 往後 sec 秒並立刻再讀一次快照
@@ -168,6 +172,45 @@ const twSnap = (session, state, k, at) => Object.assign(base('TW', session, stat
     check('全螢幕：標記看得到、圖和說明都在畫面內（不被標記擠出去）', g.on && g.tagTop >= 0 && g.tagBottom <= g.top && g.srcBottom <= g.ih + 2 && g.bottom - g.top >= 300, g);
     if (process.env.BN_SHOTS) await page.screenshot({ path: SHOTS + 'prev_fake_fullscreen.png' });
   } else check('全螢幕按鈕存在', false);
+  await ctx.close();
+
+  console.log('【10】格距 5 分鐘（2026-12-22 起）：美股 78 格、台股 54 格；縱軸仍看最近 15 分鐘（台股 10 分鐘）；舊格距的資料照舊');
+  const d5 = dayFile('US', SES.US, true, 23, 300);
+  ({ ctx, page, st } = await open({ 'us.json': usPre(preAt), 'us_day.json': d5 }, preAt + 20, { init: () => { try { localStorage.setItem('bn-rb-mode', 'co'); localStorage.setItem('bn-rb-alg', 'cap'); } catch (e) { } } }));
+  check('上一個交易日（5 分鐘一格）：圖畫出來了', await drawn(page), await rb(page)); r = await rb(page);
+  check('78 格、標題列寫每 5 分鐘一格', r.max === 77 && r.t.includes('第 78／78 格') && r.meta.includes('每 5 分鐘一格'), [r.max, r.t.slice(0, 30), r.meta]);
+  check('縱軸與說明寫最近 15 分鐘（不是 5 分鐘）', r.ax.includes('最近 15 分鐘變化') && r.src.includes('縱軸＝最近 15 分鐘的變化'), [r.ax, r.src.slice(0, 60)]);
+  const sym = HM.sets.ndx.tiles[0][0], a5 = d5.pp[sym];   // 市值變動算法：橫軸＝當日累計漲跌、縱軸＝它最近 3 格（15 分鐘）的變化
+  let tip = await tipOf(page, sym);
+  check(sym + ' 最後一格：當日累計 ' + pct(a5[77] / 100) + '、最近 15 分鐘 ' + pct((a5[77] - a5[74]) / 100) + '（往回 3 格）', !!tip && tip.includes('當日累計 ' + pct(a5[77] / 100)) && tip.includes('最近 15 分鐘 ' + pct((a5[77] - a5[74]) / 100)), tip);
+  await page.evaluate(() => { const g = document.getElementById('rb-rng'); g.value = 1; g.dispatchEvent(new Event('input')); }); tip = await tipOf(page, sym);
+  check(sym + ' 第 2 格（開盤不到 15 分鐘）：和開盤前比，' + pct(a5[1] / 100), !!tip && tip.includes('最近 15 分鐘 ' + pct(a5[1] / 100)), tip);
+  await page.evaluate(() => { const g = document.getElementById('rb-rng'); g.value = 40; g.dispatchEvent(new Event('input')); }); r = await rb(page);
+  check('拖到第 41 格：時間＝美東 12:55', r.t.includes('美東 12:55（第 41／78 格'), r.t.slice(0, 30));
+  await page.click('#rb-play'); await page.waitForTimeout(150); r = await rb(page);
+  check('回放 78 格：每格 0.28 秒、泡泡移動時間跟著縮短並改等速', r.fast && r.rbt === '282ms', [r.fast, r.rbt]);
+  const v0 = r.val; await page.clock.runFor(1500); const v1 = (await rb(page)).val;
+  check('1.5 秒走 5 格左右', v1 - v0 >= 4 && v1 - v0 <= 6, [v0, v1]);
+  await page.clock.runFor(30000); r = await rb(page);
+  check('播到第 78 格自動停、移動時間還原', r.val === 77 && r.play.includes('回放') && !r.fast && r.rbt === '', [r.val, r.play, r.fast, r.rbt]);
+  // 開盤後：當日快照 5 分鐘一格、已經 4 格（成交金額流向）
+  await page.click('#rb-alg [data-a=vol]'); await page.click('#rb-mode [data-m=sec]');
+  const o5 = etOpen(TODAY.US) + 3 * 300 + 70; st.files['us.json'] = usOpen(4, o5, 300); await kick(page, o5 - (preAt + 20 + 32));
+  check('開盤後換成當日', await settle(page, () => document.getElementById('rb-day').hidden && document.getElementById('rb-t').textContent.includes('第 4／4 格')), await rb(page)); r = await rb(page);
+  check('當日：每 5 分鐘一格、成交金額流向、縱軸最近 15 分鐘、時間＝美東 09:50', r.meta.includes('美股 ' + TODAY.US + ' 盤中') && r.meta.includes('每 5 分鐘一格') && r.meta.includes('金額＝成交金額流向') && r.src.includes('這個比例最近 15 分鐘的變化') && r.t.includes('美東 09:50（第 4／4 格'), [r.meta, r.t.slice(0, 40)]);
+  await ctx.close();
+  // 台股 5 分鐘一格
+  const tw5 = twSnap(SES.TW, 'closed', 54, twOpen(SES.TW) + 4.6 * 3600, 300);
+  ({ ctx, page, st } = await open({ 'us.json': wk, 'tw.json': tw5 }, twOpen(TODAY.TW) - 600));
+  await page.click('.hm-tabs [data-set=tw50]');
+  check('台灣 50（5 分鐘一格）：圖畫出來了', await drawn(page), await rb(page)); r = await rb(page);
+  check('54 格、每 5 分鐘一格、縱軸最近 10 分鐘', r.max === 53 && r.meta.includes('每 5 分鐘一格') && r.ax.includes('最近 10 分鐘變化') && r.t.includes('台北 13:30（第 54／54 格'), [r.max, r.meta, r.ax, r.t.slice(0, 30)]);
+  await ctx.close();
+  // 舊格距（15 分鐘一格）的資料：縱軸＝最近一格＝15 分鐘，和改之前一樣
+  const d15 = dayFile('US', SES.US, true, 23);
+  ({ ctx, page, st } = await open({ 'us.json': usPre(preAt), 'us_day.json': d15 }, preAt + 20, { init: () => { try { localStorage.setItem('bn-rb-mode', 'co'); localStorage.setItem('bn-rb-alg', 'cap'); } catch (e) { } } }));
+  await drawn(page); r = await rb(page); tip = await tipOf(page, sym); const a15 = d15.pp[sym];
+  check('舊格距：26 格、每 15 分鐘一格、最近 15 分鐘＝往回 1 格（' + pct((a15[25] - a15[24]) / 100) + '）', r.max === 25 && r.meta.includes('每 15 分鐘一格') && !!tip && tip.includes('最近 15 分鐘 ' + pct((a15[25] - a15[24]) / 100)), [r.max, r.meta, tip]);
   await ctx.close();
 
   if (process.env.BN_REAL) {   // 用 heatmap-live 分支實際的檔案畫一次（看畫面用）
