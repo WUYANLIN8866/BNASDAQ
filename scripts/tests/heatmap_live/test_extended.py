@@ -13,6 +13,7 @@
      新聞 news.json 一小時更新一次（和快照同一個 commit；台股 session 也會更新；來源全掛時 10 分鐘後重試）。
   10. <市場>_day.json（2026-12-22 加）：正規時段收盤那一份的走勢另外留一份，隔天盤前還在、隔天收盤才換（網頁的「當日資金輪動圖」還沒開盤時用它畫上一個交易日）。
   11. 走勢格距（2026-12-22 加）：美股、台股都是 5 分鐘一格（78／54 格）；交棒時上一棒的格距不同就換算到新格距接著用。
+  12. day 指令（2026-12-22 加）：用 5 分鐘 K 棒（含成交量）重算上一個交易日的走勢，寫成 <市場>_day.json（那一天盤中沒有記成交量時補用）。
 """
 import base64
 import datetime as dt
@@ -716,6 +717,88 @@ def test_ps_change(mk, fails):
     check(not off, f'收盤時的當日累計成交金額和對照相同（差 0.1 百萬以內）；不符 {[(s_, c["pv"][s_][-1], ref["pv"][s_][-1]) for s_ in off[:3]]}', fails)
 
 
+def test_day_rebuild(mk, fails):
+    """2026-12-22 站主（畫面是上一個交易日，那天沒有記成交量）：「當日資金輪動圖 成交金額流向 還是舊的」
+    → day 指令：用 5 分鐘 K 棒（含成交量）重算那一天的走勢，寫成 <市場>_day.json。"""
+    print('【12】day 指令：用 5 分鐘 K 棒重算上一個交易日的走勢與成交金額，寫成 us_day.json')
+    hm = mk('hm_r1')
+    base = json.load(open(hm.BASE, encoding='utf-8'))
+    date = base['sets']['ndx'].get('session') or base['session']
+    tiles = {}
+    for k in ('ndx', 'spx', 'sox'):
+        for t in base['sets'][k]['tiles']:
+            tiles.setdefault(t[0], t)
+    hm.latest_items = lambda: {}   # 網站價格表（多抓的代號）要連網路，這裡不用
+    d = dt.date.fromisoformat(date); o, c = ts(d, 9, 30), ts(d, 16, 0)
+    names = list(tiles); A, B, C2 = names[0], names[1], names[2]   # A 正常、B 第一次回 429、C2 只有 2 根 K 棒
+    calls = {}
+
+    def fetch(sym):   # 假 K 棒：前一個交易日最後一根＋當天 78 根；價格、成交量都是時間格的確定函數
+        s_ = sym if sym in tiles else sym.replace('-', '.'); calls[s_] = calls.get(s_, 0) + 1   # 熱力圖的代號本來就是 Yahoo 的寫法（BRK-B）
+        t = tiles.get(s_)
+        if not t:
+            return 200, []
+        if s_ == B and calls[s_] == 1:
+            return 429, []
+        prev = t[5] / (1 + t[4] / 100)
+        bars = [(o - 86400 + 23100, prev * 1.002, 5000.0, None, None)]
+        for k in range(2 if s_ == C2 else 78):
+            px = prev * (1 + 0.0001 * (k - 30))
+            bars.append((o + k * 300, px, 1000.0 * (k + 1), px * 1.001, px * 0.999))
+        return 200, bars
+    out, stat = hm.day_rebuild('US', None, fetch=fetch, now=c + 3600, sleep=lambda x: None)
+    check(bool(out) and out['session'] == date and out['state'] == 'closed' and out['ps'] == 300 and out['pn'] == 78 and out.get('rebuilt') == 1 and out['open'] == o and out['close'] == c
+          and '重算' in out['src'], f'重算結果：交易日 {date}、closed、每 300 秒一格、78 格、標明是重算（{stat}）', fails)
+    if not out:
+        return
+    t = tiles[A]; prev = t[5] / (1 + t[4] / 100)
+    want = [k - 30 for k in range(77)] + [int(round(t[4] * 100))]
+    check(out['pp'][A] == want, f'{A} 走勢 78 格：每一格＝K 棒收盤 ÷ 前一交易日收盤 − 1，最後一格對齊正式單日漲跌 {t[4]}%', fails)
+    turn, wv = 0.0, []
+    for k in range(78):
+        turn += prev * (1 + 0.0001 * (k - 30)) * 1000.0 * (k + 1); wv.append(round(turn / 1e6, 1))
+    check(out['pv'][A] == wv, f'{A} 累計成交金額 78 格＝各根「(高＋低＋收)÷3 × 成交量」累加（百萬）', fails)
+    check(B in out['pp'] and stat['429'] >= 1 and stat['rounds'] == 2, f'{B} 第一次被限流（429），下一輪補抓到（{stat["rounds"]} 輪）', fails)
+    check(C2 not in out['pp'] and stat['nobar'] >= 1, f'{C2} 只有 2 根 K 棒：不放進結果', fails)
+    check(len(out['pp']) == len(tiles) - 1 and len(out['pv']) == len(out['pp']) and stat['points'] == 78, f'其餘 {len(tiles) - 1} 檔都有走勢與成交金額（實際 {len(out["pp"])}／{len(out.get("pv") or {})}）', fails)
+    none, st2 = hm.day_rebuild('US', None, fetch=fetch, now=c - 60, sleep=lambda x: None)
+    check(none is None and 'err' in st2, '那一天還沒收盤：不重算', fails)
+    none, st3 = hm.day_rebuild('US', None, fetch=lambda sym: (0, []), now=c + 3600, sleep=lambda x: None, budget=0)
+    check(none is None and 'err' in st3, '抓不到 K 棒（不到六成）：不發布', fails)
+
+    # 寫上分支：避開盤中程式發布的那幾秒、寫完確認、被蓋掉就重寫；已有較新或盤中程式記的同一天就不動
+    class GitPub(MemPub):
+        lose = 0   # 前幾次寫入「被同時的發布蓋掉」
+
+        def sha(self, c_):
+            b = c_.encode('utf-8'); return hashlib.sha1(b'blob ' + str(len(b)).encode() + b'\0' + b).hexdigest()
+
+        def put(self, files, message):
+            if self.lose > 0:
+                self.lose -= 1; return True
+            return MemPub.put(self, files, message)
+    clock = Clock(c + 3600 + 3); pub = GitPub(hm, clock)
+    msg = hm.day_publish(pub, 'US', out, clock=clock, sleep=clock.sleep)
+    check(bool(msg) and json.loads(pub.files.get('us_day.json') or 'null') == out and 20 <= pub.puts[0][0] % 60 <= 40, f'空的分支：寫入 us_day.json（{msg}），而且是在每分鐘第 20～40 秒寫', fails)
+    clock = Clock(c + 3600 + 3); pub = GitPub(hm, clock); pub.lose = 1
+    msg = hm.day_publish(pub, 'US', out, clock=clock, sleep=clock.sleep)
+    check('第 2 次' in msg and json.loads(pub.files.get('us_day.json') or 'null') == out, f'第一次寫入被蓋掉：確認不在分支上 → 重寫成功（{msg}）', fails)
+    native = dict(out); native.pop('rebuilt'); native['src'] = 'Yahoo Finance'
+    clock = Clock(c + 3600 + 3); pub = GitPub(hm, clock); pub.put({'us_day.json': json.dumps(native)}, 'seed')
+    msg = hm.day_publish(pub, 'US', out, clock=clock, sleep=clock.sleep)
+    check('不動' in msg and json.loads(pub.files['us_day.json']) == native, '分支上已有盤中程式記的同一天（一樣細、有成交金額）：不動', fails)
+    msg = hm.day_publish(pub, 'US', out, force=True, clock=clock, sleep=clock.sleep)
+    check('已寫入' in msg and json.loads(pub.files['us_day.json']) == out, '加 --force 才重寫', fails)
+    coarse = dict(native); coarse['ps'] = 900; coarse.pop('pv')
+    clock = Clock(c + 3600 + 3); pub = GitPub(hm, clock); pub.put({'us_day.json': json.dumps(coarse)}, 'seed')
+    msg = hm.day_publish(pub, 'US', out, clock=clock, sleep=clock.sleep)
+    check('已寫入' in msg, '分支上同一天的檔比較粗、沒有成交金額：換成重算的', fails)
+    newer = dict(native); newer['session'] = (d + dt.timedelta(days=1)).isoformat()
+    clock = Clock(c + 3600 + 3); pub = GitPub(hm, clock); pub.put({'us_day.json': json.dumps(newer)}, 'seed')
+    msg = hm.day_publish(pub, 'US', out, force=False, clock=clock, sleep=clock.sleep)
+    check('較新' in msg and json.loads(pub.files['us_day.json']) == newer, '分支上是較新的交易日：不動', fails)
+
+
 def tw_regression(hm_new, hm_old, fails):
     print('【4a】回歸：台股一整個時段，新舊程式的快照逐份相同')
     day = dt.date(2026, 11, 24)
@@ -788,6 +871,7 @@ def main():
     test_cnbc_backup(lambda name: load(os.path.join(ROOT, 'scripts', 'heatmap_live.py'), name), fails)
     test_day_file(lambda name: load(os.path.join(ROOT, 'scripts', 'heatmap_live.py'), name), fails)
     test_ps_change(lambda name: load(os.path.join(ROOT, 'scripts', 'heatmap_live.py'), name), fails)
+    test_day_rebuild(lambda name: load(os.path.join(ROOT, 'scripts', 'heatmap_live.py'), name), fails)
     old = load(old_path, 'hm_old')
     if hasattr(old, 'yahoo_ext'):
         print('（--old 指的檔案已經是盤前盤後版，略過回歸比對）')

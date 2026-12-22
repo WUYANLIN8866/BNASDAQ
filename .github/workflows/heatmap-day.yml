@@ -1,0 +1,54 @@
+name: Heatmap day trace rebuild
+
+# 用 Yahoo 的 5 分鐘 K 棒（含成交量）重算最近一個收盤交易日的走勢，寫成 heatmap-live 分支的 <市場>_day.json
+# （每日市場分析頁「當日資金輪動圖」在新的交易日還沒開盤時畫的上一個交易日）。說明在 scripts/heatmap_live.py 的 day_rebuild。
+# 平常不用跑：盤中程式在正規時段收盤時會自己寫這個檔。用在那一天盤中沒有記到成交量、或格距比較粗的時候（例如 2026-12-21），手動補一次。
+# 這個流程不部署網站、不動 main 分支。
+on:
+  workflow_dispatch:
+    inputs:
+      market:
+        description: 'US 或 TW'
+        required: false
+        default: 'US'
+      date:
+        description: '交易日 YYYY-MM-DD（留空＝正式熱力圖資料的那一天）'
+        required: false
+        default: ''
+      force:
+        description: 'true＝分支上已有盤中程式記的同一天也重寫'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write   # 寫 heatmap-live 分支
+
+concurrency:
+  group: heatmap-day
+  cancel-in-progress: false
+
+jobs:
+  day:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts
+            data/heatmap
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild the regular-session trace from 5-minute bars and publish <market>_day.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MARKET: ${{ inputs.market || 'US' }}
+          DAY: ${{ inputs.date }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=""
+          if [ -n "$DAY" ]; then args="$args --date $DAY"; fi
+          if [ "$FORCE" = "true" ]; then args="$args --force"; fi
+          python3 scripts/heatmap_live.py day $args

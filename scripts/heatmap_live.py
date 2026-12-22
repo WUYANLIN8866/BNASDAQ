@@ -73,6 +73,7 @@
   python3 scripts/heatmap_live.py once --market TW        # 抓一次、印摘要，不發布（檢查來源用）
   python3 scripts/heatmap_live.py once --market US --board [pre|post]   # 檢查報價板
   python3 scripts/heatmap_live.py news [--force|--print]  # 更新新聞（一小時內更新過就不重抓）
+  python3 scripts/heatmap_live.py day [--market US|TW] [--date YYYY-MM-DD] [--force|--print]   # 用 5 分鐘 K 棒重算某個交易日的走勢，寫成 <市場>_day.json
 環境變數：GITHUB_TOKEN、GITHUB_REPOSITORY、GITHUB_RUN_ID、GITHUB_OUTPUT、GITHUB_REF_NAME；RELAY（上一棒的 run 編號）、MARKET（指定市場）、
           HM_BUDGET（測試交棒用：一個 job 最多跑幾秒，預設 19200）。
 只用 Python 標準函式庫。"""
@@ -1593,6 +1594,159 @@ class Session:
             nxt = (int(now) // step) * step + max(step, (every // step) * step)
 
 
+# ---------- 重算某個交易日的走勢：<市場>_day.json（2026-12-22）----------
+# 站主（美股還沒開盤，畫面是上一個交易日 12-21）：「當日資金輪動圖 成交金額流向 還是舊的」
+#   那一天盤中程式還沒有記成交量、格距也還是 15 分鐘，所以「成交金額流向」不能用、只有 26 格。
+#   → 用 Yahoo 的 5 分鐘 K 棒（v8 chart；有成交量，spark 沒有）把那一天重算一遍，寫成 <市場>_day.json：
+#     pp＝每一格收盤相對前一交易日收盤的漲跌（0.01%）；pv＝當日累計成交金額（百萬）＝各根 K 棒「(高＋低＋收)÷3 × 成交量」累加。
+#   前一交易日收盤用正式熱力圖檔（data/heatmap/latest.json）的「收盤 ÷ (1＋單日漲跌)」，最後一格對齊正式的單日漲跌；
+#   正式檔不是那一天時，改用 K 棒裡前一個交易日的最後一根收盤。
+#   這是事後用 K 棒估的成交金額，和盤中程式每分鐘「新增股數 × 當時價格」累加的數字不會完全一樣（快照的 rebuilt＝1、src 會寫明）。
+def yahoo_chart(sym, rng='5d', interval='5m'):
+    """單一代號的 K 棒（含成交量）：回傳 (狀態碼, [(K 棒開始時間, 收盤, 成交量, 最高, 最低), …])。429 回 (429, [])。"""
+    last = 0
+    for host in ('query2', 'query1'):
+        url = f'https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range={rng}&interval={interval}&includePrePost=false&_={int(time.time())}'
+        try:
+            st, body = http(url, timeout=12)
+            j = json.loads(body)
+        except urllib.error.HTTPError as e:
+            last = e.code
+            if e.code == 429:
+                return 429, []
+            continue
+        except Exception:
+            continue
+        try:
+            r = ((j.get('chart') or {}).get('result') or [None])[0] or {}
+            ts = r.get('timestamp') or []
+            q = ((r.get('indicators') or {}).get('quote') or [{}])[0] or {}
+            cl, vo, hi, lo = (q.get(k) or [] for k in ('close', 'volume', 'high', 'low'))
+            out = []
+            for i, e in enumerate(ts):
+                c = num(cl[i]) if i < len(cl) else None
+                if num(e) is None or not c or c <= 0:
+                    continue
+                v = num(vo[i]) if i < len(vo) else None
+                out.append((int(e), c, max(0.0, v or 0.0), num(hi[i]) if i < len(hi) else None, num(lo[i]) if i < len(lo) else None))
+            return 200, out
+        except Exception:
+            return last or 0, []
+    return last, []
+
+
+def day_rebuild(mk, date=None, fetch=None, now=None, sleep=time.sleep, budget=600):
+    """用 5 分鐘 K 棒重算 date 那個交易日（沒給＝正式熱力圖檔的交易日）的走勢。回傳 (<市場>_day.json 的內容或 None, 統計)。
+    fetch(代號) → (狀態碼, K 棒)：預設 yahoo_chart（測試時換成假的）。"""
+    c = MARKETS[mk]; now = time.time() if now is None else now
+    base = json.load(open(BASE, encoding='utf-8'))
+    sets = [(base.get('sets') or {}).get(k) or {} for k in c['sets']]
+    date = date or next((S_.get('session') or base.get('session') for S_ in sets if S_.get('tiles')), None)
+    if not date:
+        return None, {'err': '正式熱力圖檔沒有這個市場的交易日'}
+    d = dt.date.fromisoformat(date); tz = ZoneInfo(c['tz'])
+    at = lambda hm: int(dt.datetime(d.year, d.month, d.day, hm[0], hm[1], tzinfo=tz).timestamp())
+    o, cl, ps = at(c['open']), at(c['close']), c['pstep']
+    if now < cl:
+        return None, {'err': f'{date} 還沒收盤'}
+    pn = max(1, int(-(-(cl - o) // ps)))
+    ref = {}   # 代號 → (前一交易日收盤, 正式單日漲跌%)：只用交易日就是 date 的分頁
+    for S_ in sets:
+        if (S_.get('session') or base.get('session')) != date:
+            continue
+        for t in S_.get('tiles') or []:
+            try:
+                p, chg = float(t[5]), float(t[4])
+                if p > 0 and chg > -100:
+                    ref.setdefault(str(t[0]), (p / (1 + chg / 100), chg))
+            except Exception:
+                pass
+    syms = [s_ for s_ in universe(mk) if PATHSET is None or s_ in PATHSET]
+    ysym = (lambda s_: s_ + SUFFIX.get(s_, '.TW')) if mk == 'TW' else (lambda s_: s_.replace('.', '-'))
+    fetch = fetch or yahoo_chart
+    bars, todo, t0, rounds, hit429 = {}, list(syms), time.time(), 0, 0
+    while todo and rounds < 6 and time.time() - t0 < budget:
+        rounds += 1; again = []
+        with cf.ThreadPoolExecutor(4) as ex:
+            for s_, (st, b) in zip(todo, ex.map(lambda x: fetch(ysym(x)), todo)):
+                if st == 200:
+                    bars[s_] = b
+                else:
+                    again.append(s_); hit429 += st == 429
+        todo = again
+        if todo:
+            log(f'K 棒第 {rounds} 輪：{len(bars)}/{len(syms)} 檔，{len(todo)} 檔還沒抓到，等一下再試')
+            sleep(min(60, 10 * rounds))
+    pp, pv, nopv, nobar, noref = {}, {}, 0, 0, 0
+    for s_ in syms:
+        b = bars.get(s_) or []
+        day = [x for x in b if o <= x[0] <= cl]   # K 棒時間＝那一根的開始；收盤那一刻（16:00）若另有一根（收盤集合競價），併進最後一格
+        if len(day) < 3:
+            nobar += 1; continue
+        prev = (ref.get(s_) or (None,))[0]
+        if not prev:
+            noref += 1
+            before = [x for x in b if x[0] < o]
+            prev = before[-1][1] if before else None   # 正式檔不是這一天：用 K 棒裡前一個交易日的最後一根收盤
+        if not prev or prev <= 0:
+            continue
+        P, V, turn = {}, {}, 0.0
+        for e, close, vol, hi, lo in day:
+            k = min(int((e - o) // ps), pn - 1)
+            P[k] = int(round((close / prev - 1) * 10000))
+            turn += ((hi + lo + close) / 3 if hi and lo and hi >= lo > 0 else close) * vol
+            V[k] = round(turn / 1e6, 1)
+        if s_ in ref and max(P) == pn - 1:
+            P[pn - 1] = int(round(ref[s_][1] * 100))   # 最後一格對齊正式的單日漲跌（收盤集合競價的價格 K 棒不一定有）
+        pp[s_] = [P.get(k) for k in range(0, max(P) + 1)]
+        if turn > 0:
+            pv[s_] = [V.get(k) for k in range(0, max(V) + 1)]
+        else:
+            nopv += 1
+    stat = {'date': date, 'syms': len(syms), 'fetched': len(bars), 'pp': len(pp), 'pv': len(pv), 'nobar': nobar, 'noref': noref, 'nopv': nopv, 'rounds': rounds, '429': hit429,
+            'points': max((len(v) for v in pp.values()), default=0), 'sec': round(time.time() - t0, 1)}
+    if len(pp) < max(1, 0.6 * len(syms)):
+        stat['err'] = '抓到 K 棒的代號不到六成，不發布'
+        return None, stat
+    out = {'schema': SCHEMA, 'market': mk, 'session': date, 'state': 'closed', 'at': int(now), 'step': c['step'], 'open': o, 'close': cl,
+           'src': c['src'].replace('奇摩股市', ' Finance') + '（5 分鐘 K 棒重算）', 'ps': ps, 'pn': pn, 'pp': pp, 'rebuilt': 1}
+    if pv:
+        out['pv'] = pv
+    return out, stat
+
+
+def day_publish(pub, mk, out, force=False, clock=time.time, sleep=time.sleep):
+    """把重算好的走勢寫成分支上的 <市場>_day.json。分支上已有較新的交易日、或同一天而且一樣細又有成交金額的檔就不動（force 除外）。
+    盤中程式每分鐘整點後幾秒會整個分支重寫一次：避開那幾秒再寫，寫完確認檔案真的在分支上（被蓋掉就重寫）。回傳說明文字。"""
+    import hashlib
+    name = MARKETS[mk]['file'] + '_day.json'
+    text = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
+    want = hashlib.sha1(b'blob ' + str(len(text.encode('utf-8'))).encode() + b'\0' + text.encode('utf-8')).hexdigest()
+    pub.load()
+    sha = (pub.keep or {}).get(name)
+    if sha and not force:
+        try:
+            st, b = pub.call('GET', f'/git/blobs/{sha}')
+            j = json.loads(base64.b64decode(b.get('content') or '').decode('utf-8')) if st == 200 else {}
+            if (j.get('session') or '') > out['session']:
+                return f'分支上的 {name} 是較新的交易日 {j.get("session")}，不動'
+            if j.get('session') == out['session'] and isinstance(j.get('pv'), dict) and j.get('pv') and (j.get('ps') or 9e9) <= out['ps'] and not j.get('rebuilt'):
+                return f'分支上的 {name} 已經是盤中程式記的 {out["session"]}（每 {j.get("ps")} 秒一格、有成交金額），不動'
+        except Exception as e:  # noqa
+            log('讀分支上現有的檔失敗（照樣寫）', repr(e)[:100])
+    for k in range(4):
+        while not (20 <= clock() % 60 <= 40):
+            sleep(1)
+        ok = pub.put({name: text}, f'day trace {mk} {out["session"]} rebuilt pp={len(out["pp"])} pv={len(out.get("pv") or {})} run={os.environ.get("GITHUB_RUN_ID", "local")}')
+        sleep(6); pub.load()
+        if ok and (pub.keep or {}).get(name) == want:
+            sleep(max(0, 75 - clock() % 60)); pub.load()   # 過了下一個整點（盤中程式又發布一次）再看一次
+            if (pub.keep or {}).get(name) == want:
+                return f'已寫入 {name}（第 {k + 1} 次）'
+        log(f'{name} 第 {k + 1} 次寫入後不在分支上（被同時的發布蓋掉或寫入失敗），重試')
+    return ''
+
+
 # ---------- 官方數據公布後自動更新（2026-11-25）----------
 def get_json(pub, path, ref):
     st, j = pub.call('GET', f'/contents/{path}?ref={ref}')
@@ -1808,6 +1962,22 @@ def main():
         ok = pub.put(news_files(n), f'news zh={len(n["zh"])} en={len(n["en"])} co={len(n.get("co") or {})} cx={len(n.get("_cx") or {})} run={os.environ.get("GITHUB_RUN_ID", "local")}')
         note(f'新聞更新：中文 {len(n["zh"])} 則、英文 {len(n["en"])} 則、兆元企業 {len(n.get("co") or {})} 家，發布{"成功" if ok else "失敗"}；' + '、'.join(f"{x['n']} {'OK ' + str(x.get('k')) if x['ok'] else '失敗'}" for x in n['src']))
         return 0 if ok else 1
+    if cmd == 'day':
+        # 重算某個交易日的走勢並寫成 <市場>_day.json（見 day_rebuild）：day [--market US|TW] [--date YYYY-MM-DD] [--force] [--print]
+        mk = mk or 'US'
+        if mk not in MARKETS:
+            log('用 --market TW 或 US 指定'); return 2
+        date = a[a.index('--date') + 1] if '--date' in a and len(a) > a.index('--date') + 1 else None
+        out, stat = day_rebuild(mk, date or None)
+        note(f'重算走勢 {mk}：', json.dumps(stat, ensure_ascii=False))
+        if not out:
+            return 1
+        if '--print' in a:
+            k = next(iter(out['pp'])); print(k, 'pp', out['pp'][k]); print(k, 'pv', (out.get('pv') or {}).get(k))
+            print('大小', len(json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode()), 'bytes'); return 0
+        msg = day_publish(Pub(os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_TOKEN']), mk, out, force='--force' in a)
+        note(f'重算走勢 {mk} {out["session"]}：', msg or '寫不上去')
+        return 0 if msg else 1
     if cmd == 'close':
         # 2026-11-20：盤中程式是在新分頁（台股全上市／全上櫃）上線前啟動的，收盤快照只有台灣 50 → 同一家公司在不同分頁顯示不同日期的股價。
         # 補救：收盤後抓一次全部代號的收盤報價，發布成當天的 closed 快照（已有的當日走勢保留，缺的用 Yahoo 5 分鐘線補）。已完整就不動。
