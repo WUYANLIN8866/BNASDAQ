@@ -1976,7 +1976,7 @@
 "拆解方式": "Look-through method",
 "拆解結果": "Look-Through Results",
 "拖曳每一列最左邊的": "Drag the handle at the far left of each row",
-"拖曳滑桿或直接輸入金額選擇客戶資產（以 1 萬元為單位），即可查看各模型的月費與相當的年費率。": "Drag the slider or type an amount to set client assets (in steps of NT$10,000) and see each model's monthly fee and equivalent annual rate.",
+"拖曳滑桿或直接輸入金額選擇客戶資產（以 1 萬元為單位），即可查看這個資產金額可訂閱的模型、月費與相當的年費率。": "Drag the slider or type an amount to set client assets (in steps of NT$10,000) and see the models available at that asset level, with each monthly fee and equivalent annual rate.",
 "拖曳滑桿選擇客戶資產等級，即可查看各模型的月費與相當的年費率。": "Drag the slider to choose a client asset level and see each model's monthly fee and equivalent annual rate.",
 "拖曳調整順序（鍵盤：↑ ↓）": "Drag to reorder (keyboard: ↑ ↓)",
 "持有": "Holding",

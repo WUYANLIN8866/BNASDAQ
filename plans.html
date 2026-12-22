@@ -7,7 +7,7 @@
 <title>會員方案｜BNASDAQ</title>
 <meta name="description" content="BNASDAQ 會員方案：依模型分級與客戶資產等級試算月費；會員專屬 採邀請制，不公開報價。本頁費用試算僅供參考，實際費用請以正式報價為準。">
 
-<script src="assets/i18n.js?v=34f56368c1" data-dict="en-plans" data-dv="dad54792e3"></script>
+<script src="assets/i18n.js?v=34f56368c1" data-dict="en-plans" data-dv="9a61919dc7"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -29,7 +29,7 @@
 <div>
   <div class="note warn" id="ref"><p><b>特別說明：本頁的費用試算功能僅供參考，實際費用請以正式報價為準。</b></p></div>
   <h2 id="quote">依資產等級試算月費</h2>
-  <p>拖曳滑桿或直接輸入金額選擇客戶資產（以 1 萬元為單位），即可查看各模型的月費與相當的年費率。</p>
+  <p>拖曳滑桿或直接輸入金額選擇客戶資產（以 1 萬元為單位），即可查看這個資產金額可訂閱的模型、月費與相當的年費率。</p>
   <div class="plan-tool" style="background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold-hi);padding:20px 22px;margin:18px 0 22px;">
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px;">
       <label for="plan-lv" style="font-size:15px;color:var(--ink-2);">客戶資產</label>
@@ -79,8 +79,10 @@
   function draw(){
     var i=idx(V);
     out.textContent=EN?(usd(V)+' · band '+band(i)):(wan(V)+'元｜級距 '+LV[i]); sl.setAttribute('aria-valuetext',EN?('Client assets '+usd(V)):('客戶資產 '+wan(V)+'元'));
-    var mx=0; M.forEach(function(m){ if(m.f) mx=Math.max(mx,m.f[i]); });
-    box.innerHTML=M.map(function(m){
+    // 2026-12-23 站主：只顯示這個資產金額能訂閱的模型（未達入門資產的不顯示）；邀請制的旗艦沒有資產門檻，照常顯示
+    var SHOW=M.filter(function(m){return m.invite||(!m.closed&&V>=m.min);});
+    var mx=0; SHOW.forEach(function(m){ if(m.f) mx=Math.max(mx,m.f[i]); });
+    box.innerHTML=SHOW.map(function(m){
       var s=status(m,i), head='<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px;font-size:15px;"><span style="color:var(--ink);font-weight:600;">'+m.code+' <span style="font-weight:400;color:var(--ink-2);">'+m.tier+'</span></span><span style="font-size:13.5px;color:'+s[1]+';">'+s[0]+'</span></div>';
       if(m.invite) return '<div style="margin:0 0 16px;">'+head+'<div style="display:flex;align-items:center;gap:10px;"><div style="height:20px;flex:1;border:1px dashed var(--line);"></div><span style="font-size:16px;font-weight:600;white-space:nowrap;color:var(--ink);">邀請制・不公開報價</span></div></div>';
       var w=Math.max(8,Math.round(m.f[i]/mx*100)), rate=(m.f[i]*12/V*100).toFixed(2);
