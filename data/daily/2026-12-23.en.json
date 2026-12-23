@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-23",
  "session": "2026-12-22",
- "generated": "2026-12-22T22:08:48Z",
+ "generated": "2026-12-23T01:07:46Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": -1.33,
    "prev_week": 27826.76,
    "wk": -1.07,
-   "note": "12/22 close 27,528.26 (vs. 12/21 close 27,897.92: -1.33%; vs. 12/18 close 27,826.76: -1.07%); this site's us.json (Yahoo Finance, session 2026-12-22, state = closed), read 12/23 06:10 Taipei; formula 27,528.26÷27,897.92−1."
+   "note": "12/22 close 27,528.26 (vs 12/21 close 27,897.92: -1.33%; vs 12/18 close 27,826.76: -1.07%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read at Taipei 12/23 06:10, rechecked unchanged at 09:01; formula 27,528.26÷27,897.92−1."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -4.57,
    "prev_week": 10194.41,
    "wk": -5.22,
-   "note": "12/22 close 9,662.64 (vs. 12/21 close 10,125.62: -4.57%; vs. 12/18 close 10,194.41: -5.22%); this site's us.json (Yahoo Finance, session 2026-12-22, state = closed), read 12/23 06:10 Taipei; formula 9,662.64÷10,125.62−1."
+   "note": "12/22 close 9,662.64 (vs 12/21 close 10,125.62: -4.57%; vs 12/18 close 10,194.41: -5.22%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read at Taipei 12/23 06:10, rechecked unchanged at 09:01; formula 9,662.64÷10,125.62−1."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": -0.42,
    "prev_week": 7301.33,
    "wk": 0.23,
-   "note": "12/22 close 7,318.07 (vs. 12/21 close 7,349.16: -0.42%; vs. 12/18 close 7,301.33: +0.23%); this site's us.json (Yahoo Finance, session 2026-12-22, state = closed), read 12/23 06:10 Taipei; formula 7,318.07÷7,349.16−1."
+   "note": "12/22 close 7,318.07 (vs 12/21 close 7,349.16: -0.42%; vs 12/18 close 7,301.33: +0.23%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read at Taipei 12/23 06:10, rechecked unchanged at 09:01; formula 7,318.07÷7,349.16−1."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": -0.04,
    "prev_week": 49574.63,
    "wk": 0.42,
-   "note": "12/22 close 49,781.23 (vs. 12/21 close 49,799.83: -0.04%; vs. 12/18 close 49,574.63: +0.42%); this site's us.json (Yahoo Finance, session 2026-12-22, state = closed), read 12/23 06:10 Taipei; formula 49,781.23÷49,799.83−1."
+   "note": "12/22 close 49,781.23 (vs 12/21 close 49,799.83: -0.04%; vs 12/18 close 49,574.63: +0.42%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read at Taipei 12/23 06:10, rechecked unchanged at 09:01; formula 49,781.23÷49,799.83−1."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": -0.7,
    "prev_week": 2687.17,
    "wk": -0.38,
-   "note": "12/22 close 2,676.87 (vs. 12/21 close 2,695.66: -0.70%; vs. 12/18 close 2,687.17: -0.38%); this site's us.json (Yahoo Finance, session 2026-12-22, state = closed), read 12/23 06:10 Taipei; formula 2,676.87÷2,695.66−1."
+   "note": "12/22 close 2,676.87 (vs 12/21 close 2,695.66: -0.70%; vs 12/18 close 2,687.17: -0.38%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read at Taipei 12/23 06:10, rechecked unchanged at 09:01; formula 2,676.87÷2,695.66−1."
   },
   {
    "key": "IXIC",
@@ -56,16 +56,16 @@
    "chg": -1.08,
    "prev_week": 24888.18,
    "wk": -0.57,
-   "note": "12/22 close 24,745.98 (vs. 12/21 close 25,017.28: -1.08%; vs. 12/18 close 24,888.18: -0.57%); this site's us.json (Yahoo Finance, session 2026-12-22, state = closed), read 12/23 06:10 Taipei; formula 24,745.98÷25,017.28−1."
+   "note": "12/22 close 24,745.98 (vs 12/21 close 25,017.28: -1.08%; vs 12/18 close 24,888.18: -0.57%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read at Taipei 12/23 06:10, rechecked unchanged at 09:01; formula 24,745.98÷25,017.28−1."
   }
  ],
- "headline": "早上版：Taipei 12/23 06:10: US stocks closed 12/22 with the PHLX Semiconductor -4.57% (9,662.64÷10,125.62−1), Nasdaq-100 -1.33%, Nasdaq Composite -1.08%, S&P 500 -0.42%; the chip export-control bill awaits Trump's signature, a headline says S&P cut Nvidia's credit rating to AA-, and Nvidia closed -4.60%",
+ "headline": "早上版：Taipei 12/23 09:07 US close 12/22: SOX -4.57% (9,662.64÷10,125.62−1), Nasdaq-100 -1.33%, Nasdaq Composite -1.08%, S&P 500 -0.42%; headlines say Trump has doubts about the chip export control bill and has not committed to sign, Beijing threatens retaliation; TAIEX at 09:01 38,491.07 (-0.46%)",
  "summary": [
-  "① US close 12/22 (this site's us.json, read 12/23 06:10 Taipei): PHLX Semiconductor 9,662.64÷10,125.62−1 = -4.57%; Nasdaq-100 27,528.26÷27,897.92−1 = -1.33%; Nasdaq Composite 24,745.98÷25,017.28−1 = -1.08%; S&P 500 7,318.07÷7,349.16−1 = -0.42%; Russell 2000 2,676.87÷2,695.66−1 = -0.70%; Dow 49,781.23÷49,799.83−1 = -0.04%. The semiconductor index fell more than 2% and is flagged as a big-drop alert; the other five indices stayed within ±2%.",
+  "① US close 12/22 (this site's us.json, read at Taipei 12/23 06:10, rechecked unchanged at 09:01): PHLX Semiconductor 9,662.64÷10,125.62−1＝-4.57%; Nasdaq-100 27,528.26÷27,897.92−1＝-1.33%; Nasdaq Composite 24,745.98÷25,017.28−1＝-1.08%; S&P 500 7,318.07÷7,349.16−1＝-0.42%; Russell 2000 2,676.87÷2,695.66−1＝-0.70%; Dow 49,781.23÷49,799.83−1＝-0.04%. SOX is beyond -2% and flagged as a big move; the other five indices are within ±2%.",
   "② Stock closes (this site): Marvell 161.53 (-7.64%), Cadence 277.71 (-13.86%), AMD 475.64 (-5.80%), Lam Research 180.08 (-5.78%), Applied Materials 299.94 (-5.60%), ASML 1,350.00 (-4.16%), Nvidia 134.93 (-4.60%), Micron 773.91 (-3.26%), Broadcom 388.94 (-2.71%), TSMC ADR 347.12 (-3.05%); Meta 732.04 (+1.32%), Amazon 272.83 (+1.19%), Eli Lilly 1,321.91 (+0.57%), Apple 341.54 (-0.14%), Microsoft 458.91 (+0.03%). Losses were concentrated in AI chips, equipment and memory; big platform stocks were flat or slightly up.",
-  "③ Causes (mostly headlines only; article bodies were not read): a headline says chip stocks fell after the House passed a bill tightening AI export controls (CNBC); an Anue headline (Taipei 12/23 01:41) says S&P cut Nvidia's credit rating to AA-, named two major risks and did not rule out further cuts; a CNBC headline gives the reason as potential export violations and lack of executive oversight; the Dutch prime minister and ASML object to the new US law (Anue headline). None of these bodies were read; old and new ratings and outlook follow the headlines and were not verified independently. The bill passed the House 331 to 0 on 12/21 and awaits Trump's signature (verified in the previous edition).",
-  "④ Rates, commodities and data (this site, Taipei 12/23 06:10): 10-year yield 5.011% (previous close 5.01); WTI 84.51 (+3.14%), Brent 91.43 (+0.90%), gold 3,614.0 (-0.60%), US Dollar Index 106.131 (-0.03%), VIX 17.35 (previous close 17.0), bitcoin 47,938 (+6.57%; no cause found). Anue headline: US December consumer confidence plunged 10.2 points, worse than the most pessimistic forecast (headline only). TAIEX closed 12/22 at 38,667.49 (-2.16%, this site's tw.json).",
-  "⑤ Next: on 12/23 (Wednesday), per Schaeffer's week-ahead (written 12/17; dates may change), the third estimate of Q3 GDP, durable goods orders, personal income and outlays, the PCE price index (November) and new home sales are due; no consensus forecasts were found. On 12/24 US markets close early (13:00 Eastern); 12/25 is a holiday. No verifiable article text was found for the 12/22 closes of Asian markets or foreign net buying of Taiwan stocks, so no estimates are given. As of Taipei 12/23 06:10 the bodies of CNBC and Anue articles could not be read, so the causes above cite headlines only."
+  "③ Causes (mostly headline only, body unread): headline says the House passed a bill tightening AI export controls and chip stocks fell (CNBC); Anue headline (Taipei 12/23 01:41) says S&P cut Nvidia's rating to AA-, cites two major risks, and does not rule out another downgrade; CNBC headline says the reason is potential export violations and weak executive oversight; the Dutch prime minister and ASML object to the new US law (Anue headline). Body of these stories unread; old and new ratings and outlook follow the headlines and were not checked by us. The bill passed the House 331 to 0 on 12/21 and awaits Trump's signature (verified in the previous edition). New at Taipei 12/23 09:07 (headline only): Anue says Trump questions the chip export control bill, warns chip stocks could fall sharply and has not committed to sign; Economic Daily News says US index futures rebounded; TVBS says Beijing threatens retaliation; CNBC headline \"Trump leaves open whether he'll sign AI chip export control bill\". Bodies unread (the CNBC page also failed to load this edition).",
+  "④ Rates, commodities and data (this site, Taipei 12/23 06:10): 10-year yield 5.011% (previous close 5.01); WTI 84.51 (+3.14%), Brent 91.43 (+0.90%), gold 3,614.0 (-0.60%), dollar index 106.131 (-0.03%), VIX 17.35 (previous close 17.0), bitcoin 47,938 (+6.57%, reason not found). Anue headline: US consumer confidence for December plunged 10.2 points, worse than the most pessimistic forecast (headline only). TAIEX closed 12/22 at 38,667.49 (-2.16%, this site's tw.json). This site's quotes at Taipei 12/23 09:01: WTI 84.33 (+2.92%, 84.33÷81.94−1), gold 3,620.8 (-0.42%), dollar index 106.102 (-0.05%), USD/TWD 33.067 (+0.16%); after-hours QQQ 670.20 (-1.15%, 670.2÷677.99−1, not a close), SPY 729.05 (-0.33%). BigGo headline says a Middle East attack sent oil sharply higher (body unread).",
+  "⑤ Next: 12/23 (Wed), per Schaeffer's weekly preview (12/17 article, dates may change): third-quarter GDP third estimate, durable goods orders, personal income and spending, PCE price index (November) and new home sales; no consensus forecast found. 12/24 US markets close early (13:00 ET), 12/25 closed. Asian market closes for 12/22 and Taiwan foreign investor net buying/selling: no verifiable body text found, not estimated. As of Taipei 12/23 06:10 the bodies of CNBC and Anue stories could not be read, so the causes above cite headlines only. TAIEX at 09:01 on 12/23: 38,491.07 (-0.46%, 38,491.07÷38,667.49−1, this site's tw.json, early in the session, not a close); foreign investor net buying/selling not yet published, not found."
  ],
  "week_path": {
   "dates": [
@@ -254,7 +254,7 @@
  "big_move": {
   "threshold": 2,
   "triggered": true,
-  "intro": "Morning edition (Taipei 12/23 06:10): US stocks closed 12/22 with the PHLX Semiconductor -4.57% (9,662.64÷10,125.62−1), beyond 2%; Nasdaq-100 -1.33%, Nasdaq Composite -1.08%, S&P 500 -0.42%, Russell 2000 -0.70% and Dow -0.04% were all within 2%. The probabilities of the top three drivers below are this site's subjective estimates weighted by news evidence (totaling 100%), not statistical inference; some sources were read as headlines only, as noted item by item.",
+  "intro": "Morning edition (Taipei 12/23 09:07): US closed 12/22 and SOX -4.57% (9,662.64÷10,125.62−1) is beyond 2%; the other five indices are within 2%. After-hours QQQ -1.15% (not a close, estimate). The top-three cause probabilities below are this site's subjective estimate from the weight of news evidence (total 100%), not statistical inference; sources read only as headlines are marked item by item.",
   "causes": [
    {
     "p": 50,
@@ -263,14 +263,15 @@
      "TipRanks (updated 12/22 10:04 UTC, verified in the previous edition): Nvidia, AMD and Broadcom fell pre-market as Congress sent the export-control modernization bill (S.6088) to Trump; the House passed it 331 to 0 on 12/21 after earlier Senate passage. It tightens controls on AI chip exports to China and adds licensing rules for remote use of restricted compute",
      "StockTitan (updated 12/22 09:11 Eastern, verified in the previous edition): the bill also tightens sales of chipmaking equipment to China",
      "This site's us.json (12/22 close, read 12/23 06:10 Taipei): Marvell 161.53 (-7.64%), AMD 475.64 (-5.80%), Lam Research 180.08 (-5.78%), Applied Materials 299.94 (-5.60%), ASML 1,350.00 (-4.16%), Nvidia 134.93 (-4.60%), Broadcom 388.94 (-2.71%), Micron 773.91 (-3.26%), TSMC ADR 347.12 (-3.05%); Apple, Microsoft, Meta and Amazon were flat or slightly up, with losses concentrated in chip and equipment stocks",
-     "Headlines (this site's news.json, Taipei 12/23 01:45): CNBC “Chip stocks fall after House passes bill tightening AI export controls”; Anue “Even allies oppose the new US chip law: what did the Dutch prime minister and ASML say?” and “Trump hasn't signed yet, but chip stocks are already tumbling”. Headlines only"
+     "Headlines (this site's news.json, Taipei 12/23 01:45): CNBC “Chip stocks fall after House passes bill tightening AI export controls”; Anue “Even allies oppose the new US chip law: what did the Dutch prime minister and ASML say?” and “Trump hasn't signed yet, but chip stocks are already tumbling”. Headlines only",
+     "Headlines (this site's news.json, Taipei 12/23 09:07): Anue \"Trump questions chip export control bill! Warns chip stocks may plunge, no commitment to sign\", CNBC \"Trump leaves open whether he'll sign AI chip export control bill\"; TVBS says Beijing threatens retaliation. Headlines only"
     ],
     "tags": [
      "pol",
      "tech",
      "trade"
     ],
-    "counter": "The bill passed at 16:33 Eastern on 12/21, and the semiconductor index fell only 0.67% at the 12/21 close, so the bill is not entirely new news and explains only part of the decline. It has not been signed, and neither report gives a concrete revenue impact for individual companies."
+    "counter": "The bill passed at 16:33 ET on 12/21, and at the 12/21 close SOX was down only 0.67%, so the bill is not brand-new news and explains only part of the drop. The bill is unsigned, and neither report states a specific revenue impact on any company. Trump's 12/23 remarks exist only as headlines; what he said and whether there is a deadline were not read."
    },
    {
     "p": 30,
@@ -462,7 +463,46 @@
  },
  "events": [
   {
-   "cat": "Added in the morning edition (Taipei 12/23 06:10) (US stocks closed 12/22; items marked “headline” were read as headlines only, bodies unread)",
+   "cat": "Morning edition (Taipei 12/23 09:07) additions (US closed 12/22; Asia in session; items marked \"headline\" were read as headlines only, body unread)",
+   "items": [
+    "Headlines (headline only): Anue (Taipei 12/23 07:46) \"Trump questions chip export control bill! Warns chip stocks may plunge, no commitment to sign\"; Economic Daily News (08:09) \"US index futures rebound, Trump says he has doubts about chip control bill, worries about stock crash and harm to US chip industry\"; CNBC (06:38) \"Trump leaves open whether he'll sign AI chip export control bill\". Bodies of all three unread, so his exact words and any signing deadline are unknown.",
+    "Headlines (headline only): TVBS (Taipei 12/23 08:31) \"US-China chip war may flare again, Beijing threatens retaliation\"; Anue (08:10) \"Trump singles out TSMC, predicts US will make 50% of the world's chips\". Bodies unread; no specific Beijing measure found.",
+    "Headlines (headline only): BigGo Finance (Taipei 12/23 07:55) says US index futures edged up, the Fed's inflation gauge is due, and a Middle East attack sent oil sharply higher; Fubon Net (08:19) says futures rose slightly after Tuesday's close. Futures levels not found.",
+    "This site's quotes (Taipei 12/23 09:01): WTI 84.33 (+2.92%, 84.33÷81.94−1), Brent 91.35 (+0.82%), gold 3,620.8 (-0.42%), dollar index 106.102 (-0.05%), 10-year yield 5.011% (last quote Taipei 03:59); after-hours QQQ 670.20 (-1.15%, not a close), SPY 729.05 (-0.33%), SOXQ 76.28 (+0.29%, 76.28÷76.06−1, after-hours).",
+    "This site's tw.json (Taipei 12/23 09:01, early in the session, not a close): TAIEX 38,491.07 (-0.46%, 38,491.07÷38,667.49−1); MediaTek 3,730.0 (0.00%), Nanya Technology 298.5 (+3.47%). Foreign investor net buying/selling for 12/22 and today: not found.",
+    "Not found: today's intraday figures for Japan, South Korea and China stocks, and European stocks; no verifiable body text was read in this edition, not estimated. The release time and consensus for 12/23 (Wed) PCE and GDP: no new data found, carrying over the previous edition's weekly preview (dates may change)."
+   ],
+   "tags": [
+    [
+     "pol",
+     "tech",
+     "trade"
+    ],
+    [
+     "pol",
+     "trade",
+     "tech"
+    ],
+    [
+     "mkt",
+     "oil"
+    ],
+    [
+     "usd",
+     "fx",
+     "oil",
+     "cmdty"
+    ],
+    [
+     "mkt"
+    ],
+    [
+     "intl"
+    ]
+   ]
+  },
+  {
+   "cat": "Previous edition: Morning edition (Taipei 12/23 06:10) additions (US closed 12/22; items marked \"headline\" were read as headlines only, body unread)",
    "items": [
     "This site's us.json (12/22 close, state = closed): PHLX Semiconductor 9,662.64÷10,125.62−1 = -4.57%; Nasdaq-100 27,528.26÷27,897.92−1 = -1.33%; Nasdaq Composite 24,745.98÷25,017.28−1 = -1.08%; S&P 500 7,318.07÷7,349.16−1 = -0.42%; Russell 2000 2,676.87÷2,695.66−1 = -0.70%; Dow 49,781.23÷49,799.83−1 = -0.04%. The semiconductor index fell more than 2% and is flagged as a big-drop alert.",
     "This site's us.json (stock closes): Cadence 277.71 (-13.86%), Marvell 161.53 (-7.64%), AMD 475.64 (-5.80%), Lam Research 180.08 (-5.78%), Applied Materials 299.94 (-5.60%), ASML 1,350.00 (-4.16%), Nvidia 134.93 (-4.60%), Anthropic 137.85 (-7.17%), Micron 773.91 (-3.26%), TSMC ADR 347.12 (-3.05%); Meta 732.04 (+1.32%), Amazon 272.83 (+1.19%), Berkshire 584.00 (+1.08%).",
@@ -671,7 +711,7 @@
   }
  ],
  "mega": {
-  "intro": "Morning edition (Taipei 12/23 06:10): px and the 1-day column are the 12/22 close (this site's us.json, vs. the 12/21 close); market caps are carried over from the previous edition (estimated).",
+  "intro": "Morning edition (Taipei 12/23 09:07); px and daily change columns are still the 12/22 close: px and daily change are the 12/22 close (this site's us.json, vs 12/21 close); market cap carried over from the previous edition (estimate).",
   "wk_label": "12/22 close, 1 day (vs. 12/21 close)",
   "rows": [
    {
@@ -699,7 +739,7 @@
     "cap": "About 3.04 trillion (carried over from the previous edition, estimated)",
     "px": "134.93",
     "wk": "-4.60%",
-    "news": "Morning edition (Taipei 12/23 06:10): 12/22 close 134.93 (-4.60%, this site's us.json). Headlines: Anue (Taipei 12/23 01:41) says S&P cut Nvidia's rating to AA-, named two major risks and did not rule out further cuts; a CNBC headline gives the reason as potential export violations and lack of executive oversight; another headline says some AI chips are rent-only, not for sale. Headlines only. Previous edition: morning edition (Taipei 12/23 03:07): intraday on this site (not the close) 135.58 (-4.14%). Headlines: CNBC says S&P cut Nvidia's credit rating (on potential export violations and lack of executive oversight); Anue says the cost of default protection jumped over 60%; another headline says Jensen Huang discussed succession and that some AI chips are rent-only. Headlines only.",
+    "news": "Morning edition (Taipei 12/23 09:07): Headlines: Anue says Trump questions the chip export control bill and has not committed to sign; TVBS says Beijing threatens retaliation (headline only). After-hours QQQ -1.15% (not a close). Previous edition: Morning edition (Taipei 12/23 06:10): 12/22 close 134.93 (-4.60%, this site's us.json). Headlines: Anue (Taipei 12/23 01:41) says S&P cut Nvidia's rating to AA-, cites two major risks, does not rule out another downgrade; CNBC headline says the reason is potential export violations and weak executive oversight; another headline says some AI chips are leased, not sold. Headline only. Previous edition: Morning edition (Taipei 12/23 03:07): this site's intraday (not a close) 135.58 (-4.14%). Headlines: CNBC says S&P cut Nvidia's rating (potential export violations and weak executive oversight); Anue says default-hedging costs jumped over 60%; another headline says Jensen Huang discussed succession and some AI chips are leased, not sold. Headline only.",
     "impact": "The export-control bill awaits signature and a headline says the rating was cut to AA-; export compliance and oversight are risks, and the revenue impact was not read in any article body.",
     "win": [
      "NVDA",
@@ -968,34 +1008,34 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "US Dollar Index 106.131 (-0.03%, this site, Taipei 12/23 06:10): no spike, so it does not fit a dollar spike or a panic dash for cash",
-   "US stocks saw chip stocks alone slump: PHLX Semiconductor -4.57%, Nasdaq-100 -1.33%, S&P 500 -0.42%, Dow -0.04%; gold 3,614.0 (-0.60%), WTI 84.51 (+3.14%)",
+   "Dollar index 106.102 (-0.05%, this site, Taipei 12/23 09:01), no sharp rise, so it does not fit a dollar spike or a cash panic",
+   "US stocks fell on chips alone: SOX -4.57%, Nasdaq-100 -1.33%, S&P 500 -0.42%, Dow -0.04%; gold 3,620.8 (-0.42%), WTI 84.33 (+2.92%)",
    "The S&P and Dow fell only slightly, so this is not capital leaving USD assets; it is classed as a decline not driven by the dollar"
   ],
   "twd_reasons": [],
   "holders": {
-   "etf": "Nasdaq-100 closed 12/22 at -1.33% and the semiconductor index at -4.57%; USD/TWD 33.09 (-0.04%) barely moved, so the TWD return follows the USD asset and almost the whole decline shows up in TWD terms.",
-   "usd": "USD/TWD 33.09 (-0.04%, this site, Taipei 12/23 06:10): the TWD value of USD deposits is almost unchanged.",
-   "tw": "TAIEX closed 12/22 at 38,667.49 (-2.16%, this site, Taipei 13:31); how Taiwan's semiconductor stocks open on 12/23 depends on this US close."
+   "etf": "Nasdaq-100 closed -1.33% and SOX -4.57% on 12/22; USD/TWD 33.067 (+0.16%, this site, Taipei 12/23 09:01), the Taiwan dollar slightly weaker, so returns converted to Taiwan dollars are very slightly better than the US-dollar returns.",
+   "usd": "USD/TWD 33.067 (+0.16%); US-dollar deposits convert to slightly more Taiwan dollars.",
+   "tw": "TAIEX at 09:01 on 12/23: 38,491.07 (-0.46%, early in the session, not a close); closed 12/22 at 38,667.49 (-2.16%)."
   },
   "foreign": null,
-  "asof": "2026-12-22T22:08:48Z",
+  "asof": "2026-12-23T01:07:46Z",
   "data": {
    "dxy": {
-    "v": 106.126,
+    "v": 106.124,
     "prev": 106.16,
     "wk": 106.29,
     "d1": -0.03,
-    "w1": -0.15,
-    "t": "2026-12-22T21:57:59Z"
+    "w1": -0.16,
+    "t": "2026-12-23T00:57:34Z"
    },
    "usdtwd": {
-    "v": 33.09,
-    "prev": 33.1038,
+    "v": 33.065,
+    "prev": 33.0157,
     "wk": 33.0989,
-    "d1": -0.04,
-    "w1": -0.03,
-    "t": "2026-12-22T22:05:38Z"
+    "d1": 0.15,
+    "w1": -0.1,
+    "t": "2026-12-23T01:07:36Z"
    },
    "us10y": {
     "v": 5.011,
@@ -1006,20 +1046,20 @@
     "t": "2026-12-22T19:59:54Z"
    },
    "gold": {
-    "v": 3616.2,
+    "v": 3620.0,
     "prev": 3635.9,
     "wk": 3677.9,
-    "d1": -0.54,
-    "w1": -1.68,
-    "t": "2026-12-22T21:57:39Z"
+    "d1": -0.44,
+    "w1": -1.57,
+    "t": "2026-12-23T00:57:30Z"
    },
    "wti": {
-    "v": 84.54,
+    "v": 84.33,
     "prev": 81.94,
     "wk": 81.25,
-    "d1": 3.17,
-    "w1": 4.05,
-    "t": "2026-12-22T21:58:01Z"
+    "d1": 2.92,
+    "w1": 3.79,
+    "t": "2026-12-23T00:57:29Z"
    },
    "ndx": {
     "v": 27528.256,
@@ -1027,7 +1067,7 @@
     "wk": 27826.76,
     "d1": -1.33,
     "w1": -1.07,
-    "t": "2026-12-22T22:08:01Z"
+    "t": "2026-12-22T22:15:59Z"
    },
    "spx": {
     "v": 7318.07,
@@ -1043,36 +1083,22 @@
     "wk": 10194.41,
     "d1": -4.57,
     "w1": -5.22,
-    "t": "2026-12-22T22:07:59Z"
+    "t": "2026-12-22T22:15:59Z"
    },
    "twii": {
-    "v": 38667.49,
-    "prev": 39520.69,
+    "v": 38283.02,
+    "prev": 38667.49,
     "wk": null,
-    "d1": -2.16,
+    "d1": -0.99,
     "w1": null,
-    "t": "2026-12-22T05:31:00Z"
+    "t": "2026-12-23T01:07:35Z"
    },
-   "ndx_now": {
-    "d1": -1.14,
-    "etf": "QQQ",
-    "phase": "盤後",
-    "px": 670.25,
-    "base": 677.99,
-    "t": "2026-12-22T22:08:01Z"
-   },
-   "spx_now": {
-    "d1": -0.34,
-    "etf": "SPY",
-    "phase": "盤後",
-    "px": 729.0,
-    "base": 731.48,
-    "t": "2026-12-22T22:07:54Z"
-   }
+   "ndx_now": null,
+   "spx_now": null
   }
  },
  "plain": {
-  "one": "US chip stocks slumped at the 12/22 close, with the PHLX Semiconductor -4.57%; the new chip export law awaits Trump's signature, and a headline says Nvidia's credit rating was cut to AA-.",
+  "one": "US chip stocks fell sharply at the 12/22 close, SOX -4.57%; headlines say Trump has doubts about the new chip export law and has not committed to sign.",
   "chains": [
    {
     "kind": "Industry",
@@ -1118,10 +1144,6 @@
     "plain": "Nvidia is the biggest seller of AI chips. The bill passed by the House tightens chip exports to China and Trump has not signed it yet; a headline says S&P lowered Nvidia's credit score to AA-. Nvidia closed -4.60% on Dec 22 (this site).",
     "steps": [
      {
-      "t": "Dec 17: Lutnick testifies that the Nvidia sales ban works like the entity list (headline)",
-      "tag": "報導"
-     },
-     {
       "t": "Dec 17: the Senate asks Nvidia's chairman and 4 others, 5 people in all, to testify within 6 weeks (headline)",
       "tag": "報導"
      },
@@ -1142,13 +1164,17 @@
       "tag": "已查"
      },
      {
+      "t": "12/23 Trump questions the bill, no commitment to sign (Anue, CNBC headlines)",
+      "tag": "報導"
+     },
+     {
       "t": "US export controls get stricter and Taiwan's shipments are affected",
       "tag": "推演"
      }
     ],
     "now": 6,
     "stop": "The board testimony brings no new revelations and the new rules are not extended to more chips",
-    "watch": "Whether Trump signs; the Senate testimony date within 6 weeks"
+    "watch": "Whether and when Trump signs; Beijing's response; the Senate hearing within 6 weeks"
    },
    {
     "kind": "Global politics",
@@ -1276,6 +1302,22 @@
   {
    "t": "Anue headline: Even allies oppose the new US chip law (headline only)",
    "u": "https://news.cnyes.com/news/id/6702020"
+  },
+  {
+   "t": "Anue: Trump questions chip export control bill (headline)",
+   "u": "https://news.cnyes.com/news/id/6702131"
+  },
+  {
+   "t": "Anue: Trump singles out TSMC (headline)",
+   "u": "https://news.cnyes.com/news/id/6702135"
+  },
+  {
+   "t": "CNBC: Trump leaves open whether he'll sign AI chip export control bill (headline)",
+   "u": "https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html"
+  },
+  {
+   "t": "This site's live snapshots us.json, tw.json, news.json (read at Taipei 12/23 09:01)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/news.json"
   }
  ],
  "lang": "en"
