@@ -1,11 +1,13 @@
 {
  "schema": "bnasdaq-macro-status/1",
- "checked": "2026-12-23T11:02:04Z",
- "ok": true,
+ "checked": "2026-12-23T13:45:46Z",
+ "ok": false,
  "n_series": 126,
- "failed": [],
+ "failed": [
+  "T5YFFM"
+ ],
  "last_ok": "2026-12-23T11:02:04Z",
- "note": "",
+ "note": "有數列抓不到，沿用舊檔",
  "frozen": null,
  "data_at": "2026-12-22T21:13:22Z",
  "obs": {
