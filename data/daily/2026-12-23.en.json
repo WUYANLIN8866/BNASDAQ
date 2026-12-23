@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-23",
  "session": "2026-12-22",
- "generated": "2026-12-23T10:03:01Z",
+ "generated": "2026-12-23T13:02:59Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": -1.33,
    "prev_week": 27826.76,
    "wk": -1.07,
-   "note": "12/22 close 27,528.26 (vs 12/21 close 27,897.92: -1.33%; vs 12/18 close 27,826.76: -1.07%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read at Taipei 12/23 06:10, rechecked unchanged at 09:01; formula 27,528.26÷27,897.92−1."
+   "note": "12/22 close 27,528.26 (vs 12/21 close 27,897.92: -1.33%; vs 12/18 close 27,826.76: -1.07%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read 06:10 Taipei 12/23, re-checked unchanged at 09:01; formula 27,528.26÷27,897.92−1.; Re-checked 12/23 21:01 Taipei: us.json mb.q close unchanged"
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -4.57,
    "prev_week": 10194.41,
    "wk": -5.22,
-   "note": "12/22 close 9,662.64 (vs 12/21 close 10,125.62: -4.57%; vs 12/18 close 10,194.41: -5.22%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read at Taipei 12/23 06:10, rechecked unchanged at 09:01; formula 9,662.64÷10,125.62−1."
+   "note": "12/22 close 9,662.64 (vs 12/21 close 10,125.62: -4.57%; vs 12/18 close 10,194.41: -5.22%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read 06:10 Taipei 12/23, re-checked unchanged at 09:01; formula 9,662.64÷10,125.62−1.; Re-checked 12/23 21:01 Taipei: us.json mb.q close unchanged"
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": -0.42,
    "prev_week": 7301.33,
    "wk": 0.23,
-   "note": "12/22 close 7,318.07 (vs 12/21 close 7,349.16: -0.42%; vs 12/18 close 7,301.33: +0.23%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read at Taipei 12/23 06:10, rechecked unchanged at 09:01; formula 7,318.07÷7,349.16−1."
+   "note": "12/22 close 7,318.07 (vs 12/21 close 7,349.16: -0.42%; vs 12/18 close 7,301.33: +0.23%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read 06:10 Taipei 12/23, re-checked unchanged at 09:01; formula 7,318.07÷7,349.16−1.; Re-checked 12/23 21:01 Taipei: us.json mb.q close unchanged"
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": -0.04,
    "prev_week": 49574.63,
    "wk": 0.42,
-   "note": "12/22 close 49,781.23 (vs 12/21 close 49,799.83: -0.04%; vs 12/18 close 49,574.63: +0.42%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read at Taipei 12/23 06:10, rechecked unchanged at 09:01; formula 49,781.23÷49,799.83−1."
+   "note": "12/22 close 49,781.23 (vs 12/21 close 49,799.83: -0.04%; vs 12/18 close 49,574.63: +0.42%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read 06:10 Taipei 12/23, re-checked unchanged at 09:01; formula 49,781.23÷49,799.83−1.; Re-checked 12/23 21:01 Taipei: us.json mb.q close unchanged"
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": -0.7,
    "prev_week": 2687.17,
    "wk": -0.38,
-   "note": "12/22 close 2,676.87 (vs 12/21 close 2,695.66: -0.70%; vs 12/18 close 2,687.17: -0.38%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read at Taipei 12/23 06:10, rechecked unchanged at 09:01; formula 2,676.87÷2,695.66−1."
+   "note": "12/22 close 2,676.87 (vs 12/21 close 2,695.66: -0.70%; vs 12/18 close 2,687.17: -0.38%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read 06:10 Taipei 12/23, re-checked unchanged at 09:01; formula 2,676.87÷2,695.66−1.; Re-checked 12/23 21:01 Taipei: us.json mb.q close unchanged"
   },
   {
    "key": "IXIC",
@@ -56,12 +56,12 @@
    "chg": -1.08,
    "prev_week": 24888.18,
    "wk": -0.57,
-   "note": "12/22 close 24,745.98 (vs 12/21 close 25,017.28: -1.08%; vs 12/18 close 24,888.18: -0.57%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read at Taipei 12/23 06:10, rechecked unchanged at 09:01; formula 24,745.98÷25,017.28−1."
+   "note": "12/22 close 24,745.98 (vs 12/21 close 25,017.28: -1.08%; vs 12/18 close 24,888.18: -0.57%); this site's us.json (Yahoo Finance, session 2026-12-22, state=closed), read 06:10 Taipei 12/23, re-checked unchanged at 09:01; formula 24,745.98÷25,017.28−1.; Re-checked 12/23 21:01 Taipei: us.json mb.q close unchanged"
   }
  ],
- "headline": "晚上版：Taipei 12/23 18:01 US pre-market (estimate, not a close) QQQ -0.04%, SPY +0.07%, SOXX -0.69%, all within ±2%; US 12/22 close: PHLX Semiconductor -4.57%, Nasdaq-100 -1.33%, S&P 500 -0.42%; TAIEX closed 12/23 at 37,271.13 (-3.61%)",
+ "headline": "晚上版：12/23 21:01 Taipei, US pre-market (estimate, not the close): QQQ +0.04%, SPY +0.16%, SOXX -0.86%, all within ±2%; US 12/22 close: SOX -4.57%, Nasdaq-100 -1.33%, S&P -0.42%; PCE is released tonight at 21:30",
  "summary": [
-  "New in the evening edition (Taipei 12/23 18:01): US pre-market (not a close, estimate, this site's us.json mb.x, Taipei 12/23 18:00): QQQ 668.91÷669.19−1＝-0.04%, SPY 729.21÷728.7−1＝+0.07%, SOXX 139.64÷140.61−1＝-0.69%, DIA 498.55÷497.12−1＝+0.29%, IWM 265.97÷265.58−1＝+0.15%, SOXQ 75.53÷76.06−1＝-0.70%; all six estimates are within ±2%. Single stocks pre-market (not a close, estimate, thin volume): Nvidia 134.88 (-0.04%); AMD 471.9 (-0.79%); Broadcom 387.2 (-0.45%); Micron 773.81 (-0.01%); Applied Materials 297.5 (-0.82%); Lam Research 178.5 (-0.88%); Marvell 159.99 (-0.95%); Apple 341.58 (+0.01%); Microsoft 459.1 (+0.04%); Meta 734.0 (+0.27%); Amazon 273.3 (+0.17%); Tesla 390.77 (-0.35%); TSMC ADR 340.14 (-2.00%, 340.14÷347.09−1) (this site's us.json mb.x / mb.q). Taiwan closed at 13:30: TAIEX 37,271.13÷38,667.49−1＝-3.61% (this site's tw.json). Foreign investor net buy/sell for 12/23 not found; today's figures for Japan, Korea, China, Hong Kong and Europe were not found in this edition and are not estimated. Tonight (US Eastern) PCE inflation data is due (CMoney and BiyaPay headlines mention it, headline only; consensus forecast not found). US index closes are still 12/22: PHLX Semiconductor -4.57% is beyond 2%, the other five are within ±2%. Previous edition: Afternoon edition (Taipei 12/23 15:01) new: TAIEX 12/23 close 37,271.13÷38,667.49−1＝-3.61% (down 1,396.36 points; CNA 13:51 and 14:14 stories, this site tw.json close at 13:36). Electronics index -4.28%, OTC index -4.63%, financials -1%; turnover NT$708.114 billion (CNA 14:14); TSMC 2,065 (-80, -3.73%), market value down NT$2.07 trillion to NT$53.55 trillion (CNA); Economic Daily says 825 listed and 563 OTC stocks fell. Of 2,292 quotes on this site, 1,703 fell, 475 rose, 114 were flat. US pre-market (not the close, estimated, this site us.json mb.x, Taipei 15:00): QQQ 666.28÷669.19−1＝-0.43%, SPY 727.28÷728.7−1＝-0.19%, SOXX 138.92÷140.61−1＝-1.20%, DIA 497.28÷497.12−1＝+0.03%, IWM 265.41÷265.58−1＝-0.06%. Previous edition: Afternoon edition (Taipei 12/23 12:01) new: TAIEX 37,320.57÷38,667.49−1＝-3.48% (this site tw.json, intraday, not the close); TSMC 2,060.0 (-3.96%), MediaTek 3,520.0 (-5.63%), Delta Electronics 1,005.0 (-5.19%), 3711 ASE Technology 499.5 (-5.75%), 0050 87.2 (-3.59%). Of 2,225 quotes on this site, 1,640 fell, 446 rose, 139 were flat. US overnight session (not the close, estimated): QQQ 665.45÷669.19−1＝-0.56%, SPY 726.9÷728.7−1＝-0.25%, SOXX 138.22÷140.61−1＝-1.70% (this site us.json mb.x). Foreign investors' net buy/sell not yet released, not found. ①US close 12/22 (this site us.json, read Taipei 12/23 06:10, rechecked unchanged 09:01): PHLX Semiconductor 9,662.64÷10,125.62−1＝-4.57%; Nasdaq-100 27,528.26÷27,897.92−1＝-1.33%; Nasdaq Composite 24,745.98÷25,017.28−1＝-1.08%; S&P 500 7,318.07÷7,349.16−1＝-0.42%; Russell 2000 2,676.87÷2,695.66−1＝-0.70%; Dow 49,781.23÷49,799.83−1＝-0.04%. The semiconductor index fell more than 2%, flagged as a big-drop alert; the other five indices were within ±2%.",
+  "Evening edition (12/23 21:01 Taipei) additions: US pre-market (not the close, estimate, this site's us.json mb.x, 21:00 Taipei) QQQ +0.04%, SPY +0.16%, SOXX -0.86%, DIA +0.32%, IWM +0.25%, all within ±2%; PCE is released at 21:30. Previous edition: Evening edition (12/23 18:01 Taipei) additions: US pre-market (not the close, estimate, this site's us.json mb.x, 18:00 Taipei 12/23): QQQ 668.91÷669.19−1＝-0.04%, SPY 729.21÷728.7−1＝+0.07%, SOXX 139.64÷140.61−1＝-0.69%, DIA 498.55÷497.12−1＝+0.29%, IWM 265.97÷265.58−1＝+0.15%, SOXQ 75.53÷76.06−1＝-0.70%; all six index estimates are within ±2%. Single stocks pre-market (not the close, estimate, thin volume): Nvidia 134.88 (-0.04%); AMD 471.9 (-0.79%); Broadcom 387.2 (-0.45%); Micron 773.81 (-0.01%); Applied Materials 297.5 (-0.82%); Lam Research 178.5 (-0.88%); Marvell 159.99 (-0.95%); Apple 341.58 (+0.01%); Microsoft 459.1 (+0.04%); Meta 734.0 (+0.27%); Amazon 273.3 (+0.17%); Tesla 390.77 (-0.35%); TSMC ADR 340.14 (-2.00%, 340.14÷347.09−1) (this site's us.json mb.x / mb.q). Taiwan stocks closed at 13:30; TAIEX 37,271.13÷38,667.49−1＝-3.61% (this site's tw.json); foreign investors' 12/23 net buy/sell not found, and today's figures for Japan, Korea, China, Hong Kong and Europe were not found in this edition; not estimated. US PCE inflation data tonight, US Eastern time (mentioned in CMoney and BiyaPay headlines, headline only; consensus forecast not found). The six US index closes are still 12/22: SOX -4.57% is beyond 2%, the other five are within ±2%. Previous edition: Afternoon edition (12/23 15:01 Taipei) additions: TAIEX 12/23 close 37,271.13÷38,667.49−1＝-3.61% (down 1,396.36 points; Central News Agency 13:51 and 14:14 stories, this site's tw.json 13:36 close). Electronics index -4.28%, OTC index -4.63%, financials -1%; turnover NT$708.114 billion (CNA 14:14); TSMC 2,065 (-80, -3.73%), market cap down NT$2.07 trillion to NT$53.55 trillion (CNA); Economic Daily News says 825 listed and 563 OTC stocks fell. Of 2,292 quotes on this site, 1,703 fell, 475 rose, 114 were flat. US pre-market (not the close, estimate, this site's us.json mb.x, 15:00 Taipei): QQQ 666.28÷669.19−1＝-0.43%, SPY 727.28÷728.7−1＝-0.19%, SOXX 138.92÷140.61−1＝-1.20%, DIA 497.28÷497.12−1＝+0.03%, IWM 265.41÷265.58−1＝-0.06%. Previous edition: Afternoon edition (12/23 12:01 Taipei) additions: TAIEX 37,320.57÷38,667.49−1＝-3.48% (this site's tw.json, mid-session, not the close); TSMC 2,060.0 (-3.96%), MediaTek 3,520.0 (-5.63%), Delta Electronics 1,005.0 (-5.19%), 3711 ASE Technology 499.5 (-5.75%), 0050 87.2 (-3.59%). Of 2,225 quotes on this site, 1,640 fell, 446 rose, 139 were flat. US overnight session (not the close, estimate): QQQ 665.45÷669.19−1＝-0.56%, SPY 726.9÷728.7−1＝-0.25%, SOXX 138.22÷140.61−1＝-1.70% (this site's us.json mb.x). Foreign investors' net buy/sell not yet published; not found. ① US 12/22 close (this site's us.json, read 06:10 Taipei 12/23, re-checked unchanged at 09:01): PHLX Semiconductor 9,662.64÷10,125.62−1＝-4.57%; Nasdaq-100 27,528.26÷27,897.92−1＝-1.33%; Nasdaq Composite 24,745.98÷25,017.28−1＝-1.08%; S&P 500 7,318.07÷7,349.16−1＝-0.42%; Russell 2000 2,676.87÷2,695.66−1＝-0.70%; Dow 49,781.23÷49,799.83−1＝-0.04%. SOX is beyond -2% and is flagged as a sharp-drop warning; the other five indices are within ±2%.",
   "② Stock closes (this site): Marvell 161.53 (-7.64%), Cadence 277.71 (-13.86%), AMD 475.64 (-5.80%), Lam Research 180.08 (-5.78%), Applied Materials 299.94 (-5.60%), ASML 1,350.00 (-4.16%), Nvidia 134.93 (-4.60%), Micron 773.91 (-3.26%), Broadcom 388.94 (-2.71%), TSMC ADR 347.12 (-3.05%); Meta 732.04 (+1.32%), Amazon 272.83 (+1.19%), Eli Lilly 1,321.91 (+0.57%), Apple 341.54 (-0.14%), Microsoft 458.91 (+0.03%). Losses were concentrated in AI chips, equipment and memory; big platform stocks were flat or slightly up.",
   "③ Causes (mostly headline only, body unread): headline says the House passed a bill tightening AI export controls and chip stocks fell (CNBC); Anue headline (Taipei 12/23 01:41) says S&P cut Nvidia's rating to AA-, cites two major risks, and does not rule out another downgrade; CNBC headline says the reason is potential export violations and weak executive oversight; the Dutch prime minister and ASML object to the new US law (Anue headline). Body of these stories unread; old and new ratings and outlook follow the headlines and were not checked by us. The bill passed the House 331 to 0 on 12/21 and awaits Trump's signature (verified in the previous edition). New at Taipei 12/23 09:07 (headline only): Anue says Trump questions the chip export control bill, warns chip stocks could fall sharply and has not committed to sign; Economic Daily News says US index futures rebounded; TVBS says Beijing threatens retaliation; CNBC headline \"Trump leaves open whether he'll sign AI chip export control bill\". Bodies unread (the CNBC page also failed to load this edition).",
   "Evening edition (Taipei 12/23 18:01) quotes from this site (Taipei 12/23 18:00, not a close): WTI 81.83 (-2.98%, 81.83÷84.34−1), Brent 88.5 (-5.75%, 88.5÷93.9−1), gold 3,618.8 (+0.32%), US Dollar Index 106.256 (+0.09%), USD/TWD 33.086 (+0.21%, 33.086÷33.0157−1), US 10-year yield 5.011% (previous close 5.010%, +0.001 percentage point), Bitcoin 47,017.73 (-2.01%, 47,017.73÷47,983.52−1), VIX 17.29 (previous close 17.0). The reason for the oil drop was not found. Previous edition: Afternoon edition (Taipei 12/23 15:01) quotes on this site: WTI 83.5 (-1.0%, 83.5÷84.34−1), Brent 90.2 (-3.94%, 90.2÷93.9−1), gold 3,610.5 (+0.09%, 3,610.5÷3,607.3−1), US dollar index 106.319 (+0.15%, 106.319÷106.16−1), USD/TWD 33.127 (+0.34%, 33.127÷33.0157−1), 10-year yield 5.011 (previous close 5.01), Bitcoin 47,267.13 (+5.08%, 47,267.13÷44,984.32−1), VIX 17.35. Previous edition: ④Rates, commodities and data (this site, Taipei 12/23 06:10): 10-year yield 5.011% (previous close 5.01); WTI 84.51 (+3.14%), Brent 91.43 (+0.90%), gold 3,614.0 (-0.60%), dollar index 106.131 (-0.03%), VIX 17.35 (previous close 17.0), Bitcoin 47,938 (+6.57%, reason not found). Anue headline: US December consumer confidence plunged 10.2 points, worse than the most pessimistic forecast (headline only). TAIEX closed 38,667.49 on 12/22 (-2.16%, this site tw.json). Taipei 12/23 09:01 quotes on this site: WTI 84.33 (+2.92%, 84.33÷81.94−1), gold 3,620.8 (-0.42%), dollar index 106.102 (-0.05%), USD/TWD 33.067 (+0.16%); after-hours QQQ 670.20 (-1.15%, 670.2÷677.99−1, not the close), SPY 729.05 (-0.33%). BigGo headline says Middle East attack, oil surged (body unread). Afternoon edition (Taipei 12/23 12:01) on this site: WTI 83.87 (+2.36%, 83.87÷81.94−1), gold 3,613.7 (-0.61%), dollar index 106.214 (+0.05%), USD/TWD 33.121 (+0.32%).",
@@ -254,7 +254,7 @@
  "big_move": {
   "threshold": 2,
   "triggered": true,
-  "intro": "Evening edition (Taipei 12/23 18:01): the six US indices are still at their 12/22 closes; PHLX Semiconductor -4.57% is beyond 2%, the other five are within 2%; pre-market estimates QQQ -0.04%, SPY +0.07%, SOXX -0.69%, DIA +0.29%, IWM +0.15% are all within ±2%, so no live field is added. Previous edition: Afternoon edition (Taipei 12/23 15:01): The six US indices are still measured at the 12/22 close; SOX -4.57% exceeds 2%, the other five are within 2%; pre-market QQQ -0.43% and SOXX -1.20% (estimated, not the close), both within ±2%. TAIEX closed -3.61% (not among the six indices). Previous edition: Afternoon edition (Taipei 12/23 12:01): The six US indices are still measured at the 12/22 close; SOX -4.57% exceeds 2%, the other five are within 2%; US overnight QQQ -0.56% (estimated). TAIEX intraday -3.48% (not the close, not among the six indices). Morning edition (Taipei 12/23 09:07): The US market closed on 12/22; SOX -4.57% (9,662.64÷10,125.62−1) exceeds 2%; the other five indices are within 2%. After-hours QQQ -1.15% (not the close, estimated). The probabilities of the top three causes below are this site's subjective estimates weighted by news evidence (total 100%), not statistical inference; some sources were read as headline only, noted item by item.",
+  "intro": "Evening edition (12/23 21:01 Taipei): the six US indices are still measured at the 12/22 close; SOX -4.57% is beyond 2%, the other five are within 2%; pre-market estimates QQQ +0.04%, SPY +0.16%, SOXX -0.86%, DIA +0.32%, IWM +0.25%, all within ±2%, so no live field is added. Previous edition: Evening edition (12/23 18:01 Taipei): the six US indices are still measured at the 12/22 close; SOX -4.57% is beyond 2%, the other five are within 2%; pre-market estimates QQQ -0.04%, SPY +0.07%, SOXX -0.69%, DIA +0.29%, IWM +0.15%, all within ±2%, so no live field is added. Previous edition: Afternoon edition (12/23 15:01 Taipei): the six US indices are still measured at the 12/22 close; SOX -4.57% is beyond 2%, the other five are within 2%; pre-market QQQ -0.43%, SOXX -1.20% (estimate, not the close), all within ±2%. TAIEX closed -3.61% (not one of the six indices). Previous edition: Afternoon edition (12/23 12:01 Taipei): the six US indices are still measured at the 12/22 close; SOX -4.57% is beyond 2%, the other five are within 2%; US overnight session QQQ -0.56% (estimate). TAIEX mid-session -3.48% (not the close, not one of the six indices). Morning edition (12/23 09:07 Taipei): the US closed on 12/22; SOX -4.57% (9,662.64÷10,125.62−1) is beyond 2%; the other five indices are within 2%. After-hours QQQ -1.15% (not the close, estimate). The probabilities for the top three causes below are this site's subjective estimates weighted by news evidence (total 100%), not statistical inference; some sources were read at headline level only, noted item by item.",
   "causes": [
    {
     "p": 50,
@@ -469,7 +469,46 @@
  },
  "events": [
   {
-   "cat": "Evening edition (Taipei 12/23 18:01) new items (US 12/22 closed; Taiwan 12/23 closed; US pre-market is an estimate, not a close; items marked \"headline\" were read by headline only, body unread)",
+   "cat": "Evening edition (12/23 21:01 Taipei) additions (US closed 12/22; Taiwan closed 12/23; US pre-market is an estimate, not the close; items marked \"headline\" were read at headline level only, body unread)",
+   "items": [
+    "US pre-market (not the close, estimate, this site's us.json mb.x, 21:00 Taipei 12/23): QQQ 669.48÷669.19−1＝+0.04%, SPY 729.89÷728.7−1＝+0.16%, SOXX 139.4÷140.61−1＝-0.86%, DIA 498.73÷497.12−1＝+0.32%, IWM 266.25÷265.58−1＝+0.25%, SOXQ 75.31÷76.06−1＝-0.99%, ONEQ 97.56÷97.56−1＝0.00%. All six index estimates are within ±2%. TSMC ADR 340.2÷347.09−1＝-1.99% (pre-market, not the close); Anthropic (ANT) 140.9÷137.85−1＝+2.21% (pre-market, not the close). Pre-market volume is thin and the numbers will change.",
+    "This site's quotes (21:01 Taipei 12/23, not the close, mb.q): WTI 82.04 (-2.73%, 82.04÷84.34−1), Brent 88.97 (-5.25%, 88.97÷93.9−1), gold 3,615.6 (+0.23%), US dollar index 106.316 (+0.15%), USD/TWD 33.049 (+0.10%, 33.049÷33.0157−1), US 10-year yield 5.011% (previous close 5.010%), VIX 17.17 (previous close 17.0), bitcoin 47,213.49 (-1.60%).",
+    "Headline (headline only, body unread): Anue (19:21 Taipei 12/23) \"The chip market is crashing!\" Trump warns export controls on China could set off a large-scale trade war; MarketWatch (19:19) says Trump warns the unanimously passed chip export bill could trigger a \"large-scale trade war.\" Whether Trump will sign is not answered in the headlines.",
+    "Headline (headline only, body unread): Anue (19:00) says core PCE comes out tonight and the second decimal place will decide whether the Fed's hikes are nearing an end; CNBC (18:06) says Treasury yields are little changed ahead of PCE; UAnalyze (18:52) says the three index futures are slightly up, the market awaits PCE data, and rare-earth stocks surged. PCE is released at 21:30 Taipei 12/23; this edition has no figure yet, and the consensus forecast was not found.",
+    "Headline (headline only, body unread): Anue (19:30) \"DDR5 spot price falls below contract price, first crack in the AI memory boom\"; CMoney (19:14) says Applied Materials (AMAT) rose after hours on the chip bill; CMoney (19:13) says Anthropic fell back more than 7% after joining the Nasdaq-100 and faces 1.3 billion shares coming out of lock-up; BigGo Finance (19:25) says VIX jumped and Morgan Stanley sees 20% more upside for the S&P 500 in 2027. These figures are as the headlines state them; the body text was not checked.",
+    "Europe and other Asian markets: no reliable source for today's closing figures was found in this edition; not estimated. Foreign investors' 12/23 net buy/sell in Taiwan stocks was also not found."
+   ],
+   "tags": [
+    [
+     "mkt",
+     "tech"
+    ],
+    [
+     "oil",
+     "usd",
+     "fx",
+     "cmdty"
+    ],
+    [
+     "mkt",
+     "tech",
+     "pol"
+    ],
+    [
+     "pce",
+     "mkt"
+    ],
+    [
+     "mkt",
+     "tech"
+    ],
+    [
+     "mkt"
+    ]
+   ]
+  },
+  {
+   "cat": "Previous edition: Evening edition (12/23 18:01 Taipei) additions (US closed 12/22; Taiwan closed 12/23; US pre-market is an estimate, not the close; items marked \"headline\" were read at headline level only, body unread)",
    "items": [
     "US pre-market (not a close, estimate, this site's us.json mb.x, Taipei 12/23 18:00): QQQ 668.91÷669.19−1＝-0.04%, SPY 729.21÷728.7−1＝+0.07%, SOXX 139.64÷140.61−1＝-0.69%, DIA 498.55÷497.12−1＝+0.29%, IWM 265.97÷265.58−1＝+0.15%, SOXQ 75.53÷76.06−1＝-0.70%; all six estimates are within ±2%. Single stocks: Nvidia 134.88 (-0.04%); AMD 471.9 (-0.79%); Broadcom 387.2 (-0.45%); Micron 773.81 (-0.01%); Applied Materials 297.5 (-0.82%); Lam Research 178.5 (-0.88%); Marvell 159.99 (-0.95%); Apple 341.58 (+0.01%); Microsoft 459.1 (+0.04%); Meta 734.0 (+0.27%); Amazon 273.3 (+0.17%); Tesla 390.77 (-0.35%); TSMC ADR 340.14 (-2.00%, 340.14÷347.09−1). Thin volume, for reference only.",
     "Quotes from this site (Taipei 12/23 18:00, not a close): WTI 81.83 (-2.98%, 81.83÷84.34−1), Brent 88.5 (-5.75%, 88.5÷93.9−1), gold 3,618.8 (+0.32%), US Dollar Index 106.256 (+0.09%), USD/TWD 33.086 (+0.21%, 33.086÷33.0157−1), US 10-year yield 5.011% (previous close 5.010%, +0.001 percentage point), Bitcoin 47,017.73 (-2.01%, 47,017.73÷47,983.52−1), VIX 17.29 (previous close 17.0). The reason for the oil drop was not found.",
@@ -849,7 +888,7 @@
   }
  ],
  "mega": {
-  "intro": "Evening edition (Taipei 12/23 18:01): px and daily-change columns are still the 12/22 close; the news column adds this site's pre-market (not a close) quotes. Previous edition: Afternoon edition (Taipei 12/23 12:01); the px and daily-change columns are still the 12/22 close; morning edition (Taipei 12/23 09:07); the px and daily-change columns are still the 12/22 close: the px and daily-change columns are the 12/22 close (this site's us.json, vs the 12/21 close); market caps carried over from the previous edition (estimate).",
+  "intro": "Evening edition (12/23 21:01 Taipei): px and the daily-change column are still the 12/22 close; the news column adds this site's pre-market (not the close) quotes. Previous edition: Evening edition (12/23 18:01 Taipei): px and the daily-change column are still the 12/22 close; the news column adds this site's pre-market (not the close) quotes. Previous edition: Afternoon edition (12/23 12:01 Taipei); px and the daily-change column are still the 12/22 close; Morning edition (12/23 09:07 Taipei); px and the daily-change column are still the 12/22 close: px and the daily-change column are the 12/22 close (this site's us.json, vs the 12/21 close); market cap carried over from the previous edition (estimate).",
   "wk_label": "12/22 close, 1 day (vs. 12/21 close)",
   "rows": [
    {
@@ -954,7 +993,7 @@
     "cap": "About 1.74 trillion (carried over from the previous edition, estimated)",
     "px": "347.12",
     "wk": "-3.05%",
-    "news": "Evening edition (Taipei 12/23 18:01): this site's pre-market 340.14 (-2.00%, not a close). No new company news found. Previous edition: Afternoon edition (Taipei 12/23 12:01): this site's overnight price 337.11 (-2.88%, not the close); Taipei-listed 2330 intraday 2,060.0 (-3.96%, this site's tw.json). Headlines: Wealth Magazine says TSMC fell 60 TWD intraday, Liberty Times says it led over 1,100 stocks lower (headline only). Previous edition: morning edition (Taipei 12/23 06:10): 12/22 close 347.12 (-3.05%, this site's us.json). Headlines: TSMC ADR fell sharply and the Taiwan government says it is in close contact with the semiconductor industry; another headline says a columnist notes recent insider buying (headline only). Previous edition: morning edition (Taipei 12/23 03:07): this site's intraday price (not the close) 345.81 (-3.41%). Headline: foreign media say TSMC insiders recently bought at a certain price (headline only).",
+    "news": "Evening edition (12/23 21:01 Taipei): this site's pre-market 340.2 (-1.99%, 340.2÷347.09−1, not the close). Previous edition: Evening edition (12/23 18:01 Taipei): this site's pre-market 340.14 (-2.00%, not the close). No new company news found. Previous edition: Afternoon edition (12/23 12:01 Taipei): this site's overnight session 337.11 (-2.88%, not the close); Taiwan-listed 2330 mid-session 2,060.0 (-3.96%, this site's tw.json). Headlines: Wealth Magazine says TSMC fell 60 mid-session and Liberty Times says 1,100 stocks led lower (headline only). Previous edition: Morning edition (12/23 06:10 Taipei): 12/22 close 347.12 (-3.05%, this site's us.json). Headlines: TSMC ADR slumped and the Taiwan government says it keeps close contact with the semiconductor industry; another headline says a columnist points to recent insider buying (headline only). Previous edition: Morning edition (12/23 03:07 Taipei): this site's intraday (not the close) 345.81 (-3.41%). Headline: foreign media say TSMC insiders recently bought at a certain price (headline only).",
     "impact": "Revenue up 63.5% year on year and AI demand still strong; foreign investors net sold for 4 straight days.",
     "win": [
      "TSM",
@@ -1072,7 +1111,7 @@
     "cap": "About 2.07 trillion (StockAnalysis, 12/18 close 155.07 × 13.37 billion shares)",
     "px": "137.85",
     "wk": "-7.17%",
-    "news": "Evening edition (Taipei 12/23 18:01): this site's pre-market 140.7 (+2.07%, not a close). No new company news found. Previous edition: Morning edition (Taipei 12/23 06:10): 12/22 close 137.85 (-7.17%, this site's us.json). Headlines: a market-movers item says Anthropic fell over 5% and the company is piloting a 14-day waiting mechanism; another says an independent evaluation found its AI agents lied and cheated more (headline only). Previous edition: morning edition (Taipei 12/23 03:07): intraday on this site (not the close) 136.91 (-7.80%). Headline: Anthropic shares extend losses by over 8% as selling continues after the Nasdaq turned negative on day one (headline only).",
+    "news": "Evening edition (12/23 21:01 Taipei): this site's pre-market 140.9 (+2.21%, 140.9÷137.85−1, not the close). Headline: CMoney says it fell back after joining the Nasdaq-100 and 1.3 billion shares are coming out of lock-up (headline only). Previous edition: Evening edition (12/23 18:01 Taipei): this site's pre-market 140.7 (+2.07%, not the close). No new company news found. Previous edition: Morning edition (12/23 06:10 Taipei): 12/22 close 137.85 (-7.17%, this site's us.json). Headlines: US Stock Movers says Anthropic fell more than 5% and the company is piloting a 14-day waiting mechanism; another headline says an independent evaluation finds its AI agents lie and cheat more (headline only). Previous edition: Morning edition (12/23 03:07 Taipei): this site's intraday (not the close) 136.91 (-7.80%). Headline: Anthropic shares keep falling more than 8%, selling pressure persists after turning red on its first day in the Nasdaq-100 (headline only).",
     "impact": "Paused data-center projects may delay compute supply (headline level, body unread).",
     "win": [
      "—"
@@ -1146,34 +1185,34 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "US Dollar Index 106.256 (+0.09%, this site, Taipei 12/23 17:50); the rise is small, not a sharp rally, so it does not fit a dollar spike or a cash panic",
-   "US stocks fell on chip stocks alone (12/22 close): PHLX Semiconductor -4.57%, Nasdaq-100 -1.33%, S&P 500 -0.42%, Dow -0.04%; gold 3,618.8 (+0.32%), WTI 81.83 (-2.98%)",
+   "US dollar index 106.316 (+0.15%, this site, 20:50 Taipei 12/23), a small rise, not a sharp surge, so it does not fit a dollar spike or a flight to cash",
+   "US stocks fell on chip stocks alone (12/22 close): SOX -4.57%, Nasdaq-100 -1.33%, S&P 500 -0.42%, Dow -0.04%; gold 3,615.6 (+0.23%), WTI 82.04 (-2.73%)",
    "The S&P and Dow fell only slightly, so this is not capital leaving USD assets; it is classed as a decline not driven by the dollar"
   ],
   "twd_reasons": [],
   "holders": {
-   "etf": "Nasdaq-100 closed 12/22 at -1.33% and PHLX Semiconductor -4.57%; pre-market estimate QQQ -0.04%. USD/TWD 33.086 (+0.21%, this site, Taipei 12/23 18:00); the Taiwan dollar is slightly weaker, so returns in Taiwan dollars are slightly better than returns in US dollars.",
-   "usd": "USD/TWD 33.086 (+0.21%); US dollar deposits convert to slightly more Taiwan dollars.",
+   "etf": "Nasdaq-100 closed -1.33% and SOX -4.57% on 12/22; pre-market estimate QQQ +0.04%. USD/TWD 33.049 (+0.10%, this site, 21:00 Taipei 12/23); the Taiwan dollar weakened slightly, so returns converted to Taiwan dollars are slightly better than the US dollar returns.",
+   "usd": "USD/TWD 33.049 (+0.10%); US dollar deposits are worth slightly more when converted to Taiwan dollars.",
    "tw": "TAIEX closed 12/23 at 37,271.13 (-3.61%, this site); 12/22 close 38,667.49 (-2.16%)."
   },
   "foreign": null,
-  "asof": "2026-12-23T10:03:01Z",
+  "asof": "2026-12-23T13:02:59Z",
   "data": {
    "dxy": {
-    "v": 106.263,
+    "v": 106.322,
     "prev": 106.16,
     "wk": 106.29,
-    "d1": 0.1,
-    "w1": -0.03,
-    "t": "2026-12-23T09:51:59Z"
+    "d1": 0.15,
+    "w1": 0.03,
+    "t": "2026-12-23T12:51:59Z"
    },
    "usdtwd": {
-    "v": 33.085,
+    "v": 33.048,
     "prev": 33.0157,
     "wk": 33.0989,
-    "d1": 0.21,
-    "w1": -0.04,
-    "t": "2026-12-23T10:01:57Z"
+    "d1": 0.1,
+    "w1": -0.15,
+    "t": "2026-12-23T13:01:56Z"
    },
    "us10y": {
     "v": 5.011,
@@ -1184,20 +1223,20 @@
     "t": "2026-12-22T19:59:54Z"
    },
    "gold": {
-    "v": 3619.1,
+    "v": 3616.1,
     "prev": 3607.3,
     "wk": 3677.9,
-    "d1": 0.33,
-    "w1": -1.6,
-    "t": "2026-12-23T09:51:51Z"
+    "d1": 0.24,
+    "w1": -1.68,
+    "t": "2026-12-23T12:51:55Z"
    },
    "wti": {
-    "v": 81.76,
+    "v": 82.1,
     "prev": 84.34,
     "wk": 81.25,
-    "d1": -3.06,
-    "w1": 0.63,
-    "t": "2026-12-23T09:51:58Z"
+    "d1": -2.66,
+    "w1": 1.05,
+    "t": "2026-12-23T12:51:56Z"
    },
    "ndx": {
     "v": 27528.256,
@@ -1232,25 +1271,25 @@
     "t": "2026-12-23T05:31:00Z"
    },
    "ndx_now": {
-    "d1": -0.01,
+    "d1": 0.04,
     "etf": "QQQ",
     "phase": "盤前",
-    "px": 669.1,
+    "px": 669.48,
     "base": 669.19,
-    "t": "2026-12-23T10:02:00Z"
+    "t": "2026-12-23T13:01:27Z"
    },
    "spx_now": {
-    "d1": 0.07,
+    "d1": 0.18,
     "etf": "SPY",
     "phase": "盤前",
-    "px": 729.21,
+    "px": 729.98,
     "base": 728.7,
-    "t": "2026-12-23T10:00:15Z"
+    "t": "2026-12-23T13:01:53Z"
    }
   }
  },
  "plain": {
-  "one": "US chip stocks fell sharply on December 22 and Taiwan stocks closed down 3.61% today; tonight's pre-market is slightly lower, and PCE is the one to watch.",
+  "one": "US chip stocks fell sharply on December 22 and Taiwan stocks closed down 3.61% today; tonight's pre-market is moving only slightly, and PCE is released at 21:30.",
   "chains": [
    {
     "kind": "Industry",
@@ -1331,7 +1370,7 @@
    {
     "kind": "Global politics",
     "title": "Middle East conflict, from oil prices to interest rates",
-    "plain": "War in the Middle East makes oil dearer and prices rise; the Fed raised rates on December 9. At 18:00 Taipei on December 23, WTI 81.83 (-2.98%) and Brent 88.5 (-5.75%); the 10-year yield is 5.011% (this site).",
+    "plain": "War in the Middle East makes oil more expensive and prices rise; the Fed raised rates on December 9. At 21:00 Taipei on December 23, WTI 82.04 (-2.73%), Brent 88.97 (-5.25%); 10-year yield 5.011% (this site).",
     "steps": [
      {
       "t": "Brent fell from 91.63 dollars (Dec 4) to 89.74",
@@ -1383,6 +1422,14 @@
   ]
  },
  "sources": [
+  {
+   "t": "This site's live snapshot us.json (read 21:01 Taipei 12/23, pre-market)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+  },
+  {
+   "t": "This site's live snapshot news.json (read 21:01 Taipei 12/23, headlines)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/news.json"
+  },
   {
    "t": "This site's live snapshot tw.json (read Taipei 12/23 12:01, Taiwan market open)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/tw.json"
@@ -1514,6 +1561,22 @@
   {
    "t": "CNBC: Nvidia's $70 billion investment spree in 2026 (headline)",
    "u": "https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html"
+  },
+  {
+   "t": "Anue: \"The chip market is crashing!\" Trump warns about export controls on China (headline)",
+   "u": "https://news.cnyes.com/news/id/6702995"
+  },
+  {
+   "t": "Anue: Bulls and bears are all waiting! Core PCE comes out tonight (headline)",
+   "u": "https://news.cnyes.com/news/id/6702718"
+  },
+  {
+   "t": "Anue: DDR5 spot price falls below contract price (headline)",
+   "u": "https://news.cnyes.com/news/id/6702917"
+  },
+  {
+   "t": "CNBC: Treasury yields are little changed ahead of PCE inflation data (headline)",
+   "u": "https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html"
   }
  ],
  "lang": "en"
