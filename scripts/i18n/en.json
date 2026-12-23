@@ -2439,6 +2439,8 @@
 "模型": "Model",
 "模型對比": "Model Comparison",
 "模型影響": "Model impact",
+"模型準確率": "model accuracy",
+"模型準確率＝2000-03 起每個月底的判斷裡，下個月持有的那一邊（QLD 或 SHV）報酬不輸另一邊的月份比例（回測，不代表未來；半倉的月份不計）。": "Model accuracy = the share of month-end decisions since 2000-03 where the side held the next month (QLD or SHV) did no worse than the other side (backtest; not a forecast; half-position months excluded).",
 "模型結果完全取決於輸入的假設：成長率由 30% 調整為 20%，合理價可能相差三成以上。本工具適合用於檢視「目前股價隱含了多樂觀的假設」，不宜作為買賣訊號。對虧損公司、盈餘波動劇烈的公司及金融股，本益比法容易失真。": "The result depends entirely on the assumptions: changing growth from 30% to 20% can move the fair price by more than 30%. Use this tool to see “how optimistic the assumptions implied by the current price are”, not as a buy/sell signal. The P/E method distorts easily for loss-making companies, companies with volatile earnings and financials.",
 "模型能力已可自動處理此訊息造成的影響": "The models can already handle the effect of this news automatically",
 "模型需要依排程重新訓練。": "The model needs retraining on schedule.",

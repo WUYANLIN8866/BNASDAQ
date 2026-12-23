@@ -7,7 +7,7 @@
 <title>首頁｜BNASDAQ</title>
 <meta name="description" content="BNASDAQ-26110、BNASDAQ-26111、BNASDAQ-26112、會員專屬：以 QQQ 月線為訊號、在 QLD 與 SHV 之間配置的規則化策略，採邀請制。完整回測（可自訂起點）、定期定額、個股對比、目標資產試算與風險揭露。">
 
-<script src="assets/i18n.js?v=34f56368c1" data-dict="en-index" data-dv="3278ef510c"></script>
+<script src="assets/i18n.js?v=34f56368c1" data-dict="en-index" data-dv="82a36a01f6"></script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -165,6 +165,17 @@ const WP={opt:null,t:null,i:0,lo:0,hi:0,btn:null};
 // 站主 18:20：沒登入也能看動態走勢，只有 26113 的名稱、報酬率、持有顯示「會員專屬」；登入後沒有任何限制。
 // 站主 2026-11-22：每個帳號可看的模型由管理後台設定；登入但沒開通 26113 的會員，和沒登入一樣顯示「會員專屬」（BN.canSee，見 assets/site.js）。
 const MOV=name=>name==='BNASDAQ-26113'&&!(BN.canSee&&BN.canSee(name));
+// 2026-12-23 站主：累積走勢圖的 BNASDAQ-261xx 後面加「模型準確率」。定義（站主選的）：2000-03 起每個月底的判斷，下個月持有的那一邊（QLD 或 SHV）
+// 報酬不輸另一邊就算對；半倉的月份不計。只用公開的回測序列算：每月第一個交易日（換倉日）以外，模型日報酬÷QLD 日報酬的中位數 >0.85＝QLD、<0.15＝SHV、其餘＝半倉。
+const ACCKEY={'BNASDAQ-26110':'fund','BNASDAQ-26111':'sat','BNASDAQ-26112':'sat2','BNASDAQ-26113':'sat3'},ACC={};
+function modelAcc(name){const k=ACCKEY[name];if(!k)return null;if(k in ACC)return ACC[k];let out=null;
+  try{const T=B.T,a=T.daily[k],q=T.daily.qld,ym=[],byM={};let t=Date.parse(T.d0+'T00:00:00Z');T.dd.forEach((x,j)=>{if(j>0)t+=x*864e5;ym.push(new Date(t).toISOString().slice(0,7));});
+    for(let j=1;j<a.length;j++){if(a[j]==null||a[j-1]==null||ym[j]!==ym[j-1])continue;const rq=q[j]/q[j-1]-1;if(Math.abs(rq)<0.002)continue;(byM[ym[j]]=byM[ym[j]]||[]).push((a[j]/a[j-1]-1)/rq);}
+    let n=0,hit=0,half=0;for(let i=T.m.indexOf('2000-04');i>0&&i<T.m.length;i++){const v=byM[T.m[i]];if(!v||!v.length)continue;v.sort((x,y)=>x-y);const md=v[v.length>>1];
+      if(md<=0.85&&md>=0.15){half++;continue;}const rq=T.eq.qld[i]/T.eq.qld[i-1]-1,rh=T.eq.shv[i]/T.eq.shv[i-1]-1;n++;if(md>0.85?rq>=rh:rh>=rq)hit++;}
+    if(n>=12)out={n,hit,half,pct:hit/n*100};}catch(e){}
+  return ACC[k]=out;}
+const accLabel=name=>{const a=modelAcc(name);return a?name+((window.BN&&BN.i18n&&BN.i18n.lang==='en')?' (model accuracy '+a.pct.toFixed(1)+'%)':'（模型準確率 '+a.pct.toFixed(1)+'%）'):undefined;};
 const HOLD=(()=>{const DD=B.DD,T=B.T,byM=new Map(),C={};DD.forEach((d,j)=>{const m=d.slice(0,7);let a=byM.get(m);if(!a)byM.set(m,a=[]);a.push(j);});
   return (k,m)=>{const key=k+'|'+m;if(key in C)return C[key];const js=byM.get(m),e=T.daily[k],q=T.daily.qld;let r=null;
     if(js&&e&&q){const ws=[];for(let t=1;t<js.length;t++){const j=js[t];if(e[j]==null||e[j-1]==null)continue;const rq=q[j]/q[j-1]-1;if(Math.abs(rq)<0.004)continue;ws.push((e[j]/e[j-1]-1)/rq);}
@@ -199,11 +210,11 @@ function renderWorld(start){
   if(g){removed=series.filter(x=>x.isIdx&&!x.gidx&&x.end<g.end);series=series.filter(x=>removed.indexOf(x)<0);}
   const cg=x=>Math.pow(1+x.end,1/yrs)-1;
   $('c-world').innerHTML='';
-  WP.opt={noPlay:true,title:'起點＝100 的累積走勢（對數刻度）',sub:W0+' 至 '+END+'，每月月底；ETF／個股含息，指數為價格指數；虛線＝全球股票指數',x:M,log:true,yfmt:v=>v.toFixed(0),tipfmt:v=>v.toFixed(1)+'（'+(v>=100?'+':'')+(v-100).toFixed(0)+'%）',endVals:(()=>{const cw=$('c-world').clientWidth||1040,nw=cw<760,fmt=v=>(v>=100?'+':'')+Math.round(v-100).toLocaleString('zh-Hant-TW')+'%';let mx=0;try{const g=document.createElement('canvas').getContext('2d'),F='"BN Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';series.forEach(x=>{let v=null;for(let j=x.values.length-1;j>=0;j--)if(x.values[j]!=null){v=x.values[j];break;}if(v==null)return;g.font='700 12px '+F;let w=g.measureText(MOV(x.name)?'會員專屬':fmt(v)).width;if(!MOV(x.name)){g.font='400 12px '+F;w+=6+g.measureText(x.gidx?'MSCI ACWI':x.name).width;}if(w>mx)mx=w;});}catch(e){}return {W:Math.round(Math.min(1040,Math.max(520,cw))),height:nw?420:460,padR:Math.max(nw?170:210,Math.ceil(mx*1.12)+30),minWidth:520,fmt};})(),series:series.map(s=>({name:s.name,short:s.gidx?'MSCI ACWI':undefined,values:s.values,color:s.color,dash:s.dash||undefined,mask:MOV(s.name)?'會員專屬':undefined}))};wpReset();BN.charts.line($('c-world'),WP.opt);
+  WP.opt={noPlay:true,title:'起點＝100 的累積走勢（對數刻度）',sub:W0+' 至 '+END+'，每月月底；ETF／個股含息，指數為價格指數；虛線＝全球股票指數',x:M,log:true,yfmt:v=>v.toFixed(0),tipfmt:v=>v.toFixed(1)+'（'+(v>=100?'+':'')+(v-100).toFixed(0)+'%）',endVals:(()=>{const cw=$('c-world').clientWidth||1040,nw=cw<760,fmt=v=>(v>=100?'+':'')+Math.round(v-100).toLocaleString('zh-Hant-TW')+'%';let mx=0;try{const g=document.createElement('canvas').getContext('2d'),F='"BN Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';series.forEach(x=>{let v=null;for(let j=x.values.length-1;j>=0;j--)if(x.values[j]!=null){v=x.values[j];break;}if(v==null)return;g.font='700 12px '+F;let w=g.measureText(MOV(x.name)?'會員專屬':fmt(v)).width;if(!MOV(x.name)){g.font='400 12px '+F;w+=6+g.measureText(x.gidx?'MSCI ACWI':(accLabel(x.name)||x.name)).width;}if(w>mx)mx=w;});}catch(e){}return {W:Math.round(Math.min(1040,Math.max(520,cw))),height:nw?420:460,padR:Math.max(nw?170:210,Math.ceil(mx*1.12)+30),minWidth:520,fmt};})(),series:series.map(s=>({name:s.name,short:s.gidx?'MSCI ACWI':accLabel(s.name),values:s.values,color:s.color,dash:s.dash||undefined,mask:MOV(s.name)?'會員專屬':undefined}))};wpReset();BN.charts.line($('c-world'),WP.opt);
   const rows=series.slice().sort((a,b)=>b.end-a.end);
   $('t-world').innerHTML='<div class="tblwrap"><table class="tbl"><caption>'+W0+' 至 '+END+'（'+yrs.toFixed(1)+' 年）的累積報酬與年化</caption><thead><tr><th class=l>標的</th><th>累積報酬</th><th>年化</th><th class=l>幣別／口徑</th></tr></thead><tbody>'+rows.map(s=>{const cagr=Math.pow(1+s.end,1/yrs)-1;const mo=MOV(s.name);return '<tr'+(s.gidx?' class="hl"':'')+'><td class=l><span class="sw" style="background:'+s.color+'"></span>'+s.name+(s.gidx?' <small>（比較基準）</small>':'')+'</td><td>'+(mo?'會員專屬':(s.end>=0?'+':'')+(s.end*100).toLocaleString('zh-Hant-TW',{maximumFractionDigits:0})+'%')+'</td><td>'+(mo?'會員專屬':(cagr*100).toFixed(1)+'%')+'</td><td class=l>'+s.cur+'</td></tr>';}).join('')+'</tbody></table></div>';
   const px=B.proxyNote(start);
-  $('world-note').textContent=(g?(removed.length?'已移除報酬率低於全球股票指數（MSCI ACWI，年化 '+pct(cg(g))+'）的國際指數：'+removed.map(x=>x.name+'（'+pct(cg(x))+'）').join('、')+'；依所選起點即時判斷，各自以本身幣別計。':'所有國際指數的報酬率都高於全球股票指數（MSCI ACWI）。'):(hasG?'全球股票指數（MSCI ACWI）在此期間沒有完整資料，暫不篩選國際指數。':''))+(skipped.length?'未列入：'+skipped.join('、')+'，選較晚的起點即可納入。':'')+(lag.length?'尚未更新到 '+END.slice(0,7)+'、暫不列入：'+lag.join('、')+'（每月初自動補上）。':'')+'BNASDAQ-26110、BNASDAQ-26111、BNASDAQ-26112、BNASDAQ-26113 與 QQQ、QLD 為本站回測序列（同一套引擎；美元、含息）；SPY、波克夏 BRK-B、0050、台積電為 Yahoo 還原收盤（含息；BRK-B 不配息）；國際指數為價格指數（不含息；MSCI ACWI 以美元計，其他為當地幣別），所以指數會比同市場的含息 ETF 略低。各自以本身幣別計，未換匯。'+(idxUpdated?' 指數資料更新：'+idxUpdated+'。':'')+(px?' '+px:'');
+  $('world-note').textContent=(g?(removed.length?'已移除報酬率低於全球股票指數（MSCI ACWI，年化 '+pct(cg(g))+'）的國際指數：'+removed.map(x=>x.name+'（'+pct(cg(x))+'）').join('、')+'；依所選起點即時判斷，各自以本身幣別計。':'所有國際指數的報酬率都高於全球股票指數（MSCI ACWI）。'):(hasG?'全球股票指數（MSCI ACWI）在此期間沒有完整資料，暫不篩選國際指數。':''))+(skipped.length?'未列入：'+skipped.join('、')+'，選較晚的起點即可納入。':'')+(lag.length?'尚未更新到 '+END.slice(0,7)+'、暫不列入：'+lag.join('、')+'（每月初自動補上）。':'')+'模型準確率＝2000-03 起每個月底的判斷裡，下個月持有的那一邊（QLD 或 SHV）報酬不輸另一邊的月份比例（回測，不代表未來；半倉的月份不計）。'+'BNASDAQ-26110、BNASDAQ-26111、BNASDAQ-26112、BNASDAQ-26113 與 QQQ、QLD 為本站回測序列（同一套引擎；美元、含息）；SPY、波克夏 BRK-B、0050、台積電為 Yahoo 還原收盤（含息；BRK-B 不配息）；國際指數為價格指數（不含息；MSCI ACWI 以美元計，其他為當地幣別），所以指數會比同市場的含息 ETF 略低。各自以本身幣別計，未換匯。'+(idxUpdated?' 指數資料更新：'+idxUpdated+'。':'')+(px?' '+px:'');
 }
 
 function renderCmp(start){
