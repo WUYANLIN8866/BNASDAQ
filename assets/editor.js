@@ -14,7 +14,7 @@
   const blank = () => ({ schema: 'bnasdaq-edits/1', updated: '', nav: [], pages: {} });
   const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), x => x.toString(16).padStart(2, '0')).join('');
   const say = (t, cls) => { const m = $('.ed-msg', bar); if (m) { m.textContent = t || ''; m.className = 'ed-msg' + (cls ? ' ' + cls : ''); } };
-  function mark() { dirty = true; const n = count(); $('.ed-n', bar).textContent = '這一頁已改 ' + n.t + ' 段文字、' + n.a + ' 個插入區塊' + (n.o ? '、區塊順序' : '') + (navTouched ? '、主選單順序' : ''); $('.ed-save', bar).disabled = false; }
+  function mark() { dirty = true; const n = count(); $('.ed-n', bar).textContent = '這一頁已改 ' + n.t + ' 段文字、' + n.a + ' 個插入區塊' + (n.o ? '、區塊順序' : '') + (Object.keys(((E.pages || {})[PAGE] || {}).img || {}).length ? '、照片' : '') + (navTouched ? '、主選單順序' : ''); $('.ed-save', bar).disabled = false; }
   function count() { const p = (E.pages || {})[PAGE] || {}, g = (E.pages || {})['*'] || {}; return { t: Object.keys(p.text || {}).length + Object.keys(g.text || {}).length, a: (p.add || []).length, o: (p.order || []).length }; }
   function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('載入失敗：' + src)); document.body.appendChild(s); }); }
   async function auth() { if (!BN.auth) await loadScript('assets/auth.js'); return BN.auth; }
@@ -159,6 +159,26 @@
     };
     dlg.showModal(); $('#ed-f-t', dlg).focus();
   }
+  // ---------- 3b. 可換的照片格（img[data-ed-img]）：換照片／移除照片／放回原本的 ----------
+  function imgTools() {
+    $$('.ed-imgbar').forEach(x => x.remove());
+    $$('img[data-ed-img]').forEach(im => { const slot = im.getAttribute('data-ed-img'), box = im.closest('figure') || im.parentNode, pg = page(PAGE), cur = () => (pg.img || {})[slot];
+      box.hidden = false; box.style.position = 'relative'; im.style.opacity = cur() === '' ? '.25' : '';
+      const d = document.createElement('span'); d.className = 'ed-ui ed-imgbar'; d.setAttribute('contenteditable', 'false');
+      d.innerHTML = '<button type="button" data-a="pick">換照片</button>' + (cur() === '' ? '' : '<button type="button" data-a="rm" class="ed-del">移除照片</button>') + (cur() === undefined ? '' : '<button type="button" data-a="orig">放回原本的</button>') + (cur() === '' ? '<i>已移除（訪客看不到）</i>' : '');
+      const drop = () => { const v = cur(); if (ED.okImg(v)) { if (pend.some(x => x.path === v)) pend = pend.filter(x => x.path !== v); else gone.push(v); } };
+      d.onclick = async e => { const a = e.target.getAttribute && e.target.getAttribute('data-a'); if (!a) return; e.preventDefault(); e.stopPropagation();
+        if (a === 'rm') { drop(); pg.img = pg.img || {}; pg.img[slot] = ''; mark(); imgTools(); }
+        else if (a === 'orig') { drop(); delete pg.img[slot]; im.src = im.getAttribute('data-ed-img0'); mark(); imgTools(); }
+        else { const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/png,image/jpeg,image/webp,image/gif';
+          f.onchange = async () => { const file = f.files[0]; if (!file) return;
+            try { say('處理圖片中…'); const { blob, ext } = await shrink(file), url = await readURL(blob), path = UP + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + rid() + '.' + ext;
+              drop(); pend.push({ path, b64: url.split(',')[1], url }); pg.img = pg.img || {}; pg.img[slot] = path; im.src = url;
+              try { const m = JSON.parse(sessionStorage.getItem('bn-ed-img') || '{}'); m[path] = url; sessionStorage.setItem('bn-ed-img', JSON.stringify(m)); } catch (e2) { }
+              say('照片已換好，按「儲存並發布」才會上線。'); mark(); imgTools(); } catch (err) { say(err.message || String(err), 'err'); } };
+          f.click(); } };
+      box.appendChild(d); });
+  }
   function render(a, near) { const el = ED.mkBlock(a, near); el.querySelectorAll('img').forEach(im => { const p = pend.find(x => x.path === im.getAttribute('src')); if (p) { im.setAttribute('data-src', p.path); im.src = p.url; } }); blockEditable(el); return el; }
 
   // ---------- 4. 主選單順序 ----------
@@ -182,7 +202,7 @@
   // ---------- 存檔 ----------
   const b64utf8 = s => { const u = new TextEncoder().encode(s); let b = ''; u.forEach(c => { b += String.fromCharCode(c); }); return btoa(b); };
   const unb64utf8 = s => new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g, '')), c => c.charCodeAt(0)));
-  function tidy(doc) { const P = doc.pages || {}; Object.keys(P).forEach(k => { const p = P[k]; if (p.text && !Object.keys(p.text).length) delete p.text; if (p.add && !p.add.length) delete p.add; if (p.order && !p.order.length) delete p.order; if (!Object.keys(p).length) delete P[k]; }); return doc; }
+  function tidy(doc) { const P = doc.pages || {}; Object.keys(P).forEach(k => { const p = P[k]; if (p.text && !Object.keys(p.text).length) delete p.text; if (p.add && !p.add.length) delete p.add; if (p.order && !p.order.length) delete p.order; if (p.img && !Object.keys(p.img).length) delete p.img; if (!Object.keys(p).length) delete P[k]; }); return doc; }
   async function save(reset) {
     const A = await auth(), s = sess(), btn = $('.ed-save', bar); btn.disabled = true;
     try {
@@ -212,11 +232,11 @@
     try {
       await loadStatic(); const base = ED.state.doc; E = base ? JSON.parse(JSON.stringify(base)) : blank(); E.pages = E.pages || {};
       on = true; document.documentElement.classList.add('ed-on'); bar.classList.add('open'); $('.ed-go', bar).hidden = true; $('.ed-panel', bar).hidden = false;
-      textOn(); $$('.ed-block').forEach(blockEditable); tools(); $('.ed-save', bar).disabled = true; $('.ed-n', bar).textContent = '';
+      textOn(); $$('.ed-block').forEach(blockEditable); tools(); imgTools(); $('.ed-save', bar).disabled = true; $('.ed-n', bar).textContent = '';
       say('點文字直接改；每個區塊左上角的工具列可以拖曳、上下移、插入新區塊；主選單的項目直接拖曳。改完按「儲存並發布」。');
     } catch (err) { say('無法進入編輯者模式：' + (err.message || err), 'err'); }
   }
-  function leave() { if (dirty && !confirm('還有沒儲存的修改，確定離開？（離開後修改不會保留）')) return; if (dirty) { location.reload(); return; } on = false; document.documentElement.classList.remove('ed-on'); textOff(); $$('.ed-bar').forEach(x => x.remove()); $$('.ed-host').forEach(x => x.classList.remove('ed-host')); bar.classList.remove('open'); $('.ed-go', bar).hidden = false; $('.ed-panel', bar).hidden = true; }
+  function leave() { if (dirty && !confirm('還有沒儲存的修改，確定離開？（離開後修改不會保留）')) return; if (dirty) { location.reload(); return; } on = false; document.documentElement.classList.remove('ed-on'); textOff(); $$('.ed-imgbar').forEach(x => x.remove()); $$('img[data-ed-img]').forEach(im => { im.style.opacity = ''; }); try { ED.imgApply((E.pages || {})[PAGE] || {}); } catch (e) { } $$('.ed-bar').forEach(x => x.remove()); $$('.ed-host').forEach(x => x.classList.remove('ed-host')); bar.classList.remove('open'); $('.ed-go', bar).hidden = false; $('.ed-panel', bar).hidden = true; }
   function init() {
     bar = document.createElement('div'); bar.className = 'ed-ui ed-top';
     bar.innerHTML = '<button type="button" class="ed-ui ed-go">✎ 編輯者模式</button><div class="ed-panel" hidden><b>編輯者模式</b><span class="ed-n"></span><span class="ed-msg" role="status" aria-live="polite"></span>'

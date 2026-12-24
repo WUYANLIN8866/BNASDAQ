@@ -612,6 +612,14 @@
       lis.map((li, i) => ({ li, i, p: pos(li) })).sort((a, b) => a.p - b.p || a.i - b.i).forEach(x => ul.appendChild(x.li));
     });
   }
+  // 2026-12-24 站主：可換的照片格（原始碼裡 <img data-ed-img="名稱">）——pages[頁].img[名稱]＝上傳圖路徑（換照片）或 ''（移除，整個 figure 藏起來）；沒有這一項＝原始碼的照片
+  function imgApply(pg) {
+    const M = (pg && pg.img) || {}; let pv = {}; try { pv = JSON.parse(sessionStorage.getItem('bn-ed-img') || '{}') || {}; } catch (e) { }
+    document.querySelectorAll('img[data-ed-img]').forEach(im => { const v = M[im.getAttribute('data-ed-img')], box = im.closest('figure') || im;
+      if (!im.hasAttribute('data-ed-img0')) im.setAttribute('data-ed-img0', im.getAttribute('src') || '');
+      if (v === '') { box.hidden = true; return; } box.hidden = false;
+      im.src = okImg(v) ? (pv[v] || v) : im.getAttribute('data-ed-img0'); });
+  }
   function apply(E) {
     if (ST.applied || !E || typeof E !== 'object') return; ST.applied = true; ST.doc = E;
     snapshot();
@@ -619,6 +627,7 @@
     const pages = E.pages || {};
     try { ST.keys.forEach(k => { const pg = pages[k.scope], h = pg && pg.text && pg.text[k.key]; if (typeof h === 'string') { k.el.innerHTML = clean(tr(h)); k.el.__edZh = h; k.el.setAttribute('data-ed-t', '1'); } }); } catch (e) { }
     const pg = pages[PAGE]; if (!pg) return;
+    try { imgApply(pg); } catch (e) { }
     try {
       const B0 = blocks();
       (pg.add || []).forEach(a => { if (!a || !/^[\w\-]{4,40}$/.test(a.id || '') || document.querySelector('[data-ed="' + a.id + '"]')) return;
@@ -644,6 +653,6 @@
     // 管理員登入：載入編輯工具
     try { const s = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); if (s && s.role === 'admin' && !/(^|\/)login\.html$/.test(location.pathname)) { const sc = document.createElement('script'); sc.src = 'assets/editor.js?v=' + (BN.edits.v || '1'); document.body.appendChild(sc); } } catch (e) { }
   }
-  BN.edits = { PAGE, CODE, LABEL, ELAB, EN: ENM, norm, hash, clean, keyed, blocks, reorder, mkBlock, navApply, okImg, state: ST, ready: false, v: '20261224a' };   // v＝editor.js 的版本（改了 editor.js 就換，免得瀏覽器用到舊檔）
+  BN.edits = { PAGE, CODE, LABEL, ELAB, EN: ENM, norm, hash, clean, keyed, blocks, reorder, mkBlock, navApply, okImg, imgApply, state: ST, ready: false, v: '20261224b' };   // v＝editor.js 的版本（改了 editor.js 就換，免得瀏覽器用到舊檔）
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

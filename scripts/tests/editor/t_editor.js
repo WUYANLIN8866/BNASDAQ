@@ -97,13 +97,13 @@ function png(w, h) { const crc = b => { let c, t = []; for (let n = 0; n < 256; 
   await p.click('.ed-reset'); await p.waitForLoadState('load'); await p.waitForTimeout(800); D = deploy();
   check('還原這一頁：research.html 的修改移除，首頁文字、主選單、頁尾還在', !D.pages['research.html'] && D.pages['index.html'] && D.nav.length && D.pages['*'], Object.keys(D.pages));
   { const { c, v } = await visitor('research.html'); await v.waitForTimeout(500); check('訪客：研究頁回到原本的順序、沒有插入的區塊', (await h2s(v)).join() === o0.join() && !(await v.evaluate(() => document.querySelector('.ed-block')))); await c.close(); }
-  // ---- 檔案被竄改也放不進程式 ----
-  const evil = { schema: 'bnasdaq-edits/1', updated: '2099-01-01T00:00:00Z', nav: ['javascript:alert(1)'], pages: { 'about.html': { text: {}, add: [{ id: 'bevil01', near: null, html: '<img src=x onerror="window.__x=1"><script>window.__x=2</script><a href="javascript:window.__x=3">a</a><iframe src="//e"></iframe><p onclick="window.__x=4" style="position:fixed">ok</p><img src="https://evil.example/a.png">' }] } } };
-  { const c0 = await B.ctx(), v0 = await B.page(c0, 'k'); await v0.goto(BASE + 'about.html'); await v0.waitForFunction(() => window.BN && BN.edits && BN.edits.ready);
+  // ---- 檔案被竄改也放不進程式 ----（2026-12-24：關於頁只剩一個段落、沒有可插入區塊的位置，改用研究頁驗）
+  const evil = { schema: 'bnasdaq-edits/1', updated: '2099-01-01T00:00:00Z', nav: ['javascript:alert(1)'], pages: { 'research.html': { text: {}, add: [{ id: 'bevil01', near: null, html: '<img src=x onerror="window.__x=1"><script>window.__x=2</script><a href="javascript:window.__x=3">a</a><iframe src="//e"></iframe><p onclick="window.__x=4" style="position:fixed">ok</p><img src="https://evil.example/a.png">' }] } } };
+  { const c0 = await B.ctx(), v0 = await B.page(c0, 'k'); await v0.goto(BASE + 'research.html'); await v0.waitForFunction(() => window.BN && BN.edits && BN.edits.ready);
     const K = await v0.evaluate(() => { const ks = BN.edits.keyed(document).filter(k => k.scope !== '*'), bl = BN.edits.blocks(); return { key: ks[0].key, text: ks[0].el.textContent, near: bl.length ? bl[0].key : null, n: bl.length }; }); await c0.close();
-    evil.pages['about.html'].text[K.key] = '<img src=x onerror="window.__x=5">改<b onmouseover="window.__x=6">過</b><script>window.__x=7</script>'; evil.pages['about.html'].text['p:zzzz:1'] = '對不上的鍵';
-    evil.pages['about.html'].add[0].near = K.near; fs.writeFileSync(SITE + '/data/edits.json', JSON.stringify(evil));
-    const { c, v } = await visitor('about.html'); await v.waitForTimeout(500);
+    evil.pages['research.html'].text[K.key] = '<img src=x onerror="window.__x=5">改<b onmouseover="window.__x=6">過</b><script>window.__x=7</script>'; evil.pages['research.html'].text['p:zzzz:1'] = '對不上的鍵';
+    evil.pages['research.html'].add[0].near = K.near; fs.writeFileSync(SITE + '/data/edits.json', JSON.stringify(evil));
+    const { c, v } = await visitor('research.html'); await v.waitForTimeout(500);
     const r = await v.evaluate(() => { const b = document.querySelector('.ed-block'), t = document.querySelector('[data-ed-t]'); return { x: window.__x, b: b ? b.innerHTML : null, t: t ? t.innerHTML : null, bad: document.querySelectorAll('main iframe, [onerror], [onmouseover], .ed-block [onclick], .ed-block [style], [data-ed-t] [onclick], a[href^="javascript"], .ed-block script, [data-ed-t] script').length, imgs: b ? b.querySelectorAll('img').length : -1, stray: document.body.textContent.includes('對不上的鍵') }; });
     check('被竄改的 edits.json：沒有任何程式執行，事件屬性、script、iframe、javascript: 連結、站外圖片全部被濾掉', r.x === undefined && r.bad === 0 && r.imgs === 0 && r.t === '改<b>過</b>' && r.b && !/script|iframe|onerror|style=|href=/.test(r.b), r);
     check('鍵對不上的文字不會套用到任何地方', !r.stray); await c.close(); }
