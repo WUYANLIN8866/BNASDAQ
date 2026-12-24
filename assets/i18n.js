@@ -194,6 +194,20 @@
     if (cacheN++ > 20000) { cache = Object.create(null); cacheN = 0; }
     cache[str] = r; return r;
   }
+  // 2026-12-25 站主：未登入一律英文，功能點開後也一樣——資料檔裡的台股公司名／產業名（兩千多個）在英文畫面：字典有英文名就用，沒有就顯示代號
+  I.name = function (n, code) { if (I.lang !== 'en' || typeof n !== 'string' || !CJK.test(n)) return n; var t = I.t(n); return CJK.test(t) ? String(code == null ? '' : code) : t; };
+  I.enData = function (o) {   // 就地改寫：[代號, 名稱, 產業, …] 這種列的名稱與產業；物件裡 name／n／sector／s 這幾欄
+    if (I.lang !== 'en' || !o || typeof o !== 'object') return o;
+    var CODE = /^[0-9A-Za-z.\-^=]{1,10}$/, sec = function (s) { var t = I.t(s); return CJK.test(t) ? 'Other' : t; };
+    (function walk(x) {
+      if (Array.isArray(x)) {
+        if (typeof x[0] === 'string' && CODE.test(x[0]) && typeof x[1] === 'string') { if (CJK.test(x[1])) x[1] = I.name(x[1], x[0]); for (var i = 2; i < x.length; i++) if (typeof x[i] === 'string' && CJK.test(x[i])) x[i] = sec(x[i]); }
+        else for (var j = 0; j < x.length; j++) { if (x[j] && typeof x[j] === 'object') walk(x[j]); }
+      } else { for (var k in x) { var v = x[k]; if (v && typeof v === 'object') walk(v); else if (typeof v === 'string' && CJK.test(v) && v.length <= 14) { if (k === 'name' || k === 'n') x[k] = I.name(v, x.code || x.c || x.id || k); else if (k === 'sector' || k === 's' || k === 'ind') x[k] = sec(v); } }
+      }
+    })(o);
+    return o;
+  };
   I.t = function (s) { return typeof s === 'string' ? String(s).split('\n').map(tr).join('\n') : s; };
 
   // ---------- 套到畫面 ----------

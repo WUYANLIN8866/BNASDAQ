@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <title>每日市場分析｜BNASDAQ</title>
 <meta name="description" content="BNASDAQ 每日市場分析：美股五大指數、大漲大跌主因、股匯債一週趨勢、24 小時國際大事、兆元企業新聞與影響。">
-<script src="assets/i18n.js?v=482fd0b341" data-dict="en-daily" data-dv="f933d2228a"></script>
+<script src="assets/i18n.js?v=f9c24e75b6" data-dict="en-daily" data-dv="11815e4f9c"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
@@ -347,7 +347,7 @@ a.dm-mo:hover{border-color:var(--gold);color:var(--gold)}
   <div class="wrap disc"><h4>免責聲明</h4><p>本站所有績效數字皆為歷史回測，不代表未來報酬，也不構成任何投資建議或要約。槓桿型 ETF 具有高風險，可能在短期內大幅虧損；本站不公開策略的買賣規則，亦不提供個別化建議。使用者應自行評估風險並承擔投資結果。</p><p class="more"><a href="data.html">資料口徑與驗證方法 ›</a></p></div>
   <div class="legal"><div class="wrap"><span>© 2026 BNASDAQ</span><span>回測資料終點 2026-09-30；過去績效不代表未來報酬。</span></div></div>
 </footer>
-<script src="assets/site.js?v=af5043c1e4"></script><script src="assets/auth.js?v=1d55b9b951"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/mroll.js?v=58602cf3c3"></script><script src="assets/daily-models.js?v=6900d60b58"></script><script src="assets/sigpie.js?v=17ca54e288"></script><script src="assets/lt-engine.js?v=e310a7c2bc"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/mh-core.js?v=9536d4611d"></script><script src="assets/mychange.js?v=d1d5418c31"></script>
+<script src="assets/site.js?v=af5043c1e4"></script><script src="assets/auth.js?v=1d55b9b951"></script><script src="assets/pwchange.js?v=93b3525f42"></script><script src="assets/mroll.js?v=58602cf3c3"></script><script src="assets/daily-models.js?v=6900d60b58"></script><script src="assets/sigpie.js?v=17ca54e288"></script><script src="assets/lt-engine.js?v=e310a7c2bc"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/mh-core.js?v=b1b6da8216"></script><script src="assets/mychange.js?v=d1d5418c31"></script>
 <script>
 (function(){
 'use strict';
@@ -424,7 +424,7 @@ function ycChart(P,fr,days){ // P: [{d,v}]，第 0 條＝最新；fr＝動態走
   }
   const X=i=>pl+(W-pl-pr)*i/(n-1), Y=v=>pt+(H-pt-pb)*(hi-v)/(hi-lo);
   const COL=[SERIES[0],SERIES[1],'var(--s-shv)'], md=x=>x.slice(5).replace('-','/');
-  let s=`<svg class="viz"${pk} viewBox="0 0 ${W} ${H}" role="img" aria-label="美國公債各天期殖利率曲線：${esc(P.filter(Boolean).map(p=>md(p.d)+' '+YC_T.map(t=>YC_L[t]+' '+(p.v[t]!=null?p.v[t].toFixed(2)+'%':'—')).join('、')).join('；'))}">`;
+  let s=`<svg class="viz"${pk} viewBox="0 0 ${W} ${H}" role="img" aria-label="${EN?'US Treasury yield curve by maturity: ':'美國公債各天期殖利率曲線：'}${esc(EN?P.filter(Boolean).map(p=>md(p.d)+' 10Y '+(p.v['10y']!=null?p.v['10y'].toFixed(2)+'%':'—')).join('; '):P.filter(Boolean).map(p=>md(p.d)+' '+YC_T.map(t=>YC_L[t]+' '+(p.v[t]!=null?p.v[t].toFixed(2)+'%':'—')).join('、')).join('；'))}">`;
   YC_BANDS.forEach(([nm,sub,a,b],k)=>{const x0=k?(X(a-1)+X(a))/2:pl-10,x1=k<2?(X(b)+X(b+1))/2:W-pr+10;
     if(k===1)s+=`<rect class="band" x="${x0}" y="${pt-26}" width="${x1-x0}" height="${H-pb-pt+26}"/>`;
     s+=`<text class="bl" x="${(x0+x1)/2}" y="${pt-14}" text-anchor="middle">${nm}</text><text class="bs" x="${(x0+x1)/2}" y="${pt-2}" text-anchor="middle">${sub}</text>`;});
@@ -1249,7 +1249,7 @@ let rt=0; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(d
 if('ResizeObserver' in window) new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(draw,120);}).observe(box); else window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,120);});
 fetch('data/heatmap/latest.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);
   const sv=Date.parse(r.headers.get('date')||''); if(isFinite(sv)&&Math.abs(sv+500-Date.now())>2500) skew=sv+500-Date.now();   // 回應標頭的時間只到秒，差 2.5 秒以上才校正
-  return r.json();}).then(d=>{D=d;
+  return r.json();}).then(d=>{D=d; if(window.BN&&BN.i18n&&BN.i18n.enData&&d&&d.sets) BN.i18n.enData(d.sets);   // 英文畫面：台股分頁的公司名／產業改英文或代號
   // 2026-11-24 站主：「在美股指數最後面新增美股全指數公司、在台股指數最後面新增台股全公司」
   //   usall＝標普 500＋那斯達克 100＋費城半導體 的聯集（同一家公司只算一次，產業別以標普 500 的分類優先）；twall＝台股全上市＋全上櫃。
   //   在瀏覽器把現有分頁合併（依市值由大到小），不另外存檔；交易日取各分頁中較早的那一天（某個分頁還沒更新時，改用即時快照補到同一天）。

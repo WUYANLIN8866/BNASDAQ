@@ -219,6 +219,7 @@
   C.data = async () => {
     if (D) return D;
     const [UNI, P, L, H, M, UC] = await Promise.all(['data/lt/universe.json', 'data/lt/px.json', 'data/tw/latest.json', 'data/heatmap/latest.json', 'data/market.json', 'data/lt/us-close.json'].map(getJ));
+    if (window.BN && BN.i18n && BN.i18n.enData) [UNI, L, H].forEach(o => { if (o) BN.i18n.enData(o.list || o.sets || o); });   // 英文畫面：台股名稱／產業改英文或代號
     if (!UNI) throw new Error('證券總表讀取失敗');
     const U = new Map(), A = (P && P.asof) || {}, PX = (P && P.px) || {};
     UNI.list.forEach(x => U.set(x[0], { code: x[0], n: x[1], m: x[2], k: x[3], s: x[4], lt: x[5], p: PX[x[0]] || null,
