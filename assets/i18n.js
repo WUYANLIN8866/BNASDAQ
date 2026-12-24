@@ -209,6 +209,7 @@
   // 一個元素的中文原文（編輯者模式的鍵是原文雜湊；英文畫面要用原文才對得到 data/edits.json）
   I.zh = function (el) { var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, o = ''; while ((n = w.nextNode())) { var r = PAIR.get(n); o += n.__zh !== undefined ? n.__zh : (r && typeof r.raw === 'string' ? r.raw : n.nodeValue); } return o; };
   var firstText = function (n) { if (n.nodeType === 3) return n; var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) if (t.nodeValue.trim()) return t; return null; };
+  var firstTextAll = function (n) { if (n.nodeType === 3) return n; var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) if (t.nodeValue) return t; return null; };
   function pairUnit(un, zh) {   // un＝單位的文字節點（原文是 萬／億／兆）
     var holder = (un.parentNode && un.parentNode.childNodes.length === 1) ? un.parentNode : un, nums = [], p = holder.previousSibling, guard = 0;
     while (p && guard++ < 8) {
@@ -219,7 +220,8 @@
       if (nums.length >= 2) break;
       p = p.previousSibling;
     }
-    if (!nums.length) { un.nodeValue = un.nodeValue.replace(zh, zh === '萬' ? '×10K' : zh === '億' ? '×100M' : 'T'); return; }
+    if (!nums.length) { if (un.__zh === undefined) un.__zh = un.nodeValue; un.__pend = [zh, un.nodeValue]; un.nodeValue = un.nodeValue.replace(zh, zh === '萬' ? '×10K' : zh === '億' ? '×100M' : 'T'); return; }   // 前面還不是數字（例：之後才填入）：先記著，數字出現時 repair() 會重算
+    un.__pend = null;
     var top = Math.max.apply(null, nums.map(function (x) { return Math.abs(n2(x[1].replace('−', '-'))) * MULT[zh]; })), u = unitOf(top);
     nums.forEach(function (x) {
       var v = n2(x[1].replace('−', '-')) * MULT[zh], shown = (v < 0 ? '−' : '') + scaled(Math.abs(v), u), t = firstText(x[0]);
@@ -230,7 +232,10 @@
   }
   function repair(n) {   // 頁面程式改了已換算的數字 → 重新換算
     var el = n.nodeType === 3 ? n.parentNode : n, rec = PAIR.get(n) || (el && PAIR.get(el));
-    if (!rec || !rec.unit.isConnected) return;
+    if (!rec) {   // 數字是後來才填進來的，後面那個單位先前找不到數字（2026-12-24：首頁旗艦卡顯示成 530.8 ×100M）→ 現在重新配對
+      var hs = [n, el], k; for (k = 0; k < hs.length; k++) { var sb = hs[k] && hs[k].nextSibling, ut = sb ? firstTextAll(sb) : null; if (ut && ut.__pend) { var pd = ut.__pend; ut.nodeValue = pd[1]; pairUnit(ut, pd[0]); return; } }
+      return; }
+    if (!rec.unit.isConnected) return;
     var holder = PAIR.get(n) ? n : el, tx = (holder.nodeType === 3 ? holder.nodeValue : holder.textContent).trim();
     if (tx === rec.shown || !NUMONLY.test(tx)) return;
     PAIR.delete(holder); pairUnit(rec.unit, rec.zh);
