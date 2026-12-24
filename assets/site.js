@@ -648,11 +648,11 @@
     try { local = JSON.parse(localStorage.getItem('bn-edits-local') || 'null'); } catch (e) { }   // 管理員剛發布、網站還沒部署完：這台先看得到
     const first = newer(local, cached) ? local : cached;
     if (first) apply(first);
-    fetch('data/edits.json').then(r => r.ok ? r.json() : null).then(j => {
+    fetch('data/edits.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
       if (!j) return; try { localStorage.setItem('bn-edits-cache', JSON.stringify(j)); if (local && !newer(local, j)) localStorage.removeItem('bn-edits-local'); } catch (e) { }
       if (!ST.applied) apply(newer(local, j) ? local : j);
     }).catch(() => { }).then(() => { BN.edits.ready = true; document.dispatchEvent(new CustomEvent('bn:edits')); });
-    fetch('data/edits.tr.json').then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.t) return; try { localStorage.setItem('bn-edits-tr-cache', JSON.stringify(j)); } catch (e) { } ENT = j.t; const go = () => { try { enPass(); } catch (e) { } }; if (BN.edits.ready) go(); else document.addEventListener('bn:edits', go, { once: true }); }).catch(() => { });
+    fetch('data/edits.tr.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.t) return; try { localStorage.setItem('bn-edits-tr-cache', JSON.stringify(j)); } catch (e) { } ENT = j.t; const go = () => { try { enPass(); } catch (e) { } }; if (BN.edits.ready) go(); else document.addEventListener('bn:edits', go, { once: true }); }).catch(() => { });
     // 管理員登入：載入編輯工具
     try { const s = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); if (s && s.role === 'admin' && !/(^|\/)login\.html$/.test(location.pathname)) { const sc = document.createElement('script'); sc.src = 'assets/editor.js?v=' + (BN.edits.v || '1'); document.body.appendChild(sc); } } catch (e) { }
   }

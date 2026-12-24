@@ -1,6 +1,6 @@
 {
  "schema": "bnasdaq-edits/1",
- "updated": "2026-12-24T15:41:28.532Z",
+ "updated": "2026-12-24T15:52:13.262Z",
  "nav": [],
  "pages": {
   "daily.html": {
@@ -17,11 +17,6 @@
     "h:mega",
     "h:src"
    ]
-  },
-  "index.html": {
-   "text": {
-    "p:cbgb73:1": "<span class=\"bn-code\">BNASDAQ 四大 AI 模型與 </span>QQQ、QLD、SPY、波克夏 BRK-B、0050、台積電、全球股票指數（MSCI ACWI），以及報酬率勝過全球股票指數的國際股市指數，自同一起點起算的累積走勢。可自由調整回測起點，本區所有圖表、表格與主要指標會同步重算。"
-   }
   }
  }
 }
