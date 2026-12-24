@@ -20,7 +20,8 @@
   try { var q = new URLSearchParams(location.search).get('lang'); if (S && ok(q)) { ls(KEY + ':' + S.user, q); ls('bn-lang-at:' + S.user, String(Date.now())); } } catch (e) { }
   // 本機測試用：只有在 localhost／127.0.0.1 才讀 'bn-lang-dev'（既有測試比對中文畫面）；正式網站不讀，訪客一律英文
   var DEV = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? ls('bn-lang-dev') : null;
-  function resolve() { var v = S ? ls(KEY + ':' + S.user) : null; if (!ok(v)) v = DEV; return ok(v) ? v : 'en'; }
+  // 2026-12-25 站主：未登入也可以切換中英文（頁首原本「會員登入」的位置改成語言切換鈕）；選擇記在這台瀏覽器的 'bn-lang:guest'，預設仍是英文
+  function resolve() { var v = ls(KEY + ':' + (S ? S.user : 'guest')); if (!ok(v)) v = DEV; return ok(v) ? v : 'en'; }
   var lang = resolve();
   root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-Hant');
   root.classList.add('lang-' + lang);
@@ -66,7 +67,7 @@
   I.set = function (v) {
     if (!ok(v)) return;
     var s = sess(), at = Date.now(), go = function () { try { var u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); location.replace(u.toString()); return; } } catch (e) { } location.reload(); };
-    if (!s) return;   // 沒登入不能改語言
+    if (!s) { ls(KEY + ':guest', v); go(); return; }   // 沒登入：只記在這台瀏覽器
     try { if (document.documentElement.classList.contains('ed-on')) sessionStorage.setItem('bn-ed-reopen', '1'); } catch (e) { }   // 編輯者模式中切換語言：重新載入後回到編輯者模式
     ls(KEY + ':' + s.user, v); ls('bn-lang-at:' + s.user, String(at));
     var done = false, fin = function () { if (!done) { done = true; go(); } };
@@ -75,16 +76,16 @@
 
   // ---------- 切換鈕 ----------
   function button() {
-    if (!sess()) return true;   // 沒登入：不放切換鈕
     var box = document.querySelector('.brand .htools'); if (!box || !box.querySelector('.themebtn') || box.querySelector('.langbtn')) return !!box && !!box.querySelector('.langbtn');
     var b = document.createElement('button'); b.type = 'button'; b.className = 'themebtn langbtn'; b.setAttribute('translate', 'no'); b.setAttribute('data-i18n-skip', '');
     b.textContent = lang === 'en' ? '中文' : 'EN';
     b.setAttribute('aria-label', lang === 'en' ? '切換為中文' : 'Switch to English'); b.title = lang === 'en' ? '切換為中文' : 'Switch to English';
     b.addEventListener('click', function () { b.disabled = true; I.set(lang === 'en' ? 'zh' : 'en'); });
-    box.insertBefore(b, box.querySelector('.themebtn')); return true;
+    box.insertBefore(b, box.querySelector('.themebtn')); if (!sess()) box.classList.add('guest-lang');   // 沒登入：語言鈕取代頁首的登入鈕（登入入口在主選單與頁尾）
+    return true;
   }
   // 頁首多了一顆語言鈕：窄螢幕把三顆按鈕縮小，免得蓋到商標
-  try { var st = document.createElement('style'); st.textContent = '@media (max-width:560px){.brand .wrap>.htools{gap:6px}.brand .htools .themebtn,.brand .htools .hlogin{padding:6px 8px;font-size:12.5px;line-height:1.5}}@media print{.langbtn{display:none!important}}html.lang-en .cols>*{min-width:0}html.daily-en #i18n-note{display:none}'; (document.head || root).appendChild(st); } catch (e) { }
+  try { var st = document.createElement('style'); st.textContent = '.brand .htools.guest-lang .hlogin{display:none!important}@media (max-width:560px){.brand .wrap>.htools{gap:6px}.brand .htools .themebtn,.brand .htools .hlogin{padding:6px 8px;font-size:12.5px;line-height:1.5}}@media print{.langbtn{display:none!important}}html.lang-en .cols>*{min-width:0}html.daily-en #i18n-note{display:none}'; (document.head || root).appendChild(st); } catch (e) { }
   function ready(f) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', f); else f(); }
   // 頁首一出現就放上切換鈕（不等整頁載完，免得按鈕晚一步才跳出來）
   if (!button() && window.MutationObserver) { var bo = new MutationObserver(function () { if (button()) bo.disconnect(); }); bo.observe(root, { childList: true, subtree: true }); ready(function () { button(); bo.disconnect(); }); }
@@ -302,7 +303,7 @@
     var rep = document.getElementById('report'); if (!rep || document.getElementById('i18n-note')) return;
     var n = document.createElement('p'); n.id = 'i18n-note'; n.className = 'small'; n.setAttribute('data-i18n-skip', '');
     n.style.cssText = 'margin:0 0 14px;padding:10px 14px;border:1px solid var(--line,#d9d6cf);border-radius:4px;opacity:.85';
-    n.textContent = 'The analysis text of each report is currently produced in Chinese only. Charts, tables, quotes and labels are shown in English; ' + (sess() ? 'switch to 中文 at the top right for the full Chinese page.' : 'the full Chinese page is available after login.');
+    n.textContent = 'The analysis text of each report is currently produced in Chinese only. Charts, tables, quotes and labels are shown in English; ' + 'switch to 中文 at the top right for the full Chinese page.';
     var host = rep.closest('.cols') || rep; host.parentNode.insertBefore(n, host);   // 放在兩欄版面的外面（放進去會多佔一格）
   });
 
