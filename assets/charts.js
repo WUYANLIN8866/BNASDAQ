@@ -214,10 +214,13 @@
   // ---------------- ring diagram (AI loop) ----------------
   function ring(host, o) {
     const EN = !!(window.BN && BN.i18n && BN.i18n.lang === 'en');   // 2026-12-24：英文比中文長，框加寬、圓放大；還是放不下就把字縮小到剛好放進框裡
-    const W = 760, H = EN ? 500 : 460, cx = W / 2, cy = H / 2 + 6, R = EN ? 190 : 170, BW = EN ? 200 : 150, BH = 56;
+    const W = 760, H = 420, cx = W / 2, cy = H / 2 + 6, R = EN ? 190 : 170, BW = EN ? 200 : 150, BH = 56;
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.title || '' }, host);
     const n = o.steps.length;
-    const pts = o.steps.map((s, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a), a }; });
+    let pts = o.steps.map((s, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a), a }; });
+    // 2026-12-24 站主：2↔3、5↔6 隔太遠——六步時不排在正圓上，改成上下兩端各一框、左右各兩框上下相鄰，六個間距看起來差不多
+    const X = EN ? 250 : 190, Y1 = 149, Y2 = 53, INNER = 2 * (X - BW / 2);
+    if (n === 6) pts = [[0, -Y1], [X, -Y2], [X, Y2], [0, Y1], [-X, Y2], [-X, -Y2]].map(q => ({ x: cx + q[0], y: cy + q[1] }));
     // arrows between steps along the circle
     const A = o.active, on = i => A == null || i === A;   // o.active：動態走勢目前這一步（其他步驟變淡）
     // 2026-12-24 站主：箭頭要在兩個方塊之間——從這一框的邊畫直線到下一框的邊（兩端各留 7px），不再沿著圓弧畫（會被方塊蓋住）
@@ -226,9 +229,9 @@
       el('line', { x1: e0[0] + ux * g, y1: e0[1] + uy * g, x2: e1[0] - ux * g, y2: e1[1] - uy * g, stroke: A === i ? 'var(--gold)' : 'var(--navy-ink)', 'stroke-width': A === i ? 3.5 : 2.5, 'stroke-linecap': 'round', opacity: on(i) ? null : .35, 'marker-end': 'url(#arr)' }, svg); }
     const defs = el('defs', {}, svg); const mk = el('marker', { id: 'arr', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 5.5, markerHeight: 5.5, orient: 'auto-start-reverse' }, defs); el('path', { d: 'M0 0L10 5L0 10z', fill: 'var(--navy-ink)' }, mk);
     const fits = [];
-    pts.forEach((p, i) => { const s = o.steps[i]; const w = BW, h = BH, g = el('g', { opacity: on(i) ? null : .38 }, svg); el('rect', { x: p.x - w / 2, y: p.y - h / 2, width: w, height: h, rx: 4, fill: 'var(--paper)', stroke: A === i ? 'var(--gold)' : 'var(--navy-ink)', 'stroke-width': A === i ? 3.5 : 2 }, g); el('circle', { cx: p.x - w / 2 + 5, cy: p.y - h / 2 + 2, r: 11, fill: 'var(--gold)' }, g); text(g, p.x - w / 2 + 5, p.y - h / 2 + 6, String(i + 1), { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1a1300' }); fits.push([text(g, p.x, p.y - 4, s.t, { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: 'var(--navy-ink)' }), 15, w - 44]); fits.push([text(g, p.x, p.y + 15, s.s, { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--ink-2)' }), 11.5, w - 14]); });
+    pts.forEach((p, i) => { const s = o.steps[i]; const w = BW, h = BH, g = el('g', { opacity: on(i) ? null : .38 }, svg); el('rect', { x: p.x - w / 2, y: p.y - h / 2, width: w, height: h, rx: 4, fill: 'var(--paper)', stroke: A === i ? 'var(--gold)' : 'var(--navy-ink)', 'stroke-width': A === i ? 3.5 : 2 }, g); el('circle', { cx: p.x - w / 2, cy: p.y, r: 11, fill: 'var(--gold)' }, g); text(g, p.x - w / 2, p.y + 4, String(i + 1), { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1a1300' }); fits.push([text(g, p.x, p.y - 4, s.t, { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: 'var(--navy-ink)' }), 15, w - 44]); fits.push([text(g, p.x, p.y + 15, s.s, { 'text-anchor': 'middle', 'font-size': 11.5, fill: 'var(--ink-2)' }), 11.5, w - 14]); });
     text(svg, cx, cy - 8, o.center || '', { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: 'var(--navy-ink)', 'font-family': 'var(--serif)' });
-    fits.push([text(svg, cx, cy + 16, o.center2 || '', { 'text-anchor': 'middle', 'font-size': 12.5, fill: 'var(--ink-2)' }), 12.5, 2 * R - (EN ? 120 : 60)]);
+    fits.push([text(svg, cx, cy + 16, o.center2 || '', { 'text-anchor': 'middle', 'font-size': 12.5, fill: 'var(--ink-2)' }), 12.5, n === 6 ? INNER - 24 : 2 * R - (EN ? 120 : 60)]);
     const fit = () => fits.forEach(([t, fs, max]) => { if (!t || !t.getComputedTextLength) return; try { t.setAttribute('font-size', fs); const L = t.getComputedTextLength(); if (L > max) t.setAttribute('font-size', Math.max(7.5, fs * max / L).toFixed(2)); } catch (e) { } });
     fit(); try { new MutationObserver(() => fit()).observe(svg, { subtree: true, characterData: true, childList: true }); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); } catch (e) { }
     return svg;
