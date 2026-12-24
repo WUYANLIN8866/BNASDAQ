@@ -1,6 +1,6 @@
 {
  "schema": "bnasdaq-edits/1",
- "updated": "2026-12-11T17:33:54.772Z",
+ "updated": "2026-12-24T01:45:36.796Z",
  "nav": [],
  "pages": {
   "daily.html": {
@@ -17,6 +17,11 @@
     "h:mega",
     "h:src"
    ]
+  },
+  "about.html": {
+   "text": {
+    "p:d7juse:1": "<span>本實驗室團隊與創辦人  Eric Wu 一同專注</span>利用 AI 模型訓練 AI 模型來判斷當前適合持有資產，經過訓練驗證、再回測，用實際資金跑過以後，把結果拿回去修正下一輪。"
+   }
   }
  }
 }
