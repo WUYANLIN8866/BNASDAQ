@@ -10,13 +10,14 @@
   const money = x => Math.abs(x) >= 1e8 ? nf(x / 1e8, 2) + ' 億' : Math.abs(x) >= 1e4 ? nf(x / 1e4, Math.abs(x) >= 1e6 ? 0 : 1) + ' 萬' : nf(x);
   const MK = { TW: '上市', TWO: '上櫃', US: '美股' };
   const KEY = 'bn-lt-v1';
+  const CASHW = (window.BN && BN.i18n && BN.i18n.lang === 'en') ? 'Cash' : '現金';   // 2026-12-25：現金列在英文畫面顯示 Cash（引擎兩種都認得）
   const EX = [
     { t: '台美核心', m: 'pct', r: [['0050', 40], ['VOO', 40], ['QQQ', 20]] },
     { t: '0050＋QQQ 各半', m: 'pct', r: [['0050', 50], ['QQQ', 50]] },
     { t: '半導體雙雄', m: 'pct', r: [['SOXX', 50], ['SMH', 50]] },
     { t: '全球一檔', m: 'pct', r: [['VT', 100]] },
     { t: '槓桿＋短債', m: 'pct', r: [['QLD', 50], ['SHV', 50]] },
-    { t: '含現金', m: 'pct', r: [['0050', 50], ['QQQ', 30], ['現金', 20]] }
+    { t: '含現金', m: 'pct', r: [['0050', 50], ['QQQ', 30], [CASHW, 20]] }
   ];
   const CASHQ = /現|金|台幣|美元|美金|cash|twd|ntd/i;   // 搜尋建議：打到這些字就把兩種現金列在前面
   let U = null, UNI = null, ALIAS = {}, FX = null, META = null, VER = '';
@@ -53,7 +54,7 @@
     try {
       const r = await fetch('data/lt/etf/' + encodeURIComponent(code) + '.json?d=' + encodeURIComponent(VER));
       const d = r.ok ? await r.json() : null; E.set(code, d);
-      if (d && ENM) { d.name = enName(d.name, d.code || code); (d.h || []).forEach(h => { h[2] = enName(h[2], h[0]); }); if (typeof d.src === 'string') { const t = BN.i18n.t(d.src); d.src = CJKRE.test(t) ? 'Issuer-published holdings weights' : t; } }
+      if (d && ENM) { d.name = enName(d.name, d.code || code); (d.h || []).forEach(h => { h[2] = enName(h[2], h[0]); }); if (typeof d.note === 'string' && CJKRE.test(d.note)) { const tn = BN.i18n.t(d.note); d.note = CJKRE.test(tn) ? '' : tn; } if (typeof d.src === 'string') { const t = BN.i18n.t(d.src); d.src = CJKRE.test(t) ? 'Issuer-published holdings weights' : t; } }
       if (d && d.base) await loadETF(d.base, (depth || 0) + 1);
     } catch (e) { E.set(code, null); }
   }
@@ -85,7 +86,7 @@
       st.rows = decodeURIComponent(h.get('p')).split(',').filter(Boolean).map(x => { const m = x.match(/^([^:]+):([\d.]+)(?:@([\d.]+))?$/); return m ? { code: m[1], v: m[2], px: m[3] || '' } : null; }).filter(Boolean);
       if (st.rows.length) return;
     }
-    try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.rows && s.rows.length) { st = Object.assign(st, s); return; } } catch (e) { /* 略過 */ }
+    try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.rows && s.rows.length) { st = Object.assign(st, s); st.rows.forEach(r => { if (r && (r.code === '現金' || r.code === 'Cash')) r.code = CASHW; }); return; } } catch (e) { /* 略過 */ }
     st.rows = EX[0].r.map(([c, v]) => ({ code: c, v: String(v), px: '' }));
   }
 
@@ -247,7 +248,7 @@
     $('rows').addEventListener('focusin', e => { if (e.target.classList.contains('code')) fillList(e.target.value); });
     $('rows').addEventListener('click', e => { if (!e.target.classList.contains('del')) return; st.rows.splice(+e.target.closest('tr').dataset.i, 1); if (!st.rows.length) st.rows.push({ code: '', v: '', px: '' }); drawRows(); schedule(); });
     $('ltAdd').onclick = () => { st.rows.push({ code: '', v: '', px: '' }); drawRows(); const n = $('c' + (st.rows.length - 1)); if (n) n.focus(); };
-    $('ltCash').onclick = () => { st.rows.push({ code: '現金', v: '', px: '' }); drawRows(); const n = $('v' + (st.rows.length - 1)); if (n) n.focus(); schedule(); };
+    $('ltCash').onclick = () => { st.rows.push({ code: CASHW, v: '', px: '' }); drawRows(); const n = $('v' + (st.rows.length - 1)); if (n) n.focus(); schedule(); };
     $('ltClear').onclick = () => { st.rows = [{ code: '', v: '', px: '' }]; st.total = ''; $('ltTotal').value = ''; drawRows(); schedule(); };
     document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { if (st.mode === b.dataset.mode) return; st.mode = b.dataset.mode; drawRows(); schedule(); });
     $('ltTotal').addEventListener('input', e => { st.total = e.target.value; schedule(); });

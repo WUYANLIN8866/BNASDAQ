@@ -79,7 +79,7 @@
     var box = document.querySelector('.brand .htools'); if (!box || !box.querySelector('.themebtn') || box.querySelector('.langbtn')) return !!box && !!box.querySelector('.langbtn');
     var b = document.createElement('button'); b.type = 'button'; b.className = 'themebtn langbtn'; b.setAttribute('translate', 'no'); b.setAttribute('data-i18n-skip', '');
     b.textContent = lang === 'en' ? '中文' : 'EN';
-    b.setAttribute('aria-label', lang === 'en' ? '切換為中文' : 'Switch to English'); b.title = lang === 'en' ? '切換為中文' : 'Switch to English';
+    b.setAttribute('aria-label', lang === 'en' ? 'Switch to Chinese' : '切換為英文'); b.title = lang === 'en' ? 'Switch to Chinese' : '切換為英文';   // 提示文字用目前畫面的語言
     b.addEventListener('click', function () { b.disabled = true; I.set(lang === 'en' ? 'zh' : 'en'); });
     box.insertBefore(b, box.querySelector('.themebtn')); if (!sess()) box.classList.add('guest-lang');   // 沒登入：語言鈕取代頁首的登入鈕（登入入口在主選單與頁尾）
     return true;
@@ -300,6 +300,7 @@
   }
   // 每日市場分析：報告內文由排程以中文產生，英文畫面在報告上方註明
   ready(function () {
+    if (!/(^|\/)daily\.html$/.test(location.pathname)) return;   // 2026-12-25：這段說明只屬於每日市場分析（完整回測頁也有 id=report，原本會誤放）
     var rep = document.getElementById('report'); if (!rep || document.getElementById('i18n-note')) return;
     var n = document.createElement('p'); n.id = 'i18n-note'; n.className = 'small'; n.setAttribute('data-i18n-skip', '');
     n.style.cssText = 'margin:0 0 14px;padding:10px 14px;border:1px solid var(--line,#d9d6cf);border-radius:4px;opacity:.85';
