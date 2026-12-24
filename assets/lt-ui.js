@@ -39,10 +39,13 @@
       const q = await fetch('data/lt/px.json', { cache: 'no-cache' }); const P = q.ok ? await q.json() : { px: {} };
       VER = P.updated || ''; UNI.asof = P.asof || {}; UNI.fx = P.fx || {};
       U = new Map(); ALIAS = UNI.alias || {}; FX = UNI.fx && UNI.fx.USDTWD;
-      UNI.list.forEach(x => U.set(x[0], { n: x[1], m: x[2], k: x[3], s: x[4], lt: x[5], p: (P.px || {})[x[0]] || null }));
+      UNI.list.forEach(x => U.set(x[0], { n: enName(x[1], x[0]), m: x[2], k: x[3], s: x[4], lt: x[5], p: (P.px || {})[x[0]] || null }));
     }
     try { const m = await fetch('data/lt/meta.json?d=' + encodeURIComponent(VER)); if (m.ok) META = await m.json(); } catch (e) { META = null; }
   }
+  // 2026-12-25 站主：未登入一律英文——台股與台灣 ETF 有兩千多個中文名稱，字典有英文名的用英文名，沒有的在英文畫面改顯示代號（不露出中文）
+  const ENM = !!(window.BN && BN.i18n && BN.i18n.lang === 'en'), CJKRE = /[\u3400-\u9fff]/;
+  function enName(n, code) { if (!ENM || typeof n !== 'string' || !CJKRE.test(n)) return n; const t = BN.i18n.t(n); return CJKRE.test(t) ? String(code) : t; }
   async function loadETF(code, depth) {
     if (E.has(code) || (depth || 0) > 2) return;
     const u = U.get(code);
@@ -50,6 +53,7 @@
     try {
       const r = await fetch('data/lt/etf/' + encodeURIComponent(code) + '.json?d=' + encodeURIComponent(VER));
       const d = r.ok ? await r.json() : null; E.set(code, d);
+      if (d && ENM) { d.name = enName(d.name, d.code || code); (d.h || []).forEach(h => { h[2] = enName(h[2], h[0]); }); if (typeof d.src === 'string') { const t = BN.i18n.t(d.src); d.src = CJKRE.test(t) ? 'Issuer-published holdings weights' : t; } }
       if (d && d.base) await loadETF(d.base, (depth || 0) + 1);
     } catch (e) { E.set(code, null); }
   }

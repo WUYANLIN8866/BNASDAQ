@@ -7,7 +7,7 @@
 <title>首頁｜BNASDAQ</title>
 <meta name="description" content="BNASDAQ 實驗室用 AI 模型訓練 AI 模型，判斷當前適合持有的資產。四大 AI 模型的完整回測（可自訂起點）、與 QQQ、QLD、SPY 等主要市場的累積報酬比較、定期定額、目標資產試算與風險揭露。">
 
-<script src="assets/i18n.js?v=482fd0b341" data-dict="en-index" data-dv="0c1e161ffd"></script>
+<script src="assets/i18n.js?v=482fd0b341" data-dict="en-index" data-dv="f0a46e8cca"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
@@ -302,6 +302,7 @@ function renderInd(start){
   if(sw3){$('ind-sw3').textContent=sw3[0]+' 次';$('ind-sw3-s').textContent='BNASDAQ-26112 平均每年 '+(sw3[0]/ys).toFixed(2)+' 次，皆為全進全出（不設半倉）';}
   if(sw4&&see4){$('ind-sw4').textContent=sw4[0]+' 次';$('ind-sw4-s').textContent='BNASDAQ-26113 平均每年 '+(sw4[0]/ys).toFixed(2)+' 次，皆為全進全出（不設半倉）';}
   $('ind-window').textContent='回測區間 '+w0+'～'+END+'（'+B.yrs(w0,END).toFixed(1)+' 年）'+(s2!==start?'；BNASDAQ-26111、BNASDAQ-26112、BNASDAQ-26113 的模型自 '+f0+' 起才有訊號，三者改自 '+w2+' 起計':'')+'；標示「正式回測區間」者固定為 2000-05-31～2026-09-30。'+(B.proxyNote(start)?' '+B.proxyNote(start):'');
+  if(window.BN&&BN.i18n&&BN.i18n.lang==='en') $('ind-window').textContent='Backtest period '+w0+'–'+END+' ('+B.yrs(w0,END).toFixed(1)+' yrs)'+(s2!==start?'; BNASDAQ-26111, BNASDAQ-26112 and BNASDAQ-26113 only have signals from '+f0+', so those three are measured from '+w2:'')+'; items marked “Official backtest period” are fixed at 2000-05-31–2026-09-30.'+(B.proxyNote(start)?' '+BN.i18n.t(B.proxyNote(start)):'');   // 2026-12-25：英文畫面直接寫英文（動態長句字典會翻成中英夾雜）
   $('ind-cagr').textContent=pct(L.fund.cagr);$('ind-cagr2').textContent=pct(L.sat.cagr);$('ind-cagr3').textContent=pct(L.sat2.cagr);if(see4)$('ind-cagr4').textContent=pct(L.sat3.cagr);
   $('ind-cagr-s').textContent='QQQ 同期 '+pct(L.qqq.cagr)+'、QLD '+pct(L.qld.cagr)+'、SHV '+pct(L.shv.cagr);
   $('ind-mdd').textContent=pct(d.mdd);$('ind-mdd2').textContent=pct(d2.mdd);$('ind-mdd3').textContent=pct(d3.mdd);if(see4){$('ind-mdd4').textContent=pct(d4.mdd);$('ind-mdd4').classList.add('neg');}

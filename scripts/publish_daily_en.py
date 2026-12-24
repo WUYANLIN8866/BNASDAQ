@@ -31,6 +31,35 @@ def need(s):
     return isinstance(s, str) and bool(CJK.search(s)) and s not in KEEP and not CAP.match(s)
 
 
+# 2026-12-25：報告的長段落是「這一版：… 前一版：… 前一版：…」一路接下去，整段當一句翻的話每一版都要把整串重翻（排程常翻不完，
+# 英文版就沒跟上）。改成以「前一版：」切段，一段一段記在譯文記憶，新的一版只要翻最前面新增的那一段；英文用 PREV_EN 接回去。
+PREV = re.compile(r'\s*前一版：\s*')
+PREV_EN = ' Previous edition: '
+PREV_EN_RE = re.compile(r'\s*Previous (?:edition|version)s?:\s*')
+
+
+def segs(s):
+    return PREV.split(s)
+
+
+def tr(s, tm):
+    return PREV_EN.join(tm[p] if need(p) else p for p in segs(s))
+
+
+def seed(tm):
+    """舊的譯文記憶是整段一句：段數對得上的拆成一段一段補進去（只在記憶裡還沒有那一段時）。"""
+    for k, v in list(tm.items()):
+        ks = segs(k)
+        if len(ks) < 2 or not isinstance(v, str):
+            continue
+        vs = PREV_EN_RE.split(v)
+        if len(vs) == len(ks):
+            for a, b in zip(ks, vs):
+                if need(a) and a not in tm and b.strip() and not bad(a, b):
+                    tm[a] = b.strip()
+    return tm
+
+
 def split_head(s):
     m = EDITION.match(s)
     return (m.group(0), s[m.end():]) if m else ('', s)
@@ -41,8 +70,9 @@ def strings(rep):
     out, seen = [], set()
 
     def add(s):
-        if need(s) and s not in seen:
-            seen.add(s); out.append(s)
+        for p in segs(s) if isinstance(s, str) else []:
+            if need(p) and p not in seen:
+                seen.add(p); out.append(p)
 
     def walk(o, key=None):
         if isinstance(o, str):
@@ -62,8 +92,8 @@ def build(rep, tm):
         if isinstance(o, str):
             if key == 'headline':
                 h, body = split_head(o)
-                return h + (tm[body] if need(body) else body)
-            return tm[o] if need(o) else o
+                return h + (tr(body, tm) if need(body) else body)
+            return tr(o, tm) if need(o) else o
         if isinstance(o, dict):
             return {k: conv(v, k) for k, v in o.items()}
         if isinstance(o, list):
@@ -98,7 +128,7 @@ def main():
     if not os.path.exists(path):
         print(f'❌ 今天（台北 {day}）的中文報告還沒發布：先跑 publish_daily.py'); sys.exit(1)
     rep = cd.load(path)
-    tm = cd.load(TM) if os.path.exists(TM) else {}
+    tm = seed(cd.load(TM) if os.path.exists(TM) else {})
     want = strings(rep)
     todo = [s for s in want if s not in tm]
     if a.apply:

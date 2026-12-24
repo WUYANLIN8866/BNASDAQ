@@ -7,7 +7,7 @@
 <title>研究與回測｜BNASDAQ</title>
 <meta name="description" content="BNASDAQ-26110、BNASDAQ-26111、BNASDAQ-26112 與 會員專屬 完整回測（可自訂起點，1986-09～2025-09）：年化報酬率、各區間、逐年報酬、大幅修正期間表現、最大回撤與回撤水位。">
 
-<script src="assets/i18n.js?v=482fd0b341" data-dict="en-research" data-dv="2afd219491"></script>
+<script src="assets/i18n.js?v=482fd0b341" data-dict="en-research" data-dv="ad570b2c8c"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
@@ -253,6 +253,23 @@
         + 'BNASDAQ-26113' + (fs3.length !== st.n ? '（有訊號的 ' + fs3.length + ' 個完整年度）' : ' ') + sp3 + ' 年為正報酬、' + sq3 + ' 年高於 QQQ' + (sd3.length ? '；QQQ 下跌的 ' + sd3.length + ' 個年度中有 ' + sd3.filter(r => r.sat3 > 0).length + ' 年仍為正報酬' : '') + (sb3y ? '，表現最佳的年度為 ' + sb3y.y + ' 年（' + f.pctS(sb3y.sat3) + '）。' : '。') : '所選期間內尚無完整曆年。';
       if (last && last.partial) t += last.y + ' 年僅計至 ' + endM + ' 月底，列於圖表但不納入統計';
       t += (E.slice(5) !== '12' ? '；起點所在的不完整年度不列入。' : '。');
+      // 2026-12-25 站主：(1) 沒有開通 BNASDAQ-26113 的人（含未登入）不顯示它的年度數字——原本只把代號換成「會員專屬」，數字還在；
+      // (2) 英文畫面直接用英文寫這一段（動態組出來的長句子字典翻不乾淨，會中英夾雜）。
+      const see3 = !!(window.BN && BN.canSee && BN.canSee('BNASDAQ-26113')), ENp = !!(window.BN && BN.i18n && BN.i18n.lang === 'en');
+      if (!see3 && st.n) { const cut = t.indexOf('BNASDAQ-26113'); if (cut >= 0) { const tail = t.slice(cut), k = tail.indexOf('。'); t = t.slice(0, cut) + '旗艦模型的年度統計僅開通的會員可見。' + (k >= 0 ? tail.slice(k + 1) : ''); }
+        $('years').textContent = '逐年報酬：' + st.n + ' 個完整年度中 BNASDAQ-26110 有 ' + st.fund_pos + ' 年、BNASDAQ-26111 有 ' + sp + (fs.length !== st.n ? '／' + fs.length : '') + ' 年、BNASDAQ-26112 有 ' + sp2 + (fs2.length !== st.n ? '／' + fs2.length : '') + ' 年為正報酬'; }
+      if (ENp && st.n) {
+        const one = (nm, n, pos, beat, dn, dnPos, best, bv) => nm + ': ' + pos + ' of ' + n + ' full calendar years positive, ' + beat + ' above QQQ' + (dn ? '; positive in ' + dnPos + ' of the ' + dn + ' years QQQ fell' : '') + (best ? '; best year ' + best + ' (' + f.pctS(bv) + ')' : '') + '. ';
+        let e = st.first + '–' + full[full.length - 1].y + ', ' + st.n + ' full calendar years. '
+          + 'BNASDAQ-26110: ' + st.fund_pos + ' years positive, ' + st.beat_qqq + ' above QQQ' + (st.qqq_down ? '; positive in ' + st.fund_pos_when_qqq_down + ' of the ' + st.qqq_down + ' years QQQ fell (' + st.qqq_down_years.join(', ') + ')' : '; QQQ had no down year in the period') + '; best year ' + st.best.y + ' (' + f.pctS(st.best.fund) + '). '
+          + one('BNASDAQ-26111', fs.length, sp, sq, sd.length, sd.filter(r => r.sat > 0).length, sb && sb.y, sb && sb.sat)
+          + one('BNASDAQ-26112', fs2.length, sp2, sq2, sd2.length, sd2.filter(r => r.sat2 > 0).length, sb2y && sb2y.y, sb2y && sb2y.sat2)
+          + (see3 ? one('BNASDAQ-26113', fs3.length, sp3, sq3, sd3.length, sd3.filter(r => r.sat3 > 0).length, sb3y && sb3y.y, sb3y && sb3y.sat3) : 'Yearly statistics for the flagship model are visible to entitled members only. ');
+        if (last && last.partial) e += last.y + ' is counted only through the end of ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][endM - 1] + '; it is shown in the charts but excluded from the statistics. ';
+        if (E.slice(5) !== '12') e += 'The partial year containing the start date is excluded.';
+        t = e.trim();
+        $('years').textContent = 'Yearly returns: of ' + st.n + ' full years, positive in ' + st.fund_pos + ' (BNASDAQ-26110), ' + sp + ' (BNASDAQ-26111), ' + sp2 + ' (BNASDAQ-26112)' + (see3 ? ', ' + sp3 + ' (BNASDAQ-26113)' : '');
+      }
       $('p-years').textContent = t;
     }
     let tc = '<div class="tblwrap"><table class="tbl"><caption>逐年報酬（曆年、美元、含息）；✓ 表示該策略高於 QQQ</caption><thead><tr><th class=l>年度</th>' + cc.map(c => '<th>' + c[0] + '</th>').join('') + '<th>BNASDAQ-26110 高於 QQQ</th><th>BNASDAQ-26111 高於 QQQ</th><th>BNASDAQ-26112 高於 QQQ</th><th>BNASDAQ-26113 高於 QQQ</th></tr></thead><tbody>';
