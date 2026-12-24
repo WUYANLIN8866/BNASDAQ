@@ -2347,6 +2347,7 @@
 "未達高度集中標準": "Below the highly-concentrated threshold",
 "未驗": "Not tested",
 "本來就在比較裡。": "is already in the comparison.",
+"本實驗室團隊與創辦人 Eric Wu 一同專注利用 AI 模型訓練 AI 模型來判斷當前適合持有資產，所有上市模型皆經過大量訓練驗證、再回測，用實際資金跑過以後，把結果拿回去修正下一輪。": "Our laboratory team, alongside founder Eric Wu, focuses on using AI models to train other AI models to determine which assets are currently suitable for holding. Every model we deploy has undergone extensive training, validation, and backtesting. Furthermore, they are tested using real capital, with the resulting performance data then fed back into the system to refine the next iteration.",
 "本工具僅供了解持股組成，不構成投資建議。": "This tool only helps you understand what you hold and is not investment advice.",
 "本年度／明年度": "Current / next fiscal year",
 "本月判斷確定條件": "Conditions confirmed for this month",

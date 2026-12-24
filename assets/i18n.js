@@ -67,6 +67,7 @@
     if (!ok(v)) return;
     var s = sess(), at = Date.now(), go = function () { try { var u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); location.replace(u.toString()); return; } } catch (e) { } location.reload(); };
     if (!s) return;   // 沒登入不能改語言
+    try { if (document.documentElement.classList.contains('ed-on')) sessionStorage.setItem('bn-ed-reopen', '1'); } catch (e) { }   // 編輯者模式中切換語言：重新載入後回到編輯者模式
     ls(KEY + ':' + s.user, v); ls('bn-lang-at:' + s.user, String(at));
     var done = false, fin = function () { if (!done) { done = true; go(); } };
     push(v, at).then(fin, fin); setTimeout(fin, 2500);   // 雲端寫入最多等 2.5 秒（keepalive：換頁後請求仍會送完）
@@ -198,13 +199,15 @@
   // ---------- 套到畫面 ----------
   var RAW = /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT|TEMPLATE|CODE|PRE)$/, ATTRS = ['title', 'aria-label', 'placeholder', 'alt', 'data-tip', 'label', 'data-c'];   // data-c：首頁指標卡用 CSS 顯示的模型名稱
   // 管理後台（admin.html）的主內容維持中文：只有站主使用、內容多為策略與帳號管理的操作說明；頁首、選單、頁尾照樣換成英文
-  var ADMIN = /(^|\/)admin\.html$/.test(location.pathname), SKIPSEL = '[data-i18n-skip],[contenteditable="true"],[translate="no"],.ed-bar,.ed-dlg' + (ADMIN ? ',main' : '');
+  var ADMIN = /(^|\/)admin\.html$/.test(location.pathname), SKIPSEL = '[data-i18n-skip],[contenteditable="true"],[translate="no"],.ed-bar,.ed-dlg,.ed-t,.ed-block,.ed-ui' + (ADMIN ? ',main' : '');
   var skipEl = function (el) { return !!(el && el.closest && el.closest(SKIPSEL)); };
   // 自動產生的長文所在的區塊（每日市場分析的報告、公告、公司深度報告、公司資料的重大訊息）
   var STRICT = '[data-i18n-strict],#ann-list,#dev-ann,.dp-sec,.dp-ev,.dp-pj,#co-ann';
   var NAV = { '首頁': 'Home', '每日市場分析': 'Daily', '個股對比': 'Compare', '個股目標價試算': 'Target Price', '投資組合透視': 'Look-Through', '研究與回測': 'Research', '定期定額與退休': 'DCA', '目標資產試算': 'Calculator', '最新策略探索進度': 'Exploration', '風險與代價': 'Risks', '會員方案': 'Plans', '關於 BNASDAQ': 'About', '常見問題': 'FAQ', '登入／會員專區': 'Log in' };
   var UNIT = /^\s*(萬|億|兆)(元)?\s*$/, NUMONLY = /^\s*[−\-+]?\d[\d,]*(?:\.\d+)?\s*$/, SEP = /^\s*(?:～|~|–|—|-|至)?\s*$/;
   var PAIR = new WeakMap();   // 數字所在的節點（或元素）→ { unit: 單位的文字節點, zh: 萬｜億｜兆, raw: 原本的數字, shown: 換算後顯示的字 }
+  // 一個元素的中文原文（編輯者模式的鍵是原文雜湊；英文畫面要用原文才對得到 data/edits.json）
+  I.zh = function (el) { var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, o = ''; while ((n = w.nextNode())) { var r = PAIR.get(n); o += n.__zh !== undefined ? n.__zh : (r && typeof r.raw === 'string' ? r.raw : n.nodeValue); } return o; };
   var firstText = function (n) { if (n.nodeType === 3) return n; var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t; while ((t = w.nextNode())) if (t.nodeValue.trim()) return t; return null; };
   function pairUnit(un, zh) {   // un＝單位的文字節點（原文是 萬／億／兆）
     var holder = (un.parentNode && un.parentNode.childNodes.length === 1) ? un.parentNode : un, nums = [], p = holder.previousSibling, guard = 0;
@@ -269,16 +272,12 @@
       for (var i = 0; i < list.length; i++) {
         var m = list[i];
         if (m.type === 'characterData') text(m.target);
-        else if (m.type === 'attributes') { if (m.target === root) { if (root.classList.contains('ed-on')) editorOn(); } else if (!skipEl(m.target)) attrs(m.target); }
+        else if (m.type === 'attributes') { if (m.target === root) { } else if (!skipEl(m.target)) attrs(m.target); }
         else { for (var j = 0; j < m.addedNodes.length; j++) { var a = m.addedNodes[j]; if (a.nodeType === 3) text(a); else if (a.nodeType === 1 && !skipEl(a)) sweep(a); } if (m.addedNodes.length && PAIR.get(m.target)) repair(m.target); }
       }
     }).observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS.concat(['value', 'content', 'class']) });
     sweep(root);
   }
-  // 編輯者模式以中文原文為準（文字的鍵是原文雜湊）：英文畫面進入編輯者模式時改回中文
-  var edOnce = false;
-  function editorOn() { if (edOnce) return; edOnce = true; var s = sess(); if (s) { ls(KEY + ':' + s.user, 'zh'); ls('bn-lang-at:' + s.user, String(Date.now())); } else return; try { sessionStorage.setItem('bn-lang-editor', '1'); } catch (e) { } location.reload(); }
-
   // 每日市場分析：報告內文由排程以中文產生，英文畫面在報告上方註明
   ready(function () {
     var rep = document.getElementById('report'); if (!rep || document.getElementById('i18n-note')) return;

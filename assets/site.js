@@ -153,6 +153,7 @@
       const s = t.nodeValue, f = document.createDocumentFragment(); let i = 0, m; REG.lastIndex = 0;
       while ((m = REG.exec(s))) { if (m.index > i) f.appendChild(document.createTextNode(s.slice(i, m.index))); const sp = document.createElement('span'); sp.className = 'bn-code'; sp.textContent = m[0]; f.appendChild(sp); i = m.index + m[0].length; }
       if (i < s.length) f.appendChild(document.createTextNode(s.slice(i)));
+      if (t.__zh !== undefined) { const w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT); let x, first = true; while ((x = w.nextNode())) { x.__zh = first ? t.__zh : ''; first = false; } }   // 英文畫面：保留這段的中文原文（編輯者模式的鍵要用原文算；assets/i18n.js 的 I.zh）
       t.parentNode.replaceChild(f, t);
     }
     function fix(r) {
@@ -499,7 +500,9 @@
   'use strict';
   const BN = window.BN = window.BN || {};
   const PAGE = location.pathname.split('/').pop() || 'index.html', CODE = 'BNASDAQ-26113', LABEL = '會員專屬';
-  const norm = s => String(s == null ? '' : s).split(CODE).join(LABEL).replace(/\s+/g, ' ').trim();
+  const ELAB = (BN.i18n && BN.i18n.t) ? BN.i18n.t(LABEL) : LABEL;   // 英文畫面的「會員專屬」
+  const norm = s => { s = String(s == null ? '' : s).split(CODE).join(LABEL); if (ELAB !== LABEL) s = s.split(ELAB).join(LABEL); return s.replace(/\s+/g, ' ').trim(); };
+  const txt = el => (el.ownerDocument === document && BN.i18n && BN.i18n.zh) ? BN.i18n.zh(el) : el.textContent;   // 英文畫面：用中文原文算鍵
   const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
   const IN = /^(B|STRONG|I|EM|U|BR|SPAN|SMALL|A|SUP|SUB|CODE)$/, BL = /^(H2|H3|H4|P|UL|OL|LI|FIGURE|FIGCAPTION|IMG|DIV|BLOCKQUOTE)$/, DROP = /^(SCRIPT|STYLE|BUTTON|SVG|IFRAME|OBJECT|EMBED|FORM|INPUT|TEXTAREA|SELECT|LINK|META|TEMPLATE|VIDEO|AUDIO|BASE)$/;
   const okHref = v => { v = String(v || '').trim(); return !/^\s*(javascript|data|vbscript):/i.test(v) && /^(https?:\/\/[^\s"'<>]+|mailto:[^\s"'<>]+|#[\w\-]*|[\w\-./]+(\?[\w\-=&%.]*)?(#[\w\-]*)?)$/i.test(v); };
@@ -544,14 +547,14 @@
   // → [{ el, key, scope }]；key＝標籤:原文雜湊:第幾個
   function keyed(doc) {
     const seen = {}, out = [];
-    cands(doc).forEach(el => { const sc = doc === document ? scopeOf(el) : (el.closest('.nav,header.brand,footer') ? '*' : PAGE), b = el.tagName.toLowerCase() + ':' + hash(norm(el.textContent)), n = seen[sc + b] = (seen[sc + b] || 0) + 1; out.push({ el, key: b + ':' + n, scope: sc }); });
+    cands(doc).forEach(el => { const sc = doc === document ? scopeOf(el) : (el.closest('.nav,header.brand,footer') ? '*' : PAGE), b = el.tagName.toLowerCase() + ':' + hash(norm(txt(el))), n = seen[sc + b] = (seen[sc + b] || 0) + 1; out.push({ el, key: b + ':' + n, scope: sc }); });
     return out;
   }
   // 區塊：{ key, kind: 'h'（h2 段落）｜'s'（section）｜'x'（插入的）, parent, nodes: [節點…] }
   function blocks(doc) {
     doc = doc || document; const main = doc.querySelector('main'), out = [], used = {}; if (!main) return out;
     const uniq = k => { let n = used[k] = (used[k] || 0) + 1; return n > 1 ? k + '~' + n : k; };
-    const first = el => { const h = el.querySelector('h1,h2,h3,h4'); return h ? norm(h.textContent) : ''; };
+    const first = el => { const h = el.querySelector('h1,h2,h3,h4'); return h ? norm(txt(h)) : ''; };
     [main].concat(Array.from(main.querySelectorAll('*'))).forEach(P => {
       if (P.closest('.fig,.ed-block,svg,table,dialog')) return;
       const kids = Array.from(P.children), hs = kids.filter(c => c.tagName === 'H2'), ss = kids.filter(c => c.tagName === 'SECTION' && !c.classList.contains('ed-block'));
@@ -559,7 +562,7 @@
         let cur = null;
         kids.forEach(c => {
           if (c.classList.contains('ed-block')) { out.push({ key: 'x:' + c.getAttribute('data-ed'), kind: 'x', parent: P, nodes: [c] }); cur = null; return; }
-          if (c.tagName === 'H2') { cur = { key: uniq('h:' + (c.id || hash(norm(c.getAttribute('data-ed-o') || c.textContent)))), kind: 'h', parent: P, nodes: [c] }; out.push(cur); return; }
+          if (c.tagName === 'H2') { cur = { key: uniq('h:' + (c.id || hash(norm(c.getAttribute('data-ed-o') || txt(c))))), kind: 'h', parent: P, nodes: [c] }; out.push(cur); return; }
           if (cur && !(c.classList.contains('ed-ui'))) cur.nodes.push(c);
         });
       } else if (ss.length >= 2) {
@@ -583,13 +586,24 @@
   }
   function mkBlock(a, near) {
     const s = document.createElement('section'); s.className = 'ed-block'; s.setAttribute('data-ed', a.id);
-    const inner = clean(a.html, true);
-    if (near && near.tagName === 'SECTION' && near.classList.contains('band')) { s.className = 'ed-block band'; const w = document.createElement('div'); w.className = 'wrap'; w.innerHTML = inner; s.appendChild(w); } else s.innerHTML = inner;
+    const inner = clean(tr(a.html), true); s.__edZh = a.html;
+    if (near && near.tagName === 'SECTION' && near.classList.contains('band')) { s.className = 'ed-block band'; const w = document.createElement('div'); w.className = 'wrap'; w.innerHTML = inner; s.appendChild(w); s.__edIn = w; } else s.innerHTML = inner;
     s.querySelectorAll('img').forEach(im => im.addEventListener('error', () => { try { const m = JSON.parse(sessionStorage.getItem('bn-ed-img') || '{}'), u = m[im.getAttribute('src')]; if (u && im.src !== u) im.src = u; } catch (e) { } }, { once: true }));   // 剛發布、網站還在部署時：管理員這台先用上傳時留下的預覽
     return s;
   }
   const ST = { keys: null, orig: new Map(), applied: false, doc: null };
-  function snapshot() { if (ST.keys) return; ST.keys = keyed(document); ST.keys.forEach(k => ST.orig.set(k.el, k)); blocks().forEach(b => { if (b.kind === 'h') b.nodes[0].setAttribute('data-ed-o', norm(b.nodes[0].textContent)); else if (b.kind === 's' && !b.nodes[0].id) b.nodes[0].setAttribute('data-ed-o', b.key.slice(2)); }); }
+  // 2026-12-24 站主：編輯者模式改的內容，中文、英文哪一邊改都要自動有另一種語言。data/edits.json 存的是「站主打的那一種語言」；
+  // data/edits.tr.json＝{ t: { <那段 HTML 的雜湊>: <另一種語言的 HTML> } }，由每小時的排程補上（scripts/i18n/edits_tr.py）。
+  // 畫面語言和原文語言相同 → 顯示原文；不同 → 有翻譯就顯示翻譯，還沒有就先顯示原文。原文語言＝這段有沒有中文字。
+  const ENM = !!(BN.i18n && BN.i18n.lang === 'en'), isZh = h => /[\u3400-\u9fff]/.test(String(h).replace(/<[^>]*>/g, '')); let ENT = null;
+  try { ENT = (JSON.parse(localStorage.getItem('bn-edits-tr-cache') || 'null') || {}).t || null; } catch (e) { }
+  const tr = h => { if (typeof h !== 'string' || isZh(h) !== ENM || !ENT) return h; const e = ENT[hash(h)]; return typeof e === 'string' && e ? e : h; };
+  function enPass() {
+    if (!ENT || !ST.keys || document.documentElement.classList.contains('ed-on')) return;
+    ST.keys.forEach(k => { const h = k.el.__edZh; if (h && tr(h) !== h) { const e = clean(tr(h)); if (k.el.innerHTML !== e) k.el.innerHTML = e; } });
+    document.querySelectorAll('[data-ed]').forEach(s => { const h = s.__edZh; if (h && tr(h) !== h) { const tg = s.__edIn || s, e = clean(tr(h), true); if (tg.innerHTML !== e) tg.innerHTML = e; } });
+  }
+  function snapshot() { if (ST.keys) return; ST.keys = keyed(document); ST.keys.forEach(k => ST.orig.set(k.el, k)); blocks().forEach(b => { if (b.kind === 'h') b.nodes[0].setAttribute('data-ed-o', norm(txt(b.nodes[0]))); else if (b.kind === 's' && !b.nodes[0].id) b.nodes[0].setAttribute('data-ed-o', b.key.slice(2)); }); }
   function navApply(order) {
     if (!Array.isArray(order) || !order.length) return;
     document.querySelectorAll('.nav ul').forEach(ul => {
@@ -603,7 +617,7 @@
     snapshot();
     try { navApply(E.nav); } catch (e) { }
     const pages = E.pages || {};
-    try { ST.keys.forEach(k => { const pg = pages[k.scope], h = pg && pg.text && pg.text[k.key]; if (typeof h === 'string') { k.el.innerHTML = clean(h); k.el.setAttribute('data-ed-t', '1'); } }); } catch (e) { }
+    try { ST.keys.forEach(k => { const pg = pages[k.scope], h = pg && pg.text && pg.text[k.key]; if (typeof h === 'string') { k.el.innerHTML = clean(tr(h)); k.el.__edZh = h; k.el.setAttribute('data-ed-t', '1'); } }); } catch (e) { }
     const pg = pages[PAGE]; if (!pg) return;
     try {
       const B0 = blocks();
@@ -626,9 +640,10 @@
       if (!j) return; try { localStorage.setItem('bn-edits-cache', JSON.stringify(j)); if (local && !newer(local, j)) localStorage.removeItem('bn-edits-local'); } catch (e) { }
       if (!ST.applied) apply(newer(local, j) ? local : j);
     }).catch(() => { }).then(() => { BN.edits.ready = true; document.dispatchEvent(new CustomEvent('bn:edits')); });
+    fetch('data/edits.tr.json').then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.t) return; try { localStorage.setItem('bn-edits-tr-cache', JSON.stringify(j)); } catch (e) { } ENT = j.t; const go = () => { try { enPass(); } catch (e) { } }; if (BN.edits.ready) go(); else document.addEventListener('bn:edits', go, { once: true }); }).catch(() => { });
     // 管理員登入：載入編輯工具
     try { const s = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); if (s && s.role === 'admin' && !/(^|\/)login\.html$/.test(location.pathname)) { const sc = document.createElement('script'); sc.src = 'assets/editor.js?v=' + (BN.edits.v || '1'); document.body.appendChild(sc); } } catch (e) { }
   }
-  BN.edits = { PAGE, CODE, LABEL, norm, hash, clean, keyed, blocks, reorder, mkBlock, navApply, okImg, state: ST, ready: false, v: '20261130a' };   // v＝editor.js 的版本（改了 editor.js 就換，免得瀏覽器用到舊檔）
+  BN.edits = { PAGE, CODE, LABEL, ELAB, EN: ENM, norm, hash, clean, keyed, blocks, reorder, mkBlock, navApply, okImg, state: ST, ready: false, v: '20261224a' };   // v＝editor.js 的版本（改了 editor.js 就換，免得瀏覽器用到舊檔）
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

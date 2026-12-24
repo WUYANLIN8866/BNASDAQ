@@ -35,7 +35,7 @@
   function textOff() { $$('.ed-t').forEach(el => { el.classList.remove('ed-t'); el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); }); }
   function htmlOf(el) {   // 存檔用：去掉編輯工具與全螢幕按鈕，「會員專屬」的標記裡一律寫回會員專屬
     const t = document.createElement('template'); t.innerHTML = ED.clean(el.innerHTML);
-    t.content.querySelectorAll('[data-mo]').forEach(s => { const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) n.nodeValue = n.nodeValue.split(ED.CODE).join(ED.LABEL); });
+    t.content.querySelectorAll('[data-mo]').forEach(s => { const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) n.nodeValue = n.nodeValue.split(ED.CODE).join(ED.EN ? ED.ELAB : ED.LABEL); });
     return t.innerHTML;
   }
   function onInput(e) {
@@ -228,6 +228,8 @@
     document.addEventListener('pointerdown', dragStart, true); document.addEventListener('pointermove', dragMove, true); document.addEventListener('pointerup', dragEnd, true); document.addEventListener('pointercancel', dragEnd, true);
     document.addEventListener('pointerdown', navDown, true); document.addEventListener('pointermove', navMove, { capture: true, passive: false }); document.addEventListener('pointerup', navUp, true); document.addEventListener('pointercancel', navUp, true);
     window.addEventListener('beforeunload', e => { if (on && dirty) { e.preventDefault(); e.returnValue = ''; } });
+    // 2026-12-24 站主：編輯者模式也可以切換語言——切換會重新載入，載入後自動回到編輯者模式
+    try { if (sessionStorage.getItem('bn-ed-reopen')) { sessionStorage.removeItem('bn-ed-reopen'); enter(); } } catch (e) { }
   }
   BN.editor = { enter, leave, state: () => ({ on, dirty, E, pend: pend.length }) };
   if (ED.ready) init(); else document.addEventListener('bn:edits', init, { once: true });
