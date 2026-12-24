@@ -232,6 +232,7 @@
     try {
       await loadStatic(); const base = ED.state.doc; E = base ? JSON.parse(JSON.stringify(base)) : blank(); E.pages = E.pages || {};
       on = true; document.documentElement.classList.add('ed-on'); bar.classList.add('open'); $('.ed-go', bar).hidden = true; $('.ed-panel', bar).hidden = false;
+      ED.state.keys.forEach(k => { if (k.el.__edPend && k.el.__edZh) { k.el.innerHTML = ED.clean(k.el.__edZh); k.el.__edPend = false; k.el.setAttribute('data-ed-t', '1'); } });   // 還在等翻譯、畫面先留原文的段落：編輯時要看到實際存的內容
       textOn(); $$('.ed-block').forEach(blockEditable); tools(); imgTools(); $('.ed-save', bar).disabled = true; $('.ed-n', bar).textContent = '';
       say('點文字直接改；每個區塊左上角的工具列可以拖曳、上下移、插入新區塊；主選單的項目直接拖曳。改完按「儲存並發布」。');
     } catch (err) { say('無法進入編輯者模式：' + (err.message || err), 'err'); }

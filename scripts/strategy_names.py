@@ -26,7 +26,7 @@ CODE = re.compile(r'BNASDAQ-(?:<wbr>)?(\d{5})')
 # 品牌用法（不是指某一個策略）：網站名稱、導覽、頁尾、邀請制、研究站、AI 交易說明、程式識別字串等
 BRAND = [
     r'｜BNASDAQ', r'BNASDAQ｜', r'關於 BNASDAQ', r'BNASDAQ 首頁', r'© 2026 BNASDAQ', r'B<b>NASDAQ', r'BEST NASDAQ',
-    r'BNASDAQ 研究站', r'BNASDAQ 採邀請制', r'BNASDAQ 是什麼', r'BNASDAQ 統一依', r'BNASDAQ 依照這套規則', r'BNASDAQ 的交易規則',
+    r'BNASDAQ 研究站', r'BNASDAQ 實驗室', r'BNASDAQ 採邀請制', r'BNASDAQ 是什麼', r'BNASDAQ 統一依', r'BNASDAQ 依照這套規則', r'BNASDAQ 的交易規則',
     r'BNASDAQ 會員', r'BNASDAQ 管理後台', r'BNASDAQ 每日市場分析', r'BNASDAQ 回測資料來源', r'BNASDAQ 最新策略探索進度',
     r'BNASDAQ 常見問題', r'BNASDAQ 公告', r'搜尋 BNASDAQ', r"'BNASDAQ-' \+", r'BNASDAQ-holdings-', r'BNASDAQ company fetch',
     r'BNASDAQ market fetch', r'T\.BNASDAQ\b', r'WUYANLIN8866/BNASDAQ', r'/BNASDAQ/', r'bnasdaq-bot', r'只選 <b>BNASDAQ</b>',

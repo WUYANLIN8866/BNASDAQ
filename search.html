@@ -8,6 +8,10 @@
 <meta name="description" content="搜尋 BNASDAQ 研究站。">
 
 <script src="assets/i18n.js?v=482fd0b341" data-dict="en-search" data-dv="b28668d47c"></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -29,7 +33,7 @@
   <form class="search" id="sf" role="search" style="max-width:560px"><label class="sr-only" for="q2">關鍵字</label><input id="q2" type="search" placeholder="例：最大回撤、0050、2,000 萬"><button type="submit">搜尋</button></form>
   <div id="res" style="margin-top:20px"></div>
 </div></div>
-<script src="assets/site.js?v=873ceb8e0d"></script><script src="assets/search-index.js?v=0d68af3ad2"></script>
+<script src="assets/site.js?v=874d084155"></script><script src="assets/search-index.js?v=0d68af3ad2"></script>
 <script>
 (function(){const idx=window.SEARCH_INDEX||[];const q0=new URLSearchParams(location.search).get('q')||'';const inp=document.getElementById('q2');inp.value=q0;
 function run(q){const res=document.getElementById('res');q=q.trim();if(!q){res.innerHTML='<p class="muted">請輸入關鍵字。</p>';return;}const terms=q.toLowerCase().split(/\s+/).filter(Boolean);const hits=idx.map(it=>{const t=(it.title+' '+it.text).toLowerCase();let s=0;terms.forEach(k=>{if(it.title.toLowerCase().includes(k))s+=3;const c=t.split(k).length-1;s+=c;});return [s,it];}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,30);

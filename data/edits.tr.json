@@ -1,1 +1,7 @@
-{"schema": "bnasdaq-edits-tr/1", "updated": "2026-12-24T02:10:00Z", "t": {}}
+{
+ "schema": "bnasdaq-edits-tr/1",
+ "updated": "2026-12-24T15:43:33Z",
+ "t": {
+  "1dhwq1o": "<span class=\"bn-code\">BNASDAQ's four AI models and </span>QQQ, QLD, SPY, Berkshire BRK-B, 0050, TSMC, the global equity index (MSCI ACWI) and the national equity indices that outperformed it, all measured from the same start date. Change the backtest start date freely; every chart, table and key metric in this section recalculates."
+ }
+}

@@ -20,7 +20,7 @@ const { check, summary, SITE, BASE, MAIN } = L;
   let msg = await saved(p); check('英文畫面儲存並發布成功', /已發布/.test(msg), msg);
   let D = deploy(); const txt = D && D.pages['about.html'] && Object.values(D.pages['about.html'].text || {});
   check('data/edits.json 存的是打的英文', txt && txt.length === 1 && txt[0] === 'Our lab trains AI models with AI models. Tested with 3 real accounts.', txt);
-  check('還沒翻譯：英文畫面是新英文；中文畫面先顯示英文原文', /^Our lab trains/.test(await view('en')) && /^Our lab trains/.test(await view('zh')));
+  check('還沒翻譯：英文畫面是新英文；中文畫面先留原本的中文介紹詞（不露出還沒翻的英文）', /^Our lab trains/.test(await view('en')) && /^本實驗室團隊/.test(await view('zh')));
   // ---- 排程補翻譯（這裡直接跑同一支程式）----
   const run = a => execSync('python3 -I - ' + a, { input: "import sys;sys.path.insert(0,'" + __dirname + "/../../i18n');import edits_tr as m;m.SRC='" + SITE + "/data/edits.json';m.OUT='" + SITE + "/data/edits.tr.json';sys.argv=['x']+sys.argv[1:];sys.exit(m.main())" }).toString();
   let out = run('--todo /tmp/edtr_todo.json'); const todo = JSON.parse(fs.readFileSync('/tmp/edtr_todo.json', 'utf8')), k1 = Object.keys(todo)[0];
@@ -36,7 +36,7 @@ const { check, summary, SITE, BASE, MAIN } = L;
   check('編輯者模式中按語言鈕：換成中文畫面，而且自動回到編輯者模式', await p.evaluate(() => /^本實驗室用 AI 模型訓練/.test(document.querySelector('.lede').textContent)), await p.evaluate(() => document.querySelector('.lede').textContent));
   const l2 = p.locator('.lede'); await l2.click(); await p.keyboard.press('Control+A'); await p.keyboard.type('中文版新介紹，共 4 個模型。');
   msg = await saved(p); check('中文畫面儲存並發布成功', /已發布/.test(msg), msg); D = deploy();
-  check('還沒翻譯：中文畫面是新中文；英文畫面先顯示中文原文', /^中文版新介紹/.test(await view('zh')) && /^中文版新介紹/.test(await view('en')));
+  check('還沒翻譯：中文畫面是新中文；英文畫面先留原本的英文介紹詞（不露出還沒翻的中文）', /^中文版新介紹/.test(await view('zh')) && /^Our laboratory team/.test(await view('en')));
   run('--todo /tmp/edtr_todo.json'); const t2 = JSON.parse(fs.readFileSync('/tmp/edtr_todo.json', 'utf8')), k2 = Object.keys(t2)[0];
   check('翻譯程式列出 1 段、方向是中→英', Object.keys(t2).length === 1 && t2[k2].to === 'en', t2);
   fs.writeFileSync('/tmp/edtr_done.json', JSON.stringify({ [k2]: 'New intro, 4 models in total.' })); out = run('--apply /tmp/edtr_done.json');

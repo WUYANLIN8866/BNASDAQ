@@ -600,7 +600,7 @@
   const tr = h => { if (typeof h !== 'string' || isZh(h) !== ENM || !ENT) return h; const e = ENT[hash(h)]; return typeof e === 'string' && e ? e : h; };
   function enPass() {
     if (!ENT || !ST.keys || document.documentElement.classList.contains('ed-on')) return;
-    ST.keys.forEach(k => { const h = k.el.__edZh; if (h && tr(h) !== h) { const e = clean(tr(h)); if (k.el.innerHTML !== e) k.el.innerHTML = e; } });
+    ST.keys.forEach(k => { const h = k.el.__edZh; if (h && tr(h) !== h) { const e = clean(tr(h)); if (k.el.innerHTML !== e) k.el.innerHTML = e; k.el.__edPend = false; k.el.setAttribute('data-ed-t', '1'); } });
     document.querySelectorAll('[data-ed]').forEach(s => { const h = s.__edZh; if (h && tr(h) !== h) { const tg = s.__edIn || s, e = clean(tr(h), true); if (tg.innerHTML !== e) tg.innerHTML = e; } });
   }
   function snapshot() { if (ST.keys) return; ST.keys = keyed(document); ST.keys.forEach(k => ST.orig.set(k.el, k)); blocks().forEach(b => { if (b.kind === 'h') b.nodes[0].setAttribute('data-ed-o', norm(txt(b.nodes[0]))); else if (b.kind === 's' && !b.nodes[0].id) b.nodes[0].setAttribute('data-ed-o', b.key.slice(2)); }); }
@@ -625,7 +625,10 @@
     snapshot();
     try { navApply(E.nav); } catch (e) { }
     const pages = E.pages || {};
-    try { ST.keys.forEach(k => { const pg = pages[k.scope], h = pg && pg.text && pg.text[k.key]; if (typeof h === 'string') { k.el.innerHTML = clean(tr(h)); k.el.__edZh = h; k.el.setAttribute('data-ed-t', '1'); } }); } catch (e) { }
+    try { ST.keys.forEach(k => { const pg = pages[k.scope], h = pg && pg.text && pg.text[k.key]; if (typeof h === 'string') { k.el.__edZh = h;
+      // 2026-12-24 站主：改完的字另一種語言要等排程補翻譯（最長 1 小時）——這段時間另一種語言的畫面先留原本那段（已經是該語言），不要露出還沒翻的原文；翻譯到了 enPass() 會換上
+      if (isZh(h) === ENM && tr(h) === h) { k.el.__edPend = true; return; }   // isZh===ENM：原文是中文而畫面是英文（或相反）＝需要翻譯
+      k.el.innerHTML = clean(tr(h)); k.el.setAttribute('data-ed-t', '1'); } }); } catch (e) { }
     const pg = pages[PAGE]; if (!pg) return;
     try { imgApply(pg); } catch (e) { }
     try {
@@ -653,6 +656,6 @@
     // 管理員登入：載入編輯工具
     try { const s = JSON.parse(sessionStorage.getItem('bn-session') || 'null'); if (s && s.role === 'admin' && !/(^|\/)login\.html$/.test(location.pathname)) { const sc = document.createElement('script'); sc.src = 'assets/editor.js?v=' + (BN.edits.v || '1'); document.body.appendChild(sc); } } catch (e) { }
   }
-  BN.edits = { PAGE, CODE, LABEL, ELAB, EN: ENM, norm, hash, clean, keyed, blocks, reorder, mkBlock, navApply, okImg, imgApply, state: ST, ready: false, v: '20261224b' };   // v＝editor.js 的版本（改了 editor.js 就換，免得瀏覽器用到舊檔）
+  BN.edits = { PAGE, CODE, LABEL, ELAB, EN: ENM, norm, hash, clean, keyed, blocks, reorder, mkBlock, navApply, okImg, imgApply, state: ST, ready: false, v: '20261224c' };   // v＝editor.js 的版本（改了 editor.js 就換，免得瀏覽器用到舊檔）
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
