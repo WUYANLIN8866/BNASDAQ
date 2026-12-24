@@ -2439,6 +2439,8 @@
 "標題、摘要與關鍵字都沒有明確提到這家公司，只在內文出現": "The headline, summary and keywords do not clearly mention this company; it appears only in the body",
 "模型": "Model",
 "模型對比": "Model Comparison",
+"模型建置": "Build the model",
+"模型建置 → 驗證交易策略 → 回測交易策略 → 進入市場驗證 → 優化交易策略 → 回到第一步": "Build → validate → backtest → verify in the market → optimize → back to step one",
 "模型影響": "Model impact",
 "模型準確率": "model accuracy",
 "模型準確率＝2000-03 起每個月底的判斷裡，下個月持有的那一邊（QLD 或 SHV）報酬不輸另一邊的月份比例（回測，不代表未來；半倉的月份不計）。": "Model accuracy = the share of month-end decisions since 2000-03 where the side held the next month (QLD or SHV) did no worse than the other side (backtest; not a forecast; half-position months excluded).",
