@@ -1,71 +1,71 @@
 {
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-25",
- "session": "2026-12-23",
- "generated": "2026-12-24T16:02:46Z",
+ "session": "2026-12-24",
+ "generated": "2026-12-24T19:02:59Z",
  "indices": [
   {
    "key": "NDX",
    "name": "Nasdaq-100",
-   "close": 27865.043,
-   "chg": 1.22,
+   "close": 28003.512,
+   "chg": 0.5,
    "prev_week": 27826.76,
-   "wk": 0.14,
-   "note": "12/23 close 27,865.04 (day +1.22%, vs 12/18 close +0.14%; formula carried over from the previous edition); 12/24 intraday (not a close; this site's mb.q, Taipei 12/25 00:01) 28,069.87÷27,865.04−1＝+0.74%. The 12/24 US session closes early (Taipei 12/25 02:00), so there is no close yet."
+   "wk": 0.64,
+   "note": "12/24 US early close (this site's mb.q, read 12/25 03:01 Taipei): close 28,003.51÷12/23 close 27,865.04−1＝+0.50%; vs 12/18 close 27,826.76: 28,003.51÷27,826.76−1＝+0.64%."
   },
   {
    "key": "SOX",
    "name": "PHLX Semiconductor",
-   "close": 9831.265,
-   "chg": 1.75,
+   "close": 9743.253,
+   "chg": -0.9,
    "prev_week": 10194.41,
-   "wk": -3.56,
-   "note": "12/23 close 9,831.26 (day +1.75%, vs 12/18 close -3.56%; formula carried over from the previous edition); 12/24 intraday (not a close; this site's mb.q, Taipei 12/25 00:01) 9,834.61÷9,831.27−1＝+0.03%. The 12/24 US session closes early (Taipei 12/25 02:00), so there is no close yet."
+   "wk": -4.43,
+   "note": "12/24 US early close (this site's mb.q, read 12/25 03:01 Taipei): close 9,743.25÷12/23 close 9,831.27−1＝-0.90%; vs 12/18 close 10,194.41: 9,743.25÷10,194.41−1＝-4.43%."
   },
   {
    "key": "SPX",
    "name": "S&P 500",
-   "close": 7378.44,
-   "chg": 0.82,
+   "close": 7430.93,
+   "chg": 0.71,
    "prev_week": 7301.33,
-   "wk": 1.06,
-   "note": "12/23 close 7,378.44 (day +0.82%, vs 12/18 close +1.06%; formula carried over from the previous edition); 12/24 intraday (not a close; this site's mb.q, Taipei 12/25 00:01) 7,426.43÷7,378.44−1＝+0.65%. The 12/24 US session closes early (Taipei 12/25 02:00), so there is no close yet."
+   "wk": 1.78,
+   "note": "12/24 US early close (this site's mb.q, read 12/25 03:01 Taipei): close 7,430.93÷12/23 close 7,378.44−1＝+0.71%; vs 12/18 close 7,301.33: 7,430.93÷7,301.33−1＝+1.78%."
   },
   {
    "key": "DJI",
    "name": "Dow Jones Industrial",
-   "close": 50106.46,
-   "chg": 0.65,
+   "close": 50539.15,
+   "chg": 0.86,
    "prev_week": 49574.63,
-   "wk": 1.07,
-   "note": "12/23 close 50,106.46 (day +0.65%, vs 12/18 close +1.07%; formula carried over from the previous edition); 12/24 intraday (not a close; this site's mb.q, Taipei 12/25 00:01) 50,474.33÷50,106.46−1＝+0.73%. The 12/24 US session closes early (Taipei 12/25 02:00), so there is no close yet."
+   "wk": 1.95,
+   "note": "12/24 US early close (this site's mb.q, read 12/25 03:01 Taipei): close 50,539.15÷12/23 close 50,106.46−1＝+0.86%; vs 12/18 close 49,574.63: 50,539.15÷49,574.63−1＝+1.95%."
   },
   {
    "key": "RUT",
    "name": "Russell 2000",
-   "close": 2688.7798,
-   "chg": 0.45,
+   "close": 2701.397,
+   "chg": 0.47,
    "prev_week": 2687.17,
-   "wk": 0.06,
-   "note": "12/23 close 2,688.78 (day +0.45%, vs 12/18 close +0.06%; formula carried over from the previous edition); 12/24 intraday (not a close; this site's mb.q, Taipei 12/25 00:01) 2,705.24÷2,688.78−1＝+0.61%. The 12/24 US session closes early (Taipei 12/25 02:00), so there is no close yet."
+   "wk": 0.53,
+   "note": "12/24 US early close (this site's mb.q, read 12/25 03:01 Taipei): close 2,701.40÷12/23 close 2,688.78−1＝+0.47%; vs 12/18 close 2,687.17: 2,701.40÷2,687.17−1＝+0.53%."
   },
   {
    "key": "IXIC",
    "name": "Nasdaq Composite",
-   "close": 25028.963,
-   "chg": 1.14,
+   "close": 25187.15,
+   "chg": 0.63,
    "prev_week": 24888.18,
-   "wk": 0.57,
-   "note": "12/23 close 25,028.96 (day +1.14%, vs 12/18 close +0.57%; formula carried over from the previous edition); 12/24 intraday (not a close; this site's mb.q, Taipei 12/25 00:01) 25,217.03÷25,028.96−1＝+0.75%. The 12/24 US session closes early (Taipei 12/25 02:00), so there is no close yet."
+   "wk": 1.2,
+   "note": "12/24 US early close (this site's mb.q, read 12/25 03:01 Taipei): close 25,187.15÷12/23 close 25,028.96−1＝+0.63%; vs 12/18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%."
   }
  ],
- "headline": "早上版：12/24 shortened US session, intraday (not a close): all six indices within ±2% (Nasdaq-100 +0.74%, PHLX Semiconductor +0.03%, S&P 500 +0.65%, Dow +0.73%, Russell 2000 +0.61%, Nasdaq Composite +0.75%); 12/23 close carried over, 12/25 market closed",
+ "headline": "早上版：US stocks closed early on 12/24 with all six indexes within ±2% (Nasdaq-100 +0.50% PHLX Semiconductor -0.90% S&P 500 +0.71% Dow +0.86% Russell 2000 +0.47% Nasdaq Composite +0.63%); 12/25 Christmas holiday, markets closed",
  "summary": [
-  "Morning edition (Taipei 12/25 00:01): ① US intraday (not a close): the 12/24 session ends early, Taipei 12/25 02:00. This site's mb.q at 00:01: Nasdaq-100 +0.74%, PHLX Semiconductor +0.03%, S&P 500 +0.65%, Dow +0.73%, Russell 2000 +0.61%, Nasdaq Composite +0.75%, all within ±2%, so no big-move causes are listed. 12/23 closes carried over (Nasdaq-100 +1.22%, SOX +1.75%).",
-  "② News (headline only): Anue and Economic Daily News (Taipei 23:01–22:55, headline) say the US-China trade truce extension lifted the US open; TradingView (22:44, headline) says Anthropic rose nearly 5% to a new high; CNBC (22:42, headline) says oil steadied as Trump eased Iran fears. Body unread.",
-  "③ Commodities and FX (this site, not a close): Dollar Index 106.075 (prev close 106.37, -0.28%), USD/TWD 32.972 (prev close 33.0779, -0.32%), 10-year yield 5.024%, gold 3,650.7 (+0.89%), WTI 80.79 (-0.62%), Bitcoin 49,388.18 (+5.09%, 49,388.18÷46,998.79−1).",
-  "④ Taiwan: 12/24 close 38,040.02 (+2.06%, this site's tw.json, carried over). Foreign investor net buy/sell, Nikkei, Korea and Europe closes not found in this edition; not estimated.",
-  "⑤ Next: the 12/24 US session closes early (Taipei 12/25 02:00); US markets are closed 12/25 for Christmas; the next US trading day is 12/26."
+  "Morning edition (Taipei 12/25 03:01): ① US early close on 12/24: Nasdaq-100 +0.50%; PHLX Semiconductor -0.90%; S&P 500 +0.71%; Dow +0.86%; Russell 2000 +0.47%; Nasdaq Composite +0.63%. All within ±2%, so no big-move causes are listed. (This site's mb.q; the arithmetic is in the new-news items.)",
+  "② News (headline only): UAnalyze, CNBC and UDN (Taipei 01:49–02:05, headlines) say the US-China truce was extended, the Dow rose 432 points and the three major indexes ended the week higher; Anue (00:00, headline) says the market puts the odds of a Fed hike in January at 85%. Body text unread.",
+  "③ Commodities and FX (this site, not a close): Dollar index 106.064 (-0.29%), USD/TWD 32.988 (-0.27%), 10-year yield 5.028%, gold 3,646.7 (+0.78%), WTI 80.93 (-0.44%), bitcoin 48,604 (+3.41%).",
+  "④ Taiwan: 12/24 close 38,040.02 (+2.06%, this site's tw.json). Foreign investor net buying/selling, Nikkei, Korea and Europe closes not found this edition; no estimates.",
+  "⑤ Next: US markets are closed 12/25 for Christmas; the next US trading day is 12/26. Taiwan opens as usual on 12/25; no new figures before the open."
  ],
  "week_path": {
   "dates": [
@@ -90,7 +90,8 @@
    "12/18",
    "12/21",
    "12/22",
-   "12/23"
+   "12/23",
+   "12/24"
   ],
   "series": [
    {
@@ -117,7 +118,8 @@
      0.78,
      1.04,
      -0.3,
-     0.92
+     0.92,
+     1.42
     ]
    },
    {
@@ -144,7 +146,8 @@
      1.92,
      1.24,
      -3.39,
-     -1.7
+     -1.7,
+     -2.58
     ]
    },
    {
@@ -171,7 +174,8 @@
      -1.43,
      -0.78,
      -1.2,
-     -0.38
+     -0.38,
+     0.33
     ]
    },
    {
@@ -198,7 +202,8 @@
      -3.09,
      -2.65,
      -2.69,
-     -2.05
+     -2.05,
+     -1.2
     ]
    },
    {
@@ -225,7 +230,8 @@
      0.7,
      1.22,
      0.12,
-     1.26
+     1.26,
+     1.9
     ]
    },
    {
@@ -252,177 +258,198 @@
      -3.56,
      -3.25,
      -3.92,
-     -3.49
+     -3.49,
+     -3.04
     ]
    }
   ],
-  "note": "Base date 11/20 (=100), extended to the 12/23 (Wed) close; each point = (1 + prior cumulative) × (day close ÷ prior close) − 1 computed fresh (this site's quote board, 12/23 close, read Taipei 12/24 06:01); no citable source for the 12/8 close, so that point is absent. The 12/24 session had not closed, so it is not on the chart."
+  "note": "Base 11/20 = 100, extended through the 12/24 (Thursday, early close) close; each point = (1 + prior cumulative) × (day's close ÷ prior day's close) − 1, computed (this site's quote board, 12/24 close, read 12/25 03:01 Taipei); no citable source for the 12/8 close, so the chart has no point for it."
  },
  "big_move": {
   "threshold": 2,
   "triggered": false,
-  "intro": "Morning edition (Taipei 12/25 00:01): all six indices' 12/23 day moves were within ±2%; 12/24 intraday (not a close) Nasdaq-100 +0.74%, PHLX Semiconductor +0.03%, S&P 500 +0.65%, Dow +0.73%, Russell 2000 +0.61%, Nasdaq Composite +0.75%, also within ±2%, so no causes are listed.",
+  "intro": "Morning edition (Taipei 12/25 03:01): US stocks closed early on 12/24 and every index moved within ±2% (Nasdaq-100 +0.50% PHLX Semiconductor -0.90% S&P 500 +0.71% Dow +0.86% Russell 2000 +0.47% Nasdaq Composite +0.63%), so no causes are listed.",
   "causes": []
  },
  "weekly": {
-  "range": "2026-12-18 (Friday close) → 2026-12-23 (Wednesday close)",
+  "range": "2026-12-18 (Friday close) → 2026-12-24 (Thursday early close)",
   "cols": [
    "12/18 close",
-   "12/23 close"
+   "12/24 close"
   ],
   "stock": {
-   "title": "Market: US stocks 12/23 close (this site us.json); TAIEX 12/24 close 38,040.02 (+2.06%, this site tw.json, Taipei 13:31)",
+   "title": "Stocks: US early close 12/24 (this site's us.json); TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json)",
    "rows": [
     [
      "Nasdaq-100",
      "27,826.76",
-     "27,865.04",
-     "+1.22% (12/23 daily, vs 12/22 close 27,528.26); vs 12/18 close +0.14%"
+     "28,003.51",
+     "+0.50% (12/24 daily, vs 12/23 close 27,865.04); vs 12/18 close +0.64%"
     ],
     [
      "PHLX Semiconductor",
      "10,194.41",
-     "9,831.26",
-     "+1.75% (12/23 daily, vs 12/22 close 9,662.64); vs 12/18 close -3.56%"
+     "9,743.25",
+     "-0.90% (12/24 daily, vs 12/23 close 9,831.27); vs 12/18 close -4.43%"
     ],
     [
      "S&P 500",
      "7,301.33",
-     "7,378.44",
-     "+0.82% (12/23 daily, vs 12/22 close 7,318.07); vs 12/18 close +1.06%"
+     "7,430.93",
+     "+0.71% (12/24 daily, vs 12/23 close 7,378.44); vs 12/18 close +1.78%"
     ],
     [
      "Dow Jones Industrial",
      "49,574.63",
-     "50,106.46",
-     "+0.65% (12/23 daily, vs 12/22 close 49,781.23); vs 12/18 close +1.07%"
+     "50,539.15",
+     "+0.86% (12/24 daily, vs 12/23 close 50,106.46); vs 12/18 close +1.95%"
     ],
     [
      "Russell 2000",
      "2,687.17",
-     "2,688.78",
-     "+0.45% (12/23 daily, vs 12/22 close 2,676.87); vs 12/18 close +0.06%"
+     "2,701.40",
+     "+0.47% (12/24 daily, vs 12/23 close 2,688.78); vs 12/18 close +0.53%"
     ],
     [
      "Nasdaq Composite",
      "24,888.18",
-     "25,028.96",
-     "+1.14% (12/23 daily, vs 12/22 close 24,745.98); vs 12/18 close +0.57%"
+     "25,187.15",
+     "+0.63% (12/24 daily, vs 12/23 close 25,028.96); vs 12/18 close +1.20%"
     ],
     [
      "VIX",
-     "17.35 (12/22 close)",
-     "15.68",
-     "-9.63% (daily, 15.68÷17.35−1)"
-    ],
-    [
-     "TAIEX (12/22 close)",
-     "39,520.69",
-     "38,667.49",
-     "-2.16% (12/22 day, 13:31 close; vs. 12/21 close 39,520.69, down 853.20 points); +0.60% vs. 12/18 close 38,437.38"
-    ],
-    [
-     "TAIEX (12/23 close)",
-     "38,667.49 (12/22 close)",
-     "37,271.13",
-     "-3.61% (37,271.13÷38,667.49−1, this site tw.json close at 13:36, matches CNA)"
+     "15.68 (12/23 close)",
+     "14.82",
+     "-5.48% (14.82÷15.68−1, this site, around 02:55 Taipei 12/25)"
     ],
     [
      "TAIEX (12/24 close)",
      "37,271.13 (12/23 close)",
      "38,040.02",
-     "+2.06%（38,040.02÷37,271.13−1）"
+     "+2.06% (38,040.02÷37,271.13−1, this site's tw.json, 13:31 Taipei); Taiwan had not opened at 03:01 Taipei on 12/25, so no new figure"
     ]
    ],
-   "text": "Afternoon edition (Taipei 12/24 15:01): TAIEX 12/24 close 38,040.02÷37,271.13−1＝+2.06% (this site tw.json). US stocks close carried over from 12/23. Previous edition: Afternoon edition (Taipei 12/24 12:09): TAIEX 12/24 midday (not the close, this site tw.json, Taipei 12:07) 37,974.05÷37,271.13−1＝+1.89% (12/23 close 37,271.13); the 09:01 edition showed +1.73%. US stocks close carried over from 12/23. Previous edition: Morning edition (Taipei 12/24 06:01): Nasdaq-100 27,865.04÷27,528.26−1＝+1.22%；PHLX Semiconductor 9,831.26÷9,662.64−1＝+1.75%；S&P 500 7,378.44÷7,318.07−1＝+0.82%；Dow 50,106.46÷49,781.23−1＝+0.65%；Russell 2000 2,688.78÷2,676.87−1＝+0.45%；Nasdaq Composite 25,028.96÷24,745.98−1＝+1.14%. Previous edition: Morning edition (Taipei 12/24 00:12): US 12/23 intraday (not the close) Nasdaq-100 27,609.21÷27,528.26-1=+0.29%, PHLX Semiconductor 9,606.89÷9,662.64-1=-0.58%, S&P 500 7,320.86÷7,318.07-1=+0.04%, Dow 49,804.89÷49,781.23-1=+0.05%, Russell 2000 2,670.67÷2,676.87-1=-0.23%, Nasdaq Composite 24,790.03÷24,745.98-1=+0.18%. Previous edition: Afternoon edition (Taipei 12/23 15:01): TAIEX closed 12/23 at 37,271.13 (-3.61%). Afternoon edition (Taipei 12/23 12:01): TAIEX 12/23 intraday 37,320.57÷38,667.49−1＝-3.48% (not the close). Morning edition (Taipei 12/23 06:10): US close 12/22 PHLX Semiconductor 9,662.64÷10,125.62−1＝-4.57%; Nasdaq-100 27,528.26÷27,897.92−1＝-1.33%; Nasdaq Composite 24,745.98÷25,017.28−1＝-1.08%; S&P 500 7,318.07÷7,349.16−1＝-0.42%; Russell 2000 2,676.87÷2,695.66−1＝-0.70%; Dow 49,781.23÷49,799.83−1＝-0.04%. TAIEX closed 38,667.49 on 12/22 (-2.16%)."
+   "text": "Morning edition (Taipei 12/25 03:01): 12/24 US close: Nasdaq-100 28,003.51÷27,865.04−1＝+0.50%; PHLX Semiconductor 9,743.25÷9,831.27−1＝-0.90%; S&P 500 7,430.93÷7,378.44−1＝+0.71%; Dow 50,539.15÷50,106.46−1＝+0.86%; Russell 2000 2,701.40÷2,688.78−1＝+0.47%; Nasdaq Composite 25,187.15÷25,028.96−1＝+0.63%. Previous edition: Afternoon edition (Taipei 12/24 15:01): TAIEX 12/24 close 38,040.02÷37,271.13−1＝+2.06% (this site tw.json). US stocks close carried over from 12/23. Previous edition: Afternoon edition (Taipei 12/24 12:09): TAIEX 12/24 midday (not the close, this site tw.json, Taipei 12:07) 37,974.05÷37,271.13−1＝+1.89% (12/23 close 37,271.13); the 09:01 edition showed +1.73%. US stocks close carried over from 12/23. Previous edition: Morning edition (Taipei 12/24 06:01): Nasdaq-100 27,865.04÷27,528.26−1＝+1.22%；PHLX Semiconductor 9,831.26÷9,662.64−1＝+1.75%；S&P 500 7,378.44÷7,318.07−1＝+0.82%；Dow 50,106.46÷49,781.23−1＝+0.65%；Russell 2000 2,688.78÷2,676.87−1＝+0.45%；Nasdaq Composite 25,028.96÷24,745.98−1＝+1.14%. Previous edition: Morning edition (Taipei 12/24 00:12): US 12/23 intraday (not the close) Nasdaq-100 27,609.21÷27,528.26-1=+0.29%, PHLX Semiconductor 9,606.89÷9,662.64-1=-0.58%, S&P 500 7,320.86÷7,318.07-1=+0.04%, Dow 49,804.89÷49,781.23-1=+0.05%, Russell 2000 2,670.67÷2,676.87-1=-0.23%, Nasdaq Composite 24,790.03÷24,745.98-1=+0.18%. Previous edition: Afternoon edition (Taipei 12/23 15:01): TAIEX closed 12/23 at 37,271.13 (-3.61%). Afternoon edition (Taipei 12/23 12:01): TAIEX 12/23 intraday 37,320.57÷38,667.49−1＝-3.48% (not the close). Morning edition (Taipei 12/23 06:10): US close 12/22 PHLX Semiconductor 9,662.64÷10,125.62−1＝-4.57%; Nasdaq-100 27,528.26÷27,897.92−1＝-1.33%; Nasdaq Composite 24,745.98÷25,017.28−1＝-1.08%; S&P 500 7,318.07÷7,349.16−1＝-0.42%; Russell 2000 2,676.87÷2,695.66−1＝-0.70%; Dow 49,781.23÷49,799.83−1＝-0.04%. TAIEX closed 38,667.49 on 12/22 (-2.16%)."
   },
   "fx": {
-   "title": "FX: Dollar Index 106.248 (+0.13%), USD/TWD 33.04 (-0.12%) (this site, Taipei 12/24 15:01, not the close, vs prior close)",
+   "title": "FX: Dollar index 106.064 (-0.29%), USD/TWD 32.988 (-0.27%) (this site, 03:01 Taipei 12/25, not a close, vs prior close)",
    "rows": [
     [
      "US Dollar Index DXY",
-     "106.11 (prior close)",
-     "106.227",
-     "+0.11%"
+     "106.37 (prior close)",
+     "106.064",
+     "-0.29%"
     ],
     [
      "USD/JPY",
      "161.609 (prior close)",
-     "161.784",
-     "+0.11%"
+     "161.904",
+     "+0.18%"
     ],
     [
      "EUR/USD",
      "1.0703 (prior close)",
-     "1.0688",
-     "-0.14%"
+     "1.0712",
+     "+0.08%"
     ],
     [
      "USD/TWD",
      "33.0779 (prior close)",
-     "33.042",
-     "-0.11%"
+     "32.988",
+     "-0.27%"
     ]
    ],
-   "text": "Afternoon edition (Taipei 12/24 15:01): Dollar Index 106.248 (prior close 106.11), USD/TWD 33.04 (prior close 33.0779: -0.11%), euro 1.0691, USD/JPY 161.86 (this site, FX trades 24 hours, not the close). Previous edition: Afternoon edition (Taipei 12/24 12:09): Dollar Index 106.227 (prior close 106.11: +0.11%), USD/TWD 33.042 (prior close 33.0779), euro 1.0688, USD/JPY 161.784 (this site, FX trades 24 hours, not the close). Previous edition: Morning edition (Taipei 12/24 06:01): dollar index 106.336 (this site's previous close 106.16: +0.17%), USD/TWD 33.044 (previous close 33.0157), EUR/USD 1.068, USD/JPY 161.713 (this site, quoted around Taipei 12/24 05:50; FX trades 24 hours, not a close). Previous edition: Morning edition (Taipei 12/24 00:12): dollar index 106.431, USD/TWD 33.07, EUR/USD 1.0672, USD/JPY 161.917 (this site, Taipei 12/24 00:01, not the close). Previous edition: Morning edition (Taipei 12/23 06:10): the table shows changes vs. the previous close."
+   "text": "Morning edition (Taipei 12/25 03:01): Dollar index 106.064÷106.37−1＝-0.29%; USD/TWD 32.988÷33.0779−1＝-0.27% (this site). Previous edition: Afternoon edition (Taipei 12/24 15:01): Dollar Index 106.248 (prior close 106.11), USD/TWD 33.04 (prior close 33.0779: -0.11%), euro 1.0691, USD/JPY 161.86 (this site, FX trades 24 hours, not the close). Previous edition: Afternoon edition (Taipei 12/24 12:09): Dollar Index 106.227 (prior close 106.11: +0.11%), USD/TWD 33.042 (prior close 33.0779), euro 1.0688, USD/JPY 161.784 (this site, FX trades 24 hours, not the close). Previous edition: Morning edition (Taipei 12/24 06:01): dollar index 106.336 (this site's previous close 106.16: +0.17%), USD/TWD 33.044 (previous close 33.0157), EUR/USD 1.068, USD/JPY 161.713 (this site, quoted around Taipei 12/24 05:50; FX trades 24 hours, not a close). Previous edition: Morning edition (Taipei 12/24 00:12): dollar index 106.431, USD/TWD 33.07, EUR/USD 1.0672, USD/JPY 161.917 (this site, Taipei 12/24 00:01, not the close). Previous edition: Morning edition (Taipei 12/23 06:10): the table shows changes vs. the previous close."
   },
   "bond": {
-   "title": "Bonds: this site 10-year yield 5.028% (prior close 5.011: +0.017 percentage points, last quote Taipei 12/24 03:59)",
+   "title": "Bonds: this site's 10-year yield 5.028% (prior close 5.028: +0.000 percentage points), quote at 02:45 Taipei 12/25",
    "rows": [
     [
      "5-year (^FVX)",
-     "4.853% (prior close)",
-     "4.869%",
-     "+0.016 percentage points"
+     "4.869% (prior close)",
+     "4.862%",
+     "-0.007 percentage points"
     ],
     [
      "10-year (^TNX)",
-     "5.011% (prior close)",
+     "5.028% (prior close)",
      "5.028%",
-     "+0.017 percentage points"
+     "+0.000 percentage points"
     ],
     [
      "30-year (^TYX)",
-     "5.41% (prior close)",
-     "5.426%",
-     "+0.016 percentage points"
+     "5.426% (prior close)",
+     "5.432%",
+     "+0.006 percentage points"
     ]
    ],
-   "text": "Afternoon edition (Taipei 12/24 12:09): 10-year yield 5.028%, 5-year 4.869%, 30-year 5.426% (this site, last quote Taipei 12/24 03:59; not updated after that). Previous edition: Morning edition (Taipei 12/24 06:01): 10-year 5.028% (previous close 5.01, +0.018 percentage points), 5-year 4.869%, 30-year 5.426% (this site, last quote Taipei 12/24 03:59). Previous edition: Morning edition (Taipei 12/24 00:12): 10-year 5.022%, 5-year 4.869%, 30-year 5.413% (this site, Taipei 12/23 23:45, not the close). Previous edition: Morning edition (Taipei 12/23 06:10): the last yield quote was at 03:59 Taipei; the bond market has not updated since."
+   "text": "Morning edition (Taipei 12/25 03:01): 10-year 5.028%, 5-year 4.862%, 30-year 5.432% (this site). Previous edition: Afternoon edition (Taipei 12/24 12:09): 10-year yield 5.028%, 5-year 4.869%, 30-year 5.426% (this site, last quote Taipei 12/24 03:59; not updated after that). Previous edition: Morning edition (Taipei 12/24 06:01): 10-year 5.028% (previous close 5.01, +0.018 percentage points), 5-year 4.869%, 30-year 5.426% (this site, last quote Taipei 12/24 03:59). Previous edition: Morning edition (Taipei 12/24 00:12): 10-year 5.022%, 5-year 4.869%, 30-year 5.413% (this site, Taipei 12/23 23:45, not the close). Previous edition: Morning edition (Taipei 12/23 06:10): the last yield quote was at 03:59 Taipei; the bond market has not updated since."
   },
   "other": {
-   "title": "Commodities and crypto: WTI 80.86 (-4.13%), Brent 87.79 (-6.51%), gold 3,673.9 (+1.85%), Bitcoin 47,609 (-0.78%) (this site, Taipei 12/24 15:01, not the close)",
+   "title": "Commodities and crypto: WTI 80.93 (-0.44%), Brent 88.22 (-2.68%), gold 3,646.7 (+0.78%), bitcoin 48,604 (+3.41%) (this site, 03:01 Taipei 12/25, not a close, vs prior close)",
    "rows": [
     [
      "WTI (front month)",
-     "84.34 (prior close)",
-     "80.92",
-     "-4.06%"
+     "81.29 (prior close)",
+     "80.93",
+     "-0.44%"
     ],
     [
      "Brent (front month)",
-     "93.9 (prior close)",
-     "88.02",
-     "-6.26%"
+     "90.65 (prior close)",
+     "88.22",
+     "-2.68%"
     ],
     [
      "Gold (front month)",
-     "3,607.3 (prior close)",
-     "3,649.9",
-     "+1.18%"
+     "3,618.6 (prior close)",
+     "3,646.7",
+     "+0.78%"
     ],
     [
      "Bitcoin",
-     "47,983.52 (prior close)",
-     "47,081.69",
-     "-1.88%"
+     "46,998.79 (prior close)",
+     "48,603.53",
+     "+3.41%"
     ]
    ],
-   "text": "Afternoon edition (Taipei 12/24 15:01): WTI 80.86÷84.34−1＝-4.13%, Brent 87.79÷93.90−1＝-6.51%, gold 3,673.9÷3,607.3−1＝+1.85%, Bitcoin 47,608.85÷47,983.52−1＝-0.78%. Previous edition: Afternoon edition (Taipei 12/24 12:09): WTI 80.92÷84.34−1＝-4.06%, Brent 88.02÷93.90−1＝-6.26%, gold 3,649.9÷3,607.3−1＝+1.18%, Bitcoin 47,081.7÷47,983.5−1＝-1.88% (this site, Taipei 12/24 12:08). The reason for the oil decline was not found in this edition. Previous edition: Morning edition (Taipei 12/24 06:01): WTI 81.24 (81.24÷84.34−1＝-3.68%), Brent 88.33 (88.33÷93.9−1＝-5.93%), gold 3639.6 (+0.90%), bitcoin 46,941.1 (46941.1÷47983.52−1＝-2.17%) (this site, around Taipei 12/24 06:00). The reason for the oil decline was not found. Previous edition: Morning edition (Taipei 12/24 00:12): WTI 81.02, Brent 88.09, gold 3,595.6, bitcoin 46,615.9 (this site, Taipei 12/24 00:01, not the close). Previous edition: Morning edition (Taipei 12/23 06:10): the table shows changes vs. the previous close; no cause was found for bitcoin's rise."
+   "text": "Morning edition (Taipei 12/25 03:01): WTI 80.93÷81.29−1＝-0.44%, Brent 88.22÷90.65−1＝-2.68%, gold 3646.7÷3618.6−1＝+0.78%, bitcoin 48603.53÷46998.785−1＝+3.41% (this site, not a close). Previous edition: Afternoon edition (Taipei 12/24 15:01): WTI 80.86÷84.34−1＝-4.13%, Brent 87.79÷93.90−1＝-6.51%, gold 3,673.9÷3,607.3−1＝+1.85%, Bitcoin 47,608.85÷47,983.52−1＝-0.78%. Previous edition: Afternoon edition (Taipei 12/24 12:09): WTI 80.92÷84.34−1＝-4.06%, Brent 88.02÷93.90−1＝-6.26%, gold 3,649.9÷3,607.3−1＝+1.18%, Bitcoin 47,081.7÷47,983.5−1＝-1.88% (this site, Taipei 12/24 12:08). The reason for the oil decline was not found in this edition. Previous edition: Morning edition (Taipei 12/24 06:01): WTI 81.24 (81.24÷84.34−1＝-3.68%), Brent 88.33 (88.33÷93.9−1＝-5.93%), gold 3639.6 (+0.90%), bitcoin 46,941.1 (46941.1÷47983.52−1＝-2.17%) (this site, around Taipei 12/24 06:00). The reason for the oil decline was not found. Previous edition: Morning edition (Taipei 12/24 00:12): WTI 81.02, Brent 88.09, gold 3,595.6, bitcoin 46,615.9 (this site, Taipei 12/24 00:01, not the close). Previous edition: Morning edition (Taipei 12/23 06:10): the table shows changes vs. the previous close; no cause was found for bitcoin's rise."
   },
   "text": "Morning edition (Taipei 12/25 00:01): 12/23 closes carried over. 12/24 intraday (not a close, this site's mb.q): Nasdaq-100 +0.74%, PHLX Semiconductor +0.03%, S&P 500 +0.65%, Dow +0.73%, Russell 2000 +0.61%, Nasdaq Composite +0.75%. TAIEX 12/24 close 38,040.02 (+2.06%) carried over."
  },
  "events": [
+  {
+   "cat": "Morning edition (Taipei 12/25 03:01) new items (US figures are the 12/24 early close; items marked headline only were read by headline, body unread)",
+   "items": [
+    "US early close 12/24 (closed 02:00 Taipei 12/25), this site's mb.q: Nasdaq-100 28,003.51÷27,865.04−1＝+0.50%; PHLX Semiconductor 9,743.25÷9,831.27−1＝-0.90%; S&P 500 7,430.93÷7,378.44−1＝+0.71%; Dow 50,539.15÷50,106.46−1＝+0.86%; Russell 2000 2,701.40÷2,688.78−1＝+0.47%; Nasdaq Composite 25,187.15÷25,028.96−1＝+0.63%. All six within ±2%.",
+    "UAnalyze (Taipei 02:03, headline) says the US-China truce was extended, the Dow rose 432 points and the three major indexes ended the week higher; CNBC (02:05, headline) says stocks closed higher in a shortened session on hopes for a Santa Claus rally; UDN (01:49, headline) says tech rebounded before Christmas and Asian stocks mostly closed higher. This site's Dow close 12/24 50,539.15÷50,106.46−1＝+0.86% (about +432.69 points, consistent with the headline). Body text unread.",
+    "Yahoo Finance Taiwan (01:01, headline) says Anthropic was the biggest driver of US stocks in 2026; CNBC (23:21, headline) lists Thursday's premarket movers including Anthropic and SK Hynix; BigGo (00:48, headline) says memory and optical-communication stocks weakened against the market at the open; this site's ANT closed 12/24 at 157.05 (+2.71%). Body text unread.",
+    "Anue (00:00, headline) says the market puts the odds of a Fed hike in January at 85%; CNBC (22:42, headline) says oil steadied as Trump eased Iran fears; CNBC (22:33, headline) says Meta was ordered to halt smart glasses sales in the Netherlands. Body text unread.",
+    "Commodities (this site, not a close): WTI 80.93 (-0.44%), Brent 88.22 (-2.68%), gold +0.78%, USD/TWD 32.988 (-0.27%). Nikkei, Korea, European closes and foreign investor net buying/selling not found this edition; no estimates. US markets are closed 12/25 for Christmas; the next US trading day is 12/26."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "mkt",
+     "trade"
+    ],
+    [
+     "tech",
+     "mkt"
+    ],
+    [
+     "oil",
+     "cmdty",
+     "mkt"
+    ],
+    [
+     "cmdty",
+     "mkt"
+    ]
+   ]
+  },
   {
    "cat": "Morning edition (Taipei 12/25 00:01) additions (US intraday is not a close; items marked 'headline' were read by headline only, body unread)",
    "items": [
@@ -528,16 +555,16 @@
   }
  ],
  "mega": {
-  "intro": "Morning edition (Taipei 12/25 00:01): px and day columns are still the 12/23 close; the news column adds 12/24 intraday (not a close, this site's us.json, computed against the 12/23 close); market caps carried over from the previous edition (estimates).",
-  "wk_label": "12/23 close, daily change (vs 12/22 close)",
+  "intro": "Morning edition (Taipei 12/25 03:01): px and daily columns = 12/24 early close (this site's us.json, computed vs 12/23 close); Saudi Aramco 2222.SR has no new 12/24 quote from the Saudi market, carried over; market caps carried over from the previous edition (estimates).",
+  "wk_label": "12/24 close daily (vs 12/23 close)",
   "rows": [
    {
     "t": "AAPL",
     "n": "Apple",
     "cap": "About 4.92 trillion (carried over from the previous edition, estimated)",
-    "px": "342.43",
-    "wk": "+0.26%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 344.39÷342.43−1＝+0.57%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; TechNews (10:37, headline) says demand for Apple's first touch-screen MacBook Pro is cold and Samsung is affected; body not read.",
+    "px": "345.67",
+    "wk": "+0.95%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 345.67 (this site's us.json, 345.67÷342.43−1＝+0.95%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 344.39÷342.43−1＝+0.57%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; TechNews (10:37, headline) says demand for Apple's first touch-screen MacBook Pro is cold and Samsung is affected; body not read.",
     "impact": "If the EU fine stands it is a one-off cost; no new operating news.",
     "win": [
      "AAPL"
@@ -554,9 +581,9 @@
     "t": "NVDA",
     "n": "Nvidia",
     "cap": "About 3.04 trillion (carried over from the previous edition, estimated)",
-    "px": "140.81",
-    "wk": "+4.36%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 142.725÷140.81−1＝+1.36%. Anue (23:10, headline) says retail buying of Nvidia may be a value trap; body unread. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; Yahoo News (10:55, headline) says an Iranian drone was found carrying Nvidia chips; TechNews (11:01, headline) says Nvidia and CoreWeave are 'too cheap to ignore'; body not read.",
+    "px": "141.83",
+    "wk": "+0.72%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 141.83 (this site's us.json, 141.83÷140.81−1＝+0.72%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 142.725÷140.81−1＝+1.36%. Anue (23:10, headline) says retail buying of Nvidia may be a value trap; body unread. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; Yahoo News (10:55, headline) says an Iranian drone was found carrying Nvidia chips; TechNews (11:01, headline) says Nvidia and CoreWeave are 'too cheap to ignore'; body not read.",
     "impact": "The export-control bill awaits signature and a headline says the rating was cut to AA-; export compliance and oversight are risks, and the revenue impact was not read in any article body.",
     "win": [
      "NVDA",
@@ -575,9 +602,9 @@
     "t": "GOOGL",
     "n": "Alphabet",
     "cap": "About 3.35 trillion (carried over from the previous edition, estimated)",
-    "px": "289.42",
-    "wk": "-0.17%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 292.07÷289.42−1＝+0.92%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; BlockTempo (10:47, headline) says Coinbase integrates Google AI; body not read.",
+    "px": "292.91",
+    "wk": "+1.21%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 292.91 (this site's us.json, 292.91÷289.42−1＝+1.21%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 292.07÷289.42−1＝+0.92%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; BlockTempo (10:47, headline) says Coinbase integrates Google AI; body not read.",
     "impact": "No new operating news.",
     "win": [
      "GOOGL"
@@ -593,9 +620,9 @@
     "t": "MSFT",
     "n": "Microsoft",
     "cap": "About 3.25 trillion (carried over from the previous edition, estimated)",
-    "px": "460.21",
-    "wk": "+0.28%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 463.7÷460.21−1＝+0.76%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; Yahoo Stock (09:14, headline) says an attack appeared 13 hours after Microsoft's patch; body not read.",
+    "px": "466.63",
+    "wk": "+1.40%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 466.63 (this site's us.json, 466.63÷460.21−1＝+1.40%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 463.7÷460.21−1＝+0.76%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; Yahoo Stock (09:14, headline) says an attack appeared 13 hours after Microsoft's patch; body not read.",
     "impact": "No new operating news.",
     "win": [
      "—"
@@ -612,9 +639,9 @@
     "t": "AMZN",
     "n": "Amazon",
     "cap": "About 2.79 trillion (carried over from the previous edition, estimated)",
-    "px": "273.24",
-    "wk": "+0.15%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 273.73÷273.24−1＝+0.18%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; Epoch Times (09:26, headline) says a federal judge suspended the delivery-worker protection law, and platforms such as Amazon won; body not read.",
+    "px": "274.21",
+    "wk": "+0.35%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 274.21 (this site's us.json, 274.21÷273.24−1＝+0.35%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 273.73÷273.24−1＝+0.18%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; Epoch Times (09:26, headline) says a federal judge suspended the delivery-worker protection law, and platforms such as Amazon won; body not read.",
     "impact": "If the bill passes, delivery costs in New York City may rise (headline level, body unread).",
     "win": [
      "—"
@@ -631,9 +658,9 @@
     "t": "TSM",
     "n": "TSMC",
     "cap": "About 1.74 trillion (carried over from the previous edition, estimated)",
-    "px": "349.85",
-    "wk": "+0.79%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 350.07÷349.85−1＝+0.06%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; TSMC overnight ADR (not the close) 349.69÷349.85−1＝-0.05% (this site); a TAIEX intraday headline says TSMC is back at NT$2,100 (Yahoo Stock 09:30); Fan News (09:48, headline) says global foundry revenue in Q3 rose 31.5% year on year and TSMC accounts for 75% of pure-play foundry; body not read.",
+    "px": "348.22",
+    "wk": "-0.47%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 348.22 (this site's us.json, 348.22÷349.85−1＝-0.47%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 350.07÷349.85−1＝+0.06%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; TSMC overnight ADR (not the close) 349.69÷349.85−1＝-0.05% (this site); a TAIEX intraday headline says TSMC is back at NT$2,100 (Yahoo Stock 09:30); Fan News (09:48, headline) says global foundry revenue in Q3 rose 31.5% year on year and TSMC accounts for 75% of pure-play foundry; body not read.",
     "impact": "Revenue up 63.5% year on year and AI demand still strong; foreign investors net sold for 4 straight days.",
     "win": [
      "TSM",
@@ -652,9 +679,9 @@
     "t": "SPCX",
     "n": "SpaceX",
     "cap": "About 2.00 trillion (carried over from the previous edition, estimated)",
-    "px": "154.91",
-    "wk": "+3.03%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 156.25÷154.91−1＝+0.87%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; TVBS (11:01, headline) says Musk gives US children 2 shares of SpaceX each; Business Next (11:00, headline) says Falcon 9 relaunched Starlink missions 54 days apart; body not read.",
+    "px": "155.15",
+    "wk": "+0.15%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 155.15 (this site's us.json, 155.15÷154.91−1＝+0.15%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 156.25÷154.91−1＝+0.87%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; TVBS (11:01, headline) says Musk gives US children 2 shares of SpaceX each; Business Next (11:00, headline) says Falcon 9 relaunched Starlink missions 54 days apart; body not read.",
     "impact": "Investment is large; power and environmental disputes remain unresolved.",
     "win": [
      "SPCX"
@@ -673,7 +700,7 @@
     "cap": "About 1.71 trillion (carried over from the previous edition, estimated)",
     "px": "26.30",
     "wk": "-0.23%",
-    "news": "Morning edition (Taipei 12/25 00:01): this site has no intraday quote for this ticker. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; no new company news found.",
+    "news": "Morning edition (Taipei 12/25 03:01): this site has no 12/24 close quote; figures carried over. Previous edition: Morning edition (Taipei 12/25 00:01): this site has no intraday quote for this ticker. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; no new company news found.",
     "impact": "Lower oil prices hurt revenue; no new company news.",
     "win": [
      "—"
@@ -691,9 +718,9 @@
     "t": "TSLA",
     "n": "Tesla",
     "cap": "About 1.45 trillion (carried over from the previous edition, estimated)",
-    "px": "394.02",
-    "wk": "+0.47%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 393.65÷394.02−1＝-0.09%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; HK01 (10:00, headline) reports Tesla is reportedly halting production of the AI4 version of Model S/X; People News (10:20, headline) says Tesla's market share rose again after EV subsidies ended; body not read.",
+    "px": "393.52",
+    "wk": "-0.13%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 393.52 (this site's us.json, 393.52÷394.02−1＝-0.13%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 393.65÷394.02−1＝-0.09%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; HK01 (10:00, headline) reports Tesla is reportedly halting production of the AI4 version of Model S/X; People News (10:20, headline) says Tesla's market share rose again after EV subsidies ended; body not read.",
     "impact": "No new operating news found.",
     "win": [
      "—"
@@ -710,9 +737,9 @@
     "t": "AVGO",
     "n": "Broadcom",
     "cap": "About 1.64 trillion (carried over from the previous edition, estimated)",
-    "px": "399.65",
-    "wk": "+2.75%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 398.94÷399.65−1＝-0.18%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; Investing.com (09:23, headline) says Erste raised Broadcom's rating to 'Buy'; Fulian (08:37, headline) says Samsung is verifying PLP packaging with Broadcom; body not read.",
+    "px": "398.38",
+    "wk": "-0.32%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 398.38 (this site's us.json, 398.38÷399.65−1＝-0.32%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 398.94÷399.65−1＝-0.18%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; Investing.com (09:23, headline) says Erste raised Broadcom's rating to 'Buy'; Fulian (08:37, headline) says Samsung is verifying PLP packaging with Broadcom; body not read.",
     "impact": "No evidence of fewer AI chip orders; positive on balance for the AI infrastructure chain.",
     "win": [
      "AVGO"
@@ -729,9 +756,9 @@
     "t": "META",
     "n": "Meta",
     "cap": "About 1.69 trillion (carried over from the previous edition, estimated)",
-    "px": "730.22",
-    "wk": "-0.25%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 737.2÷730.22−1＝+0.96%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; iThome (10:51, headline) says Meta released the Muse Video 2 and Muse Image 2 models; body not read.",
+    "px": "736.89",
+    "wk": "+0.91%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 736.89 (this site's us.json, 736.89÷730.22−1＝+0.91%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 737.2÷730.22−1＝+0.96%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; iThome (10:51, headline) says Meta released the Muse Video 2 and Muse Image 2 models; body not read.",
     "impact": "EU regulation may raise compliance costs (headline level).",
     "win": [
      "—"
@@ -749,9 +776,9 @@
     "t": "ANT",
     "n": "Anthropic",
     "cap": "About 2.07 trillion (StockAnalysis, 12/18 close 155.07 × 13.37 billion shares)",
-    "px": "152.91",
-    "wk": "+10.92%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 159.925÷152.91−1＝+4.59%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; overnight (not the close) 153.55÷152.91−1＝+0.42% (this site); CRNTT (10:47, headline) says a security evaluation of Anthropic exposed a flaw; TechNews (10:55, headline) says OpenAI, Anthropic and Meta are sparking a voice revolution; body not read.",
+    "px": "157.05",
+    "wk": "+2.71%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 157.05 (this site's us.json, 157.05÷152.91−1＝+2.71%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 159.925÷152.91−1＝+4.59%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; overnight (not the close) 153.55÷152.91−1＝+0.42% (this site); CRNTT (10:47, headline) says a security evaluation of Anthropic exposed a flaw; TechNews (10:55, headline) says OpenAI, Anthropic and Meta are sparking a voice revolution; body not read.",
     "impact": "Paused data-center projects may delay compute supply (headline level, body unread).",
     "win": [
      "—"
@@ -769,9 +796,9 @@
     "t": "LLY",
     "n": "Eli Lilly",
     "cap": "About 1.31 trillion (carried over from the previous edition, estimated)",
-    "px": "1,329.13",
-    "wk": "+0.55%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 1347.235÷1329.13−1＝+1.36%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; Investing.com (08:51, headline) says the weight-loss drug race will run into 2027; CMoney (04:55, headline) says Eli Lilly's new weight-loss drug achieves 25% weight loss; body not read.",
+    "px": "1,350.55",
+    "wk": "+1.61%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 1350.55 (this site's us.json, 1350.55÷1329.13−1＝+1.61%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 1347.235÷1329.13−1＝+1.36%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; Investing.com (08:51, headline) says the weight-loss drug race will run into 2027; CMoney (04:55, headline) says Eli Lilly's new weight-loss drug achieves 25% weight loss; body not read.",
     "impact": "No new operating news.",
     "win": [
      "LLY"
@@ -789,7 +816,7 @@
     "cap": "1.26 兆",
     "px": "585.34",
     "wk": "+0.23%",
-    "news": "Morning edition (Taipei 12/25 00:01): this site has no intraday quote for this ticker. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; no new company news found.",
+    "news": "Morning edition (Taipei 12/25 03:01): this site has no 12/24 close quote; figures carried over. Previous edition: Morning edition (Taipei 12/25 00:01): this site has no intraday quote for this ticker. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; no new company news found.",
     "impact": "No new operating news.",
     "win": [
      "BRK.B"
@@ -806,9 +833,9 @@
     "t": "WMT",
     "n": "Walmart",
     "cap": "About 0.96 trillion (carried over from the previous edition, estimated)",
-    "px": "123.35",
-    "wk": "+0.33%",
-    "news": "Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 124.14÷123.35−1＝+0.64%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; no new company news found.",
+    "px": "124.71",
+    "wk": "+1.10%",
+    "news": "Morning edition (Taipei 12/25 03:01): 12/24 early close 124.71 (this site's us.json, 124.71÷123.35−1＝+1.10%). No new company news found (beyond the headline list). Previous edition: Morning edition (Taipei 12/25 00:01): 12/24 intraday (not a close) 124.14÷123.35−1＝+0.64%. No new company news found. Previous edition: Afternoon edition (Taipei 12/24 12:09): 12/23 close figures carried over; no new company news found.",
     "impact": "No new operating news.",
     "win": [
      "WMT"
@@ -825,82 +852,82 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "Dollar Index 106.075 (prev close 106.37, -0.28%), no sharp rise",
-   "12/24 intraday (not a close): all six US indices up, gold up, WTI down; no combination of stocks and commodities falling together with a sharply rising dollar",
+   "Dollar index 106.064 (prior close 106.37, -0.29%), no sharp rise",
+   "At the 12/24 US close five indexes rose, PHLX Semiconductor -0.90%, gold +0.78%, WTI -0.44%; no combination of falling stocks and commodities with a sharply rising dollar",
    "Does not match a dollar spike, a cash panic or capital fleeing US assets; classified as not dollar-driven"
   ],
   "twd_reasons": [],
   "holders": {
-   "etf": "Nasdaq-100 12/24 intraday (not a close) +0.74%, USD/TWD 32.972 (-0.32%); in TWD about +0.42% (approximate, 0.74 + (−0.32)).",
-   "usd": "USD/TWD 32.972 (prev close 33.0779, -0.32%); USD deposits convert to slightly fewer TWD.",
+   "etf": "Nasdaq-100 12/24 close +0.50%, USD/TWD 32.988 (-0.27%); in TWD terms about +0.23% (approximation, +0.50＋(-0.27)).",
+   "usd": "USD/TWD 32.988 (prior close 33.0779, -0.27%); a USD deposit converts to slightly fewer TWD.",
    "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json)."
   },
   "foreign": null,
-  "asof": "2026-12-24T16:02:46Z",
+  "asof": "2026-12-24T19:02:59Z",
   "data": {
    "dxy": {
-    "v": 106.078,
+    "v": 106.064,
     "prev": 106.37,
     "wk": 106.29,
-    "d1": -0.27,
-    "w1": -0.2,
-    "t": "2026-12-24T15:51:59Z"
+    "d1": -0.29,
+    "w1": -0.21,
+    "t": "2026-12-24T18:51:58Z"
    },
    "usdtwd": {
-    "v": 32.973,
+    "v": 32.988,
     "prev": 33.0779,
     "wk": 33.0989,
-    "d1": -0.32,
-    "w1": -0.38,
-    "t": "2026-12-24T16:01:59Z"
+    "d1": -0.27,
+    "w1": -0.34,
+    "t": "2026-12-24T18:54:41Z"
    },
    "us10y": {
-    "v": 5.024,
+    "v": 5.028,
     "prev": 5.028,
     "wk": 4.979,
-    "d1": -0.004,
-    "w1": 0.045,
-    "t": "2026-12-24T15:46:54Z"
+    "d1": 0.0,
+    "w1": 0.049,
+    "t": "2026-12-24T18:46:54Z"
    },
    "gold": {
-    "v": 3650.6,
+    "v": 3646.7,
     "prev": 3618.6,
     "wk": 3677.9,
-    "d1": 0.88,
-    "w1": -0.74,
-    "t": "2026-12-24T15:51:58Z"
+    "d1": 0.78,
+    "w1": -0.85,
+    "t": "2026-12-24T18:44:57Z"
    },
    "wti": {
-    "v": 80.87,
+    "v": 80.93,
     "prev": 81.29,
     "wk": 81.25,
-    "d1": -0.52,
-    "w1": -0.47,
-    "t": "2026-12-24T15:51:55Z"
+    "d1": -0.44,
+    "w1": -0.39,
+    "t": "2026-12-24T18:44:59Z"
    },
    "ndx": {
-    "v": 28073.43,
+    "v": 28003.512,
     "prev": 27865.04,
     "wk": 27826.76,
-    "d1": 0.75,
-    "w1": 0.89,
-    "t": "2026-12-24T16:01:56Z"
+    "d1": 0.5,
+    "w1": 0.64,
+    "t": "2026-12-24T19:01:59Z"
    },
    "spx": {
-    "v": 7427.43,
+    "v": 7430.93,
     "prev": 7378.44,
     "wk": 7301.33,
-    "d1": 0.66,
-    "w1": 1.73,
-    "t": "2026-12-24T16:02:00Z"
+    "d1": 0.71,
+    "w1": 1.78,
+    "t": "2026-12-24T18:41:06Z"
    },
    "sox": {
-    "v": 9836.194,
+    "v": 9743.253,
     "prev": 9831.27,
     "wk": 10194.41,
-    "d1": 0.05,
-    "w1": -3.51,
-    "t": "2026-12-24T16:01:55Z"
+    "d1": -0.9,
+    "w1": -4.43,
+    "t": "2026-12-24T19:01:59Z"
    },
    "twii": {
     "v": 38040.02,
@@ -910,22 +937,32 @@
     "w1": null,
     "t": "2026-12-24T05:31:00Z"
    },
-   "ndx_now": null,
-   "spx_now": null
+   "ndx_now": {
+    "d1": 0.31,
+    "etf": "QQQ",
+    "phase": "盤後",
+    "px": 679.36,
+    "base": 677.26,
+    "t": "2026-12-24T19:01:49Z"
+   },
+   "spx_now": {
+    "d1": 0.72,
+    "etf": "SPY",
+    "phase": "盤後",
+    "px": 739.7,
+    "base": 734.44,
+    "t": "2026-12-24T19:01:39Z"
+   }
   }
  },
  "plain": {
-  "one": "US stocks edged up intraday on 12/24 (not a close); Taiwan stocks closed up 2.06% on 12/24; US markets are closed 12/25.",
+  "one": "US stocks mostly edged up at the 12/24 early close, PHLX Semiconductor -0.90%; US markets closed 12/25.",
   "chains": [
    {
     "kind": "Industry",
     "title": "Can AI make money?",
-    "plain": "OpenAI, maker of ChatGPT, is like a big tenant whose landlord borrowed money to build the server rooms. SOX rebounded +1.75% on 12/23, TAIEX closed +2.06% on 12/24; 12/24 intraday (not a close) SOX +0.03% (this site).",
+    "plain": "OpenAI, which makes ChatGPT, is like a big tenant, and its landlord borrowed money to build the data centers. On 12/23 PHLX Semiconductor rebounded +1.75%, and on 12/24 Taiwan stocks closed +2.06%; at the 12/24 US early close PHLX Semiconductor was -0.90% (this site).",
     "steps": [
-     {
-      "t": "Dec 22 pre-market: semiconductor ETFs implied a drop of about 5% (estimate)",
-      "tag": "已查"
-     },
      {
       "t": "Dec 22 US close: semiconductor index -4.57% (this site)",
       "tag": "已查"
@@ -947,23 +984,23 @@
       "tag": "已查"
      },
      {
+      "t": "12/24 US early close: PHLX Semiconductor -0.90% (this site)",
+      "tag": "已查"
+     },
+     {
       "t": "Chipmakers get fewer orders and Taiwan's supply chain ships less",
       "tag": "推演"
      }
     ],
     "now": 6,
     "stop": "The rebound continues, no more data-center projects are halted, and borrowing goes smoothly",
-    "watch": "Foreign investors' net buy/sell on 12/24; US stocks close early on 12/24"
+    "watch": "PHLX Semiconductor after the 12/26 US open; Taiwan foreign investor flows on 12/25"
    },
    {
     "kind": "Industry",
     "title": "Nvidia and export controls",
-    "plain": "Nvidia is the biggest seller of AI chips. Trump has not signed the chip export-control bill. Nvidia closed +4.36% on 12/23 and was +1.36% intraday on 12/24 (not a close, this site).",
+    "plain": "Nvidia is the biggest seller of AI chips. President Trump has not yet signed the chip export-control bill. Nvidia closed +4.36% on 12/23 and +0.72% at the 12/24 early close (this site).",
     "steps": [
-     {
-      "t": "Dec 17 close: Nvidia +11.75% (this site)",
-      "tag": "已查"
-     },
      {
       "t": "Dec 21: the House passes the chip-control bill 331 to 0 (AP)",
       "tag": "已查"
@@ -985,6 +1022,10 @@
       "tag": "已查"
      },
      {
+      "t": "12/24 early close: Nvidia 141.83 (+0.72%, this site)",
+      "tag": "已查"
+     },
+     {
       "t": "US export controls get stricter and Taiwan's shipments are affected",
       "tag": "推演"
      }
@@ -996,7 +1037,7 @@
    {
     "kind": "Global politics",
     "title": "Middle East conflict, from oil prices to interest rates",
-    "plain": "War in the Middle East makes oil costly and prices rise; the Fed raised rates on 12/9. At Taipei 12/25 00:01 WTI was 80.79 and the 10-year yield 5.024% (this site, not a close).",
+    "plain": "War in the Middle East makes oil costlier and prices rise; the Fed hiked on 12/9. At 03:01 on 12/25, WTI 80.93 and 10-year yield 5.028% (this site, not a close).",
     "steps": [
      {
       "t": "Dec 11: Israel's new prime minister takes office; Brent −8.11%",
@@ -1034,26 +1075,26 @@
   ],
   "dates": [
    {
-    "d": "Dec 24",
-    "t": "US markets close early (13:00 Eastern)"
-   },
-   {
     "d": "Dec 25",
     "t": "Christmas; US markets closed"
+   },
+   {
+    "d": "12/26",
+    "t": "US trading resumes"
    }
   ]
  },
  "sources": [
   {
-   "t": "This site's live snapshot us.json (read Taipei 12/25 00:01)",
+   "t": "This site's live snapshot us.json (read 12/25 03:01 Taipei)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
   },
   {
-   "t": "This site's news headlines news.json (read Taipei 12/25 00:01)",
+   "t": "This site's news headlines news.json (read 12/25 03:01 Taipei)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/news.json"
   },
   {
-   "t": "This site's Taiwan snapshot tw.json (read Taipei 12/25 00:01)",
+   "t": "This site's Taiwan snapshot tw.json (read 12/25 03:01 Taipei)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/tw.json"
   },
   {
