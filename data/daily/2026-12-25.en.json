@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-25",
  "session": "2026-12-24",
- "generated": "2026-12-25T04:03:01Z",
+ "generated": "2026-12-25T07:07:23Z",
  "indices": [
   {
    "key": "NDX",
@@ -59,9 +59,9 @@
    "note": "Dec 24 US early close (this site's mb.q, read at 12:01 Taipei on Dec 25, closing value same as the morning edition (US markets closed Dec 25, no new close)): close 25,187.15÷Dec 23 close 25,028.96−1＝+0.63%; vs Dec 18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%."
   }
  ],
- "headline": "下午版：US stocks closed early on Dec 24 with all six indexes within ±2% (Nasdaq-100 +0.50%, SOX -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); US markets are closed Dec 25 for Christmas; a 12:05 Taipei headline says mini Dow futures were up 396 points",
+ "headline": "下午版：US stocks closed early on 12/24 with all six indices within ±2% (Nasdaq-100 +0.50%, SOX -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); US markets are closed on 12/25 for Christmas, and as of 15:07 Taipei there is no new US close",
  "summary": [
-  "Afternoon edition (Taipei Dec 25 12:05): ①US stocks closed early on Dec 24 with all six indexes within ±2% (Nasdaq-100 +0.50%; SOX -0.90%; S&P 500 +0.71%; Dow +0.86%; Russell 2000 +0.47%; Nasdaq Composite +0.63%), so no big-move causes are listed. US markets are closed Dec 25 and the indexes have no new close.",
+  "Afternoon edition (Taipei 12/25 15:07): ① US stocks closed early on 12/24 with all six indices within ±2% (Nasdaq-100 +0.50%; SOX -0.90%; S&P 500 +0.71%; Dow +0.86%; Russell 2000 +0.47%; Nasdaq Composite +0.63%), so no big-move causes are listed. US markets are closed on 12/25 and there is no new index close. New headlines since the previous edition (12:05): CNBC (13:23, headline only) says China stocks are heading for their worst week in two months, with the headline blaming tighter US chip curbs; body unread, percentage moves not found.",
   "②New news (headline only, body unread): Fulian (10:32, headline) says US index futures at 10:30 had mini Dow up 396 points and mini Nasdaq 100 up 104 points (futures thinly traded, indexes have no new close, percentage change not found, not estimated); Anue (09:20, headline) says US investors are celebrating the Christmas rally and Wall Street is bullish on 2027; Storm Media (09:00, headline) says Anthropic's market value passed $2 trillion; this site shows ANT closed at 157.05 on Dec 24 (+2.71%).",
   "③Chips and export controls (headline): Anue (08:31, headline) says Trump will sign the China chip control bill, listing 4 measures (wider oversight, tracking AI chip flows, etc.); Apple Daily (10:56) and Juicai (10:55) headlines say the New York Times reports Super Micro is Nvidia's oldest ally and is now suspected of being a back door for chip smuggling to China. This site: SOX Dec 24 -0.90%, week -4.43% (9,743.25÷10,194.41−1). Signing time not found.",
   "④Commodities and FX (this site's us.json, read at 09:08 Taipei, not a close): Dollar index 106.064 (-0.29%), USD/TWD 32.987 (-0.2%), 10-year yield 5.028%, gold 3,646.7 (+0.78%), WTI 80.93 (-0.44%), Brent 88.22 (-2.68%), Bitcoin 49,353.65 (+5.01% vs previous close 46,998.79).",
@@ -418,6 +418,40 @@
   "text": "Morning edition (12/25 06:01 Taipei): Index figures are the same as at 03:01 (US markets closed 12/25); after-hours QQQ 679.75÷677.26−1＝+0.37%, SPY 739.84÷734.44−1＝+0.74% (this site's mb.x, not a close). Previous edition: Morning edition (Taipei 12/25 00:01): 12/23 closes carried over. 12/24 intraday (not a close, this site's mb.q): Nasdaq-100 +0.74%, PHLX Semiconductor +0.03%, S&P 500 +0.65%, Dow +0.73%, Russell 2000 +0.61%, Nasdaq Composite +0.75%. TAIEX 12/24 close 38,040.02 (+2.06%) carried over."
  },
  "events": [
+  {
+   "cat": "Afternoon edition (Taipei 12/25 15:07) additions (items marked headline only: body unread)",
+   "items": [
+    "this site's us.json and tw.json (read 15:01 Taipei): the US session is still 12/24 with state = closed; the latest Taiwan close is still 12/24 at 38,040.02 (+2.06%). There is no new US close on 12/25 and no new after-hours ETF quote.",
+    "CNBC (13:23, headline only): China stocks head for worst week in two months as tighter US chip curbs hit sentiment. The headline attributes it to tighter US chip curbs. Body unread; index levels and percentage moves not found, not estimated.",
+    "UDN (12:38, headline only): the Christmas rally may have been pulled forward, with a rare century-old warning sign reappearing. Anue (13:10, headline only): Wall Street is split on the 2027 US stock outlook, with S&P 500 targets as high as 9,000 and the AI bubble and Fed rates as the biggest variables. BigGo Finance (12:25, headline only) says targets differ by 2,000 points.",
+    "Blockcast (12:51, headline only): the Christmas rally has arrived, the Dow jumped 432 points, Canaan surged 22%, and crypto-related stocks rebounded. The direction matches this site's Dow close of +0.86% on 12/24; Canaan's gain was not separately checked.",
+    "CNBC (13:49, headline only): Israeli PM Eisenkot spoke with top Democrats Jeffries and Schumer to reset ties. Body unread.",
+    "12/25 figures for the Nikkei, Kospi, Hang Seng, European stocks and foreign investor net buying or selling were not found from a usable same-day source in this edition, so none are estimated. The next US trading day is 12/26."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "trade",
+     "tech",
+     "mkt"
+    ],
+    [
+     "mkt"
+    ],
+    [
+     "mkt",
+     "corp"
+    ],
+    [
+     "pol"
+    ],
+    [
+     "mkt"
+    ]
+   ]
+  },
   {
    "cat": "Afternoon edition (Taipei Dec 25 12:05): new items (items marked headline only were read by headline, body unread)",
    "items": [
@@ -958,7 +992,7 @@
    "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json); no new close on 12/25."
   },
   "foreign": null,
-  "asof": "2026-12-25T04:03:01Z",
+  "asof": "2026-12-25T07:07:23Z",
   "data": {
    "dxy": {
     "v": 106.064,
@@ -1221,6 +1255,18 @@
   {
    "t": "Anue: inside story from the on-site audit at Anthropic (headline)",
    "u": "https://news.cnyes.com/news/id/6704659"
+  },
+  {
+   "t": "CNBC headline on China stocks' weekly performance (13:23)",
+   "u": "https://www.cnbc.com/2026/12/25/china-stocks-head-for-worst-week-in-two-months-as-tighter-us-chip-curbs-hit-sentiment-.html"
+  },
+  {
+   "t": "CNBC headline on the Israeli PM's call with Democrats (13:49)",
+   "u": "https://www.cnbc.com/2026/12/25/israeli-pm-eisenkot-speaks-with-top-democrats-jeffries-schumer-to-reset-ties.html"
+  },
+  {
+   "t": "Anue headline on the 2027 US stock outlook (13:10)",
+   "u": "https://news.cnyes.com/news/id/6704756"
   }
  ],
  "lang": "en"
