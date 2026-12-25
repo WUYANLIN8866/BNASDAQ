@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-26",
  "session": "2026-12-24",
- "generated": "2026-12-25T16:02:45Z",
+ "generated": "2026-12-25T19:02:02Z",
  "indices": [
   {
    "key": "NDX",
@@ -418,6 +418,33 @@
   "text": "Morning edition (Taipei 12/26 00:10): the weekly tables carry over the 12/24 close (this site's mb.q, read Taipei 12/26 00:01); 12/25 holiday and 12/26 Saturday, no new close. Previous edition: Morning edition (12/25 06:01 Taipei): Index figures are the same as at 03:01 (US markets closed 12/25); after-hours QQQ 679.75÷677.26−1＝+0.37%, SPY 739.84÷734.44−1＝+0.74% (this site's mb.x, not a close)."
  },
  "events": [
+  {
+   "cat": "Morning edition (Taipei 12/26 03:01) additions (items marked headline only: body unread)",
+   "items": [
+    "this site us.json (read Taipei 12/26 03:01): session still 12/24, state = closed; 12/26 is Saturday, no new close. US Dollar Index 106.064 (daily -0.29%), gold 3,646.7 (+0.78%), WTI crude 80.93 (-0.44%); quote times are all Taipei 12/25.",
+    "Yahoo Finance Taiwan (12/25 23:58, headline only): Micron and AMD make the US annual growth stock list. AASTOCKS (12/25 22:26, headline only): Jefferies says SpaceX will be the most important company in the 2027 North American power sector. Body unread.",
+    "AASTOCKS (12/25 21:19, headline only): Apple is up 28% this year, a safe haven amid tech turmoil. Economic Daily News (12/25 22:03, headline only): analyst Chu Cheng-chih stays bullish on US stocks next year. Body unread.",
+    "CNBC (12/26 00:38, headline only): Finland says the object it shot down this week was likely a Russian cruise missile. CNBC (12/25 13:49, headline only): Israeli PM Eisenkot speaks with Democratic leaders Jeffries and Schumer to reset ties. Body unread."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "corp",
+     "tech",
+     "mkt"
+    ],
+    [
+     "corp",
+     "mkt"
+    ],
+    [
+     "intl",
+     "pol"
+    ]
+   ]
+  },
   {
    "cat": "Morning edition (Taipei 12/26 00:10) additions (items marked \"headline\" were read by headline only; body unread)",
    "items": [
@@ -885,7 +912,7 @@
    "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json); no new close on 12/25."
   },
   "foreign": null,
-  "asof": "2026-12-25T16:02:45Z",
+  "asof": "2026-12-25T19:02:02Z",
   "data": {
    "dxy": {
     "v": 106.064,
@@ -1200,6 +1227,10 @@
   {
    "t": "CNBC: UAE Spy Sheikh gives up crypto bank stake (12/24, headline)",
    "u": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html"
+  },
+  {
+   "t": "CNBC: Finland says object it shot down was likely a Russian cruise missile (headline only, 12/26 00:38)",
+   "u": "https://www.cnbc.com/2026/12/25/finland-says-object-it-shot-down-earlier-this-week-was-likely-a-russian-cruise-missile.html"
   }
  ],
  "lang": "en"
