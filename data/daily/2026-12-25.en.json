@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-25",
  "session": "2026-12-24",
- "generated": "2026-12-24T22:02:21Z",
+ "generated": "2026-12-25T01:07:29Z",
  "indices": [
   {
    "key": "NDX",
@@ -59,13 +59,13 @@
    "note": "12/24 US early close (this site's mb.q, read 12/25 06:01 Taipei, close unchanged from 03:01): close 25,187.15÷12/23 close 25,028.96−1＝+0.63%; vs 12/18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%."
   }
  ],
- "headline": "早上版：US stocks closed early on 12/24 with all six indexes within ±2% (Nasdaq-100 +0.50% PHLX Semiconductor -0.90% S&P 500 +0.71% Dow +0.86% Russell 2000 +0.47% Nasdaq Composite +0.63%); 12/25 Christmas holiday, markets closed",
+ "headline": "早上版：US stocks closed early on 12/24 and all six indexes moved within ±2% (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); US markets are closed on 12/25 for Christmas",
  "summary": [
-  "Morning edition (12/25 06:01 Taipei): ① US stocks closed early on 12/24, and all six indices stayed within ±2% (Nasdaq-100 +0.50%; PHLX Semiconductor -0.90%; S&P 500 +0.71%; Dow +0.86%; Russell 2000 +0.47%; Nasdaq Composite +0.63%), so no big-move causes are listed. US markets are closed on 12/25, so there is no new close.",
-  "② New reports (headline only): Anue (12/25 05:00 Taipei, headline) says Trump signaled he will sign the AI chip export control bill and admitted it could trigger a trade war; Anue and AASTOCKS (headline) say the Dow rose 432 points and the semiconductor index turned lower late in the session; CMoney (headline) says the S&P 500 is challenging its longest pre-Christmas winning streak in 42 years. Body unread.",
-  "③ After-hours ETFs (this site's mb.x, 05:59 Taipei, not a close, thin volume): QQQ 679.75, +0.37% vs the 12/23 close of 677.26; SPY 739.84, +0.74% vs 734.44.",
-  "④ Commodities and FX (this site, not a close): US dollar index 106.064 (-0.29%), USD/TWD 32.994 (-0.25%), 10-year yield 5.028%, gold 3,646.7 (+0.78%), WTI 80.93 (-0.44%).",
-  "⑤ Taiwan stocks open as usual on 12/25 (09:00); no new numbers yet. The 12/24 close was 38,040.02 (+2.06%, this site's tw.json). Nikkei, Korea, Europe and foreign investor net buying or selling were not found in this edition and are not estimated. The next US trading day is 12/26."
+  "Morning edition (Taipei 12/25 09:15): ① US stocks closed early on 12/24 and all six indexes moved within ±2% (Nasdaq-100 +0.50%; PHLX Semiconductor -0.90%; S&P 500 +0.71%; Dow +0.86%; Russell 2000 +0.47%; Nasdaq Composite +0.63%), so no big-move causes are listed. US markets are closed on 12/25, so there is no new index close.",
+  "② New items (headline only, body unread): Sun Media (07:46, headline) says the S&P 500 rose 1.8% for the week while semiconductors fell 4.4% against the trend on export controls; this site's 12/24 weekly figures are S&P 500 +1.78% and PHLX Semiconductor -4.43%, which match. Udn (07:34, headline) says Wall Street's views on next year's US stocks differ by nearly 30% (9,000 vs 7,000 points). Yahoo Finance (05:50, headline) says JPMorgan's 2027 outlook sees the S&P 500 at 8,200 points.",
+  "③ After-hours ETFs (this site's mb.x, Taipei 05:59, not a close, thin volume, not updated as of the 09:15 read): QQQ 679.75 is +0.37% versus the 12/23 close of 677.26; SPY 739.84 is +0.74% versus 734.44.",
+  "④ Commodities and FX (this site, read at Taipei 09:01, not a close): Dollar Index 106.064 (-0.29%), USD/TWD 32.989 (-0.2%), 10-year yield 5.028%, gold 3,646.7 (+0.78%), WTI crude 80.93 (-0.44%).",
+  "⑤ Whether Taiwan stocks trade on 12/25 is not confirmed: CMoney (05:40, headline) says Taiwan and US markets are closed from today; this site's tw.json still shows the 12/24 close of 38,040.02 (+2.06%) with no new 12/25 figures; the TWSE holiday schedule was blocked and not read. Nikkei, Korea, Europe and foreign investor net buying/selling were not found and are not estimated. The next US trading day is 12/26."
  ],
  "week_path": {
   "dates": [
@@ -268,7 +268,7 @@
  "big_move": {
   "threshold": 2,
   "triggered": false,
-  "intro": "Morning edition (12/25 06:01 Taipei): US stocks closed early on 12/24 with all six indices within ±2% on the day (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%), so no big-move causes are listed. Estimates from after-hours ETFs are also within ±2% (QQQ +0.37%, SPY +0.74%).",
+  "intro": "Morning edition (Taipei 12/25 09:15): US stocks closed early on 12/24 and all six indexes moved within ±2% for the day (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%), so no big-move causes are listed. Estimates from after-hours ETFs are also within ±2% (QQQ +0.37%, SPY +0.74%).",
   "causes": []
  },
  "weekly": {
@@ -418,6 +418,35 @@
   "text": "Morning edition (12/25 06:01 Taipei): Index figures are the same as at 03:01 (US markets closed 12/25); after-hours QQQ 679.75÷677.26−1＝+0.37%, SPY 739.84÷734.44−1＝+0.74% (this site's mb.x, not a close). Previous edition: Morning edition (Taipei 12/25 00:01): 12/23 closes carried over. 12/24 intraday (not a close, this site's mb.q): Nasdaq-100 +0.74%, PHLX Semiconductor +0.03%, S&P 500 +0.65%, Dow +0.73%, Russell 2000 +0.61%, Nasdaq Composite +0.75%. TAIEX 12/24 close 38,040.02 (+2.06%) carried over."
  },
  "events": [
+  {
+   "cat": "Morning edition (Taipei 12/25 09:15) additions (items marked headline only were read by headline; body unread)",
+   "items": [
+    "This site's us.json read at Taipei 09:00: state = closed, session = 12/24, no new index closes; the latest after-hours ETF data (mb.x) is still Taipei 05:59 (QQQ 679.75, SPY 739.84); US markets are closed on 12/25.",
+    "Sun Media (07:46, headline) says the S&P 500 rose 1.8% for the week while semiconductors fell 4.4% against the trend on export controls. This site: 7,430.93÷7,301.33−1＝+1.78%, PHLX Semiconductor 9,743.25÷10,194.41−1＝-4.43%, matching the headline.",
+    "Udn (07:34, headline) says Wall Street's forecasts for next year's US stocks differ by nearly 30% (9,000 vs 7,000 points) and AI faces two big tests; Yahoo Finance (05:50, headline) says JPMorgan's 2027 outlook sees the S&P 500 at 8,200 points. Body unread, so no further detail.",
+    "Udn (06:57, headline) says the S&P 500 rose 6.6% in six days, a record; CMoney (06:52, headline) says Anthropic rose over 90% in a month and analysts warn that compute costs may squeeze profit. This site: ANT closed 12/24 at 157.05 (+2.71%). Body unread.",
+    "CMoney (05:40, headline) says Taiwan and US markets are closed from today, consistent with tw.json showing no new 12/25 figures, but the TWSE holiday schedule was not read, so whether Taiwan stocks trade is not settled."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "mkt",
+     "tech"
+    ],
+    [
+     "mkt"
+    ],
+    [
+     "mkt",
+     "tech"
+    ],
+    [
+     "mkt"
+    ]
+   ]
+  },
   {
    "cat": "Morning edition (12/25 06:01 Taipei) additions (items marked headline were read by headline only; body unread)",
    "items": [
@@ -891,7 +920,7 @@
    "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json)."
   },
   "foreign": null,
-  "asof": "2026-12-24T22:02:21Z",
+  "asof": "2026-12-25T01:07:29Z",
   "data": {
    "dxy": {
     "v": 106.064,
@@ -899,15 +928,15 @@
     "wk": 106.29,
     "d1": -0.29,
     "w1": -0.21,
-    "t": "2026-12-24T21:51:56Z"
+    "t": "2026-12-24T23:04:34Z"
    },
    "usdtwd": {
-    "v": 32.994,
-    "prev": 33.0779,
+    "v": 33.022,
+    "prev": 33.0537,
     "wk": 33.0989,
-    "d1": -0.25,
-    "w1": -0.32,
-    "t": "2026-12-24T21:48:51Z"
+    "d1": -0.1,
+    "w1": -0.23,
+    "t": "2026-12-25T01:03:58Z"
    },
    "us10y": {
     "v": 5.028,
@@ -965,22 +994,8 @@
     "w1": null,
     "t": "2026-12-24T05:31:00Z"
    },
-   "ndx_now": {
-    "d1": 0.37,
-    "etf": "QQQ",
-    "phase": "盤後",
-    "px": 679.75,
-    "base": 677.26,
-    "t": "2026-12-24T21:59:35Z"
-   },
-   "spx_now": {
-    "d1": 0.74,
-    "etf": "SPY",
-    "phase": "盤後",
-    "px": 739.84,
-    "base": 734.44,
-    "t": "2026-12-24T21:59:55Z"
-   }
+   "ndx_now": null,
+   "spx_now": null
   }
  },
  "plain": {
