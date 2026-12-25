@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-26",
  "session": "2026-12-24",
- "generated": "2026-12-25T19:02:02Z",
+ "generated": "2026-12-25T22:02:23Z",
  "indices": [
   {
    "key": "NDX",
@@ -61,9 +61,9 @@
  ],
  "headline": "早上版：US stocks closed early on 12/24 with all six indices within ±2% (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); 12/25 holiday and 12/26 Saturday, no new close; chip controls and the extended US-China truce remain the main headlines",
  "summary": [
-  "Morning edition (Taipei 12/26 00:10): ① US stocks closed early on 12/24 with all six indices within ±2% (Nasdaq-100 +0.50%; PHLX Semiconductor -0.90%; S&P 500 +0.71%; Dow +0.86%; Russell 2000 +0.47%; Nasdaq Composite +0.63%), so no big-move causes are listed. 12/25 was the Christmas holiday and 12/26 is a Saturday, so there is no pre-market or intraday session and pre-market estimates do not apply. This site's us.json (read Taipei 12/26 00:01) shows state＝closed, index quote times still at or before 12/25 03:15, and no new close. The next US trading day is 12/28 (Monday).",
+  "Morning edition (Taipei 12/26 06:01): ① The US market closed early on 12/24, and all six indexes were within ±2% (Nasdaq-100 +0.50%; PHLX Semiconductor -0.90%; S&P 500 +0.71%; Dow +0.86%; Russell 2000 +0.47%; Nasdaq Composite +0.63%), so no big-move causes are listed. The US market was closed for Christmas on 12/25, and 12/26 is a Saturday, so there is no pre-market or intraday session and pre-market estimates do not apply. This site's us.json (read at Taipei 12/26 06:01) shows state = closed and index quote times still at or before 12/25 03:15, with no new close. The next US trading day is 12/28 (Monday).",
   "② Chip controls remain the biggest headline (headline only): Anue (12/25 20:10) wrote that Trump reversed course and will sign a chip-restriction bill tightening China's access to AI chips. Yahoo Finance Taiwan (12/25 20:14, headline) wrote that the US and China extended their trade truce to 2027. CNBC (12/25 13:23, headline) wrote that China stocks are heading for their worst week in two months as tighter US chip curbs hit sentiment. Signing date and bill text not found.",
-  "③ Company and stock headlines (body unread): Yahoo Finance Taiwan (12/25 23:00) wrote that US bank stocks have entered a bear market while Berkshire rose 14% against the trend, holding $352.3 billion in cash. CMoney (12/25 22:46) wrote that Nvidia led a Christmas rally in US stocks, with Meta's sales ban a headwind. CNBC (12/25 20:00) wrote that AI is accelerating cyberattacks. CNBC (12/24) wrote that the UAE's \"Spy Sheikh\" is giving up a 49% stake in the Trump family's proposed crypto bank (source says).",
+  "③ Company and stock headlines (body unread): Yahoo Finance (12/25 23:00) wrote that US bank stocks fell into a bear market while Berkshire rose 14% against the trend, holding $352.3 billion in cash. CMoney (12/25 22:46) wrote that Nvidia led a Christmas rally in US stocks, with Meta's sales ban as a headwind. CNBC (12/25 20:00) wrote that AI is accelerating cyberattacks. CNBC (12/24) wrote that the UAE's \"Spy Sheikh\" gave up his 49% stake in the Trump family's crypto bank (source says). New in the 06:01 edition (headline only): Ming Pao (12/26 04:26), citing the New York Times, wrote that AMD may have become a \"back door\" for diverting Nvidia chips, supplying shell companies in Southeast Asia from which they flow on to China; the Netherlands banned Meta smart glasses (Takungpao 12/26 04:15); Yahoo Finance (12/26 04:10) wrote that a century of data shows 90% of actively managed funds underperform the market over the long run. Body unread.",
   "④ Commodities and FX carried over from this site's quotes: US dollar index 106.064 (-0.29%), USD/TWD 32.987 (-0.2%), 10-year yield 5.028%, gold 3,646.7 (+0.78%), WTI 80.93 (-0.44%). Bitcoin 49,353.65 vs previous close 46,998.785, +5.01% (this site's mb.q, quote at 12/25 09:07). TAIEX is still the 12/24 close of 38,040.02 (+2.06%). No usable same-day source for 12/25 Asian markets or foreign investor net buying/selling was found; not estimated.",
   "⑤ There is no US pre-market or intraday session today, and no US data releases or earnings for this weekend were found. TSMC's Q4 earnings call is set for January 14 (Jutian Tianxia, 12/25 18:00, headline). The new headlines from the previous edition (12/25 21:05) are listed in the previous edition's event group."
  ],
@@ -419,6 +419,37 @@
  },
  "events": [
   {
+   "cat": "Morning edition (Taipei 12/26 06:01) new items (items marked \"headline only\" were read by headline only; body unread)",
+   "items": [
+    "This site's us.json (read at Taipei 12/26 06:01): session is still 12/24 and state = closed; Saturday 12/26 has no new close. US dollar index 106.064, gold 3,646.7, WTI crude 80.93; quote times are all Taipei 12/25, same as the 03:01 edition.",
+    "Ming Pao (12/26 04:26, headline only): The New York Times reported that AMD may have become a \"back door\" for diverting Nvidia chips in violation of controls, supplying shell companies in Southeast Asia from which they flow on to mainland China. AMD's response, amounts and the company list were not found.",
+    "Takungpao (12/26 04:15) and Sing Tao Headline (03:00) headlines: The Netherlands banned several Meta smart glasses, citing ease of covert filming. Body unread; the scope of the ban and its effective date were not found.",
+    "Yahoo Finance (12/26 04:10, headline only): A century of US market data shows 90% of actively managed funds underperform the market over the long run. Headlines from Anue (03:32) and UDN (03:09): Wall Street is split between bulls and bears on next year's US stocks, and the AI trade still faces two big tests. Body unread.",
+    "Anue Flash / TradingView (12/26 02:15, headline only): A Factset survey cut Anthropic (ANT) EPS estimates to 0.28 and put the target price at 150; BigGo (03:08) headline: Anthropic's 2026 revenue surged 600%. Body unread."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "corp",
+     "tech",
+     "pol"
+    ],
+    [
+     "corp",
+     "pol"
+    ],
+    [
+     "mkt"
+    ],
+    [
+     "corp",
+     "tech"
+    ]
+   ]
+  },
+  {
    "cat": "Morning edition (Taipei 12/26 03:01) additions (items marked headline only: body unread)",
    "items": [
     "this site us.json (read Taipei 12/26 03:01): session still 12/24, state = closed; 12/26 is Saturday, no new close. US Dollar Index 106.064 (daily -0.29%), gold 3,646.7 (+0.78%), WTI crude 80.93 (-0.44%); quote times are all Taipei 12/25.",
@@ -613,7 +644,7 @@
     "cap": "About 4.92 trillion (carried over from the previous edition, estimated)",
     "px": "345.67",
     "wk": "+0.95%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25; no new company news found. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
     "impact": "If the EU fine stands it is a one-off cost; no new operating news.",
     "win": [
      "AAPL"
@@ -632,7 +663,7 @@
     "cap": "About 3.04 trillion (carried over from the previous edition, estimated)",
     "px": "141.83",
     "wk": "+0.72%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. FTV News (19:10, headline only) citing the New York Times: about $2.5 billion of servers and controlled Nvidia chips over roughly 2 years allegedly flowed into China; NTDTV (19:32, headline only): Super Micro's board was reportedly warned early. Body text not read.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25. Ming Pao (04:26, headline only), citing the New York Times: AMD may have become a back door for diverting Nvidia chips; mashdigi (03:12, headline only): Nvidia joined the Frontier Model Forum, and eight major AI companies set 2027 incident-reporting rules. Body unread. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. FTV News (19:10, headline only) citing the New York Times: about $2.5 billion of servers and controlled Nvidia chips over roughly 2 years allegedly flowed into China; NTDTV (19:32, headline only): Super Micro's board was reportedly warned early. Body text not read.",
     "impact": "The export-control bill awaits signature and a headline says the rating was cut to AA-; export compliance and oversight are risks, and the revenue impact was not read in any article body.",
     "win": [
      "NVDA",
@@ -653,7 +684,7 @@
     "cap": "About 3.35 trillion (carried over from the previous edition, estimated)",
     "px": "292.91",
     "wk": "+1.21%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. ABMedia (19:40, headline only): Google found a backdoor hidden in scheduling packages for Debian and Ubuntu for a year. Body text not read.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25; no new company news found. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. ABMedia (19:40, headline only): Google found a backdoor hidden in scheduling packages for Debian and Ubuntu for a year. Body text not read.",
     "impact": "No new operating news.",
     "win": [
      "GOOGL"
@@ -671,7 +702,7 @@
     "cap": "About 3.25 trillion (carried over from the previous edition, estimated)",
     "px": "466.63",
     "wk": "+1.40%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. Pin Media (19:42, headline only): Italy's antitrust authority is investigating whether Microsoft's Xbox Game Pass cloud gaming hour limits comply with the rules. Body text not read.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25; no new company news found. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. Pin Media (19:42, headline only): Italy's antitrust authority is investigating whether Microsoft's Xbox Game Pass cloud gaming hour limits comply with the rules. Body text not read.",
     "impact": "No new operating news.",
     "win": [
      "—"
@@ -690,7 +721,7 @@
     "cap": "About 2.79 trillion (carried over from the previous edition, estimated)",
     "px": "274.21",
     "wk": "+0.35%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. Futu Niuniu (19:08, headline only): Amazon allows third-party AI agents onto its platform for the first time and is considering talks with Meta and OpenAI. Body text not read.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25; no new company news found. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. Futu Niuniu (19:08, headline only): Amazon allows third-party AI agents onto its platform for the first time and is considering talks with Meta and OpenAI. Body text not read.",
     "impact": "If the bill passes, delivery costs in New York City may rise (headline level, body unread).",
     "win": [
      "—"
@@ -709,7 +740,7 @@
     "cap": "About 1.74 trillion (carried over from the previous edition, estimated)",
     "px": "348.22",
     "wk": "-0.47%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. TechNews (19:43, headline only): about 70% of TSMC's revenue comes from US customers; Money Weekly (18:00, headline only): Q4 earnings call set for Jan 14. Body text not read.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25; no new company news found. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. TechNews (19:43, headline only): about 70% of TSMC's revenue comes from US customers; Money Weekly (18:00, headline only): Q4 earnings call set for Jan 14. Body text not read.",
     "impact": "Revenue up 63.5% year on year and AI demand still strong; foreign investors net sold for 4 straight days.",
     "win": [
      "TSM",
@@ -730,7 +761,7 @@
     "cap": "About 2.00 trillion (carried over from the previous edition, estimated)",
     "px": "155.15",
     "wk": "+0.15%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. Yahoo Finance (19:34, headline only): SpaceX is approved to launch a million space-based AI data centers, and astronomers worry about orbital crowding. Body text not read.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25; no new company news found. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. Yahoo Finance (19:34, headline only): SpaceX is approved to launch a million space-based AI data centers, and astronomers worry about orbital crowding. Body text not read.",
     "impact": "Investment is large; power and environmental disputes remain unresolved.",
     "win": [
      "SPCX"
@@ -749,7 +780,7 @@
     "cap": "About 1.71 trillion (carried over from the previous edition, estimated)",
     "px": "26.30",
     "wk": "-0.23%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. LINE TODAY (20:33, headline only): an attack on a Yemeni refugee camp killed 17, and Houthi forces retaliated by targeting Saudi energy facilities. Losses and output impact were not found.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25; no new company news found. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. LINE TODAY (20:33, headline only): an attack on a Yemeni refugee camp killed 17, and Houthi forces retaliated by targeting Saudi energy facilities. Losses and output impact were not found.",
     "impact": "Lower oil prices hurt revenue; no new company news.",
     "win": [
      "—"
@@ -769,7 +800,7 @@
     "cap": "About 1.45 trillion (carried over from the previous edition, estimated)",
     "px": "393.52",
     "wk": "-0.13%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25; no new company news found. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
     "impact": "No new operating news found.",
     "win": [
      "—"
@@ -788,7 +819,7 @@
     "cap": "About 1.64 trillion (carried over from the previous edition, estimated)",
     "px": "398.38",
     "wk": "-0.32%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25. CMoney (12/26 01:57, headline only): Broadcom's CEO sold shares; body unread, quantity not found. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
     "impact": "No evidence of fewer AI chip orders; positive on balance for the AI infrastructure chain.",
     "win": [
      "AVGO"
@@ -807,7 +838,7 @@
     "cap": "About 1.69 trillion (carried over from the previous edition, estimated)",
     "px": "736.89",
     "wk": "+0.91%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. TVBS (20:00, headline only): the Netherlands bans sales of Meta smart glasses, and several countries are tightening rules (covert-recording privacy concerns). Body text not read.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25. Takungpao (04:15, headline only): The Netherlands banned Meta smart glasses. Body unread. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. TVBS (20:00, headline only): the Netherlands bans sales of Meta smart glasses, and several countries are tightening rules (covert-recording privacy concerns). Body text not read.",
     "impact": "EU regulation may raise compliance costs (headline level).",
     "win": [
      "—"
@@ -827,7 +858,7 @@
     "cap": "About 2.07 trillion (StockAnalysis, 12/18 close 155.07 × 13.37 billion shares)",
     "px": "157.05",
     "wk": "+2.71%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. Anue Hao (19:40, headline only): Citi initiates coverage of Anthropic, headline calls it the enterprise-intelligence leader. Rating and price target were not read.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25. TradingView Anue Flash (02:15, headline only): A Factset survey cut EPS estimates to 0.28 and put the target price at 150; BigGo (03:08, headline only): 2026 revenue surged 600%. Body unread. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. Anue Hao (19:40, headline only): Citi initiates coverage of Anthropic, headline calls it the enterprise-intelligence leader. Rating and price target were not read.",
     "impact": "Paused data-center projects may delay compute supply (headline level, body unread).",
     "win": [
      "—"
@@ -847,7 +878,7 @@
     "cap": "About 1.31 trillion (carried over from the previous edition, estimated)",
     "px": "1,350.55",
     "wk": "+1.61%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25; no new company news found. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
     "impact": "No new operating news.",
     "win": [
      "LLY"
@@ -865,7 +896,7 @@
     "cap": "1.26 兆",
     "px": "585.34",
     "wk": "+0.23%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25; no new company news found. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
     "impact": "No new operating news.",
     "win": [
      "BRK.B"
@@ -884,7 +915,7 @@
     "cap": "About 0.96 trillion (carried over from the previous edition, estimated)",
     "px": "124.71",
     "wk": "+1.10%",
-    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25; no new company news found. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
     "impact": "No new operating news.",
     "win": [
      "WMT"
@@ -912,7 +943,7 @@
    "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json); no new close on 12/25."
   },
   "foreign": null,
-  "asof": "2026-12-25T19:02:02Z",
+  "asof": "2026-12-25T22:02:23Z",
   "data": {
    "dxy": {
     "v": 106.064,
@@ -1231,6 +1262,18 @@
   {
    "t": "CNBC: Finland says object it shot down was likely a Russian cruise missile (headline only, 12/26 00:38)",
    "u": "https://www.cnbc.com/2026/12/25/finland-says-object-it-shot-down-earlier-this-week-was-likely-a-russian-cruise-missile.html"
+  },
+  {
+   "t": "Ming Pao: AMD may be a back door for diverting Nvidia chips (12/26 04:26, headline only)",
+   "u": "https://news.google.com/search?q=%E8%B6%85%E5%BE%AE+%E8%BC%9D%E9%81%94+%E8%BD%89%E9%81%8B+%E7%B4%90%E6%99%82"
+  },
+  {
+   "t": "Takungpao: Netherlands bans Meta smart glasses (12/26 04:15, headline only)",
+   "u": "https://news.google.com/search?q=%E8%8D%B7%E8%98%AD%E7%A6%81%E5%94%AEMeta%E6%99%BA%E6%85%A7%E7%9C%BC%E9%8F%A1"
+  },
+  {
+   "t": "Yahoo Finance: A century of US data, 90% of active funds underperform the market (12/26 04:10, headline only)",
+   "u": "https://tw.stock.yahoo.com/"
   }
  ],
  "lang": "en"
