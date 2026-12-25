@@ -1,0 +1,1206 @@
+{
+ "schema": "bnasdaq-daily/1",
+ "date": "2026-12-26",
+ "session": "2026-12-24",
+ "generated": "2026-12-25T16:02:45Z",
+ "indices": [
+  {
+   "key": "NDX",
+   "name": "Nasdaq-100",
+   "close": 28003.512,
+   "chg": 0.5,
+   "prev_week": 27826.76,
+   "wk": 0.64,
+   "note": "12/24 US early close (this site's mb.q, read Taipei 12/26 00:01, same quotes as before, close same as previous edition (12/25 holiday, 12/26 Saturday, no new close)): close 28,003.51÷12/23 close 27,865.04−1＝+0.50%; vs 12/18 close 27,826.76: 28,003.51÷27,826.76−1＝+0.64%."
+  },
+  {
+   "key": "SOX",
+   "name": "PHLX Semiconductor",
+   "close": 9743.253,
+   "chg": -0.9,
+   "prev_week": 10194.41,
+   "wk": -4.43,
+   "note": "12/24 US early close (this site's mb.q, read Taipei 12/26 00:01, same quotes as before, close same as previous edition (12/25 holiday, 12/26 Saturday, no new close)): close 9,743.25÷12/23 close 9,831.27−1＝-0.90%; vs 12/18 close 10,194.41: 9,743.25÷10,194.41−1＝-4.43%."
+  },
+  {
+   "key": "SPX",
+   "name": "S&P 500",
+   "close": 7430.93,
+   "chg": 0.71,
+   "prev_week": 7301.33,
+   "wk": 1.78,
+   "note": "12/24 US early close (this site's mb.q, read Taipei 12/26 00:01, same quotes as before, close same as previous edition (12/25 holiday, 12/26 Saturday, no new close)): close 7,430.93÷12/23 close 7,378.44−1＝+0.71%; vs 12/18 close 7,301.33: 7,430.93÷7,301.33−1＝+1.78%."
+  },
+  {
+   "key": "DJI",
+   "name": "Dow Jones Industrial",
+   "close": 50539.15,
+   "chg": 0.86,
+   "prev_week": 49574.63,
+   "wk": 1.95,
+   "note": "12/24 US early close (this site's mb.q, read Taipei 12/26 00:01, same quotes as before, close same as previous edition (12/25 holiday, 12/26 Saturday, no new close)): close 50,539.15÷12/23 close 50,106.46−1＝+0.86%; vs 12/18 close 49,574.63: 50,539.15÷49,574.63−1＝+1.95%."
+  },
+  {
+   "key": "RUT",
+   "name": "Russell 2000",
+   "close": 2701.397,
+   "chg": 0.47,
+   "prev_week": 2687.17,
+   "wk": 0.53,
+   "note": "12/24 US early close (this site's mb.q, read Taipei 12/26 00:01, same quotes as before, close same as previous edition (12/25 holiday, 12/26 Saturday, no new close)): close 2,701.40÷12/23 close 2,688.78−1＝+0.47%; vs 12/18 close 2,687.17: 2,701.40÷2,687.17−1＝+0.53%."
+  },
+  {
+   "key": "IXIC",
+   "name": "Nasdaq Composite",
+   "close": 25187.15,
+   "chg": 0.63,
+   "prev_week": 24888.18,
+   "wk": 1.2,
+   "note": "12/24 US early close (this site's mb.q, read Taipei 12/26 00:01, same quotes as before, close same as previous edition (12/25 holiday, 12/26 Saturday, no new close)): close 25,187.15÷12/23 close 25,028.96−1＝+0.63%; vs 12/18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%."
+  }
+ ],
+ "headline": "早上版：US stocks closed early on 12/24 with all six indices within ±2% (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); 12/25 holiday and 12/26 Saturday, no new close; chip controls and the extended US-China truce remain the main headlines",
+ "summary": [
+  "Morning edition (Taipei 12/26 00:10): ① US stocks closed early on 12/24 with all six indices within ±2% (Nasdaq-100 +0.50%; PHLX Semiconductor -0.90%; S&P 500 +0.71%; Dow +0.86%; Russell 2000 +0.47%; Nasdaq Composite +0.63%), so no big-move causes are listed. 12/25 was the Christmas holiday and 12/26 is a Saturday, so there is no pre-market or intraday session and pre-market estimates do not apply. This site's us.json (read Taipei 12/26 00:01) shows state＝closed, index quote times still at or before 12/25 03:15, and no new close. The next US trading day is 12/28 (Monday).",
+  "② Chip controls remain the biggest headline (headline only): Anue (12/25 20:10) wrote that Trump reversed course and will sign a chip-restriction bill tightening China's access to AI chips. Yahoo Finance Taiwan (12/25 20:14, headline) wrote that the US and China extended their trade truce to 2027. CNBC (12/25 13:23, headline) wrote that China stocks are heading for their worst week in two months as tighter US chip curbs hit sentiment. Signing date and bill text not found.",
+  "③ Company and stock headlines (body unread): Yahoo Finance Taiwan (12/25 23:00) wrote that US bank stocks have entered a bear market while Berkshire rose 14% against the trend, holding $352.3 billion in cash. CMoney (12/25 22:46) wrote that Nvidia led a Christmas rally in US stocks, with Meta's sales ban a headwind. CNBC (12/25 20:00) wrote that AI is accelerating cyberattacks. CNBC (12/24) wrote that the UAE's \"Spy Sheikh\" is giving up a 49% stake in the Trump family's proposed crypto bank (source says).",
+  "④ Commodities and FX carried over from this site's quotes: US dollar index 106.064 (-0.29%), USD/TWD 32.987 (-0.2%), 10-year yield 5.028%, gold 3,646.7 (+0.78%), WTI 80.93 (-0.44%). Bitcoin 49,353.65 vs previous close 46,998.785, +5.01% (this site's mb.q, quote at 12/25 09:07). TAIEX is still the 12/24 close of 38,040.02 (+2.06%). No usable same-day source for 12/25 Asian markets or foreign investor net buying/selling was found; not estimated.",
+  "⑤ There is no US pre-market or intraday session today, and no US data releases or earnings for this weekend were found. TSMC's Q4 earnings call is set for January 14 (Jutian Tianxia, 12/25 18:00, headline). The new headlines from the previous edition (12/25 21:05) are listed in the previous edition's event group."
+ ],
+ "week_path": {
+  "dates": [
+   "11/20",
+   "11/23",
+   "11/24",
+   "11/25",
+   "11/27",
+   "11/30",
+   "12/1",
+   "12/2",
+   "12/3",
+   "12/4",
+   "12/7",
+   "12/9",
+   "12/10",
+   "12/11",
+   "12/14",
+   "12/15",
+   "12/16",
+   "12/17",
+   "12/18",
+   "12/21",
+   "12/22",
+   "12/23",
+   "12/24"
+  ],
+  "series": [
+   {
+    "name": "Nasdaq-100",
+    "chg": [
+     0,
+     6.86,
+     -1.99,
+     -0.64,
+     2.61,
+     1.27,
+     1.69,
+     -0.57,
+     0.89,
+     -2.59,
+     -4.19,
+     -2.75,
+     -5.91,
+     -4.7,
+     -6.01,
+     -6.82,
+     -4.92,
+     -0.74,
+     0.78,
+     1.04,
+     -0.3,
+     0.92,
+     1.42
+    ]
+   },
+   {
+    "name": "PHLX Semiconductor",
+    "chg": [
+     0,
+     14.03,
+     -7.88,
+     -0.65,
+     4.69,
+     2.74,
+     4.71,
+     -2.59,
+     3.9,
+     -6.4,
+     -10.11,
+     -7.74,
+     -12.07,
+     -8.34,
+     -11.16,
+     -11.62,
+     -6.32,
+     1.78,
+     1.92,
+     1.24,
+     -3.39,
+     -1.7,
+     -2.58
+    ]
+   },
+   {
+    "name": "S&P 500",
+    "chg": [
+     0,
+     4.73,
+     -0.5,
+     -0.25,
+     1.6,
+     0.65,
+     0.81,
+     -0.04,
+     0.06,
+     -1.47,
+     -2.48,
+     -2.0,
+     -4.86,
+     -4.6,
+     -5.7,
+     -6.93,
+     -5.84,
+     -2.84,
+     -1.43,
+     -0.78,
+     -1.2,
+     -0.38,
+     0.33
+    ]
+   },
+   {
+    "name": "Dow",
+    "chg": [
+     0,
+     3.01,
+     0.85,
+     0.33,
+     1.18,
+     0.1,
+     0.22,
+     0.63,
+     -0.2,
+     -0.77,
+     -1.43,
+     -0.82,
+     -3.92,
+     -4.22,
+     -5.19,
+     -6.73,
+     -6.33,
+     -4.26,
+     -3.09,
+     -2.65,
+     -2.69,
+     -2.05,
+     -1.2
+    ]
+   },
+   {
+    "name": "Nasdaq Composite",
+    "chg": [
+     0,
+     6.51,
+     -1.48,
+     -0.62,
+     2.31,
+     1.45,
+     1.31,
+     -0.45,
+     0.34,
+     -2.37,
+     -3.82,
+     -2.87,
+     -5.78,
+     -4.76,
+     -5.68,
+     -6.5,
+     -5.12,
+     -1.19,
+     0.7,
+     1.22,
+     0.12,
+     1.26,
+     1.9
+    ]
+   },
+   {
+    "name": "Russell 2000",
+    "chg": [
+     0,
+     3.4,
+     0.57,
+     0.71,
+     1.71,
+     0.03,
+     0.54,
+     0.55,
+     -0.09,
+     -0.21,
+     -1.93,
+     -1.58,
+     -4.56,
+     -4.81,
+     -5.94,
+     -7.2,
+     -6.44,
+     -4.25,
+     -3.56,
+     -3.25,
+     -3.92,
+     -3.49,
+     -3.04
+    ]
+   }
+  ],
+  "note": "Base date 11/20 (＝100), extended to the 12/24 (Thursday, early close) close; each point＝(1＋previous cumulative)×(day's close÷previous close)−1, computed (this site's quote board, 12/24 close, read Taipei 12/26 00:01; 12/25 holiday and 12/26 Saturday, no new point); no citable source for the 12/8 close, so that point is missing from the chart."
+ },
+ "big_move": {
+  "threshold": 2,
+  "triggered": false,
+  "intro": "Morning edition (Taipei 12/26 00:10): US stocks closed early on 12/24 with all six indices within ±2%, so no big-move causes are listed; 12/25 holiday and 12/26 Saturday, no pre-market or intraday session, big_move.live does not apply.",
+  "causes": []
+ },
+ "weekly": {
+  "range": "2026-12-18 (Friday close) → 2026-12-24 (Thursday early close)",
+  "cols": [
+   "12/18 close",
+   "12/24 close"
+  ],
+  "stock": {
+   "title": "Stocks: US early close 12/24 (this site's us.json); TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json)",
+   "rows": [
+    [
+     "Nasdaq-100",
+     "27,826.76",
+     "28,003.51",
+     "+0.50% (12/24 daily, vs 12/23 close 27,865.04); vs 12/18 close +0.64%"
+    ],
+    [
+     "PHLX Semiconductor",
+     "10,194.41",
+     "9,743.25",
+     "-0.90% (12/24 daily, vs 12/23 close 9,831.27); vs 12/18 close -4.43%"
+    ],
+    [
+     "S&P 500",
+     "7,301.33",
+     "7,430.93",
+     "+0.71% (12/24 daily, vs 12/23 close 7,378.44); vs 12/18 close +1.78%"
+    ],
+    [
+     "Dow Jones Industrial",
+     "49,574.63",
+     "50,539.15",
+     "+0.86% (12/24 daily, vs 12/23 close 50,106.46); vs 12/18 close +1.95%"
+    ],
+    [
+     "Russell 2000",
+     "2,687.17",
+     "2,701.40",
+     "+0.47% (12/24 daily, vs 12/23 close 2,688.78); vs 12/18 close +0.53%"
+    ],
+    [
+     "Nasdaq Composite",
+     "24,888.18",
+     "25,187.15",
+     "+0.63% (12/24 daily, vs 12/23 close 25,028.96); vs 12/18 close +1.20%"
+    ],
+    [
+     "VIX",
+     "15.68 (12/23 close)",
+     "14.82",
+     "-5.48% (14.82÷15.68−1, this site, around 02:55 Taipei 12/25)"
+    ],
+    [
+     "TAIEX (12/24 close)",
+     "37,271.13 (12/23 close)",
+     "38,040.02",
+     "+2.06% (38,040.02÷37,271.13−1, this site's tw.json, 13:31 Taipei); Taiwan had not opened at 03:01 Taipei on 12/25, so no new figure"
+    ]
+   ],
+   "text": "Morning edition (Taipei 12/25 03:01): 12/24 US close: Nasdaq-100 28,003.51÷27,865.04−1＝+0.50%; PHLX Semiconductor 9,743.25÷9,831.27−1＝-0.90%; S&P 500 7,430.93÷7,378.44−1＝+0.71%; Dow 50,539.15÷50,106.46−1＝+0.86%; Russell 2000 2,701.40÷2,688.78−1＝+0.47%; Nasdaq Composite 25,187.15÷25,028.96−1＝+0.63%. Previous edition: Afternoon edition (Taipei 12/24 15:01): TAIEX 12/24 close 38,040.02÷37,271.13−1＝+2.06% (this site tw.json). US stocks close carried over from 12/23. Previous edition: Afternoon edition (Taipei 12/24 12:09): TAIEX 12/24 midday (not the close, this site tw.json, Taipei 12:07) 37,974.05÷37,271.13−1＝+1.89% (12/23 close 37,271.13); the 09:01 edition showed +1.73%. US stocks close carried over from 12/23. Previous edition: Morning edition (Taipei 12/24 06:01): Nasdaq-100 27,865.04÷27,528.26−1＝+1.22%；PHLX Semiconductor 9,831.26÷9,662.64−1＝+1.75%；S&P 500 7,378.44÷7,318.07−1＝+0.82%；Dow 50,106.46÷49,781.23−1＝+0.65%；Russell 2000 2,688.78÷2,676.87−1＝+0.45%；Nasdaq Composite 25,028.96÷24,745.98−1＝+1.14%. Previous edition: Morning edition (Taipei 12/24 00:12): US 12/23 intraday (not the close) Nasdaq-100 27,609.21÷27,528.26-1=+0.29%, PHLX Semiconductor 9,606.89÷9,662.64-1=-0.58%, S&P 500 7,320.86÷7,318.07-1=+0.04%, Dow 49,804.89÷49,781.23-1=+0.05%, Russell 2000 2,670.67÷2,676.87-1=-0.23%, Nasdaq Composite 24,790.03÷24,745.98-1=+0.18%. Previous edition: Afternoon edition (Taipei 12/23 15:01): TAIEX closed 12/23 at 37,271.13 (-3.61%). Afternoon edition (Taipei 12/23 12:01): TAIEX 12/23 intraday 37,320.57÷38,667.49−1＝-3.48% (not the close). Morning edition (Taipei 12/23 06:10): US close 12/22 PHLX Semiconductor 9,662.64÷10,125.62−1＝-4.57%; Nasdaq-100 27,528.26÷27,897.92−1＝-1.33%; Nasdaq Composite 24,745.98÷25,017.28−1＝-1.08%; S&P 500 7,318.07÷7,349.16−1＝-0.42%; Russell 2000 2,676.87÷2,695.66−1＝-0.70%; Dow 49,781.23÷49,799.83−1＝-0.04%. TAIEX closed 38,667.49 on 12/22 (-2.16%)."
+  },
+  "fx": {
+   "title": "FX: Dollar index 106.064 (-0.29%), USD/TWD 32.988 (-0.27%) (this site, 03:01 Taipei 12/25, not a close, vs prior close)",
+   "rows": [
+    [
+     "US Dollar Index DXY",
+     "106.37 (prior close)",
+     "106.064",
+     "-0.29%"
+    ],
+    [
+     "USD/JPY",
+     "161.609 (prior close)",
+     "161.904",
+     "+0.18%"
+    ],
+    [
+     "EUR/USD",
+     "1.0703 (prior close)",
+     "1.0712",
+     "+0.08%"
+    ],
+    [
+     "USD/TWD",
+     "33.0779 (prior close)",
+     "32.988",
+     "-0.27%"
+    ]
+   ],
+   "text": "Morning edition (Taipei 12/25 03:01): Dollar index 106.064÷106.37−1＝-0.29%; USD/TWD 32.988÷33.0779−1＝-0.27% (this site). Previous edition: Afternoon edition (Taipei 12/24 15:01): Dollar Index 106.248 (prior close 106.11), USD/TWD 33.04 (prior close 33.0779: -0.11%), euro 1.0691, USD/JPY 161.86 (this site, FX trades 24 hours, not the close). Previous edition: Afternoon edition (Taipei 12/24 12:09): Dollar Index 106.227 (prior close 106.11: +0.11%), USD/TWD 33.042 (prior close 33.0779), euro 1.0688, USD/JPY 161.784 (this site, FX trades 24 hours, not the close). Previous edition: Morning edition (Taipei 12/24 06:01): dollar index 106.336 (this site's previous close 106.16: +0.17%), USD/TWD 33.044 (previous close 33.0157), EUR/USD 1.068, USD/JPY 161.713 (this site, quoted around Taipei 12/24 05:50; FX trades 24 hours, not a close). Previous edition: Morning edition (Taipei 12/24 00:12): dollar index 106.431, USD/TWD 33.07, EUR/USD 1.0672, USD/JPY 161.917 (this site, Taipei 12/24 00:01, not the close). Previous edition: Morning edition (Taipei 12/23 06:10): the table shows changes vs. the previous close."
+  },
+  "bond": {
+   "title": "Bonds: this site's 10-year yield 5.028% (prior close 5.028: +0.000 percentage points), quote at 02:45 Taipei 12/25",
+   "rows": [
+    [
+     "5-year (^FVX)",
+     "4.869% (prior close)",
+     "4.862%",
+     "-0.007 percentage points"
+    ],
+    [
+     "10-year (^TNX)",
+     "5.028% (prior close)",
+     "5.028%",
+     "+0.000 percentage points"
+    ],
+    [
+     "30-year (^TYX)",
+     "5.426% (prior close)",
+     "5.432%",
+     "+0.006 percentage points"
+    ]
+   ],
+   "text": "Morning edition (Taipei 12/25 03:01): 10-year 5.028%, 5-year 4.862%, 30-year 5.432% (this site). Previous edition: Afternoon edition (Taipei 12/24 12:09): 10-year yield 5.028%, 5-year 4.869%, 30-year 5.426% (this site, last quote Taipei 12/24 03:59; not updated after that). Previous edition: Morning edition (Taipei 12/24 06:01): 10-year 5.028% (previous close 5.01, +0.018 percentage points), 5-year 4.869%, 30-year 5.426% (this site, last quote Taipei 12/24 03:59). Previous edition: Morning edition (Taipei 12/24 00:12): 10-year 5.022%, 5-year 4.869%, 30-year 5.413% (this site, Taipei 12/23 23:45, not the close). Previous edition: Morning edition (Taipei 12/23 06:10): the last yield quote was at 03:59 Taipei; the bond market has not updated since."
+  },
+  "other": {
+   "title": "Commodities and crypto: WTI 80.93 (-0.44%), Brent 88.22 (-2.68%), gold 3,646.7 (+0.78%), bitcoin 48,604 (+3.41%) (this site, 03:01 Taipei 12/25, not a close, vs prior close)",
+   "rows": [
+    [
+     "WTI (front month)",
+     "81.29 (prior close)",
+     "80.93",
+     "-0.44%"
+    ],
+    [
+     "Brent (front month)",
+     "90.65 (prior close)",
+     "88.22",
+     "-2.68%"
+    ],
+    [
+     "Gold (front month)",
+     "3,618.6 (prior close)",
+     "3,646.7",
+     "+0.78%"
+    ],
+    [
+     "Bitcoin",
+     "46,998.79 (prior close)",
+     "49,353.65",
+     "+5.01%"
+    ]
+   ],
+   "text": "Afternoon edition (Taipei Dec 25 12:05): Bitcoin 49353.65÷46998.785−1＝+5.01% (this site's mb.q, 09:07 Taipei, not a close); other figures same as the morning edition. Previous edition: Morning edition (Taipei 12/25 03:01): WTI 80.93÷81.29−1＝-0.44%, Brent 88.22÷90.65−1＝-2.68%, gold 3646.7÷3618.6−1＝+0.78%, bitcoin 48603.53÷46998.785−1＝+3.41% (this site, not a close). Previous edition: Afternoon edition (Taipei 12/24 15:01): WTI 80.86÷84.34−1＝-4.13%, Brent 87.79÷93.90−1＝-6.51%, gold 3,673.9÷3,607.3−1＝+1.85%, Bitcoin 47,608.85÷47,983.52−1＝-0.78%. Previous edition: Afternoon edition (Taipei 12/24 12:09): WTI 80.92÷84.34−1＝-4.06%, Brent 88.02÷93.90−1＝-6.26%, gold 3,649.9÷3,607.3−1＝+1.18%, Bitcoin 47,081.7÷47,983.5−1＝-1.88% (this site, Taipei 12/24 12:08). The reason for the oil decline was not found in this edition. Previous edition: Morning edition (Taipei 12/24 06:01): WTI 81.24 (81.24÷84.34−1＝-3.68%), Brent 88.33 (88.33÷93.9−1＝-5.93%), gold 3639.6 (+0.90%), bitcoin 46,941.1 (46941.1÷47983.52−1＝-2.17%) (this site, around Taipei 12/24 06:00). The reason for the oil decline was not found. Previous edition: Morning edition (Taipei 12/24 00:12): WTI 81.02, Brent 88.09, gold 3,595.6, bitcoin 46,615.9 (this site, Taipei 12/24 00:01, not the close). Previous edition: Morning edition (Taipei 12/23 06:10): the table shows changes vs. the previous close; no cause was found for bitcoin's rise."
+  },
+  "text": "Morning edition (Taipei 12/26 00:10): the weekly tables carry over the 12/24 close (this site's mb.q, read Taipei 12/26 00:01); 12/25 holiday and 12/26 Saturday, no new close. Previous edition: Morning edition (12/25 06:01 Taipei): Index figures are the same as at 03:01 (US markets closed 12/25); after-hours QQQ 679.75÷677.26−1＝+0.37%, SPY 739.84÷734.44−1＝+0.74% (this site's mb.x, not a close)."
+ },
+ "events": [
+  {
+   "cat": "Morning edition (Taipei 12/26 00:10) additions (items marked \"headline\" were read by headline only; body unread)",
+   "items": [
+    "This site's us.json and tw.json (read Taipei 12/26 00:01): US session is still 12/24 with state＝closed; TAIEX is still the 12/24 close of 38,040.02 (+2.06%). 12/25 holiday and 12/26 Saturday, no new close. Bitcoin 49,353.65 (previous close 46,998.785, +5.01%, quote at 12/25 09:07).",
+    "CNBC (12/25 13:23, headline): China stocks are heading for their worst week in two months as tighter US chip curbs hit sentiment. Body unread; size of the decline not found.",
+    "Yahoo Finance Taiwan (12/25 20:14, headline): the US-China trade truce is extended to 2027 and US stock futures rose across the board before Thursday's open. Yahoo Finance Taiwan (12/25 23:00, headline): US bank stocks have entered a bear market while Berkshire rose 14%, with $352.3 billion in cash.",
+    "CMoney (12/25 22:46, headline): Nvidia led a Christmas rally in US stocks, with Meta's sales ban a headwind. CNBC (12/25 20:00, headline): AI is accelerating cyberattacks, with phishing and stolen credentials the main methods.",
+    "CNBC (12/24, headline): the UAE's \"Spy Sheikh\" is giving up a 49% stake in the crypto bank proposed by the Trump family (source says). Body unread."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "trade",
+     "tech",
+     "mkt"
+    ],
+    [
+     "trade",
+     "mkt"
+    ],
+    [
+     "corp",
+     "tech",
+     "mkt"
+    ],
+    [
+     "pol",
+     "corp"
+    ]
+   ]
+  },
+  {
+   "cat": " Previous edition: Evening edition (Taipei 12/25 21:05) additions (items marked headline only were read by headline; body text not read)",
+   "items": [
+    "This site's us.json and tw.json (read 21:01 Taipei): US session is still 12/24 with state = closed; TAIEX is still the 12/24 close of 38,040.02 (+2.06%). US markets were closed on 12/25, so there is no new close and no pre-market ETF quote to estimate from.",
+    "Anue (20:10, headline only): Trump reversed course and will sign a chip-restriction bill that tightens China's access to AI chips, which had been feared to trigger a US-China trade war. Signing date and bill text were not found.",
+    "FTV News (18:25, headline only): the US and China announced a six-month extension of the trade truce, yet Trump said he will sign the chip-control bill; US stocks closed higher on Christmas Eve, while Tokyo and Shanghai closed lower on Christmas Day. Anue Hao (19:10, headline only): Trump suddenly backs down, a chip war is about to erupt, how will China respond.",
+    "Anue (18:30, headline only): China's semiconductor equipment imports hit a record, with more purchases of etching and thin-film deposition tools while lithography tools fell. Amounts and period were not read.",
+    "FTV News (19:10, headline only) citing the New York Times: about $2.5 billion of servers and controlled Nvidia chips over roughly 2 years allegedly flowed into China. NTDTV (19:32, headline only): Super Micro's board was reportedly warned early. Sun Media (19:14, headline only): Washington is widening its review of export-control mechanisms.",
+    "Anue Hao (19:40, headline only): Citi initiates coverage of Anthropic (ANT.US), headline calls it the enterprise-intelligence leader. Rating and price target were not read.",
+    "Yahoo News (17:12, headline only): Wall Street's 2027 US stock forecasts are sharply split, with bulls and bears divided on the S&P 500. Wealth Magazine (17:50, headline only): the Q4 earnings season is about to begin, with Wall Street hoping financials and AI infrastructure stocks will be catalysts.",
+    "TechNews (19:43, headline only): about 70% of TSMC's revenue comes from US customers. Money Weekly (18:00, headline only): TSMC's Q4 earnings call is set for Jan 14, with its Q1 2027 outlook announced at the same time."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "trade",
+     "tech",
+     "pol"
+    ],
+    [
+     "trade",
+     "pol",
+     "mkt"
+    ],
+    [
+     "trade",
+     "tech"
+    ],
+    [
+     "trade",
+     "tech",
+     "corp"
+    ],
+    [
+     "corp",
+     "tech"
+    ],
+    [
+     "mkt"
+    ],
+    [
+     "tech",
+     "corp"
+    ]
+   ]
+  },
+  {
+   "cat": "US politics and policy (still developing)",
+   "items": [
+    "AP (12/21 Eastern): the House passed the export-control bill 331 to 0, the Senate passed it unanimously on 12/20 (Sunday), and it goes to Trump for signature; see the first group. Anue headline (12/21 21:21): China blasts the US for building an AI “iron curtain” (headline only).",
+    "CNBC headline (Taipei 12/18): after Lutnick's Senate hearing, the Commerce Department blacklisted Megaspeed Indonesia and dozens of entities; Anue headline (Taipei 12/19 03:00): 47 entities added to the export blacklist, 12 of them from Taiwan (headline only, list not read).",
+    "Anue headline: Will Trump fire Fed governor Cook? A White House investigation report will go to the president (headline only, body unread)."
+   ],
+   "tags": [
+    [
+     "pol",
+     "trade"
+    ],
+    [
+     "pol",
+     "tech"
+    ],
+    [
+     "pol",
+     "rate"
+    ]
+   ]
+  },
+  {
+   "cat": "Monetary policy and central banks (still developing)",
+   "items": [
+    "ABMedia headline (Taipei 12/20 07:05): GDP and PCE price data are due the same day, Wednesday (12/23); Reuters week-ahead (12/18): core PCE expected at 3.3% year on year for November; US markets are closed Friday 12/25.",
+    "Reuters (via FMT, 12/16 Eastern closing report): CME FedWatch shows an 82.7% probability of a hike of at least 25 basis points at the January meeting (74.1% a week earlier); Goldman Sachs moved its forecast for the final hike from March to January. These are 12/16 figures; no update was found today.",
+    "CNBC headline (Taipei 12/18 11:07): Japan raises rates to a 31-year high as core inflation hits its highest in a year; Anue headline: the US, Europe and Japan hike in succession—how tightening affects the dollar and risk assets (headline only).",
+    "CNBC headline (Taipei 12/19 03:54): New York Fed President Williams says AI-driven inflation may require higher rates. Anue headline (02:52): a former Dallas Fed president says the AI dividend is only in chapter 1 and the Fed must fight inflation first (headline only)."
+   ],
+   "tags": [
+    [
+     "pce",
+     "gdp"
+    ],
+    [
+     "rate",
+     "cpi"
+    ],
+    [
+     "jpy",
+     "cb"
+    ],
+    [
+     "cb",
+     "rate"
+    ]
+   ]
+  },
+  {
+   "cat": "Global affairs (still developing)",
+   "items": [
+    "CNBC headline (12/22): Trump says Democrats gave Iran a “Hope Certificate” after the Senate defense-bill vote. Headline only; body unread.",
+    "CNBC headline (Taipei 12/21 22:10): Rubio confirms the US is still far from resolving the Iran war, and attacks in the Strait of Hormuz continue. This site (Taipei 12/22 00:01): WTI 81.28 (+0.04%), Brent 88.22 (-2.00%). Body unread.",
+    "Investinglive (12/15 00:09 GMT): another tanker was hit in the Strait of Hormuz on 12/14, with Brent around 85–86 dollars; UKMTO says commercial shipping in the strait is still about 80% below pre-war levels. This happened on 12/14; no report of a new attack today (12/18) was found.",
+    "This site, close at Taipei 12/19 06:01: Brent 88.14 (−1.70%), WTI 81.00 (−0.63%, +4.92% on the week). CNBC headline (Taipei 12/19 04:06): oil rose more than 5% this week as Iranian tanker attacks spread beyond the Strait of Hormuz (headline only)."
+   ],
+   "tags": [
+    [
+     "pol",
+     "geo"
+    ],
+    [
+     "geo",
+     "oil"
+    ],
+    [
+     "geo",
+     "oil"
+    ],
+    [
+     "oil",
+     "mkt"
+    ]
+   ]
+  }
+ ],
+ "mega": {
+  "intro": "Morning edition (Taipei 12/26 00:10): px and daily-change columns carry over the 12/24 early close (this site's us.json); 12/25 holiday and 12/26 Saturday, no new close. Previous edition: Evening edition (Taipei 12/25 18:05): px and daily-change columns carry over from the 12/24 early close (this site's us.json); no new close because of the 12/25 holiday.",
+  "wk_label": "12/24 close daily (vs 12/23 close)",
+  "rows": [
+   {
+    "t": "AAPL",
+    "n": "Apple",
+    "cap": "About 4.92 trillion (carried over from the previous edition, estimated)",
+    "px": "345.67",
+    "wk": "+0.95%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
+    "impact": "If the EU fine stands it is a one-off cost; no new operating news.",
+    "win": [
+     "AAPL"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "pol"
+    ]
+   },
+   {
+    "t": "NVDA",
+    "n": "Nvidia",
+    "cap": "About 3.04 trillion (carried over from the previous edition, estimated)",
+    "px": "141.83",
+    "wk": "+0.72%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. FTV News (19:10, headline only) citing the New York Times: about $2.5 billion of servers and controlled Nvidia chips over roughly 2 years allegedly flowed into China; NTDTV (19:32, headline only): Super Micro's board was reportedly warned early. Body text not read.",
+    "impact": "The export-control bill awaits signature and a headline says the rating was cut to AA-; export compliance and oversight are risks, and the revenue impact was not read in any article body.",
+    "win": [
+     "NVDA",
+     "TSM"
+    ],
+    "lose": [
+     "Super Micro SMCI (implicated in litigation)"
+    ],
+    "tags": [
+     "corp",
+     "pol",
+     "tech"
+    ]
+   },
+   {
+    "t": "GOOGL",
+    "n": "Alphabet",
+    "cap": "About 3.35 trillion (carried over from the previous edition, estimated)",
+    "px": "292.91",
+    "wk": "+1.21%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. ABMedia (19:40, headline only): Google found a backdoor hidden in scheduling packages for Debian and Ubuntu for a year. Body text not read.",
+    "impact": "No new operating news.",
+    "win": [
+     "GOOGL"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp"
+    ]
+   },
+   {
+    "t": "MSFT",
+    "n": "Microsoft",
+    "cap": "About 3.25 trillion (carried over from the previous edition, estimated)",
+    "px": "466.63",
+    "wk": "+1.40%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. Pin Media (19:42, headline only): Italy's antitrust authority is investigating whether Microsoft's Xbox Game Pass cloud gaming hour limits comply with the rules. Body text not read.",
+    "impact": "No new operating news.",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "tech"
+    ]
+   },
+   {
+    "t": "AMZN",
+    "n": "Amazon",
+    "cap": "About 2.79 trillion (carried over from the previous edition, estimated)",
+    "px": "274.21",
+    "wk": "+0.35%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. Futu Niuniu (19:08, headline only): Amazon allows third-party AI agents onto its platform for the first time and is considering talks with Meta and OpenAI. Body text not read.",
+    "impact": "If the bill passes, delivery costs in New York City may rise (headline level, body unread).",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "AMZN"
+    ],
+    "tags": [
+     "corp",
+     "pol"
+    ]
+   },
+   {
+    "t": "TSM",
+    "n": "TSMC",
+    "cap": "About 1.74 trillion (carried over from the previous edition, estimated)",
+    "px": "348.22",
+    "wk": "-0.47%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. TechNews (19:43, headline only): about 70% of TSMC's revenue comes from US customers; Money Weekly (18:00, headline only): Q4 earnings call set for Jan 14. Body text not read.",
+    "impact": "Revenue up 63.5% year on year and AI demand still strong; foreign investors net sold for 4 straight days.",
+    "win": [
+     "TSM",
+     "2454 (MediaTek +5%)"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "tech",
+     "mkt"
+    ]
+   },
+   {
+    "t": "SPCX",
+    "n": "SpaceX",
+    "cap": "About 2.00 trillion (carried over from the previous edition, estimated)",
+    "px": "155.15",
+    "wk": "+0.15%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. Yahoo Finance (19:34, headline only): SpaceX is approved to launch a million space-based AI data centers, and astronomers worry about orbital crowding. Body text not read.",
+    "impact": "Investment is large; power and environmental disputes remain unresolved.",
+    "win": [
+     "SPCX"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "tech"
+    ]
+   },
+   {
+    "t": "2222.SR",
+    "n": "Saudi Aramco",
+    "cap": "About 1.71 trillion (carried over from the previous edition, estimated)",
+    "px": "26.30",
+    "wk": "-0.23%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. LINE TODAY (20:33, headline only): an attack on a Yemeni refugee camp killed 17, and Houthi forces retaliated by targeting Saudi energy facilities. Losses and output impact were not found.",
+    "impact": "Lower oil prices hurt revenue; no new company news.",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "2222.SR"
+    ],
+    "tags": [
+     "corp",
+     "geo",
+     "oil"
+    ]
+   },
+   {
+    "t": "TSLA",
+    "n": "Tesla",
+    "cap": "About 1.45 trillion (carried over from the previous edition, estimated)",
+    "px": "393.52",
+    "wk": "-0.13%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
+    "impact": "No new operating news found.",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "TSLA"
+    ],
+    "tags": [
+     "corp",
+     "tech"
+    ]
+   },
+   {
+    "t": "AVGO",
+    "n": "Broadcom",
+    "cap": "About 1.64 trillion (carried over from the previous edition, estimated)",
+    "px": "398.38",
+    "wk": "-0.32%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
+    "impact": "No evidence of fewer AI chip orders; positive on balance for the AI infrastructure chain.",
+    "win": [
+     "AVGO"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "tech"
+    ]
+   },
+   {
+    "t": "META",
+    "n": "Meta",
+    "cap": "About 1.69 trillion (carried over from the previous edition, estimated)",
+    "px": "736.89",
+    "wk": "+0.91%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. TVBS (20:00, headline only): the Netherlands bans sales of Meta smart glasses, and several countries are tightening rules (covert-recording privacy concerns). Body text not read.",
+    "impact": "EU regulation may raise compliance costs (headline level).",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "META"
+    ],
+    "tags": [
+     "corp",
+     "pol",
+     "tech"
+    ]
+   },
+   {
+    "t": "ANT",
+    "n": "Anthropic",
+    "cap": "About 2.07 trillion (StockAnalysis, 12/18 close 155.07 × 13.37 billion shares)",
+    "px": "157.05",
+    "wk": "+2.71%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. Anue Hao (19:40, headline only): Citi initiates coverage of Anthropic, headline calls it the enterprise-intelligence leader. Rating and price target were not read.",
+    "impact": "Paused data-center projects may delay compute supply (headline level, body unread).",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "ANT",
+     "Aker ASA"
+    ],
+    "tags": [
+     "tech",
+     "corp"
+    ]
+   },
+   {
+    "t": "LLY",
+    "n": "Eli Lilly",
+    "cap": "About 1.31 trillion (carried over from the previous edition, estimated)",
+    "px": "1,350.55",
+    "wk": "+1.61%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
+    "impact": "No new operating news.",
+    "win": [
+     "LLY"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp"
+    ]
+   },
+   {
+    "t": "BRK.B",
+    "n": "Berkshire Hathaway",
+    "cap": "1.26 兆",
+    "px": "585.34",
+    "wk": "+0.23%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
+    "impact": "No new operating news.",
+    "win": [
+     "BRK.B"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "mkt"
+    ]
+   },
+   {
+    "t": "WMT",
+    "n": "Walmart",
+    "cap": "About 0.96 trillion (carried over from the previous edition, estimated)",
+    "px": "124.71",
+    "wk": "+1.10%",
+    "news": "Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 18:05): US market closed on 12/25; no new company news found.",
+    "impact": "No new operating news.",
+    "win": [
+     "WMT"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp"
+    ]
+   }
+  ]
+ },
+ "fx": {
+  "scenario": "none",
+  "basis": [
+   "Dollar index 106.064 (prior close 106.37, -0.29%), no sharp rise",
+   "On Dec 24 five US indexes rose, SOX -0.90%, gold +0.78%, WTI -0.44%; there was no combination of stocks and commodities falling together with a sharp dollar rise",
+   "Does not match a dollar spike, a cash panic or capital fleeing US assets; classified as not dollar-driven"
+  ],
+  "twd_reasons": [],
+  "holders": {
+   "etf": "Nasdaq-100 Dec 24 close +0.50%, USD/TWD 32.987 (-0.20%); converted to TWD about +0.30% (approximation, +0.50＋(-0.20)).",
+   "usd": "USD/TWD 32.987 (previous close 33.0537, -0.2%); USD deposits convert to slightly fewer TWD.",
+   "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json); no new close on 12/25."
+  },
+  "foreign": null,
+  "asof": "2026-12-25T16:02:45Z",
+  "data": {
+   "dxy": {
+    "v": 106.064,
+    "prev": 106.37,
+    "wk": 106.29,
+    "d1": -0.29,
+    "w1": -0.21,
+    "t": "2026-12-24T23:04:34Z"
+   },
+   "usdtwd": {
+    "v": 32.987,
+    "prev": 33.0537,
+    "wk": 33.0989,
+    "d1": -0.2,
+    "w1": -0.34,
+    "t": "2026-12-25T01:04:32Z"
+   },
+   "us10y": {
+    "v": 5.028,
+    "prev": 5.028,
+    "wk": 4.979,
+    "d1": 0.0,
+    "w1": 0.049,
+    "t": "2026-12-24T19:59:54Z"
+   },
+   "gold": {
+    "v": 3646.7,
+    "prev": 3618.6,
+    "wk": 3677.9,
+    "d1": 0.78,
+    "w1": -0.85,
+    "t": "2026-12-24T18:44:57Z"
+   },
+   "wti": {
+    "v": 80.93,
+    "prev": 81.29,
+    "wk": 81.25,
+    "d1": -0.44,
+    "w1": -0.39,
+    "t": "2026-12-24T18:44:59Z"
+   },
+   "ndx": {
+    "v": 28003.512,
+    "prev": 27865.04,
+    "wk": 27826.76,
+    "d1": 0.5,
+    "w1": 0.64,
+    "t": "2026-12-24T19:15:59Z"
+   },
+   "spx": {
+    "v": 7430.93,
+    "prev": 7378.44,
+    "wk": 7301.33,
+    "d1": 0.71,
+    "w1": 1.78,
+    "t": "2026-12-24T18:41:06Z"
+   },
+   "sox": {
+    "v": 9743.253,
+    "prev": 9831.27,
+    "wk": 10194.41,
+    "d1": -0.9,
+    "w1": -4.43,
+    "t": "2026-12-24T19:15:59Z"
+   },
+   "twii": {
+    "v": 38040.02,
+    "prev": 37271.13,
+    "wk": null,
+    "d1": 2.06,
+    "w1": null,
+    "t": "2026-12-24T05:31:00Z"
+   },
+   "ndx_now": null,
+   "spx_now": null
+  }
+ },
+ "plain": {
+  "one": "US stocks rose slightly on 12/24 and chips fell; closed on 12/25; next open is 12/28.",
+  "chains": [
+   {
+    "kind": "Industry",
+    "title": "Can AI make money?",
+    "plain": "OpenAI, which makes ChatGPT, is like a big tenant, and its landlord borrowed money to build the data centers. On 12/23 PHLX Semiconductor rebounded +1.75%, and on 12/24 Taiwan stocks closed +2.06%; at the 12/24 US early close PHLX Semiconductor was -0.90% (this site).",
+    "steps": [
+     {
+      "t": "Dec 22 US close: semiconductor index -4.57% (this site)",
+      "tag": "已查"
+     },
+     {
+      "t": "On 12/23 the Taiwan market closed -3.61% (this site, matches CNA)",
+      "tag": "已查"
+     },
+     {
+      "t": "Dec 24 early hours: semis -0.58% intraday (not the close)",
+      "tag": "已查"
+     },
+     {
+      "t": "December 23, US close: PHLX Semiconductor +1.75% (this site)",
+      "tag": "已查"
+     },
+     {
+      "t": "TAIEX 12/24 close +2.06% (this site, 38,040.02)",
+      "tag": "已查"
+     },
+     {
+      "t": "12/24 US early close: PHLX Semiconductor -0.90% (this site)",
+      "tag": "已查"
+     },
+     {
+      "t": "Chipmakers get fewer orders and Taiwan's supply chain ships less",
+      "tag": "推演"
+     }
+    ],
+    "now": 6,
+    "stop": "The rebound continues, no more data-center projects are halted, and borrowing goes smoothly",
+    "watch": "PHLX Semiconductor after the 12/26 US open; Taiwan foreign investor flows on 12/25"
+   },
+   {
+    "kind": "Industry",
+    "title": "Nvidia and export controls",
+    "plain": "Nvidia is the biggest seller of AI chips. Trump has not yet signed the chip export control bill; Anue's headline says he has signaled he will. Nvidia closed +4.36% on 12/23 and +0.72% at the early close on 12/24 (this site).",
+    "steps": [
+     {
+      "t": "Dec 21: the House passes the chip-control bill 331 to 0 (AP)",
+      "tag": "已查"
+     },
+     {
+      "t": "Dec 22 close: Nvidia -4.60%, ASML -4.16% (this site)",
+      "tag": "已查"
+     },
+     {
+      "t": "December 23 close: Nvidia +4.36% (this site)",
+      "tag": "已查"
+     },
+     {
+      "t": "12/24 early close: Nvidia 141.83 (+0.72%, this site)",
+      "tag": "已查"
+     },
+     {
+      "t": "12/25: Trump signals he will sign the bill (Anue headline)",
+      "tag": "報導"
+     },
+     {
+      "t": "Dec 25: The New York Times reports Super Micro is suspected of being a chip smuggling back door (Apple Daily, Juicai headlines)",
+      "tag": "報導"
+     },
+     {
+      "t": "US export controls get stricter and Taiwan's shipments are affected",
+      "tag": "推演"
+     }
+    ],
+    "now": 6,
+    "stop": "The board testimony brings no new revelations and the new rules are not extended to more chips",
+    "watch": "When Trump signs; Beijing's response; Nvidia after the 12/26 US open"
+   },
+   {
+    "kind": "Global politics",
+    "title": "Middle East conflict, from oil prices to interest rates",
+    "plain": "War in the Middle East makes oil costlier and prices rise; the Fed hiked on 12/9. At 03:01 on 12/25, WTI 80.93 and 10-year yield 5.028% (this site, not a close).",
+    "steps": [
+     {
+      "t": "Dec 11: Israel's new prime minister takes office; Brent −8.11%",
+      "tag": "報導"
+     },
+     {
+      "t": "Dec 15 and 18: Fed bank officials say more hikes are coming",
+      "tag": "報導"
+     },
+     {
+      "t": "Dec 21: WTI 81.83, 10-year yield 5.010% (this site)",
+      "tag": "已查"
+     },
+     {
+      "t": "Dec 21: Rubio says resolving the Iran war is still far off (CNBC headline)",
+      "tag": "報導"
+     },
+     {
+      "t": "WTI 80.86 and 10-year yield 5.028% on 12/24 (this site)",
+      "tag": "已查"
+     },
+     {
+      "t": "Core PCE at 3-year high; January hike odds above 80% (headline)",
+      "tag": "報導"
+     },
+     {
+      "t": "Borrowing costs more, AI data centers get built more slowly and chip orders shrink",
+      "tag": "推演"
+     }
+    ],
+    "now": 6,
+    "stop": "Iran–US talks, shipping resumes in the strait, or price data cools",
+    "watch": "Oil and the 10-year yield near 5%; what Fed officials say next"
+   }
+  ],
+  "dates": [
+   {
+    "d": "12/26",
+    "t": "Saturday, US stocks closed"
+   },
+   {
+    "d": "December 28",
+    "t": "US trading resumes"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "t": "This site's live snapshot tw.json (read Taipei 12/26 00:01)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/tw.json"
+  },
+  {
+   "t": "This site's live snapshot us.json (read Taipei 12/26 00:01)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+  },
+  {
+   "t": "Anue: Trump reverses course, will sign chip-restriction bill (20:10, headline only)",
+   "u": "https://news.cnyes.com/news/id/6704881"
+  },
+  {
+   "t": "Anue: China semiconductor equipment imports (18:30, headline only)",
+   "u": "https://news.cnyes.com/news/id/6704638"
+  },
+  {
+   "t": "This site's news snapshot news.json (20:10 edition; headlines from FTV News, NTDTV, Sun Media, TVBS, Yahoo, etc.)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/news.json"
+  },
+  {
+   "t": "This site's live snapshot us.json (read at Taipei 12/25 18:01)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+  },
+  {
+   "t": "Anue NAND Flash price headline (15:10, headline only)",
+   "u": "https://news.cnyes.com/news/id/6704636"
+  },
+  {
+   "t": "This site's live snapshot us.json (read 12/25 03:01 Taipei)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+  },
+  {
+   "t": "This site's news headlines news.json (read 12/25 03:01 Taipei)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/news.json"
+  },
+  {
+   "t": "This site's Taiwan snapshot tw.json (read 12/25 03:01 Taipei)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/tw.json"
+  },
+  {
+   "t": "Anue (headline)",
+   "u": "https://news.cnyes.com/news/id/6704432"
+  },
+  {
+   "t": "Anue (headline)",
+   "u": "https://news.cnyes.com/news/id/6704431"
+  },
+  {
+   "t": "CNBC (headline)",
+   "u": "https://www.cnbc.com/2026/12/24/stocks-making-the-biggest-moves-premarket-coin-ant-skhy-and-more-live-updates.html"
+  },
+  {
+   "t": "CNBC (headline)",
+   "u": "https://www.cnbc.com/2026/12/24/oil-price-today-wti-brent-hormuz.html"
+  },
+  {
+   "t": "Anue (headline, around 12/25 05:00 Taipei)",
+   "u": "https://news.cnyes.com/"
+  },
+  {
+   "t": "This site's news headlines news.json (read 12/25 06:01 Taipei)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/news.json"
+  },
+  {
+   "t": "This site's live snapshot us.json (read at 12:01 Taipei Dec 25)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+  },
+  {
+   "t": "This site's news headlines news.json (read at 12:01 Taipei Dec 25)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/news.json"
+  },
+  {
+   "t": "Anue: Trump will sign the China chip control bill (headline)",
+   "u": "https://news.cnyes.com/news/id/6704640"
+  },
+  {
+   "t": "Anue: US investors celebrate the Christmas rally (headline)",
+   "u": "https://news.cnyes.com/news/id/6704641"
+  },
+  {
+   "t": "Anue: inside story from the on-site audit at Anthropic (headline)",
+   "u": "https://news.cnyes.com/news/id/6704659"
+  },
+  {
+   "t": "CNBC headline on China stocks' weekly performance (13:23)",
+   "u": "https://www.cnbc.com/2026/12/25/china-stocks-head-for-worst-week-in-two-months-as-tighter-us-chip-curbs-hit-sentiment-.html"
+  },
+  {
+   "t": "CNBC headline on the Israeli PM's call with Democrats (13:49)",
+   "u": "https://www.cnbc.com/2026/12/25/israeli-pm-eisenkot-speaks-with-top-democrats-jeffries-schumer-to-reset-ties.html"
+  },
+  {
+   "t": "Anue headline on the 2027 US stock outlook (13:10)",
+   "u": "https://news.cnyes.com/news/id/6704756"
+  },
+  {
+   "t": "CNBC: China stocks head for worst week in two months (12/25 13:23, headline)",
+   "u": "https://www.cnbc.com/2026/12/25/china-stocks-head-for-worst-week-in-two-months-as-tighter-us-chip-curbs-hit-sentiment-.html"
+  },
+  {
+   "t": "CNBC: AI is accelerating cyberattacks (12/25 20:00, headline)",
+   "u": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html"
+  },
+  {
+   "t": "CNBC: UAE Spy Sheikh gives up crypto bank stake (12/24, headline)",
+   "u": "https://www.cnbc.com/2026/12/24/uae-spy-sheikh-trump-world-liberty-crypto-bank.html"
+  }
+ ],
+ "lang": "en"
+}
