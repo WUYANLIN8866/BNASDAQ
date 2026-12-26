@@ -11,6 +11,8 @@
       另外比對 data/rules-status.json（會員規則同步排程依專案 B 區寫入）：代號不同只發警告、不擋部署
       （代號改了通常代表規則改了，公開回測需要重算，不能只換字）。
 
+      D. 旗艦模型的資料檔只能是密文（scripts/flagship.py --check；2026-12-26）
+
   python3 scripts/strategy_names.py --rename fund=BNASDAQ-26120 [sat=…]
       規則沒變、只是代號改名時使用：把全站公開檔案的舊代號換成新代號，並更新 data/strategies.json。
 
@@ -126,6 +128,9 @@ def main():
     if a.rename:
         rename(a.rename)
     errs, warns, codes = check()
+    sys.path.insert(0, os.path.join(ROOT, 'scripts')); sys.dont_write_bytecode = True
+    import flagship
+    errs += flagship.check()   # 旗艦模型的序列與數字只能以密文放在網站（2026-12-26）
     summ = os.environ.get('GITHUB_STEP_SUMMARY')
     lines = [f'策略代號檢查：網站代號 {"、".join(codes)}；問題 {len(errs)} 項、警告 {len(warns)} 項']
     for w in warns:

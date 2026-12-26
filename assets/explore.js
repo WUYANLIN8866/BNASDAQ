@@ -44,6 +44,7 @@
     if (HOME !== undefined) return HOME;
     HOME = null;
     const B = window.BN && BN.bt; if (!B || !B.KEYS) return HOME;
+    if (!BN.V3) return HOME = { key: 'sat3', name: 'BNASDAQ-26113', cagr: null, mdd: null, hidden: true };   // 旗艦模型的數字只給開通的會員看（assets/flag.js；2026-12-26）：沒開通時不畫「現行最佳模型」那條線、不寫差幾個百分點
     for (const k of B.KEYS) {
       if (k === 'qqq' || k === 'qld' || k === 'shv') continue;
       try {
@@ -849,8 +850,8 @@
           { name: '目前最佳候選', short: '最佳候選', values: H.map(h => h[2] == null ? null : h[2] * 100), color: 'var(--s-fund)', width: 2.5 },
           tb ? (tb.old_cagr != null ? { name: '第 17 輪以前的門檻（全期年化）', short: '舊門檻', values: H.map(() => tb.old_cagr * 100), color: 'var(--bad)', dash: '6 4' } : null)
             : { name: '過關門檻（年化報酬率）', short: '門檻', values: H.map(() => d.target * 100), color: 'var(--bad)', dash: '6 4' },
-          { name: '現行最佳模型' + (d.base_name ? '（' + d.base_name + '）' : ''), short: '現行', values: H.map(() => d.base * 100), color: 'var(--s-shv)', dash: '2 4' },
-        ].filter(Boolean),
+          { name: '現行最佳模型' + (d.base_name ? '（' + d.base_name + '）' : ''), short: '現行', values: H.map(() => d.base * 100), color: 'var(--s-shv)', dash: '2 4', skip: d.base == null },
+        ].filter(x => x && !x.skip),
       });
       BN.charts.line($('c-tested'), {   // plain numbers on the axis and in the tooltip (user request 2026-11-07)
         title: '累計已回測的參數組數', sub: gapNote || null, x, xPos, xTicksAt, bands, xLabel, height: 240, zero: true, padL: 124,

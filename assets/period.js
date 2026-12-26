@@ -23,6 +23,10 @@
   }
   window.BN = window.BN || {};
   if (!T) { BN.bt = null; return; }
+  // 旗艦模型（sat3）的序列只有開通的會員才會載入（assets/flag.js；2026-12-26）。沒有時補上全空的序列：曲線是 null、數值是 NaN，
+  // 各頁用 BN.V3 判斷，把旗艦的欄位顯示成「會員專屬」、圖上不畫。
+  const LOCK = {};
+  ['sat3', 'sat3_30'].forEach(k => { if (T.eq[k]) return; LOCK[k] = true; T.eq[k] = T.m.map(() => null); T.daily[k] = T.dd.map(() => null); T.first = Object.assign(T.first || {}, { [k]: k === 'sat3' ? '2000-03' : '1996-03' }); });
   const M = T.m, MED = T.med, N = M.length, IDX = new Map(M.map((m, i) => [m, i]));
   const DAY = 86400000;
   // ---- 日期還原 ----
@@ -38,15 +42,16 @@
 
   // ---- 月線 ----
   function i0Of(ym) { return IDX.get(clamp(ym)); }
-  function monthly(key, ym) { const i0 = i0Of(ym), a = T.eq[key], b = a[i0]; return { months: M.slice(i0), dates: MED.slice(i0), values: a.slice(i0).map(v => v / b) }; }
+  function monthly(key, ym) { const i0 = i0Of(ym), a = T.eq[key], b = a[i0]; if (LOCK[key]) return { months: M.slice(i0), dates: MED.slice(i0), values: a.slice(i0) }; return { months: M.slice(i0), dates: MED.slice(i0), values: a.slice(i0).map(v => v / b) }; }
   function lump(key, ym) { // 單筆 100 萬：期末價值含期初買進成本 0.1%（同本站主回測）；年化報酬用序列本身
     const i0 = i0Of(ym), a = T.eq[key]; const ratio = a[LAST] / a[i0], y = yrs(MED[i0], END); return { ratio, end: 1e6 * 0.999 * ratio, cagr: Math.pow(ratio, 1 / y) - 1, years: y, start: MED[i0], doubling: Math.log(2) / Math.log(Math.pow(ratio, 1 / y)) }; }
 
   // ---- 日線 ----
   function dIdx(ym) { return DIDX.get(MED[i0Of(ym)]); }
-  function daily(key, ym) { const j0 = dIdx(ym), a = T.daily[key], b = a[j0]; return { dates: DD.slice(j0), values: a.slice(j0).map(v => v / b) }; }
+  function daily(key, ym) { const j0 = dIdx(ym), a = T.daily[key], b = a[j0]; if (LOCK[key]) return { dates: DD.slice(j0), values: a.slice(j0) }; return { dates: DD.slice(j0), values: a.slice(j0).map(v => v / b) }; }
   function drawdown(key, ym) {
-    const j0 = dIdx(ym), a = T.daily[key]; let pk = a[j0], pkj = j0, mdd = 0, P = j0, Tr = j0; const dd = [];
+    const j0 = dIdx(ym), a = T.daily[key]; if (LOCK[key]) return { dates: DD.slice(j0), dd: a.slice(j0), mdd: NaN, peak: '—', trough: '—', recover: null, recover_years: null, trough_to_recover_months: null, episodes_gt20: NaN, need: NaN };
+    let pk = a[j0], pkj = j0, mdd = 0, P = j0, Tr = j0; const dd = [];
     for (let j = j0; j < a.length; j++) { if (a[j] > pk) { pk = a[j]; pkj = j; } const x = a[j] / pk - 1; dd.push(x); if (x < mdd) { mdd = x; P = pkj; Tr = j; } }
     let R = null; for (let j = Tr + 1; j < a.length; j++) if (a[j] >= a[P]) { R = j; break; }
     // 回撤段：從前高跌下來、到回到前高為止；計算跌幅超過 20% 的段數
@@ -57,7 +62,7 @@
   }
   function maxDDInside(key, d0, d1) { const a = T.daily[key], j0 = DIDX.get(d0), j1 = DIDX.get(d1); let pk = a[j0], m = 0; for (let j = j0; j <= j1; j++) { if (a[j] > pk) pk = a[j]; m = Math.min(m, a[j] / pk - 1); } return m; }
   function vol(key, ym) { // 年化波動＝日對數報酬的樣本標準差 × √252（同本站主回測）
-    const j0 = dIdx(ym), a = T.daily[key]; let s = 0, n = 0; const r = []; for (let j = j0 + 1; j < a.length; j++) { const x = Math.log(a[j] / a[j - 1]); r.push(x); s += x; n++; } const mu = s / n; let v = 0; r.forEach(x => { v += (x - mu) * (x - mu); }); return Math.sqrt(v / (n - 1) * 252); }
+    const j0 = dIdx(ym), a = T.daily[key]; if (LOCK[key]) return NaN; let s = 0, n = 0; const r = []; for (let j = j0 + 1; j < a.length; j++) { const x = Math.log(a[j] / a[j - 1]); r.push(x); s += x; n++; } const mu = s / n; let v = 0; r.forEach(x => { v += (x - mu) * (x - mu); }); return Math.sqrt(v / (n - 1) * 252); }
   function sample(dates, vals, every) { // 抽樣畫圖用：每 every 天取一點，並保留每段的最低點
     const xs = [], ys = []; let lo = 0;
     for (let j = 0; j < vals.length; j++) { if (vals[j] < vals[lo]) lo = j; if (j % every === 0 || j === vals.length - 1) { if (lo !== j && (!xs.length || xs[xs.length - 1] !== dates[lo])) { xs.push(dates[lo]); ys.push(vals[lo]); } xs.push(dates[j]); ys.push(vals[j]); lo = j + 1 < vals.length ? j + 1 : j; } }
@@ -83,6 +88,7 @@
       if (i < LAST) { n++; cd.push(MED[i]); if (a) u += amt * 0.999 / a[i]; }
       series.push(a ? u * a[i] : amt * n);
     }
+    if (LOCK[key]) return { months: M.slice(i0), series: series.map(() => null), n, principal: amt * n, end: NaN, mult: NaN, irr: NaN, first: MED[i0], last: cd[cd.length - 1] };
     const end = series[series.length - 1];
     return { months: M.slice(i0), series, n, principal: amt * n, end, mult: end / (amt * n), irr: a ? irrDays(cd, amt, END, end) : 0, first: MED[i0], last: cd[cd.length - 1] };
   }

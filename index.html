@@ -7,7 +7,7 @@
 <title>首頁｜BNASDAQ</title>
 <meta name="description" content="BNASDAQ 實驗室用 AI 模型訓練 AI 模型，判斷當前適合持有的資產。四大 AI 模型的完整回測（可自訂起點）、與 QQQ、QLD、SPY 等主要市場的累積報酬比較、定期定額、目標資產試算與風險揭露。">
 
-<script src="assets/i18n.js?v=040ddfd664" data-dict="en-index" data-dv="67caee593f"></script>
+<script src="assets/i18n.js?v=040ddfd664" data-dict="en-index" data-dv="a3dc3371c9"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
@@ -102,7 +102,7 @@
   <div class="features">
     <div class="feature"><div class="fig" id="f-dca"></div><div class="body"><h3>定期定額與退休規劃</h3><p>每月 1 萬元定期定額 26 年的累積結果、六種投資方式的並列比較、達成 2,000 萬元所需年數，以及每一筆消費在 20 年後的機會成本。</p><a class="more" href="dca.html">查看定期定額與退休 ›</a></div></div>
     <div class="feature"><div class="fig" id="f-tw"></div><div class="body"><h3>個股對比：0050、台積電</h3><p>2013 年底各投入 100 萬元台幣、含息持有至 <span id="tw-endtxt">2026 年 9 月底</span>：六種方式的期末價值與年化報酬，並完整揭露台股報酬較高的年度。</p><a class="more" href="taiwan.html">查看個股對比 ›</a></div></div>
-    <div class="feature"><div class="fig" id="f-risk"></div><div class="body"><h3>風險與代價</h3><p id="risk-card">最大回撤：BNASDAQ-26110 42.3%、BNASDAQ-26111 34.7%、BNASDAQ-26112 31.6%、<span data-mo>會員專屬</span> 30.3%；年化波動度：33.2%、31.1%、31.2%、30.5%（2000-05-31～2026-10-30）。另有決策日延後、減碼訊號錯失上漲等投入前須了解的代價。</p><a class="more" href="risk.html">查看風險與代價 ›</a></div></div>
+    <div class="feature"><div class="fig" id="f-risk"></div><div class="body"><h3>風險與代價</h3><p id="risk-card">最大回撤：BNASDAQ-26110 42.3%、BNASDAQ-26111 34.7%、BNASDAQ-26112 31.6%；年化波動度：33.2%、31.1%、31.2%（2000-05-31～2026-10-30）。另有決策日延後、減碼訊號錯失上漲等投入前須了解的代價。</p><a class="more" href="risk.html">查看風險與代價 ›</a></div></div>
   </div>
 </div></section>
 </div>
@@ -128,7 +128,7 @@
   </ul>
 </div></section>
 
-<script src="assets/site.js?v=af5043c1e4"></script><script src="assets/data.js?v=969d80a426"></script><script src="assets/bt.js?v=ab9f4c282c"></script><script src="assets/bt-sat.js?v=ac94f89839"></script><script src="assets/bt-sat30.js?v=4746283f1f"></script><script src="assets/bt-sat2.js?v=45e5bef40a"></script><script src="assets/bt-sat2-30.js?v=e7f14ffed0"></script><script src="assets/bt-sat3.js?v=4cecd2fc7c"></script><script src="assets/bt-sat3-30.js?v=4e77b68d53"></script><script>window.BT_LIVE=true</script><script src="assets/period.js?v=f4affab552"></script><script src="assets/charts.js?v=ef9c5581cc"></script>
+<script src="assets/site.js?v=af5043c1e4"></script><script src="assets/data.js?v=969d80a426"></script><script src="assets/bt.js?v=ab9f4c282c"></script><script src="assets/bt-sat.js?v=ac94f89839"></script><script src="assets/bt-sat30.js?v=4746283f1f"></script><script src="assets/bt-sat2.js?v=45e5bef40a"></script><script src="assets/bt-sat2-30.js?v=e7f14ffed0"></script><script>window.BT_LIVE=true</script><script src="assets/flag.js?v=7df4522fca"></script><script src="assets/period.js?v=bfadfa3e9b"></script><script src="assets/charts.js?v=ef9c5581cc"></script>
 <script>
 (function(){
   // 最新發布分頁與公告
@@ -168,7 +168,8 @@ const WP={opt:null,t:null,i:0,lo:0,hi:0,btn:null};
 // 只到上個月底（圖的最後一個月），現在的持有不在這裡。
 // 站主 18:20：沒登入也能看動態走勢，只有 26113 的名稱、報酬率、持有顯示「會員專屬」；登入後沒有任何限制。
 // 站主 2026-11-22：每個帳號可看的模型由管理後台設定；登入但沒開通 26113 的會員，和沒登入一樣顯示「會員專屬」（BN.canSee，見 assets/site.js）。
-const MOV=name=>name==='BNASDAQ-26113'&&!(BN.canSee&&BN.canSee(name));
+// 2026-12-26：沒開通的人連旗艦的線、逐月數值都不載入（assets/flag.js，BN.V3＝false）——圖上不畫旗艦，表格與當月持有照樣寫「會員專屬」。
+const MOV=name=>name==='BNASDAQ-26113'&&!BN.V3;
 // 2026-12-23 站主：累積走勢圖的 BNASDAQ-261xx 後面加「模型準確率」。定義（站主選的）：2000-03 起每個月底的判斷，下個月持有的那一邊（QLD 或 SHV）
 // 報酬不輸另一邊就算對；半倉的月份不計。只用公開的回測序列算：每月第一個交易日（換倉日）以外，模型日報酬÷QLD 日報酬的中位數 >0.85＝QLD、<0.15＝SHV、其餘＝半倉。
 const ACCKEY={'BNASDAQ-26110':'fund','BNASDAQ-26111':'sat','BNASDAQ-26112':'sat2','BNASDAQ-26113':'sat3'},ACC={};
@@ -189,7 +190,7 @@ const HK=[['fund','BNASDAQ-26110','var(--s-fund)'],['sat','BNASDAQ-26111','var(-
 function wpHold(i){const box=$('world-hold'),o=WP.opt;if(!box||!o)return;if(i==null){box.hidden=true;box.innerHTML='';return;}
   const m=o.x[i],pm=i>0?o.x[i-1]:null;
   const txt=w=>w==null?'尚無訊號':w===1?'100% QLD':w===0.5?'QLD、SHV 各半':'100% SHV';
-  box.hidden=false;box.innerHTML='<span class="wh-k">'+m+(i>0?' 當月持有':' 起點')+'</span>'+HK.filter(h=>o.series.some(s=>s.name===h[1])).map(h=>{
+  box.hidden=false;box.innerHTML='<span class="wh-k">'+m+(i>0?' 當月持有':' 起點')+'</span>'+HK.filter(h=>MOV(h[1])||o.series.some(s=>s.name===h[1])).map(h=>{
     const show=!MOV(h[1]),w=i>0?HOLD(h[0],m):null,pw=i>1?HOLD(h[0],pm):w,chg=i>1&&w!=null&&pw!=null&&w!==pw;
     return '<span class="wh-i'+(chg&&show?' chg':'')+'"><span class="sw" style="background:'+h[2]+'"></span>'+h[1]+'<b>'+(i===0?'—':show?txt(w):'會員專屬')+'</b></span>';}).join('');}
 function wpLabel(){if(WP.btn){const p=!!WP.t;WP.btn.textContent=p?'暫停':(WP.i>0?'繼續播放':'動態走勢');WP.btn.setAttribute('aria-pressed',String(p));}}
@@ -207,7 +208,7 @@ function renderWorld(start){
   const off=BM.indexOf(start),M=BM.slice(off),W0=ymd(start),yrs=yrsBetween(start,BM[BM.length-1]);
   let series=[];const skipped=[];
   const lag=[];
-  ALL.forEach(a=>{const vals=a.vals.slice(off);const b=vals[0];if(b==null){const i0=a.vals.findIndex(v=>v!=null);skipped.push(a.name+'（'+(a.from||'資料自')+' '+(i0>=0?BM[i0]:'—')+'）');return;}
+  ALL.forEach(a=>{if(MOV(a.name))return;const vals=a.vals.slice(off);const b=vals[0];if(b==null){const i0=a.vals.findIndex(v=>v!=null);skipped.push(a.name+'（'+(a.from||'資料自')+' '+(i0>=0?BM[i0]:'—')+'）');return;}
     if(vals[vals.length-1]==null){let j=a.vals.length-1;while(j>=0&&a.vals[j]==null)j--;lag.push(a.name+'（資料至 '+(j>=0?BM[j]:'—')+'）');return;}series.push({name:a.name,values:vals.map(v=>v==null?null:v/b*100),color:a.color,dash:a.dash||null,cur:a.cur,end:vals[vals.length-1]/b-1,isIdx:!!a.isIdx,gidx:!!a.gidx});});
   // 全球股票指數（MSCI ACWI）為基準：同一期間報酬率輸給它的國際指數不列入（依所選起點即時判斷；各自以本身幣別計）
   const g=series.find(x=>x.gidx),hasG=ALL.some(x=>x.gidx);let removed=[];
@@ -216,14 +217,14 @@ function renderWorld(start){
   $('c-world').innerHTML='';
   WP.opt={noPlay:true,title:'起點＝100 的累積走勢（對數刻度）',sub:W0+' 至 '+END+'，每月月底；ETF／個股含息，指數為價格指數；虛線＝全球股票指數',x:M,log:true,yfmt:v=>v.toFixed(0),tipfmt:v=>v.toFixed(1)+'（'+(v>=100?'+':'')+(v-100).toFixed(0)+'%）',endVals:(()=>{const cw=$('c-world').clientWidth||1040,nw=cw<760,fmt=v=>(v>=100?'+':'')+Math.round(v-100).toLocaleString('zh-Hant-TW')+'%';let mx=0;try{const g=document.createElement('canvas').getContext('2d'),F='"BN Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';series.forEach(x=>{let v=null;for(let j=x.values.length-1;j>=0;j--)if(x.values[j]!=null){v=x.values[j];break;}if(v==null)return;g.font='700 12px '+F;let w=g.measureText(MOV(x.name)?'會員專屬':fmt(v)).width;if(!MOV(x.name)){g.font='400 12px '+F;w+=6+g.measureText(x.gidx?'MSCI ACWI':(accLabel(x.name)||x.name)).width;}if(w>mx)mx=w;});}catch(e){}return {W:Math.round(Math.min(1040,Math.max(520,cw))),height:nw?420:460,padR:Math.max(nw?170:210,Math.ceil(mx*1.12)+30),minWidth:520,fmt};})(),series:series.map(s=>({name:s.name,short:s.gidx?'MSCI ACWI':accLabel(s.name),values:s.values,color:s.color,dash:s.dash||undefined,mask:MOV(s.name)?'會員專屬':undefined}))};wpReset();BN.charts.line($('c-world'),WP.opt);
   const rows=series.slice().sort((a,b)=>b.end-a.end);
-  $('t-world').innerHTML='<div class="tblwrap"><table class="tbl"><caption>'+W0+' 至 '+END+'（'+yrs.toFixed(1)+' 年）的累積報酬與年化</caption><thead><tr><th class=l>標的</th><th>累積報酬</th><th>年化</th><th class=l>幣別／口徑</th></tr></thead><tbody>'+rows.map(s=>{const cagr=Math.pow(1+s.end,1/yrs)-1;const mo=MOV(s.name);return '<tr'+(s.gidx?' class="hl"':'')+'><td class=l><span class="sw" style="background:'+s.color+'"></span>'+s.name+(s.gidx?' <small>（比較基準）</small>':'')+'</td><td>'+(mo?'會員專屬':(s.end>=0?'+':'')+(s.end*100).toLocaleString('zh-Hant-TW',{maximumFractionDigits:0})+'%')+'</td><td>'+(mo?'會員專屬':(cagr*100).toFixed(1)+'%')+'</td><td class=l>'+s.cur+'</td></tr>';}).join('')+'</tbody></table></div>';
+  $('t-world').innerHTML='<div class="tblwrap"><table class="tbl"><caption>'+W0+' 至 '+END+'（'+yrs.toFixed(1)+' 年）的累積報酬與年化</caption><thead><tr><th class=l>標的</th><th>累積報酬</th><th>年化</th><th class=l>幣別／口徑</th></tr></thead><tbody>'+rows.map(s=>{const cagr=Math.pow(1+s.end,1/yrs)-1;const mo=MOV(s.name);return '<tr'+(s.gidx?' class="hl"':'')+'><td class=l><span class="sw" style="background:'+s.color+'"></span>'+s.name+(s.gidx?' <small>（比較基準）</small>':'')+'</td><td>'+(mo?'會員專屬':(s.end>=0?'+':'')+(s.end*100).toLocaleString('zh-Hant-TW',{maximumFractionDigits:0})+'%')+'</td><td>'+(mo?'會員專屬':(cagr*100).toFixed(1)+'%')+'</td><td class=l>'+s.cur+'</td></tr>';}).join('')+(MOV('BNASDAQ-26113')?'<tr><td class=l><span class="sw" style="background:var(--s-sat3)"></span>BNASDAQ-26113</td><td>會員專屬</td><td>會員專屬</td><td class=l>美元，含息</td></tr>':'')+'</tbody></table></div>';
   const px=B.proxyNote(start);
   $('world-note').textContent=(g?(removed.length?'已移除報酬率低於全球股票指數（MSCI ACWI，年化 '+pct(cg(g))+'）的國際指數：'+removed.map(x=>x.name+'（'+pct(cg(x))+'）').join('、')+'；依所選起點即時判斷，各自以本身幣別計。':'所有國際指數的報酬率都高於全球股票指數（MSCI ACWI）。'):(hasG?'全球股票指數（MSCI ACWI）在此期間沒有完整資料，暫不篩選國際指數。':''))+(skipped.length?'未列入：'+skipped.join('、')+'，選較晚的起點即可納入。':'')+(lag.length?'尚未更新到 '+END.slice(0,7)+'、暫不列入：'+lag.join('、')+'（每月初自動補上）。':'')+'模型準確率＝2000-03 起每個月底的判斷裡，下個月持有的那一邊（QLD 或 SHV）報酬不輸另一邊的月份比例（回測，不代表未來；半倉的月份不計）。'+'BNASDAQ-26110、BNASDAQ-26111、BNASDAQ-26112、BNASDAQ-26113 與 QQQ、QLD 為本站回測序列（同一套引擎；美元、含息）；SPY、波克夏 BRK-B、0050、台積電為 Yahoo 還原收盤（含息；BRK-B 不配息）；國際指數為價格指數（不含息；MSCI ACWI 以美元計，其他為當地幣別），所以指數會比同市場的含息 ETF 略低。各自以本身幣別計，未換匯。'+(idxUpdated?' 指數資料更新：'+idxUpdated+'。':'')+(px?' '+px:'');
 }
 
 function renderCmp(start){
   // 2026-11-26 站主圈改：旗艦模型（BNASDAQ-26113）的說明與整欄數字只給開通這個模型的會員與管理員看，其他人顯示「會員專屬」；粗體改在看得到的策略裡比
-  const see4=!!(BN.canSee&&BN.canSee('BNASDAQ-26113'));
+  const see4=!!BN.V3;
   if(see4)$('m-sat3-d').textContent='同樣以 QQQ 月線判斷、在 QLD 與 SHV 之間配置，只有全倉或全數避險兩種狀態（不設半倉），由二十個神經網路模型共同判斷：除了價格走勢，也納入公開的總體經濟與金融環境數據；數據只用判斷當時已公布的數值，官方日後修正也不回頭更改已做的判斷，模型同樣只用當時已知的資料定期重新訓練。';
   // BNASDAQ-26111、26112、26113 的模型自 2000-03 起才有訊號：起點較早時，本區自動改從 2000-03 起比較（同站內「加入較晚上市標的」的規則）
   const f0=[B.first('sat'),B.first('sat2'),B.first('sat3')].sort()[2],s=start<f0?f0:start,w0=B.MED[BM.indexOf(s)],K=['fund','sat','sat2','sat3','qqq','qld'],ST=['fund','sat','sat2','sat3'];
@@ -250,18 +251,18 @@ function renderCmp(start){
   const STV=see4?ST:ST.filter(k=>k!=='sat3');
   const body=rows.map(r=>{const vv=STV.map(k=>r[1](k));let win=null;if(vv.every(v=>v!=null)){const b=r[3]>0?Math.max(...vv):Math.min(...vv);if(vv.filter(v=>v===b).length===1)win=STV[vv.indexOf(b)];}
     return '<tr><td class=l>'+r[0]+'</td>'+K.map(k=>{if(k==='sat3'&&!see4)return '<td>'+MTH[k]+'會員專屬</td>';const v=r[1](k),t=v==null?'—':r[2](v),sub=(r[4]&&v!=null)?'<small>'+r[4](k)+'</small>':'';return '<td>'+MTH[k]+(win===k?'<b>'+t+'</b>':t)+sub+'</td>';}).join('')+'</tr>';}).join('')
-    +(()=>{const sw=B.T.sw||{},a=sw.fund,b=sw.sat,c=sw.sat2,e=sw.sat3;if(!a||!b||!c||!e)return '';return '<tr><td class=l>配置調整次數<span class="tagfix">2000-05-31 起</span></td><td>'+MTH.fund+a[0]+' 次<small>'+a[1]+' 次全進全出、'+(a[0]-a[1])+' 次半倉進出</small></td><td>'+MTH.sat+b[0]+' 次<small>皆為全進全出</small></td><td>'+MTH.sat2+c[0]+' 次<small>皆為全進全出</small></td><td>'+MTH.sat3+(see4?e[0]+' 次<small>皆為全進全出</small>':'會員專屬')+'</td><td>'+MTH.qqq+'—</td><td>'+MTH.qld+'—</td></tr>';})();
+    +(()=>{const sw=B.T.sw||{},a=sw.fund,b=sw.sat,c=sw.sat2,e=sw.sat3;if(!a||!b||!c||(see4&&!e))return '';return '<tr><td class=l>配置調整次數<span class="tagfix">2000-05-31 起</span></td><td>'+MTH.fund+a[0]+' 次<small>'+a[1]+' 次全進全出、'+(a[0]-a[1])+' 次半倉進出</small></td><td>'+MTH.sat+b[0]+' 次<small>皆為全進全出</small></td><td>'+MTH.sat2+c[0]+' 次<small>皆為全進全出</small></td><td>'+MTH.sat3+(see4?e[0]+' 次<small>皆為全進全出</small>':'會員專屬')+'</td><td>'+MTH.qqq+'—</td><td>'+MTH.qld+'—</td></tr>';})();
   $('t-cmp').innerHTML='<div class="tblwrap"><table class="tbl cmp cmp6"><caption>'+w0+' 至 '+END+'（'+B.yrs(w0,END).toFixed(1)+' 年）；'+(see4?'粗體為四個策略中最佳者':'粗體為前三個策略中最佳者')+'</caption>'+head+'<tbody>'+body+'</tbody></table></div>';
   // 回撤水位：四個策略各自抽樣（保留每段最低點）後取聯集，四條線在同一組日期上取值
   (()=>{const h=$('c-cmp-dd');h.innerHTML='';const a=DW.fund,b=DW.sat,c=DW.sat2,e=DW.sat3,ev=Math.max(2,Math.round(a.dates.length/900));
-    const ix=new Map(a.dates.map((x,i)=>[x,i])),xs=Array.from(new Set(B.sample(a.dates,a.dd,ev).x.concat(B.sample(b.dates,b.dd,ev).x,B.sample(c.dates,c.dd,ev).x,B.sample(e.dates,e.dd,ev).x))).sort();
+    const ix=new Map(a.dates.map((x,i)=>[x,i])),xs=Array.from(new Set(B.sample(a.dates,a.dd,ev).x.concat(B.sample(b.dates,b.dd,ev).x,B.sample(c.dates,c.dd,ev).x,see4?B.sample(e.dates,e.dd,ev).x:[]))).sort();
     BN.charts.line(h,{title:'回撤水位：距離前高還差多少',sub:w0+' 至 '+END+'，日收盤',x:xs,xTicks:yearTicks(xs.map(x=>x.slice(0,7)),span(xs[0],xs[xs.length-1]),2005),yfmt:v=>(v*100).toFixed(0)+'%',tipfmt:v=>(v*100).toFixed(1)+'%',zero:true,yMax:0.02,
-      series:[{name:'BNASDAQ-26110',values:xs.map(x=>a.dd[ix.get(x)]),color:'var(--s-fund)'},{name:'BNASDAQ-26111',values:xs.map(x=>b.dd[ix.get(x)]),color:'var(--s-sat)'},{name:'BNASDAQ-26112',values:xs.map(x=>c.dd[ix.get(x)]),color:'var(--s-sat2)'},{name:'BNASDAQ-26113',values:xs.map(x=>e.dd[ix.get(x)]),color:'var(--s-sat3)'}],noEndLabels:true,
-      note:'最深：BNASDAQ-26110 '+pct(a.mdd)+'（'+a.trough+'）、BNASDAQ-26111 '+pct(b.mdd)+'（'+b.trough+'）、BNASDAQ-26112 '+pct(c.mdd)+'（'+c.trough+'）、BNASDAQ-26113 '+pct(e.mdd)+'（'+e.trough+'）'});})();
+      series:[{name:'BNASDAQ-26110',values:xs.map(x=>a.dd[ix.get(x)]),color:'var(--s-fund)'},{name:'BNASDAQ-26111',values:xs.map(x=>b.dd[ix.get(x)]),color:'var(--s-sat)'},{name:'BNASDAQ-26112',values:xs.map(x=>c.dd[ix.get(x)]),color:'var(--s-sat2)'}].concat(see4?[{name:'BNASDAQ-26113',values:xs.map(x=>e.dd[ix.get(x)]),color:'var(--s-sat3)'}]:[]),noEndLabels:true,
+      note:'最深：BNASDAQ-26110 '+pct(a.mdd)+'（'+a.trough+'）、BNASDAQ-26111 '+pct(b.mdd)+'（'+b.trough+'）、BNASDAQ-26112 '+pct(c.mdd)+'（'+c.trough+'）'+(see4?'、BNASDAQ-26113 '+pct(e.mdd)+'（'+e.trough+'）':'')});})();
   // 逐年報酬
   (()=>{const h=$('c-cmp-cal');h.innerHTML='';const rs=C.list;if(!rs.length)return;const last=rs[rs.length-1];
     BN.charts.bars(h,{title:'逐年報酬：四個策略',sub:rs[0].y+'～'+last.y+' 曆年報酬'+(last.partial?'；'+last.y+' 年僅計至 '+END.slice(5,7)+' 月底（標 *）':''),groups:rs.map(r=>String(r.y).slice(2)+(r.partial?'*':'')),play:{labels:rs.map(r=>r.y+' 年'+(r.partial?'（至 '+(+END.slice(5,7))+' 月底）':'')),unit:'年'},
-      series:[{name:'BNASDAQ-26110',values:rs.map(r=>r.fund),color:'var(--s-fund)'},{name:'BNASDAQ-26111',values:rs.map(r=>r.sat),color:'var(--s-sat)'},{name:'BNASDAQ-26112',values:rs.map(r=>r.sat2),color:'var(--s-sat2)'},{name:'BNASDAQ-26113',values:rs.map(r=>r.sat3),color:'var(--s-sat3)'}],yfmt:v=>(v*100).toFixed(0)+'%',valfmt:v=>(v*100).toFixed(0)+'%',tipfmt:v=>(v*100).toFixed(1)+'%'});})();
+      series:[{name:'BNASDAQ-26110',values:rs.map(r=>r.fund),color:'var(--s-fund)'},{name:'BNASDAQ-26111',values:rs.map(r=>r.sat),color:'var(--s-sat)'},{name:'BNASDAQ-26112',values:rs.map(r=>r.sat2),color:'var(--s-sat2)'}].concat(see4?[{name:'BNASDAQ-26113',values:rs.map(r=>r.sat3),color:'var(--s-sat3)'}]:[]),yfmt:v=>(v*100).toFixed(0)+'%',valfmt:v=>(v*100).toFixed(0)+'%',tipfmt:v=>(v*100).toFixed(1)+'%'});})();
   const px=B.proxyNote(s);
   $('cmp-note').textContent=(start<f0?'BNASDAQ-26111、BNASDAQ-26112、BNASDAQ-26113 的模型自 '+f0+' 起才有訊號，本區自 '+w0+' 起比較（其他區塊仍依所選起點）。':'')+'四個策略使用同一套逐日回測引擎與同一份資料：每月最後一個交易日收盤判斷、下一個交易日開盤調整、單邊成本 0.1%，QLD 與 SHV 皆以相同方式計算。'+(px?' '+px:'');
 }
@@ -271,11 +272,11 @@ function renderMini(start){
   const f0=[B.first('sat'),B.first('sat2'),B.first('sat3')].sort()[2],s2=start<f0?f0:start;
   (()=>{const h=$('f-dca');h.innerHTML='';const D={fund:B.dca('fund',start),qld:B.dca('qld',start),qqq:B.dca('qqq',start),inv:B.dca('inv',start),sat:B.dca('sat',s2),sat2:B.dca('sat2',s2),sat3:B.dca('sat3',s2)};const M=D.fund.months;
     const al=k=>{const mi=new Map(D[k].months.map((m,i)=>[m,i]));return M.map(m=>mi.has(m)?D[k].series[mi.get(m)]:null);},vS=al('sat'),vS2=al('sat2'),vS3=al('sat3');
-    BN.charts.line(h,Object.assign({},MINI,{padR:132,endNames:true,x:M,xTicks:yearTicks(M,span(M[0],M[M.length-1]),2005),log:true,yfmt:cpt,tipfmt:f.big,series:[{name:'BNASDAQ-26110',values:D.fund.series,color:'var(--s-fund)'},{name:'BNASDAQ-26111',values:vS,color:'var(--s-sat)'},{name:'BNASDAQ-26112',values:vS2,color:'var(--s-sat2)'},{name:'BNASDAQ-26113',values:vS3,color:'var(--s-sat3)'},{name:'QLD',values:D.qld.series,color:'var(--s-qld)'},{name:'QQQ',values:D.qqq.series,color:'var(--s-qqq)'},{name:'投入本金',short:'本金',values:D.inv.series,color:'var(--s-save)',dash:'5 4'}],noLegend:true,note:'每月 1 萬定期定額的帳戶價值，'+start+' 起'+(s2!==start?'（BNASDAQ-26111、BNASDAQ-26112、BNASDAQ-26113 自 '+s2+' 起扣款）':'')+'、美元含息、對數刻度'}));strip(h);})();
+    BN.charts.line(h,Object.assign({},MINI,{padR:132,endNames:true,x:M,xTicks:yearTicks(M,span(M[0],M[M.length-1]),2005),log:true,yfmt:cpt,tipfmt:f.big,series:[{name:'BNASDAQ-26110',values:D.fund.series,color:'var(--s-fund)'},{name:'BNASDAQ-26111',values:vS,color:'var(--s-sat)'},{name:'BNASDAQ-26112',values:vS2,color:'var(--s-sat2)'},...(BN.V3?[{name:'BNASDAQ-26113',values:vS3,color:'var(--s-sat3)'}]:[]),{name:'QLD',values:D.qld.series,color:'var(--s-qld)'},{name:'QQQ',values:D.qqq.series,color:'var(--s-qqq)'},{name:'投入本金',short:'本金',values:D.inv.series,color:'var(--s-save)',dash:'5 4'}],noLegend:true,note:'每月 1 萬定期定額的帳戶價值，'+start+' 起'+(s2!==start?'（BNASDAQ-26111、BNASDAQ-26112、BNASDAQ-26113 自 '+s2+' 起扣款）':'')+'、美元含息、對數刻度'}));strip(h);})();
   // 回撤水位
   (()=>{const h=$('f-risk');h.innerHTML='';const d={fund:B.drawdown('fund',start),qqq:B.drawdown('qqq',start),qld:B.drawdown('qld',start),sat:B.drawdown('sat',s2),sat2:B.drawdown('sat2',s2),sat3:B.drawdown('sat3',s2)};const sm={};const ev=Math.max(3,Math.round(d.fund.dates.length/600));['fund','qqq','qld','sat','sat2','sat3'].forEach(k=>{sm[k]=B.sample(d[k].dates,d[k].dd,ev);});
     const xs=sm.fund.x,al=k=>{const m=new Map(sm[k].x.map((x,i)=>[x,sm[k].y[i]]));const dd=d[k],idx=new Map(dd.dates.map((x,i)=>[x,i]));return xs.map(x=>m.has(x)?m.get(x):(idx.has(x)?dd.dd[idx.get(x)]:null));};
-    BN.charts.line(h,Object.assign({},MINI,{x:xs,xTicks:yearTicks(xs.map(x=>x.slice(0,7)),span(xs[0],xs[xs.length-1]),2005),yfmt:v=>(v*100).toFixed(0)+'%',tipfmt:v=>(v*100).toFixed(1)+'%',zero:true,yMax:0.02,series:[{name:'BNASDAQ-26110',values:sm.fund.y,color:'var(--s-fund)',fill:true},{name:'BNASDAQ-26111',values:al('sat'),color:'var(--s-sat)'},{name:'BNASDAQ-26112',values:al('sat2'),color:'var(--s-sat2)'},{name:'BNASDAQ-26113',values:al('sat3'),color:'var(--s-sat3)'},{name:'QQQ',values:al('qqq'),color:'var(--s-qqq)'},{name:'QLD',values:al('qld'),color:'var(--s-qld)'}],noEndLabels:true,note:'回撤水位（距離前高還差多少）：BNASDAQ-26110 最深 '+(d.fund.mdd*100).toFixed(1)+'%、BNASDAQ-26111 '+(d.sat.mdd*100).toFixed(1)+'%、BNASDAQ-26112 '+(d.sat2.mdd*100).toFixed(1)+'%、BNASDAQ-26113 '+(d.sat3.mdd*100).toFixed(1)+'%'+(s2!==start?'（三者自 '+s2+' 起）':'')+'、QQQ '+(d.qqq.mdd*100).toFixed(1)+'%、QLD '+(d.qld.mdd*100).toFixed(1)+'%'}));strip(h);})();
+    BN.charts.line(h,Object.assign({},MINI,{x:xs,xTicks:yearTicks(xs.map(x=>x.slice(0,7)),span(xs[0],xs[xs.length-1]),2005),yfmt:v=>(v*100).toFixed(0)+'%',tipfmt:v=>(v*100).toFixed(1)+'%',zero:true,yMax:0.02,series:[{name:'BNASDAQ-26110',values:sm.fund.y,color:'var(--s-fund)',fill:true},{name:'BNASDAQ-26111',values:al('sat'),color:'var(--s-sat)'},{name:'BNASDAQ-26112',values:al('sat2'),color:'var(--s-sat2)'},...(BN.V3?[{name:'BNASDAQ-26113',values:al('sat3'),color:'var(--s-sat3)'}]:[]),{name:'QQQ',values:al('qqq'),color:'var(--s-qqq)'},{name:'QLD',values:al('qld'),color:'var(--s-qld)'}],noEndLabels:true,note:'回撤水位（距離前高還差多少）：BNASDAQ-26110 最深 '+(d.fund.mdd*100).toFixed(1)+'%、BNASDAQ-26111 '+(d.sat.mdd*100).toFixed(1)+'%、BNASDAQ-26112 '+(d.sat2.mdd*100).toFixed(1)+'%'+(BN.V3?'、BNASDAQ-26113 '+(d.sat3.mdd*100).toFixed(1)+'%':'')+(s2!==start?'（三者自 '+s2+' 起）':'')+'、QQQ '+(d.qqq.mdd*100).toFixed(1)+'%、QLD '+(d.qld.mdd*100).toFixed(1)+'%'}));strip(h);})();
   // 台幣 100 萬：預設 2013-12；使用者改起點後跟隨（不早於 0050 與台積電都有資料的月份）
   (()=>{const h=$('f-tw');if(!FX){return;}const st=start===B.channel().getDef()?'2013-12':(start<TWMIN?TWMIN:start);
     const twEnd=(J50&&J50.monthly&&J50.monthly.length)?J50.monthly[J50.monthly.length-1][0]:BM[BM.length-1],iE=Math.max(BM.indexOf(twEnd),0)||BM.length-1;
@@ -290,8 +291,8 @@ function renderMini(start){
 
 function renderInd(start){
   // 2026-11-26 站主圈改：旗艦模型（BNASDAQ-26113）這一欄的值與小字說明裡旗艦的句子，只給開通這個模型的會員與管理員看；其他人維持原始碼的「會員專屬」（值另有 data-mo-val 保底）
-  const see4=!!(BN.canSee&&BN.canSee('BNASDAQ-26113'));
-  if(see4&&!renderInd.once){renderInd.once=1;$('ind-rob4').textContent='30.9%～42.1%';$('ind-rob-s').textContent+='。BNASDAQ-26113：參數隨機抖動 300 組，中位數 37.1%，全部都贏 QQQ 與 QLD';}
+  const see4=!!BN.V3;
+  if(see4&&!renderInd.once){renderInd.once=1;{const N3=window.SAT3_NB;$('ind-rob4').textContent=pct(N3.us.p5)+'～'+pct(N3.us.p95);$('ind-rob-s').textContent+='。BNASDAQ-26113：參數隨機抖動 '+N3.n+' 組，中位數 '+pct(N3.us.median)+'，全部都贏 QQQ 與 QLD';}}
   const f0=[B.first('sat'),B.first('sat2'),B.first('sat3')].sort()[2],s2=start<f0?f0:start;
   const L={fund:B.lump('fund',start),qqq:B.lump('qqq',start),qld:B.lump('qld',start),shv:B.lump('shv',start),sat:B.lump('sat',s2),sat2:B.lump('sat2',s2),sat3:B.lump('sat3',s2)};
   const d=B.drawdown('fund',start),d2=B.drawdown('sat',s2),d3=B.drawdown('sat2',s2),d4=B.drawdown('sat3',s2),C=B.cal(start).stats,w0=B.MED[B.M.indexOf(start)],w2=B.MED[B.M.indexOf(s2)];
@@ -339,22 +340,22 @@ function renderInd(start){
     //   三個數字：儲蓄＝投入本金（只存不投資）；指數型基金＝同一筆定期定額放 QQQ 長抱；AI 模型＝四個模型期末價值的最小～最大，「倍起」＝其中最小的本金倍數
     //   期末價值、年化（IRR）、本金的幾倍（期末價值÷投入本金）＝每月月底 1 萬元、共 360 期的定期定額（終點＝資料終點，起點往前 360 個月）
     //   回撤＝最大回撤，正式回測區間（2000-05-31 起；BNASDAQ-26111／26112／26113 自有訊號起，目前同為 2000-05）
-    //   BNASDAQ-26111／26112／26113 的 30 年序列：2000-03 前接 bt-sat30.js、bt-sat2-30.js、bt-sat3-30.js 的延伸前段（同一走動式規則往前多訓練 1996-03、1998-03 兩次），2000-03 起即正式序列
+    //   BNASDAQ-26111／26112／26113 的 30 年序列：2000-03 前接 bt-sat30.js、bt-sat2-30.js 的延伸前段（旗艦模型的在 flag-fixed.js，只有密文）（同一走動式規則往前多訓練 1996-03、1998-03 兩次），2000-03 起即正式序列
     //   2026-11-26 站主圈改：金框拿掉「①讀進資料 ②模型共同判斷 ③輸出一個決定」三欄與「年化／回撤／本金倍數」一欄，每個模型只留名稱與 30 年後的期末價值；
-    //   同日 09:03 站主：上方「AI 模型 98.5～608.7 億」的上限也改成「????」；10:45 再改成 343.7（＝不含旗艦模型的最高值）
+    //   同日 09:03 站主：上方「AI 模型」區間的上限也改成「????」；10:45 再改成 343.7（＝不含旗艦模型的最高值）
     //   旗艦模型（BNASDAQ-26113）的期末價值不公開：頁面原始碼寫「會員專屬」（08:36 站主指定 ????，10:57 改成 會員專屬），只有開通這個模型的會員與管理員由下面的程式填入數字（BN.canSee）
     //   站主指定這一塊不放註記，也不放「定期定額回測／投入本金／資料日期」那一行（2026-11-24 15:10）：回測口徑寫在頁尾免責聲明與 data.html；靜態備用數字由 scripts/bt_live/patch_home.js 每月同步
     const f0=B.first('sat'),s0=f0>'2000-05'?f0:'2000-05',a=B.drawdown('fund','2000-05'),b=B.drawdown('sat',s0),c3=B.drawdown('sat2',s0),c4=B.drawdown('sat3',s0),qd=B.drawdown('qqq','2000-05');
     const neg=x=>'−'+pct(Math.abs(x)),zh=n=>n.toLocaleString('zh-Hant-TW'),mult=X=>{const v=X.end/X.principal;return (v>=100?zh(Math.round(v)):v.toFixed(1))+' 倍';},prin=zh(D.principal/1e4)+' 萬';
     const HR=[['',D,a],['2',B.dca('sat30',s),b],['3',B.T.eq.sat2_30?B.dca('sat2_30',s):null,c3],['4',B.T.eq.sat3_30?B.dca('sat3_30',s):null,c4]].filter(x=>x[1]);
-    HR.forEach(x=>{const k=x[0],X=x[1];if(k==='4'&&!(BN.canSee&&BN.canSee('BNASDAQ-26113')))return;$('hero-big'+k).textContent=(X.end/1e8).toFixed(1);if(k==='4'){$('hero-big4').parentNode.classList.remove('hd-q');$('hero-big4-u').hidden=false;}});
+    HR.forEach(x=>{const k=x[0],X=x[1];if(k==='4'&&!BN.V3)return;$('hero-big'+k).textContent=(X.end/1e8).toFixed(1);if(k==='4'){$('hero-big4').parentNode.classList.remove('hd-q');$('hero-big4-u').hidden=false;}});
     const ES=HR.map(x=>x[1]).sort((p,q)=>p.end-q.end),amt=v=>v>=1e8?[(v/1e8).toFixed(2),'億']:[zh(Math.round(v/1e4)),'萬'],qa=amt(Q.end);
     $('hero-lo').textContent=(ES[0].end/1e8).toFixed(1);$('hero-lomult').textContent=mult(ES[0]);
     // 區間上限（2026-11-26 10:45 站主：上限不寫 ????，改成 343.7）：不含旗艦模型（BNASDAQ-26113）的最高期末價值；開通旗艦模型的會員與管理員才把旗艦算進去（和下面旗艦卡同一個判斷）
-    const see4=!!(BN.canSee&&BN.canSee('BNASDAQ-26113'));$('hero-hi').textContent=(Math.max.apply(null,HR.filter(x=>x[0]!=='4'||see4).map(x=>x[1].end))/1e8).toFixed(1);
+    const see4=!!BN.V3;$('hero-hi').textContent=(Math.max.apply(null,HR.filter(x=>x[0]!=='4'||see4).map(x=>x[1].end))/1e8).toFixed(1);
     $('hero-save').textContent=zh(D.principal/1e4);$('hero-qqq').textContent=qa[0];$('hero-qqq-u').textContent=qa[1];$('hero-qirr').textContent=pct(Q.irr);$('hero-qmdd').textContent=neg(qd.mdd);$('hero-qmult').textContent=mult(Q);
     const be=$('bt-end');if(be)be.textContent=END;
-    const rk=$('risk-card');if(rk)rk.textContent='最大回撤：BNASDAQ-26110 '+pct(-a.mdd)+'、BNASDAQ-26111 '+pct(-b.mdd)+'、BNASDAQ-26112 '+pct(-c3.mdd)+'、BNASDAQ-26113 '+pct(-c4.mdd)+'；年化波動度：'+pct(B.vol('fund','2000-05'))+'、'+pct(B.vol('sat',s0))+'、'+pct(B.vol('sat2',s0))+'、'+pct(B.vol('sat3',s0))+'（2000-05-31～'+END+'）。另有決策日延後、減碼訊號錯失上漲等投入前須了解的代價。';})();
+    const rk=$('risk-card');if(rk)rk.textContent='最大回撤：BNASDAQ-26110 '+pct(-a.mdd)+'、BNASDAQ-26111 '+pct(-b.mdd)+'、BNASDAQ-26112 '+pct(-c3.mdd)+(BN.V3?'、BNASDAQ-26113 '+pct(-c4.mdd):'')+'；年化波動度：'+pct(B.vol('fund','2000-05'))+'、'+pct(B.vol('sat',s0))+'、'+pct(B.vol('sat2',s0))+(BN.V3?'、'+pct(B.vol('sat3',s0)):'')+'（2000-05-31～'+END+'）。另有決策日延後、減碼訊號錯失上漲等投入前須了解的代價。';})();
   B.def('2000-05');
   B.picker('bt-pick',{presets:[['1986-09','最早 1986'],['1996-09','近 30 年'],['2000-05','正式回測'],['2009-01','2009-01 起'],['2013-12','2013-12 起'],['2020-12','2020 年底']]});
   (()=>{const r=document.querySelector('#bt-pick .bt-reset');if(!r)return;const b=document.createElement('button');b.type='button';b.className='bt-reset bt-play';b.setAttribute('aria-controls','c-world');r.after(b);WP.btn=b;wpLabel();b.addEventListener('click',()=>{wpPlay();const c=$('c-world'),rc=c.getBoundingClientRect();if(WP.t&&(rc.top>innerHeight*0.7||rc.bottom<120))c.scrollIntoView({behavior:'smooth',block:'center'});});})();

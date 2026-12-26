@@ -7,7 +7,7 @@
 <title>個股對比｜BNASDAQ</title>
 <meta name="description" content="個股對比：BNASDAQ-26110、BNASDAQ-26111、BNASDAQ-26112、會員專屬 與 0050、台積電的台幣含息比較（預設 2013 年底起、可自訂起點），可加入任何台股或美股代號，完整揭露台股報酬較高的年度。">
 
-<script src="assets/i18n.js?v=040ddfd664" data-dict="en-taiwan" data-dv="6b42df02e2"></script>
+<script src="assets/i18n.js?v=040ddfd664" data-dict="en-taiwan" data-dv="b8c9315adc"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
@@ -88,14 +88,15 @@
 </div>
 <aside><div class="side toc"><h3>本頁內容</h3><ul><li><a href="#lump">單筆投入 100 萬元</a></li><li><a href="#annual">逐年報酬</a></li><li><a href="#mdd">最大回撤</a></li><li><a href="#crises">大跌期間表現</a></li><li><a href="#method">計算方法與資料口徑</a></li></ul></div><div class="side"><h3>相關頁面</h3><ul><li><a href="dca.html#six">六種做法的定期定額比較</a></li><li><a href="research.html#crises">美股大幅修正期間（美元計）</a></li><li><a href="data.html">台股資料口徑</a></li></ul></div></aside>
 </div></div></div>
-<script src="assets/site.js?v=af5043c1e4"></script><script src="assets/data.js?v=969d80a426"></script><script src="assets/bt.js?v=ab9f4c282c"></script><script src="assets/bt-sat.js?v=ac94f89839"></script><script src="assets/bt-sat2.js?v=45e5bef40a"></script><script src="assets/bt-sat3.js?v=4cecd2fc7c"></script><script src="assets/period.js?v=f4affab552"></script><script src="assets/rebase.js?v=88b0c5385b"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/compare.js?v=3c2303e9e9"></script><script src="assets/charts.js?v=ef9c5581cc"></script>
+<script src="assets/site.js?v=af5043c1e4"></script><script src="assets/data.js?v=969d80a426"></script><script src="assets/bt.js?v=ab9f4c282c"></script><script src="assets/bt-sat.js?v=ac94f89839"></script><script src="assets/bt-sat2.js?v=45e5bef40a"></script><script src="assets/flag.js?v=7df4522fca"></script><script src="assets/period.js?v=bfadfa3e9b"></script><script src="assets/rebase.js?v=88b0c5385b"></script><script src="assets/liveq.js?v=33db80185a"></script><script src="assets/compare.js?v=3c2303e9e9"></script><script src="assets/charts.js?v=ef9c5581cc"></script>
 <script>
 (function(){
 'use strict';
 const S=window.SITE,f=BN.fmt,$=id=>document.getElementById(id),RB=BN.rebase,bt=BN.bt||null;
 const hasK=k=>!!(bt&&bt.T&&bt.T.eq&&bt.T.eq[k]&&bt.T.daily&&bt.T.daily[k]);
+const V3=!!BN.V3,MO='會員專屬';   // 旗艦模型（BNASDAQ-26113）的數字只給開通的會員看（assets/flag.js；2026-12-26）
 const HAS_SAT=hasK('sat');   // BNASDAQ-26111（專案規則 B.3）回測序列：assets/bt-sat.js
-const SATK=['sat','sat2','sat3'].filter(hasK);   // 加上 BNASDAQ-26112（B.4）：assets/bt-sat2.js、BNASDAQ-26113（B.5）：assets/bt-sat3.js
+const SATK=['sat','sat2','sat3'].filter(k=>hasK(k)&&(V3||k!=='sat3'));   // 加上 BNASDAQ-26112（B.4）：assets/bt-sat2.js、BNASDAQ-26113（B.5）：assets/bt-sat3.js
 const nm=Object.assign({},S.six.names,{fund:'BNASDAQ-26110',sat:'BNASDAQ-26111',sat2:'BNASDAQ-26112',sat3:'BNASDAQ-26113'}),col={save:'var(--s-save)',qqq:'var(--s-qqq)',tw:'var(--s-tw)',tsmc:'var(--s-tsmc)',qld:'var(--s-qld)',fund:'var(--s-fund)',sat:'var(--s-sat)',sat2:'var(--s-sat2)',sat3:'var(--s-sat3)'};
 const SHORT={save:'只存不投資',qqq:'QQQ',tw:'0050',tsmc:'台積電',qld:'QLD',fund:'BNASDAQ-26110',sat:'BNASDAQ-26111',sat2:'BNASDAQ-26112',sat3:'BNASDAQ-26113'};
 const ORDER=S.six.order.concat(SATK);
@@ -105,7 +106,7 @@ const DEF='2013-12',END=W[1],ENDM=+END.slice(5,7);
 const SIX=Object.assign({},S.six,{lump:Object.assign({},S.six.lump),cagr:Object.assign({},S.six.cagr),mdd13:Object.assign({},S.six.mdd13),need:Object.assign({},S.six.need)});
 let SAT_ANN=null,DIX=null;const SAT_ANNS={};
 function satCr(p,t,k){ // 大跌期間（美元日收盤，高點→低點）：與 26110 官方大跌報酬同一算法；k＝sat（26111）、sat2（26112）或 sat3（26113）
-  k=k||'sat';if(!hasK(k))return null;if(!DIX)DIX=new Map(bt.DD.map((d,i)=>[d,i]));const a=bt.T.daily[k],i=DIX.get(p),j=DIX.get(t);
+  k=k||'sat';if(!hasK(k)||SATK.indexOf(k)<0)return null;if(!DIX)DIX=new Map(bt.DD.map((d,i)=>[d,i]));const a=bt.T.daily[k],i=DIX.get(p),j=DIX.get(t);
   return (i==null||j==null||a[i]==null||a[j]==null)?null:a[j]/a[i]-1;}
 SATK.forEach(K=>{   // BNASDAQ-26111、26112、26113 同一算法
   const MI=new Map(bt.M.map((m,i)=>[m,i])),eq=bt.T.eq,usd=(k,a,b)=>eq[k][MI.get(b)]/eq[k][MI.get(a)];
@@ -137,7 +138,7 @@ const tag=a=>a.market==='US'?' <small class="muted">（美股，新台幣計）<
 function grid(){ // 本頁可選範圍（TWMIN～2026-09）的月份、月底交易日與美元月線
   if(GRID&&GRID.min===TWMIN)return GRID;
   const m=bt.monthly('fund',TWMIN);
-  GRID={min:TWMIN,months:m.months,dates:m.dates,idx:new Map(m.months.map((x,i)=>[x,i])),usd:{fund:m.values,qqq:bt.monthly('qqq',TWMIN).values,qld:bt.monthly('qld',TWMIN).values,sat:HAS_SAT?bt.monthly('sat',TWMIN).values:null,sat2:hasK('sat2')?bt.monthly('sat2',TWMIN).values:null,sat3:hasK('sat3')?bt.monthly('sat3',TWMIN).values:null}};
+  GRID={min:TWMIN,months:m.months,dates:m.dates,idx:new Map(m.months.map((x,i)=>[x,i])),usd:{fund:m.values,qqq:bt.monthly('qqq',TWMIN).values,qld:bt.monthly('qld',TWMIN).values,sat:HAS_SAT?bt.monthly('sat',TWMIN).values:null,sat2:hasK('sat2')?bt.monthly('sat2',TWMIN).values:null,sat3:V3&&hasK('sat3')?bt.monthly('sat3',TWMIN).values:null}};
   return GRID;
 }
 function twdUSD(arr){const G=grid();return G.months.map((ym,i)=>{const v=arr[i],r=FX&&FX[ym];return (v==null||r==null)?null:v*r;});}
@@ -252,6 +253,7 @@ function trend(Md){ // 走勢圖用：所有做法自起點起的新台幣月底
 }
 const yTicks=(xs,first)=>{const out=[];let last=null;const y0=+xs[0].slice(0,4),y1=+xs[xs.length-1].slice(0,4),st=(y1-y0)>12?3:(y1-y0)>6?2:1;xs.forEach((m,i)=>{const y=+m.slice(0,4);if(y!==last){last=y;if((y-y0)%st===0)out.push([i,String(y)]);}});return out;};
 const cpt2=v=>Math.abs(v)>=1e8?(+(v/1e8).toFixed(1)).toLocaleString('en-US')+' 億':Math.abs(v)>=1e4?(+(v/1e4).toFixed(0)).toLocaleString('en-US')+' 萬':Math.round(v).toLocaleString('en-US');
+const moRow=n=>V3?'':'<tr class="hl"><td class=l>'+sw(col.sat3)+nm.sat3+'</td>'+('<td>'+MO+'</td>').repeat(n)+'</tr>';   // 旗艦模型：沒開通的人看到「會員專屬」
 function draw(Md,U,late){
   const off=Md.official,s0=Md.start,rows=Md.rows,AD=Md.adds;
   setAll('[data-s0]',s0);setAll('[data-yrs]',Md.years.toFixed(1));setAll('[data-s1]',ymLabel(Md.E));
@@ -266,7 +268,7 @@ function draw(Md,U,late){
   $('p-lump').textContent=off?'自 '+W[0]+' 收盤各投入新台幣 100 萬元，持有至 '+END+' 收盤；股息再投入、全數換算為新台幣，美元部位以匯率 '+S.six.fx.start+' 換匯買進、'+S.six.fx.end+' 換回新台幣。'
     :'自 '+s0+' 收盤各投入新台幣 100 萬元，持有至 '+END+' 收盤（'+Md.years.toFixed(1)+' 年）；股息再投入、全數換算為新台幣，美元部位以 FRED 月底匯率換算（期初 '+fxf(Md.fx0)+'、期末 '+fxf(Md.fxEnd)+'），全部採月底資料。';
   $('t-lump').innerHTML='<div class="tblwrap"><table class="tbl"><caption>單筆投入新台幣 100 萬元：'+s0+'～'+END+(off?'':'（月底資料）')+'</caption><thead><tr><th class=l>做法</th><th>期末價值（新台幣）</th><th>年化報酬率</th></tr></thead><tbody>'+
-    L.map(r=>'<tr'+(isStrat(r.key)?' class="hl"':'')+'><td class=l>'+sw(r.color)+r.name+(r.note?' <small class="muted">（'+r.note+'）</small>':'')+'</td><td>'+f.big(r.lump)+'</td><td>'+pct1(r.cagr)+'</td></tr>').join('')+'</tbody></table></div>';
+    L.map(r=>'<tr'+(isStrat(r.key)?' class="hl"':'')+'><td class=l>'+sw(r.color)+r.name+(r.note?' <small class="muted">（'+r.note+'）</small>':'')+'</td><td>'+f.big(r.lump)+'</td><td>'+pct1(r.cagr)+'</td></tr>').join('')+moRow(2)+'</tbody></table></div>';
   const items=L.map(r=>({name:plain(r.name),value:r.lump,color:r.color,hl:isStrat(r.key)}));
   const TR=trend(Md);$('c-lump').innerHTML='';
   if(TR){BN.charts.line($('c-lump'),{title:'新台幣 100 萬元的資產成長走勢（對數刻度）',sub:s0+' 至 '+END+'，每月月底；新台幣、含息'+(off?'；走勢圖一律以月底資料繪製，期末值可能與下表官方預算值略有差異':''),x:TR.M,xTicks:yTicks(TR.M),xLabel:ym=>ymLabel(ym),log:true,yfmt:cpt2,tipfmt:f.big,padR:78,series:TR.S.map(x=>({name:x.name,short:x.short,values:x.v,color:x.color,dash:x.key==='save'?'5 4':null}))});}
@@ -290,17 +292,17 @@ function draw(Md,U,late){
   const M=rows.slice().sort((x,y)=>x.mdd.mdd-y.mdd.mdd);
   $('mdd-key').innerHTML=mddKey(Md);
   $('t-mdd').innerHTML='<div class="tblwrap"><table class="tbl"><caption>'+s0+' 起的最大回撤（'+(off?'日收盤':'月底收盤')+'、含息）</caption><thead><tr><th class=l>做法</th><th>最大回撤</th><th class=l>高點 → 低點</th><th>回本要漲</th></tr></thead><tbody>'+
-    M.map(r=>'<tr'+(isStrat(r.key)?' class="hl"':'')+'><td class=l>'+sw(r.color)+r.name+(r.note?' <small class="muted">（'+r.note+'）</small>':'')+'</td><td>'+mddTxt(r.mdd.mdd)+'</td><td class=l>'+(r.mdd.peak||'—')+' → '+(r.mdd.trough||'—')+'</td><td>'+(r.mdd.need!=null?r.mdd.need.toFixed(2):'1.00')+' 倍</td></tr>').join('')+'</tbody>'+
+    M.map(r=>'<tr'+(isStrat(r.key)?' class="hl"':'')+'><td class=l>'+sw(r.color)+r.name+(r.note?' <small class="muted">（'+r.note+'）</small>':'')+'</td><td>'+mddTxt(r.mdd.mdd)+'</td><td class=l>'+(r.mdd.peak||'—')+' → '+(r.mdd.trough||'—')+'</td><td>'+(r.mdd.need!=null?r.mdd.need.toFixed(2):'1.00')+' 倍</td></tr>').join('')+moRow(3)+'</tbody>'+
     (off?'':'<tfoot><tr><td colspan="4">月底資料算出的回撤通常比日資料淺；預設起點（'+W[0]+'）的官方數字以日收盤計。</td></tr></tfoot>')+'</table></div>';
   $('c-dd13').innerHTML='';
   if(TR){const dd=TR.S.filter(x=>x.key!=='save').map(x=>{let pk=null;return {name:x.name,color:x.color,values:x.v.map(v=>{if(v==null)return null;if(pk==null||v>pk)pk=v;return v/pk-1;})};});
     BN.charts.line($('c-dd13'),{title:'回撤水位走勢：距離前高還差多少（新台幣）',sub:s0+' 起，每月月底；0% 代表創新高，愈低代表跌得愈深'+(off?'；以月底資料繪製，通常比上表的日收盤口徑略淺':''),x:TR.M,xTicks:yTicks(TR.M),xLabel:ym=>ymLabel(ym),zero:true,yMax:0.02,yfmt:v=>(v*100).toFixed(0)+'%',tipfmt:v=>(v*100).toFixed(1)+'%',series:dd,noEndLabels:true});}
   // 大跌
-  const C=Md.crises,nc=11+AD.length;
+  const C=Md.crises,nc=(V3?11:10)+AD.length;
   setAll('[data-crh]',off?'後 '+C.length+' 次大跌中的 0050 與台積電':(C.length?'起點後 '+C.length+' 次大跌中的 0050 與台積電':'起點後未出現 QQQ 下跌 20% 以上的大跌'));
   $('cr-key').innerHTML=crKey(Md);
-  let c='<div class="tblwrap"><table class="tbl"><caption>'+(off?'後 '+C.length+' 次大跌':s0+' 起的大跌')+'期間報酬（QQQ 高點→低點，同一日曆區間）</caption><thead><tr><th class=l>大跌</th><th class=l>區間（QQQ 高點→低點）</th><th>BNASDAQ-26110</th><th>BNASDAQ-26111</th><th>BNASDAQ-26112</th><th>BNASDAQ-26113</th><th>QQQ</th><th>QLD</th><th>0050</th><th>台積電</th>'+AD.map(a=>'<th>'+a.label+'</th>').join('')+'<th>SHV 平均比重</th></tr></thead><tbody>';
-  C.forEach(cr=>{c+='<tr><td class=l>'+cr.name+'</td><td class=l>'+cr.peak+'→'+cr.trough+' <br><small class="muted">'+cr.days+' 個交易日</small></td>'+cell(cr.fund)+cell(cr.sat)+cell(cr.sat2)+cell(cr.sat3)+cell(cr.qqq)+cell(cr.qld)+cell(cr.tw)+cell(cr.tsmc)+cr.add.map(cell).join('')+'<td>'+Math.round(cr.shv*100)+'%</td></tr>';});
+  let c='<div class="tblwrap"><table class="tbl"><caption>'+(off?'後 '+C.length+' 次大跌':s0+' 起的大跌')+'期間報酬（QQQ 高點→低點，同一日曆區間）</caption><thead><tr><th class=l>大跌</th><th class=l>區間（QQQ 高點→低點）</th><th>BNASDAQ-26110</th><th>BNASDAQ-26111</th><th>BNASDAQ-26112</th>'+(V3?'<th>BNASDAQ-26113</th>':'')+'<th>QQQ</th><th>QLD</th><th>0050</th><th>台積電</th>'+AD.map(a=>'<th>'+a.label+'</th>').join('')+'<th>SHV 平均比重</th></tr></thead><tbody>';
+  C.forEach(cr=>{c+='<tr><td class=l>'+cr.name+'</td><td class=l>'+cr.peak+'→'+cr.trough+' <br><small class="muted">'+cr.days+' 個交易日</small></td>'+cell(cr.fund)+cell(cr.sat)+cell(cr.sat2)+(V3?cell(cr.sat3):'')+cell(cr.qqq)+cell(cr.qld)+cell(cr.tw)+cell(cr.tsmc)+cr.add.map(cell).join('')+'<td>'+Math.round(cr.shv*100)+'%</td></tr>';});
   if(!C.length)c+='<tr><td class=l colspan="'+nc+'">所選起點之後，QQQ 未出現自前高下跌 20% 以上的期間。</td></tr>';
   c+='</tbody><tfoot><tr><td colspan="'+nc+'">BNASDAQ-26110、BNASDAQ-26111、BNASDAQ-26112、BNASDAQ-26113、QQQ、QLD 以美元日收盤計；0050、台積電以新台幣、含息計，採證交所資料'+(AD.length?'；加入標的以新台幣、含息計，採 Yahoo Finance 還原收盤':'')+'。同一事件的報酬不隨回測起點改變。SHV 平均比重為 BNASDAQ-26110 在該期間持有 SHV 的平均資金比例。BNASDAQ-26111、BNASDAQ-26112、BNASDAQ-26113 的數字與 BNASDAQ-26110 同一套回測引擎、同一算法（美元日收盤，高點→低點）。</td></tr></tfoot></table></div>';
   $('t-cr').innerHTML=c;

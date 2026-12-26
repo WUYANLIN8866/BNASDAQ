@@ -5,7 +5,7 @@ const vm = require('vm'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), A = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const ctx = { console, URL, URLSearchParams, location: { search: '', href: 'http://x/index.html' }, history: { replaceState() { } }, document: { dispatchEvent() { }, getElementById() { return null; }, addEventListener() { } } };
 ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['assets/data.js', 'assets/bt.js', 'assets/bt-sat.js', 'assets/bt-sat30.js', 'assets/bt-sat2.js', 'assets/bt-sat2-30.js', 'assets/bt-sat3.js', 'assets/bt-sat3-30.js']) vm.runInContext(A(f), ctx);
+for (const f of ['assets/data.js', 'assets/bt.js', 'assets/bt-sat.js', 'assets/bt-sat30.js', 'assets/bt-sat2.js', 'assets/bt-sat2-30.js']) vm.runInContext(A(f), ctx);
 ctx.BT_LIVE = true; vm.runInContext(A('assets/period.js'), ctx);
 const B = ctx.BN.bt, END = B.END, e = END.slice(0, 7), t = +e.slice(0, 4) * 12 + +e.slice(5, 7) - 1 - 360;
 const s = Math.floor(t / 12) + '-' + String(t % 12 + 1).padStart(2, '0'), D = B.dca('fund', s), sw = (B.T.sw || {}).fund;
@@ -30,13 +30,12 @@ if (sw2) { set(/(id="ind-sw2">)[^<]*(<)/, sw2[0] + ' 次'); set(/(id="ind-sw2-s"
 const D3 = B.dca('sat2_30', s), sw3 = (B.T.sw || {}).sat2;
 HF('3', D3);
 if (sw3) { set(/(id="ind-sw3">)[^<]*(<)/, sw3[0] + ' 次'); set(/(id="ind-sw3-s">)[^<]*(<)/, 'BNASDAQ-26112 平均每年 ' + (sw3[0] / B.yrs('2000-05-31', END)).toFixed(2) + ' 次，皆為全進全出（不設半倉）'); }
-// BNASDAQ-26113：同一個 30 年起點（2000-03 前接 bt-sat3-30.js 延伸前段）
-const D4 = B.dca('sat3_30', s), sw4 = (B.T.sw || {}).sat3;
-HF('4', D4);
+// BNASDAQ-26113（旗艦）：網站上只有密文（2026-12-26，scripts/flagship.py），這裡讀不到、也不需要：靜態值一律「會員專屬」
+HF('4', null);
 // 2026-11-26 站主圈改：首頁「主要指標」旗艦模型這一欄與小字說明不公開，靜態值固定寫「會員專屬」、說明留空（開通的會員由首頁程式填入）
-if (sw4) { set(/(id="ind-sw4">)[^<]*(<)/, '會員專屬'); set(/(id="ind-sw4-s">)[\s\S]*?(<\/small>)/, ''); }
+{ set(/(id="ind-sw4">)[^<]*(<)/, '會員專屬'); set(/(id="ind-sw4-s">)[\s\S]*?(<\/small>)/, ''); }
 // 四個模型的區間：期末價值最小～最大；「倍起」＝最小的本金倍數
-const ES = [D, D2, D3, D4].sort((p, q) => p.end - q.end);
+const ES = [D, D2, D3].sort((p, q) => p.end - q.end);
 set(/(id="hero-lo">)[^<]*(<)/, (ES[0].end / 1e8).toFixed(1)); set(/(id="hero-hi">)[^<]*(<)/, (Math.max(D.end, D2.end, D3.end) / 1e8).toFixed(1));   // 2026-11-26 站主：區間上限＝不含旗艦模型（D4）的最高期末價值（開通旗艦模型的會員由首頁程式改成含旗艦的最高值） set(/(id="hero-lomult">)[^<]*(<)/, MX(ES[0]));
 if (h !== h0) fs.writeFileSync(path.join(ROOT, 'index.html'), h);
 console.log('首頁靜態數字：終點 ' + END + '｜' + big + '｜' + sub + (h !== h0 ? '（已更新）' : '（不需更新）'));

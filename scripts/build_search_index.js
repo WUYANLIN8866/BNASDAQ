@@ -11,6 +11,7 @@ const MAX = 1200;
   const b = await chromium.launch(process.env.BN_CHROME ? { executablePath: process.env.BN_CHROME } : {}), out = [];  // BN_CHROME：指定本機 Chrome（沙盒環境無法下載 Playwright 瀏覽器時用）
   for (const pg of PAGES) {
     const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); const errs = [];
+    await p.addInitScript(() => { try { localStorage.setItem('bn-lang:guest', 'zh'); } catch (e) { } });   // 訪客預設是英文；這支產生的是中文索引
     p.on('pageerror', e => errs.push(e.message));
     await p.goto(BASE + pg + '.html', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
     if (errs.length) throw new Error(pg + '.html 有錯誤：' + errs.join('；'));
