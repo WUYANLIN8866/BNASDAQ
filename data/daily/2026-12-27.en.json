@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-27",
  "session": "2026-12-24",
- "generated": "2026-12-26T19:02:16Z",
+ "generated": "2026-12-26T22:02:10Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": 0.5,
    "prev_week": 27826.76,
    "wk": 0.64,
-   "note": "(Taipei 12/27 00:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) U.S. early close on 12/24 (this site's mb.q, read 12/26 12:01 Taipei, quote unchanged, close same as previous edition (12/25 closed, 12/26 Saturday, no new close)): close 28,003.51 ÷ 12/23 close 27,865.04 − 1 = +0.50%; vs 12/18 close 27,826.76: 28,003.51 ÷ 27,826.76 − 1 = +0.64%."
+   "note": "(Taipei 12/27 06:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) US stocks closed early on 12/24 (this site's mb.q, read at Taipei 12/26 12:01, quote unchanged, close unchanged from before (12/25 holiday, 12/26 Saturday, no new close)): close 28,003.51÷12/23 close 27,865.04−1＝+0.50%; vs the 12/18 close 27,826.76: 28,003.51÷27,826.76−1＝+0.64%."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -0.9,
    "prev_week": 10194.41,
    "wk": -4.43,
-   "note": "(Taipei 12/27 00:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) U.S. early close on 12/24 (this site's mb.q, read 12/26 12:01 Taipei, quote unchanged, close same as previous edition (12/25 closed, 12/26 Saturday, no new close)): close 9,743.25 ÷ 12/23 close 9,831.27 − 1 = -0.90%; vs 12/18 close 10,194.41: 9,743.25 ÷ 10,194.41 − 1 = -4.43%."
+   "note": "(Taipei 12/27 06:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) US stocks closed early on 12/24 (this site's mb.q, read at Taipei 12/26 12:01, quote unchanged, close unchanged from before (12/25 holiday, 12/26 Saturday, no new close)): close 9,743.25÷12/23 close 9,831.27−1＝-0.90%; vs the 12/18 close 10,194.41: 9,743.25÷10,194.41−1＝-4.43%."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": 0.71,
    "prev_week": 7301.33,
    "wk": 1.78,
-   "note": "(Taipei 12/27 00:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) U.S. early close on 12/24 (this site's mb.q, read 12/26 12:01 Taipei, quote unchanged, close same as previous edition (12/25 closed, 12/26 Saturday, no new close)): close 7,430.93 ÷ 12/23 close 7,378.44 − 1 = +0.71%; vs 12/18 close 7,301.33: 7,430.93 ÷ 7,301.33 − 1 = +1.78%."
+   "note": "(Taipei 12/27 06:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) US stocks closed early on 12/24 (this site's mb.q, read at Taipei 12/26 12:01, quote unchanged, close unchanged from before (12/25 holiday, 12/26 Saturday, no new close)): close 7,430.93÷12/23 close 7,378.44−1＝+0.71%; vs the 12/18 close 7,301.33: 7,430.93÷7,301.33−1＝+1.78%."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": 0.86,
    "prev_week": 49574.63,
    "wk": 1.95,
-   "note": "(Taipei 12/27 00:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) U.S. early close on 12/24 (this site's mb.q, read 12/26 12:01 Taipei, quote unchanged, close same as previous edition (12/25 closed, 12/26 Saturday, no new close)): close 50,539.15 ÷ 12/23 close 50,106.46 − 1 = +0.86%; vs 12/18 close 49,574.63: 50,539.15 ÷ 49,574.63 − 1 = +1.95%."
+   "note": "(Taipei 12/27 06:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) US stocks closed early on 12/24 (this site's mb.q, read at Taipei 12/26 12:01, quote unchanged, close unchanged from before (12/25 holiday, 12/26 Saturday, no new close)): close 50,539.15÷12/23 close 50,106.46−1＝+0.86%; vs the 12/18 close 49,574.63: 50,539.15÷49,574.63−1＝+1.95%."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": 0.47,
    "prev_week": 2687.17,
    "wk": 0.53,
-   "note": "(Taipei 12/27 00:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) U.S. early close on 12/24 (this site's mb.q, read 12/26 12:01 Taipei, quote unchanged, close same as previous edition (12/25 closed, 12/26 Saturday, no new close)): close 2,701.40 ÷ 12/23 close 2,688.78 − 1 = +0.47%; vs 12/18 close 2,687.17: 2,701.40 ÷ 2,687.17 − 1 = +0.53%."
+   "note": "(Taipei 12/27 06:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) US stocks closed early on 12/24 (this site's mb.q, read at Taipei 12/26 12:01, quote unchanged, close unchanged from before (12/25 holiday, 12/26 Saturday, no new close)): close 2,701.40÷12/23 close 2,688.78−1＝+0.47%; vs the 12/18 close 2,687.17: 2,701.40÷2,687.17−1＝+0.53%."
   },
   {
    "key": "IXIC",
@@ -56,12 +56,12 @@
    "chg": 0.63,
    "prev_week": 24888.18,
    "wk": 1.2,
-   "note": "(Taipei 12/27 00:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) U.S. early close on 12/24 (this site's mb.q, read 12/26 12:01 Taipei, quote unchanged, close same as previous edition (12/25 closed, 12/26 Saturday, no new close)): close 25,187.15 ÷ 12/23 close 25,028.96 − 1 = +0.63%; vs 12/18 close 24,888.18: 25,187.15 ÷ 24,888.18 − 1 = +1.20%."
+   "note": "(Taipei 12/27 06:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) US stocks closed early on 12/24 (this site's mb.q, read at Taipei 12/26 12:01, quote unchanged, close unchanged from before (12/25 holiday, 12/26 Saturday, no new close)): close 25,187.15÷12/23 close 25,028.96−1＝+0.63%; vs the 12/18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%."
   }
  ],
  "headline": "早上版：Morning edition: U.S. 12/24 early close, all six indexes within ±2% (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); 12/25 closed, 12/26 Saturday, 12/27 Sunday, no new close and no pre-market; chip controls, 2027 Wall Street forecasts and the halted SoftBank SB Energy IPO are the main headlines",
  "summary": [
-  "Morning edition (Taipei 12/27 03:01): this site's us.json (read 03:01) still shows session 12/24, state=closed, no new close; on Sunday 12/27 major global stock markets are closed, and the next US trading day is 12/28 (Monday). Previous edition: \"Morning edition (Taipei 12/27 00:01): this site's us.json (read 00:01) session 12/24, state=...\" content is kept in events.",
+  "Morning edition (Taipei 12/27 06:01): this site's us.json (read at 06:01) still shows session 12/24 and state＝closed, with no new close; major global stock markets are closed on Sunday 12/27, and the next US trading day is Monday 12/28. New headline-only items are in the first events group. Previous edition: Previous edition: Morning edition (Taipei 12/27 03:01): this site's us.json (read 03:01) still shows session 12/24, state=closed, no new close; on Sunday 12/27 major global stock markets are closed, and the next US trading day is 12/28 (Monday). Previous edition: \"Morning…",
   "Evening edition additions (headline only, body unread): Yahoo Finance Taiwan (12/26 16:40) says a remark by Trump rescued semiconductors and Nvidia led a chip rebound; which day and how much were not read. Goldman Sachs (Anue 12/26 16:48) forecasts memory chip prices may fall cyclically in 2028, and the headline says Q4 may be down 15% year over year; the basis was not read. Previous edition: Afternoon edition additions (headlines only, body unread): Anue (12/26 10:10) says Trump is expected to sign chip export controls, raising worries about rare-earth retaliation; MP Materials and USA Rare Earth shares rebounded. UDN (12/26 10:18) says US stocks rallied into Christmas while semiconductor stocks fell, with the Fed minutes in focus next week. FTV (10:32) says the chip ban hit tech stocks yet US stocks rose. Sun Media (10:36) says year-end volatility is rising and the three major indexes are about 10% off their highs; figures not read.",
   "Evening edition additions (headline): CMoney (12/26 17:17) says BofA expects the S&P 500 may fall first and rise later in 2027, with the 10-year Treasury yield reaching 5.6%; Anue (15:30) says a 146-page JPMorgan report details the 2027 US stock outlook. Body and forecast basis were not read, so no further figures are cited. Anue (17:10) says US grey-market trading dipped slightly over the Christmas holiday with Coinbase alone sliding; which market and how much were not read. Previous edition: Afternoon edition 15:02 added (headline only, body unread): Anue (12/26 14:10) reports SoftBank's SB Energy IPO is suspended indefinitely and OpenAI's $500 billion Stargate data center faces a financing crisis.",
   "④ Commodities and FX carried over from this site's quotes: US dollar index 106.064 (-0.29%), USD/TWD 32.987 (-0.2%), 10-year yield 5.028%, gold 3,646.7 (+0.78%), WTI 80.93 (-0.44%). Bitcoin 49,353.65 vs previous close 46,998.785, +5.01% (this site's mb.q, quote at 12/25 09:07). TAIEX is still the 12/24 close of 38,040.02 (+2.06%). No usable same-day source for 12/25 Asian markets or foreign investor net buying/selling was found; not estimated.",
@@ -268,7 +268,7 @@
  "big_move": {
   "threshold": 2,
   "triggered": false,
-  "intro": "Morning edition (Taipei 12/27 00:01): in the U.S. early close on 12/24 all six indexes moved within ±2%, so no big-move causes are listed; 12/25 closed, 12/26 Saturday, 12/27 Sunday, no pre-market or intraday session, big_move.live does not apply.",
+  "intro": "Morning edition (Taipei 12/27 06:01): US stocks closed early on 12/24 and all six indices moved within ±2% for the day, so no big-move causes are listed; Sunday 12/27 has no pre-market or intraday session, so big_move.live does not apply.",
   "causes": []
  },
  "weekly": {
@@ -418,6 +418,35 @@
   "text": "Morning edition (Taipei 12/26 00:10): the weekly tables carry over the 12/24 close (this site's mb.q, read Taipei 12/26 00:01); 12/25 holiday and 12/26 Saturday, no new close."
  },
  "events": [
+  {
+   "cat": "Morning edition (Taipei 12/27 06:01) additions (all headline only, body unread)",
+   "items": [
+    "This site's us.json and tw.json (read at Taipei 12/27 06:01): US session is still 12/24 with state＝closed and no new close; Sunday 12/27 has no pre-market or intraday trading, and the next US trading day is Monday 12/28. US Dollar Index 106.064, USD/TWD 32.987 and the 10-year yield 5.028% are all old 12/25 quotes.",
+    "Wen Wei Po (12/27 04:29, headline only): Christmas rally kicks off, US stocks rose across the board last week, and US chip export controls may escalate. Commercial Times (04:10, headline only): US stocks jingle, Christmas rally looks hopeful. Sing Tao (03:00, headline only): Wall Street expects US stocks to keep rising next year, S&P 500 most optimistic at 9000. Body and forecast basis unread, no other figures cited.",
+    "CMoney (12/27 03:52, headline only): gold ETF GLD fell the most in thirteen years, then Wall Street turned bullish, targeting 4500 dollars in 2027. Body unread.",
+    "UDN (12/27 02:24, headline only): eight of the ten largest US banks have fallen into bear markets, and cyber threats are named the biggest risk to financial markets. Body unread.",
+    "CNBC (12/27 04:05, headline only): Russia pounds Kyiv with missiles shortly after the first Christmas ceasefire ends. CNBC (01:15, headline only): a US Navy warship was spotted off Cuba as fears of a strike grow. Body unread."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "mkt",
+     "tech"
+    ],
+    [
+     "mkt"
+    ],
+    [
+     "mkt",
+     "pol"
+    ],
+    [
+     "geo"
+    ]
+   ]
+  },
   {
    "cat": "Morning edition (Taipei 12/27 03:01) additions (headline only, body unread)",
    "items": [
@@ -602,7 +631,7 @@
     "cap": "About 4.92 trillion (carried over from the previous edition, estimated)",
     "px": "345.67",
     "wk": "+0.95%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
     "impact": "If the EU fine stands it is a one-off cost; no new operating news.",
     "win": [
      "AAPL"
@@ -621,7 +650,7 @@
     "cap": "About 3.04 trillion (carried over from the previous edition, estimated)",
     "px": "141.83",
     "wk": "+0.72%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: Anue (10:14, headline): ARKK cuts its Nvidia stake by nearly half.",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: Anue (10:14, headline): ARKK cuts its Nvidia stake by nearly half.",
     "impact": "The export-control bill awaits signature and a headline says the rating was cut to AA-; export compliance and oversight are risks, and the revenue impact was not read in any article body.",
     "win": [
      "NVDA",
@@ -642,7 +671,7 @@
     "cap": "About 3.35 trillion (carried over from the previous edition, estimated)",
     "px": "292.91",
     "wk": "+1.21%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
     "impact": "No new operating news.",
     "win": [
      "GOOGL"
@@ -660,7 +689,7 @@
     "cap": "About 3.25 trillion (carried over from the previous edition, estimated)",
     "px": "466.63",
     "wk": "+1.40%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
     "impact": "No new operating news.",
     "win": [
      "—"
@@ -679,7 +708,7 @@
     "cap": "About 2.79 trillion (carried over from the previous edition, estimated)",
     "px": "274.21",
     "wk": "+0.35%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: Reportedly Amazon is in talks to let OpenAI and Meta agents shop in its store (headline, 08:24).",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: Reportedly Amazon is in talks to let OpenAI and Meta agents shop in its store (headline, 08:24).",
     "impact": "If the bill passes, delivery costs in New York City may rise (headline level, body unread).",
     "win": [
      "—"
@@ -698,7 +727,7 @@
     "cap": "About 1.74 trillion (carried over from the previous edition, estimated)",
     "px": "348.22",
     "wk": "-0.47%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: Anue (10:14, headline): ARKK adds nearly $20 million of TSMC ADR; Afternoon Mr. (Chinese-language outlet) (10:33, headline): price hikes of 5% to 10% rumored, unconfirmed.",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: Anue (10:14, headline): ARKK adds nearly $20 million of TSMC ADR; Afternoon Mr. (Chinese-language outlet) (10:33, headline): price hikes of 5% to 10% rumored, unconfirmed.",
     "impact": "Revenue up 63.5% year on year and AI demand still strong; foreign investors net sold for 4 straight days.",
     "win": [
      "TSM",
@@ -719,7 +748,7 @@
     "cap": "About 2.00 trillion (carried over from the previous edition, estimated)",
     "px": "155.15",
     "wk": "+0.15%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
     "impact": "Investment is large; power and environmental disputes remain unresolved.",
     "win": [
      "SPCX"
@@ -738,7 +767,7 @@
     "cap": "About 1.71 trillion (carried over from the previous edition, estimated)",
     "px": "26.30",
     "wk": "-0.23%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
     "impact": "Lower oil prices hurt revenue; no new company news.",
     "win": [
      "—"
@@ -758,7 +787,7 @@
     "cap": "About 1.45 trillion (carried over from the previous edition, estimated)",
     "px": "393.52",
     "wk": "-0.13%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: Tesla Cybercab barred from commercial passenger service, resale fine up to $50,000 (headline, 07:00).",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: Tesla Cybercab barred from commercial passenger service, resale fine up to $50,000 (headline, 07:00).",
     "impact": "No new operating news found.",
     "win": [
      "—"
@@ -777,7 +806,7 @@
     "cap": "About 1.64 trillion (carried over from the previous edition, estimated)",
     "px": "398.38",
     "wk": "-0.32%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: Mizuho report headline says ASIC shipments may overtake GPUs next year, with Broadcom the winner (08:34, headline).",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: Mizuho report headline says ASIC shipments may overtake GPUs next year, with Broadcom the winner (08:34, headline).",
     "impact": "No evidence of fewer AI chip orders; positive on balance for the AI infrastructure chain.",
     "win": [
      "AVGO"
@@ -796,7 +825,7 @@
     "cap": "About 1.69 trillion (carried over from the previous edition, estimated)",
     "px": "736.89",
     "wk": "+0.91%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: Dutch court orders Meta to stop selling smart glasses, fines up to 100,000 euros per day for violations (10:37, headline).",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: Dutch court orders Meta to stop selling smart glasses, fines up to 100,000 euros per day for violations (10:37, headline).",
     "impact": "EU regulation may raise compliance costs (headline level).",
     "win": [
      "—"
@@ -816,7 +845,7 @@
     "cap": "About 2.07 trillion (StockAnalysis, 12/18 close 155.07 × 13.37 billion shares)",
     "px": "157.05",
     "wk": "+2.71%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25. TradingView Anue flash (02:15, headline): Factset survey EPS estimate cut to 0.28, target price 150; BigGo (03:08, headline): 2026 revenue up 600%. Body unread.",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25. TradingView Anue flash (02:15, headline): Factset survey EPS estimate cut to 0.28, target price 150; BigGo (03:08, headline): 2026 revenue up 600%. Body unread.",
     "impact": "Paused data-center projects may delay compute supply (headline level, body unread).",
     "win": [
      "—"
@@ -836,7 +865,7 @@
     "cap": "About 1.31 trillion (carried over from the previous edition, estimated)",
     "px": "1,350.55",
     "wk": "+1.61%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
     "impact": "No new operating news.",
     "win": [
      "LLY"
@@ -854,7 +883,7 @@
     "cap": "1.26 兆",
     "px": "585.34",
     "wk": "+0.23%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
     "impact": "No new operating news.",
     "win": [
      "BRK.B"
@@ -873,7 +902,7 @@
     "cap": "About 0.96 trillion (carried over from the previous edition, estimated)",
     "px": "124.71",
     "wk": "+1.10%",
-    "news": "Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
+    "news": "Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 00:01): 12/25 closed, 12/26 Saturday, 12/27 Sunday; no new company news found. Previous edition: U.S. markets closed on 12/25; no new company news found.",
     "impact": "No new operating news.",
     "win": [
      "WMT"
@@ -901,7 +930,7 @@
    "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json); no new close on 12/25."
   },
   "foreign": null,
-  "asof": "2026-12-26T19:02:16Z",
+  "asof": "2026-12-26T22:02:10Z",
   "data": {
    "dxy": {
     "v": 106.064,
@@ -1192,6 +1221,14 @@
   {
    "t": "This site's live snapshot us.json (read at 12:01 Taipei Dec 25)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+  },
+  {
+   "t": "Wen Wei Po: Christmas rally kicks off (headline only, 12/27 04:29)",
+   "u": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1jNGxoQnU1T2Z2STZ5c05VZ1o3UW5NajlYbk9wdFBOTkhkSlJlVzR4NFFDZHlFZkNudmFfUHdYSWZ1RG1nNjBWQmw3V3hBQTRrUGtUM0R0YVRsdjljazc4QlRmNl95TEo0RzlmOFNaZm9ackI4Y3Zv?oc=5"
+  },
+  {
+   "t": "CNBC live news (headline only, 12/27)",
+   "u": "https://www.cnbc.com/world/"
   }
  ],
  "lang": "en"
