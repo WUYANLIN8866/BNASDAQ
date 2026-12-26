@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-26",
  "session": "2026-12-24",
- "generated": "2026-12-25T22:02:23Z",
+ "generated": "2026-12-26T01:02:11Z",
  "indices": [
   {
    "key": "NDX",
@@ -419,6 +419,36 @@
  },
  "events": [
   {
+   "cat": "Morning edition (Taipei 12/26 09:01) additions (headlines only; body text not read)",
+   "items": [
+    "This site us.json (read 12/26 09:01 Taipei): session is still 12/24, state = closed; no new close on Saturday 12/26. Index and commodity quote times are all 12/25 Taipei, same as the 06:01 edition.",
+    "UDN (12/26 06:06, headline only): US-China trade truce extended, what it means for the US market outlook. Yahoo News (06:25, headline only): US stocks eye Fed minutes in the final week of the year; market sees 2 more hikes in 2027. Body text not read; no figures cited.",
+    "SUN MEDIA (12/26 06:54, headline only): US stocks up for a second straight week; China and Japan stocks both fell more than 0.6% in thin Christmas trading on Friday. Yahoo Finance (07:10, headline only): All three major US indexes closed the week higher; the January effect becomes a key gauge for the year.",
+    "Anue (12/26 07:11, headline only): Anthropic's new Opus 5.6 model cuts per-task cost by 88%. Body text not read; test conditions not found.",
+    "SUN MEDIA (12/26 07:12, headline only): Nvidia is 40% below its high; historical data shows only a 50% chance the stock rises after earnings. Body text not read."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "mkt",
+     "pol"
+    ],
+    [
+     "mkt"
+    ],
+    [
+     "tech",
+     "corp"
+    ],
+    [
+     "corp",
+     "mkt"
+    ]
+   ]
+  },
+  {
    "cat": "Morning edition (Taipei 12/26 06:01) new items (items marked \"headline only\" were read by headline only; body unread)",
    "items": [
     "This site's us.json (read at Taipei 12/26 06:01): session is still 12/24 and state = closed; Saturday 12/26 has no new close. US dollar index 106.064, gold 3,646.7, WTI crude 80.93; quote times are all Taipei 12/25, same as the 03:01 edition.",
@@ -663,7 +693,7 @@
     "cap": "About 3.04 trillion (carried over from the previous edition, estimated)",
     "px": "141.83",
     "wk": "+0.72%",
-    "news": "Morning edition (Taipei 12/26 06:01): US market closed on 12/25. Ming Pao (04:26, headline only), citing the New York Times: AMD may have become a back door for diverting Nvidia chips; mashdigi (03:12, headline only): Nvidia joined the Frontier Model Forum, and eight major AI companies set 2027 incident-reporting rules. Body unread. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. FTV News (19:10, headline only) citing the New York Times: about $2.5 billion of servers and controlled Nvidia chips over roughly 2 years allegedly flowed into China; NTDTV (19:32, headline only): Super Micro's board was reportedly warned early. Body text not read.",
+    "news": "Morning edition (Taipei 12/26 09:01): SUN MEDIA headline says Nvidia is 40% below its high and historically rises only 50% of the time after earnings; body text not read. Previous edition: Morning edition (Taipei 12/26 06:01): US market closed on 12/25. Ming Pao (04:26, headline only), citing the New York Times: AMD may have become a back door for diverting Nvidia chips; mashdigi (03:12, headline only): Nvidia joined the Frontier Model Forum, and eight major AI companies set 2027 incident-reporting rules. Body unread. Previous edition: Morning edition (Taipei 12/26 00:10): US stocks were closed on 12/25; no new company news found (outside the headline list). Previous edition: Evening edition (Taipei 12/25 21:05): US markets were closed on 12/25. FTV News (19:10, headline only) citing the New York Times: about $2.5 billion of servers and controlled Nvidia chips over roughly 2 years allegedly flowed into China; NTDTV (19:32, headline only): Super Micro's board was reportedly warned early. Body text not read.",
     "impact": "The export-control bill awaits signature and a headline says the rating was cut to AA-; export compliance and oversight are risks, and the revenue impact was not read in any article body.",
     "win": [
      "NVDA",
@@ -943,7 +973,7 @@
    "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json); no new close on 12/25."
   },
   "foreign": null,
-  "asof": "2026-12-25T22:02:23Z",
+  "asof": "2026-12-26T01:02:11Z",
   "data": {
    "dxy": {
     "v": 106.064,
@@ -1274,6 +1304,10 @@
   {
    "t": "Yahoo Finance: A century of US data, 90% of active funds underperform the market (12/26 04:10, headline only)",
    "u": "https://tw.stock.yahoo.com/"
+  },
+  {
+   "t": "This site news.json (read 12/26 07:44 Taipei): headlines from UDN, Yahoo, SUN MEDIA, Anue",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/news.json"
   }
  ],
  "lang": "en"
