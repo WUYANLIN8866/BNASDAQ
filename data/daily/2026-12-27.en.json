@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-27",
  "session": "2026-12-24",
- "generated": "2026-12-26T16:02:51Z",
+ "generated": "2026-12-26T19:02:16Z",
  "indices": [
   {
    "key": "NDX",
@@ -61,7 +61,7 @@
  ],
  "headline": "早上版：Morning edition: U.S. 12/24 early close, all six indexes within ±2% (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); 12/25 closed, 12/26 Saturday, 12/27 Sunday, no new close and no pre-market; chip controls, 2027 Wall Street forecasts and the halted SoftBank SB Energy IPO are the main headlines",
  "summary": [
-  "Morning edition (Taipei 12/27 00:01): this site's us.json (read 00:01) shows session 12/24, state=closed; index quote time is still before 12/25 03:15, no new close; the pre-market ETF estimate (mb.x) timestamps are also old and do not apply. U.S., Taiwan and European markets are closed on Sunday 12/27; the next U.S. trading day is Monday 12/28. This site's news list (updated 12/26 23:10) added only one Nvidia headline, with no new close or pre-market figures.",
+  "Morning edition (Taipei 12/27 03:01): this site's us.json (read 03:01) still shows session 12/24, state=closed, no new close; on Sunday 12/27 major global stock markets are closed, and the next US trading day is 12/28 (Monday). Previous edition: \"Morning edition (Taipei 12/27 00:01): this site's us.json (read 00:01) session 12/24, state=...\" content is kept in events.",
   "Evening edition additions (headline only, body unread): Yahoo Finance Taiwan (12/26 16:40) says a remark by Trump rescued semiconductors and Nvidia led a chip rebound; which day and how much were not read. Goldman Sachs (Anue 12/26 16:48) forecasts memory chip prices may fall cyclically in 2028, and the headline says Q4 may be down 15% year over year; the basis was not read. Previous edition: Afternoon edition additions (headlines only, body unread): Anue (12/26 10:10) says Trump is expected to sign chip export controls, raising worries about rare-earth retaliation; MP Materials and USA Rare Earth shares rebounded. UDN (12/26 10:18) says US stocks rallied into Christmas while semiconductor stocks fell, with the Fed minutes in focus next week. FTV (10:32) says the chip ban hit tech stocks yet US stocks rose. Sun Media (10:36) says year-end volatility is rising and the three major indexes are about 10% off their highs; figures not read.",
   "Evening edition additions (headline): CMoney (12/26 17:17) says BofA expects the S&P 500 may fall first and rise later in 2027, with the 10-year Treasury yield reaching 5.6%; Anue (15:30) says a 146-page JPMorgan report details the 2027 US stock outlook. Body and forecast basis were not read, so no further figures are cited. Anue (17:10) says US grey-market trading dipped slightly over the Christmas holiday with Coinbase alone sliding; which market and how much were not read. Previous edition: Afternoon edition 15:02 added (headline only, body unread): Anue (12/26 14:10) reports SoftBank's SB Energy IPO is suspended indefinitely and OpenAI's $500 billion Stargate data center faces a financing crisis.",
   "④ Commodities and FX carried over from this site's quotes: US dollar index 106.064 (-0.29%), USD/TWD 32.987 (-0.2%), 10-year yield 5.028%, gold 3,646.7 (+0.78%), WTI 80.93 (-0.44%). Bitcoin 49,353.65 vs previous close 46,998.785, +5.01% (this site's mb.q, quote at 12/25 09:07). TAIEX is still the 12/24 close of 38,040.02 (+2.06%). No usable same-day source for 12/25 Asian markets or foreign investor net buying/selling was found; not estimated.",
@@ -418,6 +418,35 @@
   "text": "Morning edition (Taipei 12/26 00:10): the weekly tables carry over the 12/24 close (this site's mb.q, read Taipei 12/26 00:01); 12/25 holiday and 12/26 Saturday, no new close."
  },
  "events": [
+  {
+   "cat": "Morning edition (Taipei 12/27 03:01) additions (headline only, body unread)",
+   "items": [
+    "This site's us.json and tw.json (Taipei 12/27 03:01 read): US session 12/24, state=closed, index quote times are still before 12/25 03:15; no premarket or intraday on Sunday 12/27. Dollar index 106.064, USD/TWD 32.987, 10-year yield 5.028%, all old quotes.",
+    "UDN (12/27 01:33, headline): AI-assisted cyberattacks raise security concerns, named the top risk for US stocks next year. SUN Media (00:18, headline): if a bear market arrives, foreign media analyze how to avoid panic selling. Body and risk ranking unread.",
+    "Anue Haoyou (12/27 00:15, headline): NAND plunges 59%; (00:09, headline) Nvidia GPU market hit by a supply shock. Basis and period of the drop and details of the shock unread.",
+    "CNBC (12/27 01:42, headline): Russia pounds Kyiv with missiles shortly after the Christmas ceasefire ends; (01:15) U.S. Navy warship spotted off Cuba as fears of a strike grow. Body unread.",
+    "Search for 12/27 early-morning closes and futures figures: no usable source newer than 12/26 found, no estimate made."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "mkt",
+     "tech"
+    ],
+    [
+     "tech",
+     "corp"
+    ],
+    [
+     "geo"
+    ],
+    [
+     "mkt"
+    ]
+   ]
+  },
   {
    "cat": "Morning edition (Taipei 12/27 00:01) new items (headline only, body unread)",
    "items": [
@@ -872,7 +901,7 @@
    "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json); no new close on 12/25."
   },
   "foreign": null,
-  "asof": "2026-12-26T16:02:51Z",
+  "asof": "2026-12-26T19:02:16Z",
   "data": {
    "dxy": {
     "v": 106.064,
