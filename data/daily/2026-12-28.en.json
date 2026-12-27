@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-28",
  "session": "2026-12-24",
- "generated": "2026-12-27T19:02:45Z",
+ "generated": "2026-12-27T22:02:22Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": 0.5,
    "prev_week": 27826.76,
    "wk": 0.64,
-   "note": "(Taipei 12/28 03:01, re-read from this site's mb.q; quote same as previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 early US close: close 28,003.51 ÷ 12/23 close 27,865.04 −1 = +0.50%; vs 12/18 close 27,826.76: 28,003.51 ÷ 27,826.76 −1 = +0.64%."
+   "note": "(Taipei 12/28 06:01, this site's mb.q re-read; quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 US early close: close 28,003.51÷12/23 close 27,865.04−1＝+0.50%; vs 12/18 close 27,826.76: 28,003.51÷27,826.76−1＝+0.64%."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -0.9,
    "prev_week": 10194.41,
    "wk": -4.43,
-   "note": "(Taipei 12/28 03:01, re-read from this site's mb.q; quote same as previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 early US close: close 9,743.25 ÷ 12/23 close 9,831.27 −1 = -0.90%; vs 12/18 close 10,194.41: 9,743.25 ÷ 10,194.41 −1 = -4.43%."
+   "note": "(Taipei 12/28 06:01, this site's mb.q re-read; quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 US early close: close 9,743.25÷12/23 close 9,831.27−1＝-0.90%; vs 12/18 close 10,194.41: 9,743.25÷10,194.41−1＝-4.43%."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": 0.71,
    "prev_week": 7301.33,
    "wk": 1.78,
-   "note": "(Taipei 12/28 03:01, re-read from this site's mb.q; quote same as previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 early US close: close 7,430.93 ÷ 12/23 close 7,378.44 −1 = +0.71%; vs 12/18 close 7,301.33: 7,430.93 ÷ 7,301.33 −1 = +1.78%."
+   "note": "(Taipei 12/28 06:01, this site's mb.q re-read; quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 US early close: close 7,430.93÷12/23 close 7,378.44−1＝+0.71%; vs 12/18 close 7,301.33: 7,430.93÷7,301.33−1＝+1.78%."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": 0.86,
    "prev_week": 49574.63,
    "wk": 1.95,
-   "note": "(Taipei 12/28 03:01, re-read from this site's mb.q; quote same as previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 early US close: close 50,539.15 ÷ 12/23 close 50,106.46 −1 = +0.86%; vs 12/18 close 49,574.63: 50,539.15 ÷ 49,574.63 −1 = +1.95%."
+   "note": "(Taipei 12/28 06:01, this site's mb.q re-read; quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 US early close: close 50,539.15÷12/23 close 50,106.46−1＝+0.86%; vs 12/18 close 49,574.63: 50,539.15÷49,574.63−1＝+1.95%."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": 0.47,
    "prev_week": 2687.17,
    "wk": 0.53,
-   "note": "(Taipei 12/28 03:01, re-read from this site's mb.q; quote same as previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 early US close: close 2,701.40 ÷ 12/23 close 2,688.78 −1 = +0.47%; vs 12/18 close 2,687.17: 2,701.40 ÷ 2,687.17 −1 = +0.53%."
+   "note": "(Taipei 12/28 06:01, this site's mb.q re-read; quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 US early close: close 2,701.40÷12/23 close 2,688.78−1＝+0.47%; vs 12/18 close 2,687.17: 2,701.40÷2,687.17−1＝+0.53%."
   },
   {
    "key": "IXIC",
@@ -56,15 +56,15 @@
    "chg": 0.63,
    "prev_week": 24888.18,
    "wk": 1.2,
-   "note": "(Taipei 12/28 03:01, re-read from this site's mb.q; quote same as previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 early US close: close 25,187.15 ÷ 12/23 close 25,028.96 −1 = +0.63%; vs 12/18 close 24,888.18: 25,187.15 ÷ 24,888.18 −1 = +1.20%."
+   "note": "(Taipei 12/28 06:01, this site's mb.q re-read; quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 US early close: close 25,187.15÷12/23 close 25,028.96−1＝+0.63%; vs 12/18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%."
   }
  ],
- "headline": "早上版：All six US indices closed within ±2% on the 12/24 early close (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); no new close on Sunday, and ahead of the 12/28 (Monday) US open the focus is the Fed minutes and the chip export control bill (headline only)",
+ "headline": "早上版：Morning edition: all six US indexes within ±2% on the 12/24 early close (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); no new close on Sunday; ahead of the US open on Monday 12/28 the focus is the Fed minutes and the chip export control bill; new headlines: Google restricts Gemini cryptography research, Israel strikes eastern Lebanon (headline only)",
  "summary": [
-  "① US market status: Morning edition (Taipei 12/28 03:01), read from this site's us.json, tw.json and news.json. The US session is still 12/24 and state = closed; 12/25 holiday, 12/26 Saturday, 12/27 Sunday, so no new close. Taipei 03:01 is 14:01 US Eastern on 12/27; there is no pre-market or regular session on Sunday. The next trading day is Monday 12/28 US Eastern, opening at 22:30 Taipei time.",
+  "①US market status: Morning edition (Taipei 12/28 06:01), read from this site's us.json, tw.json, news.json. The US session is still 12/24, state＝closed; 12/25 holiday, 12/26 Saturday, 12/27 Sunday, no new close. Taipei 06:01 is 17:01 on 12/27 US Eastern; no premarket or regular session on Sunday. The next trading day is Monday 12/28 US Eastern, opening at 22:30 Taipei time.",
   "②Index table: all six indexes carry over the 12/24 early close, same as the previous edition (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%), all within ±2%.",
-  "③ New items (headline only, body unread): Economic Daily News (Taipei 12/28 01:58) says US value stocks still have a case next year; Sun Media (00:53) says the year-end US rebound looks fragile with inflation high; CMoney (00:16) says Nvidia faces a chip-ban test, the Dow gained nearly 2% on the week and money is rotating to non-tech stocks; Cnyes Hao (12/27 23:07) says the big short Michael Burry bought Broadcom and says Nvidia's dominance is fading; CMoney (00:29) says US stocks all closed higher over the holiday while the semiconductor index alone closed lower. Headlines from the previous edition still apply.",
-  "④ Commodities and FX use this site's quotes (last quotes before Taipei 12/25; numbers unchanged on the 03:01 re-read): Dollar index 106.064 (-0.29%), USD/TWD 32.987 (-0.2%), 10-year yield 5.028%, gold 3,646.7 (+0.78%), WTI crude 80.93 (-0.44%).",
+  "③New news (all headline only, body unread): Economic Daily News (Taipei 12/28 01:58) says US value stocks still have a case next year; Sun Media (00:53) says the year-end US rebound is fragile with inflation stubbornly high; CMoney (00:16) says Nvidia faces a chip ban test, the Dow rose nearly 2% on the week and money is rotating into non-tech stocks; Anue Hao (12/27 23:07) says big short Michael Burry bought Broadcom and says Nvidia's dominance is fading; CMoney (00:29) says US stocks all closed higher over the holiday while the PHLX Semiconductor index alone closed lower. The previous edition's headlines still apply. New at 06:01 (headline only): Cash Gather (Taipei 12/28 04:18) says Claude's restriction on research use sparked debate and Nvidia responded; China Times (04:10) says Nvidia's HBM demand share is estimated to fall to 43% next year; Business Insider Taiwan (03:34) says Google restricts Gemini cryptography research; CNBC (03:33) says Israel struck eastern Lebanon after killing a Hezbollah military commander. Body unread.",
+  "④Commodities and FX use this site's quotes (last quotes before Taipei 12/25; numbers unchanged on the 06:01 re-read): US dollar index 106.064 (-0.29%), USD/TWD 32.987 (-0.2%), 10-year Treasury yield 5.028%, gold 3,646.7 (+0.78%), WTI crude 80.93 (-0.44%).",
   "⑤What to watch: the US open and the PHLX Semiconductor index from the morning of 12/28 US Eastern, the release time of the Fed minutes, and whether the chip export control bill is signed. These rest on headlines only; no official calendar body was read, so follow official announcements for times."
  ],
  "week_path": {
@@ -418,6 +418,36 @@
   "text": "Morning edition (Taipei 12/26 00:10): the weekly tables carry over the 12/24 close (this site's mb.q, read Taipei 12/26 00:01); 12/25 holiday and 12/26 Saturday, no new close."
  },
  "events": [
+  {
+   "cat": "Morning edition (Taipei 12/28 06:01) additions (all headline only, body unread)",
+   "items": [
+    "This site's us.json, tw.json, news.json (read Taipei 12/28 06:01; news.json fetched 05:10): US session is still 12/24, state＝closed; the six index quotes in mb.q are the same as the previous edition, no new close.",
+    "Cash Gather (Taipei 12/28 04:18, headline): Claude's restriction on research use sparks debate, NVIDIA fires back, Elon Musk agrees. China Times (04:10, headline): Nvidia's HBM demand share estimated to fall to 43% next year. UDN (04:00, headline): Chinese AI such as DeepSeek accelerates the shift to Huawei chips, reducing reliance on Nvidia. Body unread.",
+    "Business Insider Taiwan (Taipei 12/28 03:34, headline): Google restricts Gemini cryptography research, joining Anthropic and OpenAI. Futunn (05:06, headline): Google Gemini restricts cryptography research. Body unread.",
+    "CNBC (Taipei 12/28 03:33, headline): Israel launches a wave of strikes on eastern Lebanon after killing a Hezbollah military commander. CNBC (12/27 21:42, headline): Iran's atomic energy chief says nuclear activities are 'stronger than before'. Body unread.",
+    "CNBC Investing Club (Taipei 12/27 22:17, headline): Santa Claus rally hopes collide with chip export concerns. MarketWatch (12/28 02:29, headline): the author says the stock market hasn't bottomed yet but is buying anyway. Body unread."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "tech",
+     "mkt"
+    ],
+    [
+     "tech"
+    ],
+    [
+     "geo",
+     "pol"
+    ],
+    [
+     "mkt",
+     "trade"
+    ]
+   ]
+  },
   {
    "cat": "Morning edition (Taipei 12/28 03:01) additions (headline only, body unread)",
    "items": [
@@ -866,7 +896,7 @@
    "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json); no new close on 12/25."
   },
   "foreign": null,
-  "asof": "2026-12-27T19:02:45Z",
+  "asof": "2026-12-27T22:02:22Z",
   "data": {
    "dxy": {
     "v": 106.064,
@@ -1074,6 +1104,14 @@
   ]
  },
  "sources": [
+  {
+   "t": "This site's live snapshot us.json, tw.json, news.json (read Taipei 12/28 06:01; news.json fetched 05:10)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+  },
+  {
+   "t": "CNBC: Israel strikes eastern Lebanon (headline, Taipei 12/28 03:33)",
+   "u": "https://www.cnbc.com/2026/12/27/israeli-military-kills-hezbollah-commander-group-says.html"
+  },
   {
    "t": "This site's live snapshots us.json / tw.json / news.json (read Taipei 12/28 03:01)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
