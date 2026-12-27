@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-27",
  "session": "2026-12-24",
- "generated": "2026-12-26T22:02:10Z",
+ "generated": "2026-12-27T01:02:12Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": 0.5,
    "prev_week": 27826.76,
    "wk": 0.64,
-   "note": "(Taipei 12/27 06:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) US stocks closed early on 12/24 (this site's mb.q, read at Taipei 12/26 12:01, quote unchanged, close unchanged from before (12/25 holiday, 12/26 Saturday, no new close)): close 28,003.51÷12/23 close 27,865.04−1＝+0.50%; vs the 12/18 close 27,826.76: 28,003.51÷27,826.76−1＝+0.64%."
+   "note": "(Read from this site's mb.q at 09:01 Taipei on 12/27; quote same as Previous edition, no new close) 12/24 US early close (mb.q, read 12:01 Taipei on 12/26; quote unchanged, close same as Previous edition (12/25 holiday, 12/26 Saturday, no new close)): close 28,003.51÷12/23 close 27,865.04−1＝+0.50%; vs 12/18 close 27,826.76: 28,003.51÷27,826.76−1＝+0.64%."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -0.9,
    "prev_week": 10194.41,
    "wk": -4.43,
-   "note": "(Taipei 12/27 06:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) US stocks closed early on 12/24 (this site's mb.q, read at Taipei 12/26 12:01, quote unchanged, close unchanged from before (12/25 holiday, 12/26 Saturday, no new close)): close 9,743.25÷12/23 close 9,831.27−1＝-0.90%; vs the 12/18 close 10,194.41: 9,743.25÷10,194.41−1＝-4.43%."
+   "note": "(Read from this site's mb.q at 09:01 Taipei on 12/27; quote same as Previous edition, no new close) 12/24 US early close (mb.q, read 12:01 Taipei on 12/26; quote unchanged, close same as Previous edition (12/25 holiday, 12/26 Saturday, no new close)): close 9,743.25÷12/23 close 9,831.27−1＝-0.90%; vs 12/18 close 10,194.41: 9,743.25÷10,194.41−1＝-4.43%."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": 0.71,
    "prev_week": 7301.33,
    "wk": 1.78,
-   "note": "(Taipei 12/27 06:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) US stocks closed early on 12/24 (this site's mb.q, read at Taipei 12/26 12:01, quote unchanged, close unchanged from before (12/25 holiday, 12/26 Saturday, no new close)): close 7,430.93÷12/23 close 7,378.44−1＝+0.71%; vs the 12/18 close 7,301.33: 7,430.93÷7,301.33−1＝+1.78%."
+   "note": "(Read from this site's mb.q at 09:01 Taipei on 12/27; quote same as Previous edition, no new close) 12/24 US early close (mb.q, read 12:01 Taipei on 12/26; quote unchanged, close same as Previous edition (12/25 holiday, 12/26 Saturday, no new close)): close 7,430.93÷12/23 close 7,378.44−1＝+0.71%; vs 12/18 close 7,301.33: 7,430.93÷7,301.33−1＝+1.78%."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": 0.86,
    "prev_week": 49574.63,
    "wk": 1.95,
-   "note": "(Taipei 12/27 06:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) US stocks closed early on 12/24 (this site's mb.q, read at Taipei 12/26 12:01, quote unchanged, close unchanged from before (12/25 holiday, 12/26 Saturday, no new close)): close 50,539.15÷12/23 close 50,106.46−1＝+0.86%; vs the 12/18 close 49,574.63: 50,539.15÷49,574.63−1＝+1.95%."
+   "note": "(Read from this site's mb.q at 09:01 Taipei on 12/27; quote same as Previous edition, no new close) 12/24 US early close (mb.q, read 12:01 Taipei on 12/26; quote unchanged, close same as Previous edition (12/25 holiday, 12/26 Saturday, no new close)): close 50,539.15÷12/23 close 50,106.46−1＝+0.86%; vs 12/18 close 49,574.63: 50,539.15÷49,574.63−1＝+1.95%."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": 0.47,
    "prev_week": 2687.17,
    "wk": 0.53,
-   "note": "(Taipei 12/27 06:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) US stocks closed early on 12/24 (this site's mb.q, read at Taipei 12/26 12:01, quote unchanged, close unchanged from before (12/25 holiday, 12/26 Saturday, no new close)): close 2,701.40÷12/23 close 2,688.78−1＝+0.47%; vs the 12/18 close 2,687.17: 2,701.40÷2,687.17−1＝+0.53%."
+   "note": "(Read from this site's mb.q at 09:01 Taipei on 12/27; quote same as Previous edition, no new close) 12/24 US early close (mb.q, read 12:01 Taipei on 12/26; quote unchanged, close same as Previous edition (12/25 holiday, 12/26 Saturday, no new close)): close 2,701.40÷12/23 close 2,688.78−1＝+0.47%; vs 12/18 close 2,687.17: 2,701.40÷2,687.17−1＝+0.53%."
   },
   {
    "key": "IXIC",
@@ -56,7 +56,7 @@
    "chg": 0.63,
    "prev_week": 24888.18,
    "wk": 1.2,
-   "note": "(Taipei 12/27 06:01, read from this site's mb.q; quote unchanged from the previous edition, no new close) US stocks closed early on 12/24 (this site's mb.q, read at Taipei 12/26 12:01, quote unchanged, close unchanged from before (12/25 holiday, 12/26 Saturday, no new close)): close 25,187.15÷12/23 close 25,028.96−1＝+0.63%; vs the 12/18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%."
+   "note": "(Read from this site's mb.q at 09:01 Taipei on 12/27; quote same as Previous edition, no new close) 12/24 US early close (mb.q, read 12:01 Taipei on 12/26; quote unchanged, close same as Previous edition (12/25 holiday, 12/26 Saturday, no new close)): close 25,187.15÷12/23 close 25,028.96−1＝+0.63%; vs 12/18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%."
   }
  ],
  "headline": "早上版：Morning edition: U.S. 12/24 early close, all six indexes within ±2% (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); 12/25 closed, 12/26 Saturday, 12/27 Sunday, no new close and no pre-market; chip controls, 2027 Wall Street forecasts and the halted SoftBank SB Energy IPO are the main headlines",
@@ -418,6 +418,31 @@
   "text": "Morning edition (Taipei 12/26 00:10): the weekly tables carry over the 12/24 close (this site's mb.q, read Taipei 12/26 00:01); 12/25 holiday and 12/26 Saturday, no new close."
  },
  "events": [
+  {
+   "cat": "Morning edition (12/27 09:01 Taipei) additions (headlines only, body unread)",
+   "items": [
+    "This site's us.json and tw.json (read 09:01 Taipei on 12/27): US session is still 12/24 with state＝closed, no new close; Sunday 12/27 has no pre-market or regular session, next US trading day is 12/28 (Monday). Dollar index, USD/TWD and the 10-year yield are still 12/25 quotes; the index table is the same as the Previous edition.",
+    "Anue (12/27 07:10, headline): AI compute landscape reshuffles; JPMorgan says Nvidia-linked share is only 28% and ASIC solutions total over 50%. Body unread, no other figures quoted.",
+    "Yahoo News (12/27 06:52, headline): US stocks enter the last trading week of the year, the start of 2027 may not be calm. Mirror Media (12/27 07:30, headline): after the AI stock rout a new dark horse emerges, 7 US cybersecurity ETFs all gained over 60%. Body unread.",
+    "Yahoo News (12/27 07:07, headline): TAIEX pre-market, PHLX Semiconductor turned negative late, TSMC futures down 17. The headline's date and content do not match this site's 12/24 close data, so it is recorded as a headline only, not as new market movement."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "tech",
+     "mkt"
+    ],
+    [
+     "mkt"
+    ],
+    [
+     "mkt",
+     "tech"
+    ]
+   ]
+  },
   {
    "cat": "Morning edition (Taipei 12/27 06:01) additions (all headline only, body unread)",
    "items": [
@@ -930,7 +955,7 @@
    "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json); no new close on 12/25."
   },
   "foreign": null,
-  "asof": "2026-12-26T22:02:10Z",
+  "asof": "2026-12-27T01:02:12Z",
   "data": {
    "dxy": {
     "v": 106.064,
@@ -1229,6 +1254,10 @@
   {
    "t": "CNBC live news (headline only, 12/27)",
    "u": "https://www.cnbc.com/world/"
+  },
+  {
+   "t": "Anue, Yahoo News and Mirror Media headlines (this site's news.json, read 09:01 Taipei on 12/27)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/news.json"
   }
  ],
  "lang": "en"
