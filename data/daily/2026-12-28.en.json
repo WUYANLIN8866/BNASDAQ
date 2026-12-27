@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-28",
  "session": "2026-12-24",
- "generated": "2026-12-27T16:02:29Z",
+ "generated": "2026-12-27T19:02:45Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": 0.5,
    "prev_week": 27826.76,
    "wk": 0.64,
-   "note": "(Taipei 12/28 00:01, read from this site's mb.q, quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 early close: close 28,003.51÷12/23 close 27,865.04−1＝+0.50%; vs 12/18 close 27,826.76: 28,003.51÷27,826.76−1＝+0.64%."
+   "note": "(Taipei 12/28 03:01, re-read from this site's mb.q; quote same as previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 early US close: close 28,003.51 ÷ 12/23 close 27,865.04 −1 = +0.50%; vs 12/18 close 27,826.76: 28,003.51 ÷ 27,826.76 −1 = +0.64%."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -0.9,
    "prev_week": 10194.41,
    "wk": -4.43,
-   "note": "(Taipei 12/28 00:01, read from this site's mb.q, quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 early close: close 9,743.25÷12/23 close 9,831.27−1＝-0.90%; vs 12/18 close 10,194.41: 9,743.25÷10,194.41−1＝-4.43%."
+   "note": "(Taipei 12/28 03:01, re-read from this site's mb.q; quote same as previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 early US close: close 9,743.25 ÷ 12/23 close 9,831.27 −1 = -0.90%; vs 12/18 close 10,194.41: 9,743.25 ÷ 10,194.41 −1 = -4.43%."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": 0.71,
    "prev_week": 7301.33,
    "wk": 1.78,
-   "note": "(Taipei 12/28 00:01, read from this site's mb.q, quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 early close: close 7,430.93÷12/23 close 7,378.44−1＝+0.71%; vs 12/18 close 7,301.33: 7,430.93÷7,301.33−1＝+1.78%."
+   "note": "(Taipei 12/28 03:01, re-read from this site's mb.q; quote same as previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 early US close: close 7,430.93 ÷ 12/23 close 7,378.44 −1 = +0.71%; vs 12/18 close 7,301.33: 7,430.93 ÷ 7,301.33 −1 = +1.78%."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": 0.86,
    "prev_week": 49574.63,
    "wk": 1.95,
-   "note": "(Taipei 12/28 00:01, read from this site's mb.q, quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 early close: close 50,539.15÷12/23 close 50,106.46−1＝+0.86%; vs 12/18 close 49,574.63: 50,539.15÷49,574.63−1＝+1.95%."
+   "note": "(Taipei 12/28 03:01, re-read from this site's mb.q; quote same as previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 early US close: close 50,539.15 ÷ 12/23 close 50,106.46 −1 = +0.86%; vs 12/18 close 49,574.63: 50,539.15 ÷ 49,574.63 −1 = +1.95%."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": 0.47,
    "prev_week": 2687.17,
    "wk": 0.53,
-   "note": "(Taipei 12/28 00:01, read from this site's mb.q, quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 early close: close 2,701.40÷12/23 close 2,688.78−1＝+0.47%; vs 12/18 close 2,687.17: 2,701.40÷2,687.17−1＝+0.53%."
+   "note": "(Taipei 12/28 03:01, re-read from this site's mb.q; quote same as previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 early US close: close 2,701.40 ÷ 12/23 close 2,688.78 −1 = +0.47%; vs 12/18 close 2,687.17: 2,701.40 ÷ 2,687.17 −1 = +0.53%."
   },
   {
    "key": "IXIC",
@@ -56,15 +56,15 @@
    "chg": 0.63,
    "prev_week": 24888.18,
    "wk": 1.2,
-   "note": "(Taipei 12/28 00:01, read from this site's mb.q, quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 early close: close 25,187.15÷12/23 close 25,028.96−1＝+0.63%; vs 12/18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%."
+   "note": "(Taipei 12/28 03:01, re-read from this site's mb.q; quote same as previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 early US close: close 25,187.15 ÷ 12/23 close 25,028.96 −1 = +0.63%; vs 12/18 close 24,888.18: 25,187.15 ÷ 24,888.18 −1 = +1.20%."
   }
  ],
- "headline": "早上版：All six US indexes were within ±2% at the 12/24 early close (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); US stocks open Monday 12/28, and the Fed minutes and whether the chip export control bill gets signed are this week's focus (headlines)",
+ "headline": "早上版：All six US indices closed within ±2% on the 12/24 early close (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); no new close on Sunday, and ahead of the 12/28 (Monday) US open the focus is the Fed minutes and the chip export control bill (headline only)",
  "summary": [
-  "①US market status: Morning edition (Taipei 12/28 00:01), read from this site's us.json, tw.json and news.json. The US session is still 12/24, state＝closed; 12/25 holiday, 12/26 Saturday, 12/27 Sunday, so there is no new close. Taipei 12/28 00:01 is 12/27 11:01 US Eastern, a Sunday with no pre-market or regular session. The next trading day is Monday 12/28 (US Eastern).",
+  "① US market status: Morning edition (Taipei 12/28 03:01), read from this site's us.json, tw.json and news.json. The US session is still 12/24 and state = closed; 12/25 holiday, 12/26 Saturday, 12/27 Sunday, so no new close. Taipei 03:01 is 14:01 US Eastern on 12/27; there is no pre-market or regular session on Sunday. The next trading day is Monday 12/28 US Eastern, opening at 22:30 Taipei time.",
   "②Index table: all six indexes carry over the 12/24 early close, same as the previous edition (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%), all within ±2%.",
-  "③New news (headline only, body unread): AASTOCKS (12/27 20:11) writes that next week is a 4-day trading week, with the Fed minutes, China PMI and the Trump chip bill still to come; FTV (22:03) writes that US stocks count down to year-end focused on the Fed minutes; CNBC (22:17) writes that Santa rally hopes collide with chip export concerns; cnyes (22:00) writes that financing for the world's largest data center has stopped.",
-  "④Commodities and FX carry over this site's quotes (last quotes before Taipei 12/25): Dollar Index 106.064 (-0.29%), USD/TWD 32.987 (-0.2%), 10-year yield 5.028%, gold 3,646.7 (+0.78%), WTI crude 80.93 (-0.44%).",
+  "③ New items (headline only, body unread): Economic Daily News (Taipei 12/28 01:58) says US value stocks still have a case next year; Sun Media (00:53) says the year-end US rebound looks fragile with inflation high; CMoney (00:16) says Nvidia faces a chip-ban test, the Dow gained nearly 2% on the week and money is rotating to non-tech stocks; Cnyes Hao (12/27 23:07) says the big short Michael Burry bought Broadcom and says Nvidia's dominance is fading; CMoney (00:29) says US stocks all closed higher over the holiday while the semiconductor index alone closed lower. Headlines from the previous edition still apply.",
+  "④ Commodities and FX use this site's quotes (last quotes before Taipei 12/25; numbers unchanged on the 03:01 re-read): Dollar index 106.064 (-0.29%), USD/TWD 32.987 (-0.2%), 10-year yield 5.028%, gold 3,646.7 (+0.78%), WTI crude 80.93 (-0.44%).",
   "⑤What to watch: the US open and the PHLX Semiconductor index from the morning of 12/28 US Eastern, the release time of the Fed minutes, and whether the chip export control bill is signed. These rest on headlines only; no official calendar body was read, so follow official announcements for times."
  ],
  "week_path": {
@@ -268,7 +268,7 @@
  "big_move": {
   "threshold": 2,
   "triggered": false,
-  "intro": "Morning edition (Taipei 12/28 00:01): at the 12/24 early close all six US indexes moved within ±2% on the day, so no big-move causes are listed; US stocks have not opened as of early 12/28, so big_move.live does not apply.",
+  "intro": "Morning edition (Taipei 12/28 03:01): On the 12/24 early close all six US indices moved within ±2% on the day, so no big-move causes are listed; US stocks have not opened in the early hours of 12/28, so big_move.live does not apply.",
   "causes": []
  },
  "weekly": {
@@ -419,6 +419,38 @@
  },
  "events": [
   {
+   "cat": "Morning edition (Taipei 12/28 03:01) additions (headline only, body unread)",
+   "items": [
+    "This site's us.json, tw.json, news.json (read Taipei 12/28 03:01; news.json fetched at 02:10): the US session is still 12/24 and state = closed; mb.q quotes are the same as the previous edition, no new close.",
+    "Economic Daily News (Taipei 12/28 01:58, headline): US value stocks still have a case next year. Economic Daily News (01:22, headline): Wall Street picks highlight stocks for 2027. Economic Daily News (23:51, headline): Wall Street expects mega cloud operators to lead the stock market next year. Body unread.",
+    "Sun Media (Taipei 12/28 00:53, headline): US financial week in review, year-end US rebound looks fragile with inflation high. Juicaiwang (01:28, headline): Barron's says US stocks are set for a satisfying finish and next year's leaders will come from a different group. Body unread.",
+    "CMoney (Taipei 12/28 00:16, headline): Nvidia faces a chip-ban test, the Dow gained nearly 2% on the week, money rotates to non-tech stocks. CMoney (00:29, headline): US stocks all closed higher over the holiday, semiconductor index alone lower, what to watch at Monday's Taiwan open. Body unread.",
+    "Cnyes Hao (Taipei 12/27 23:07, headline): the big short Michael Burry bought Broadcom, says Nvidia's dominance is fading. Cnyes Hao (23:48, headline): the hottest weekend topic is slowing Anthropic growth. Yahoo News (00:30, headline): the claim that the AI bubble bursts in 2027. Headlines only."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "mkt",
+     "tech"
+    ],
+    [
+     "mkt",
+     "pol"
+    ],
+    [
+     "tech",
+     "mkt",
+     "trade"
+    ],
+    [
+     "tech",
+     "mkt"
+    ]
+   ]
+  },
+  {
    "cat": "Morning edition (Taipei 12/28 00:01) new items (headline only, body unread)",
    "items": [
     "This site's us.json, tw.json, news.json (read at Taipei 12/28 00:01; news.json fetched 12/27 22:27): the US session is still 12/24, state＝closed; Sunday 12/27 had no pre-market or regular session, and the next US trading day is Monday 12/28. mb.q quotes are the same as the previous edition.",
@@ -554,7 +586,7 @@
     "cap": "About 3.04 trillion (carried over from the previous edition, estimated)",
     "px": "141.83",
     "wk": "+0.72%",
-    "news": "Morning edition (Taipei 12/28 00:01): Epoch Times (12/27 21:41, headline): Nvidia smuggling storm hits Taiwan, scholar says tighter US controls favor Taiwan; Commercial Times (21:36, headline): HBM demand diversifies, gradually reducing reliance on Nvidia. Body unread. Previous edition: Evening edition (Taipei 12/27 21:01): Jucai Net (12/27 20:08, headline) says Wall Street's 2027 buy call is an AI dark horse other than Nvidia; Yahoo News (17:44, headline) says Nvidia was reportedly targeted by drug traffickers who allegedly spent US$3.3 million bribing executives for chips. Body unread. Previous edition: Evening edition (Taipei 12/27 18:01): Anue (12/27 16:10, headline) says US AI chip export controls are hitting the Nvidia GPU market, with used inventory hard to sell; body unread.",
+    "news": "Morning edition (Taipei 12/28 03:01): CMoney (00:16, headline) says Nvidia faces a chip-ban test; body unread. Previous edition: Morning edition (Taipei 12/28 00:01): Epoch Times (12/27 21:41, headline): Nvidia smuggling storm hits Taiwan, scholar says tighter US controls favor Taiwan; Commercial Times (21:36, headline): HBM demand diversifies, gradually reducing reliance on Nvidia. Body unread. Previous edition: Evening edition (Taipei 12/27 21:01): Jucai Net (12/27 20:08, headline) says Wall Street's 2027 buy call is an AI dark horse other than Nvidia; Yahoo News (17:44, headline) says Nvidia was reportedly targeted by drug traffickers who allegedly spent US$3.3 million bribing executives for chips. Body unread. Previous edition: Evening edition (Taipei 12/27 18:01): Anue (12/27 16:10, headline) says US AI chip export controls are hitting the Nvidia GPU market, with used inventory hard to sell; body unread.",
     "impact": "The export-control bill awaits signature and a headline says the rating was cut to AA-; export compliance and oversight are risks, and the revenue impact was not read in any article body.",
     "win": [
      "NVDA",
@@ -710,7 +742,7 @@
     "cap": "About 1.64 trillion (carried over from the previous edition, estimated)",
     "px": "398.38",
     "wk": "-0.32%",
-    "news": "Morning edition (Taipei 12/28 00:01): Anue Money (12/27 22:13, headline): Broadcom CEO sold over $17 million of shares (weekly insider trading report). Body unread. Previous edition: Evening edition (Taipei 12/27 18:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found.",
+    "news": "Morning edition (Taipei 12/28 03:01): Cnyes Hao (12/27 23:07, headline) says the big short Michael Burry bought Broadcom and says Nvidia's dominance is fading; body unread. Previous edition: Morning edition (Taipei 12/28 00:01): Anue Money (12/27 22:13, headline): Broadcom CEO sold over $17 million of shares (weekly insider trading report). Body unread. Previous edition: Evening edition (Taipei 12/27 18:01): Sunday 12/27, no new company news found. Previous edition: Morning edition (Taipei 12/27 06:01): Sunday 12/27, no new company news found.",
     "impact": "No evidence of fewer AI chip orders; positive on balance for the AI infrastructure chain.",
     "win": [
      "AVGO"
@@ -834,7 +866,7 @@
    "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json); no new close on 12/25."
   },
   "foreign": null,
-  "asof": "2026-12-27T16:02:29Z",
+  "asof": "2026-12-27T19:02:45Z",
   "data": {
    "dxy": {
     "v": 106.064,
@@ -1043,6 +1075,10 @@
  },
  "sources": [
   {
+   "t": "This site's live snapshots us.json / tw.json / news.json (read Taipei 12/28 03:01)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+  },
+  {
    "t": "This site's live snapshots us.json / tw.json / news.json (Taipei 12/27 21:01)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
   },
@@ -1157,6 +1193,46 @@
   {
    "t": "cnyes, FTV, CNBC, MarketWatch headlines of 12/27 (fetched via news.json)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/news.json"
+  },
+  {
+   "t": "Economic Daily News (headline, Taipei 12/28 01:58): US value stocks still have a case next year",
+   "u": "https://news.google.com/rss/articles/CBMif0FVX3lxTE13TkdGSWMwc1Nudm5nRXAtRHN4cW13dlBLV0dQN3lHZE1ZMDNiSG1xeWN1NkVvcm5MYXRBYWYwV2N1RXMwT2lpb1FkUi1ZaEU0NWx1U0NqWnlLSUJXNWNmMHM0OUhuQ3prX25hLWU1cFREUVZHZTlIZFN0c3J3T2_SAWJBVV95cUxQRXdxNGVHSHppdWw0OHhTd0hWeW1qNUpaVEJLWFRobDZQUjZ5azVWS1dmbzlIUlVxMWZMS21Wc0NlLVdvaU9CUkdrcjhOM0FkVWlHbmNJUHhmWHVoTVg5RFE4QQ?oc=5"
+  },
+  {
+   "t": "Juicaiwang (headline, Taipei 12/28 01:28): Barron's: US stocks set for a satisfying finish, next year's leaders will be a different group",
+   "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4tRWhmQzNuWWZzaWRVeUVKMzR1bll1QUM1blExWVpkOGhqUTdNcGhaZU5LUkk3aTAwNURMcXpMS1dtLVNseHczSWg0ZFo?oc=5"
+  },
+  {
+   "t": "Economic Daily News (headline, Taipei 12/28 01:22): Wall Street picks highlight stocks for 2027",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5RWURBMmpHTENuZnRST2RReWxkQ1BxVTNRb0VVZzIwbzdDdXktVWhPRXlreTdNaElkNDJaQWpkVXVJSzJfRXFHMHItNjlCbXpvRF9yX0sydVZ1bDJV0gFiQVVfeXFMTXZ5bXZkVmV2VTVQcm9FNkpwVVo0SnBGQWZjamZobVZSbnptNWZNWXpYWnMzQUFqcURKVk84M1VzZGpDa3ZKSDlYSVBubjdEd01MajVNQ0hjZ016dXhFNWhhRXc?oc=5"
+  },
+  {
+   "t": "Economic Daily News (headline, Taipei 12/28 00:59): CTBC Securities US stock investing perks",
+   "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSaTZacW5HLW5oN25sUDFlaFFGOU1qRVljQU1fNXh1LU9uOGJoMk00Y1YtMEoxVm1UQy13MkhyMWRsN3NoRHRSTWhQVjY3akxaWWNla012ZlZld9IBX0FVX3lxTE9zQkZLb0liUUp1VHkzek9wN2htWFJqaThTaXlHcGNjb3JST0hTXzZ2a09DdExnd3dSZ05EajEtRGEwMHAyM3FwUExaRTFUWWF5bFFWcm1TNVpnUDhWZlZz?oc=5"
+  },
+  {
+   "t": "Sun Media (headline, Taipei 12/28 00:53): [2026-12-28] US financial week in review: year-end US rebound looks fragile with inflation high",
+   "u": "https://news.google.com/rss/articles/CBMi2ANBVV95cUxOR3lOV2plQ29pUkYzVTJVVEZiQUVWZkoyOEZtRDlQMHR0M3RWVU13NmtEb0ltaUdJc3g1Sl9SdnNISHdZbm01WTRwU05GejlVYzJKdkhJVXRmekJEUkhkOHlvVWpOal9IM2RlZUctVTVrRHlZSDNlYzVJQW5HUkFTSmE0YzEtVFk2UVVQUUZvWmRLYTJFWFhrT3d2TmI1dTVTNFZVb0tneTNBOTBVMF9QbjJ5bHZ2SWpPVWdBa3FObURtem5uZkNYLWZPS3lZZjVORnRVQnlVR0toT1VzWVdHTkNBZEprRDBzM052U3B4ZktrVS1pN1dtWE9ZSWFPWUsycHVrSnJCOU1Ua3VnWTZydU1qcno3d0JJZHdmT1hIVTB0dkgwUE1oNmFQakZwZm42SXpQNHc2a1FPdGw5TEFLaGdiLVgwSEczWC1hRTM1T0RMWVlBeW5hSUhFaTFwb0ZqS3A2OTVSNElfMEc2THJIVWZLM3dNY2FrUjNGUUxjVkdQMDM1VVFmdV9Tbmh3MGVXVHRGUEFpd2NGNW1seGw2UU9tWVZvOVVrUXFoRVpYVXVmY0c1VXpYQmt5ZW5lLVhlalNiQ3lqY3FUUlQzZ2lzLW94bVRXc1oy?oc=5"
+  },
+  {
+   "t": "CMoney (headline, Taipei 12/28 00:52): Breaking: Bank of Israel governor Yaron to leave office early in 2027, iShares MSCI Israel ETF (EIS)",
+   "u": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQRzdZc3I4WWZJR1lUYUkzekVCWW5LNUluV0tqRVNQR1M2QThzOTd1N2FESDgwRENDc3dTbEhhUHFxUElTZDVNWlVNZ2gtU2hNLURNQlFXYkN0aEs0OTVjdGJpQmd5S2pUaGVhbVlwYlYybUJwSkpKWVBXYlBYcDJqTlRjSQ?oc=5"
+  },
+  {
+   "t": "Yahoo News (headline, Taipei 12/28 00:30): Will the AI bubble burst in 2027? Three warning signs; the Magnificent Seven vision cannot be realized",
+   "u": "https://news.google.com/rss/articles/CBMimANBVV95cUxPY2FjVU9vb0VzRW5WNFJLZi1ncmpjemxBUHFiMkFjWThhTUd1aXBaTkRrYmVVUDBsX01fSmluODVyMjhxNjBBbkFSN3ZyV3lmT3AwYTVoYnJIbDlQNW13Z3hzZlFpd0MwUGRUbFIyeGtWU01QanZIUjN4SlBTc1NFNENGbUppM1lxWi13VXVkU3VGZXBwNGNPSGstdmM3TE4tamQ1bTNKbTdiRUZZWjl6M3FVMHIxb3ludVpYUUxXY0ZUOFJmWXgwZDkzUTBxaUhvaENoLU9jUFhSY1NKSTJNN3FHT3JCTVNYeVI0UUhvTng5eERTNlp2ZlNuSXhUeldjM2lkNm95RmM1RUJYSkRuM2MwSXFSZTNuZmF4VXJzQ05GMGRvR0xqb0RKVi1DR1M5LXVSYW9QWVhqcWc0LWNCY1l6eWJ6aE9RemdyOFkzQmRQRTRMaUtibk1KVkdna2t1SkRSWkZqYkItNTU4NDN2ZzdOQUJYNDFLWGwtVkZHYnNaRkVwWFA2NkN0Y1VuSk5WYXRLV2xWcEI?oc=5"
+  },
+  {
+   "t": "CMoney (headline, Taipei 12/28 00:29): TWA00 TAIEX - US stocks all closed higher over the holiday but semiconductors alone closed lower, Monday's Taiwan open? -",
+   "u": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9XOGxPMkRkeEZiSDlDbUlpREVrdTlyNWhiSTduMVAyMl8zenlqTWRueXBNZGYwc2FNUHd0MGVRV2pRYy0xdzU4TWMzZnRUQWRic2tyUnZVcFI?oc=5"
+  },
+  {
+   "t": "CMoney (headline, Taipei 12/28 00:16): Breaking: Nvidia (NVDA) faces a chip-ban test! Dow up nearly 2% on the week, money rotates to non-tech",
+   "u": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3dhWWxMMHpBLVp6OG9sNy1HZk1EQ3p2Ny10bWFIQ3RXa2VmV2RDS1JXc1prR05SS2R3d005UzVDMTlMMkJ3UEZOdXZVNHFMaVd1S0UzYm1hZ0tmeFlhdkRLXzUxaWRvVk1rcURRXzVNd2VzUWdiV2xUYU5ObExpeU1LQXhmbUd4Z3ZUdXhmN1k?oc=5"
+  },
+  {
+   "t": "Economic Daily News (headline, Taipei 12/27 23:51): Forget the Magnificent Seven; Wall Street favors mega cloud operators to lead next year's market",
+   "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBoc3p0X2RDU0ZLWXlScHZlazZUZlVNU2tDbUNISnl3bDVoMWtyajF1SXZiNXJQVDV4VV8yYVdDckFqaUZBYnFmNW5TX1BrcXFTd1FyelpjOTFEV2g00gFiQVVfeXFMUE0yUzEwN1JreXN1VGdUdTdnUFZLR01COGlsRjZtREFKR2M1SDBlVml5ME9EdXpFN0lXa2M2NWF4ekJPeHo3Y3kwdlVRTFJwN3l2X2RrRWs5WWtKSndRb04wVmc?oc=5"
   }
  ],
  "lang": "en"
