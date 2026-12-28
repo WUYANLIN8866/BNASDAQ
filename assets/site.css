@@ -734,6 +734,14 @@ ul.ind { max-width: none; }
   .brand .wrap > .mark + div { grid-column: 1 / -1; }
   .brand .wrap > .mark + div:empty { display: none; }
 }
+/* 2026-12-28 站主：頁首三顆（登入｜語言｜深淺色）同時顯示；直向窄螢幕把按鈕與商標縮小，免得按鈕蓋到商標 */
+@media (max-width: 430px) {
+  .brand .wrap { gap: 8px; }
+  .brand .wrap > .htools { gap: 4px; }
+  .brand .htools .themebtn, .brand .htools .hlogin { padding: 5px 6px; font-size: 12px; line-height: 1.5; }
+  .brand .mark .word { font-size: 21px; letter-spacing: .12em; }
+}
+@media (max-width: 340px) { .brand .mark .word { font-size: 18px; letter-spacing: .08em; } }
 @media print { .hlogin { display: none !important; } }
 
 /* 首頁「動態走勢」按鈕（2026-11-21）：和「重設」同款，金色字表示可播放 */

@@ -14,7 +14,7 @@ const st = p => p.evaluate(() => ({ lang: document.documentElement.lang, title: 
     check('訪客第一次來：<html lang="en">', s.lang === 'en', s.lang);
     check('分頁標題是英文', s.title === 'Home | BNASDAQ', s.title);
     check('主選單第一項是 Home', s.nav === 'Home', s.nav);
-    check('訪客有語言切換鈕「中文」，頁首的登入鈕換成它（2026-12-25 站主）', s.btn === '中文' && await p.evaluate(() => getComputedStyle(document.querySelector('.brand .htools .hlogin')).display === 'none'), s.btn);
+    check('訪客有語言切換鈕「中文」，它的左邊是頁首的登入鈕（2026-12-28 站主）', s.btn === '中文' && await p.evaluate(() => { const l = document.querySelector('.brand .htools .hlogin'), b = document.querySelector('.brand .htools .langbtn'); return getComputedStyle(l).display !== 'none' && l.nextElementSibling === b && l.getBoundingClientRect().right <= b.getBoundingClientRect().left; }), s.btn);
     check('大標題沒有中文', !CJK.test(s.h1), s.h1);
     check('訪客看到 Members only、看不到 BNASDAQ-26113', /Members only/.test(s.body) && !/BNASDAQ-26113/.test(s.body));
     check('首頁金額換算成 M／B（沒有「萬」「億」）', !/[萬億]/.test(await p.evaluate(() => document.querySelector('.hero').innerText)));
