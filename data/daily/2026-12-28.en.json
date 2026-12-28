@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-28",
  "session": "2026-12-24",
- "generated": "2026-12-28T10:09:38Z",
+ "generated": "2026-12-28T10:17:19Z",
  "indices": [
   {
    "key": "NDX",
@@ -59,9 +59,9 @@
    "note": "(Taipei 12/28 18:01, re-read from this site's us.json; close is still 12/24, 12/25 closed, 12/26-27 weekend) 12/24 US early close: close 25,187.15÷12/23 close 25,028.96−1＝+0.63%; vs 12/18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%. ONEQ had no pre-market trade this time, so no estimate."
   }
  ],
- "headline": "晚上版：Trump says US launched a ‘precision strike’ on Cuba, US stock futures lower; pre-market (ETF estimates, not a close) PHLX Semiconductor SOXX -2.33%, Nasdaq-100 QQQ -1.00%; at the 12/24 close all six indices were within ±2% (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%) (headlines only)",
+ "headline": "晚上版：Trump says the U.S. launched a \"precision strike\" on Cuba, U.S. stock futures fall; pre-market (ETF-implied, not a close) PHLX Semiconductor proxy SOXX -2.30%, Nasdaq-100 proxy QQQ -0.95%; at the 12/24 close all six indexes were within ±2% (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%) (headline only)",
  "summary": [
-  "①US market status: Evening edition (Taipei 12/28 18:01) this site's us.json session is still 12/24, close is final; 12/25 closed, 12/26-27 weekend. Pre-market ETF estimates (not a close): QQQ -1.00% (674.05÷680.84−1), SPY -0.51% (736.47÷740.23−1), DIA -0.32% (502.9÷504.53−1), IWM -0.29% (267.28÷268.07−1), SOXX -2.33% (138.46÷141.76−1), SOXQ -2.78% (74.58÷76.71−1, traded at 17:44, older). The semiconductor ETFs are beyond -2%, so big_move is triggered. The regular open is Taipei 22:30.",
+  "①U.S. market status: evening edition (Taipei 12/28 18:16), this site's us.json shows the U.S. pre-market; the last close is still 12/24 (12/25 holiday, 12/26-27 weekend). Pre-market ETF-implied moves (not closes): QQQ -0.95% (674.36÷680.84−1), SPY -0.52% (736.40÷740.23−1), DIA -0.31% (502.95÷504.53−1), IWM -0.31% (267.23÷268.07−1), SOXX -2.30% (138.50÷141.76−1), SOXQ -2.78% (74.58÷76.71−1, trade time 17:44, older). Semiconductor ETFs are beyond -2%, so big_move is triggered. CNBC (17:59, headline) says U.S. futures fell at the start of the last full trading week of 2026 as traders weigh the Cuba strike; body unread. Regular open is 22:30 Taipei.",
   "②Index table: the six index closes carry over from 12/24, all within ±2%. Of the pre-market estimates (not a close), only the two semiconductor ETFs are beyond -2%. VIX quote 17.2 vs previous close 14.82, +16.06% (17.2÷14.82−1, this site's mb.q, Taipei 17:45, pre-market quote).",
   "③New news (headlines only): Caixun Flash and Fulian News (15:34-16:06) say Trump announced a military strike on Cuba, US stock futures widened losses, Nasdaq futures fell 1.2%. CNBC (16:06) headline says Trump said the US launched a ‘precision strike’ on Cuba. The bodies of both CNBC articles were blocked this run and not read; details and follow-up of the strike were not found.",
   "④Taiwan and Asia: TAIEX closed 12/28 at 37,870.34, -0.45% vs the 12/24 close of 38,040.02 (this site's tw.json). TSMC closed flat at 2,120. Liberty Times Finance (15:56, headline) says Taiwan index futures flipped negative in the night session and dropped 400 points. CMoney (14:54, headline) says Asian stocks fell together, Korea down more than 2%. Foreign investor net buy/sell was not found today, and no checkable European market figures were found.",
@@ -268,12 +268,12 @@
  "big_move": {
   "threshold": 2,
   "triggered": true,
-  "intro": "Evening edition (Taipei 12/28 18:01): at the 12/24 close all six indices moved within ±2% on the day, but pre-market (ETF estimates, not a close) SOXX -2.33% and SOXQ -2.78% are beyond ±2%; QQQ -1.00%, SPY -0.51%, DIA -0.32%, IWM -0.29%. The three probabilities below are subjective estimates that sum to 100, not statistical results; causes are based on headlines only, bodies not read. Previous edition: Afternoon edition (Taipei 12/28 16:17) pre-market SOXX -2.84%, QQQ -1.14%, likewise only estimates.",
+  "intro": "Evening edition (Taipei 12/28 18:16): at the 12/24 close all six indexes were within ±2% on the day, but pre-market (ETF-implied, not a close) SOXX is -2.30% and SOXQ -2.78%, beyond ±2%; QQQ -0.95%, SPY -0.52%, DIA -0.31%, IWM -0.31%. The three probabilities below are subjective estimates that sum to 100, not statistical results; causes rely on headlines only, bodies unread. Versus the 18:01 edition the declines are almost unchanged; the only addition is the CNBC (17:59) headline on lower futures.",
   "causes": [
    {
     "p": 45,
     "title": "US military strike on Cuba worsens risk mood",
-    "evidence": "Caixun Flash (Taipei 12/28 16:06, headline) and Fulian News (15:34, headline): Trump announced a military strike on Cuba, US stock futures widened losses, Nasdaq futures fell 1.2%; Hong Kong Economic Times (16:58, headline): Dow futures down 129 points, Nasdaq futures down 1.2%; Liberty Times Finance (15:56, headline): Taiwan index futures dropped 400 points in the night session; Zhi News (16:17, headline): yen fell sharply; this site's mb.q: VIX 17.2 vs previous close 14.82 (+16.06%, 17:45). The bodies of both CNBC articles were blocked this run and not read.",
+    "evidence": "Caixun Kuaibao (Taipei 12/28 16:06, headline), Fulian (15:34, headline): Trump announced a military strike on Cuba, U.S. futures extended losses, Nasdaq futures down 1.2%; HK Economic Journal (16:58, headline): Dow futures -129 points, Nasdaq futures -1.2%; Liberty Times Finance (15:56, headline): Taiwan index futures night session fell 400 points; Knews (16:17, headline): yen plunged; this site's mb.q: VIX 17.11 vs prior close 14.82 (+15.45%, 17.11÷14.82−1, Taipei 18:00). The bodies of two CNBC articles were blocked this round and unread. CNBC (Taipei 12/28 17:59, headline): U.S. futures fell at the start of the last full trading week of the year as traders weigh the Cuba strike.",
     "counter": "Futures are only night-session quotes; the scale and follow-up of the strike were not found. Pre-market DIA is only -0.32% and IWM -0.29%, which does not look like a broad sell-off; Brent 88.56÷90.8−1＝-2.47% (this site), with no sign of oil spiking in step.",
     "tags": [
      "geo",
@@ -304,16 +304,16 @@
    }
   ],
   "live": {
-   "session": "2026-12-24",
+   "session": "2026-12-28",
    "phase": "盤前",
-   "asof": "2026-12-28T10:09:38Z",
+   "asof": "2026-12-28T10:17:19Z",
    "moves": {
-    "NDX": -1.0,
-    "SOX": -2.33,
-    "SPX": -0.51,
-    "DJI": -0.32,
-    "RUT": -0.29,
-    "IXIC": -1.0
+    "NDX": -0.95,
+    "SOX": -2.3,
+    "SPX": -0.52,
+    "DJI": -0.31,
+    "RUT": -0.31,
+    "IXIC": -0.95
    }
   }
  },
@@ -476,6 +476,18 @@
   "text": "Evening edition (Taipei 12/28 18:01): the weekly table carries over the 12/24 close, no new close. Previous edition: Morning edition (Taipei 12/28 09:01): This week's table carries over the 12/24 close; no new close. Previous edition: Morning edition (Taipei 12/26 00:10): the weekly tables carry over the 12/24 close (this site's mb.q, read Taipei 12/26 00:01); 12/25 holiday and 12/26 Saturday, no new close."
  },
  "events": [
+  {
+   "cat": "Evening edition (Taipei 12/28 18:16) additions (headlines only)",
+   "items": [
+    "CNBC (Taipei 12/28 17:59, headline): U.S. futures fell at the start of the last full trading week of 2026 as traders weigh the Cuba strike; CNBC (18:04, headline): Trump says the U.S. launched a \"precision strike\" against Cuba. Bodies unread this round; strike details not found."
+   ],
+   "tags": [
+    [
+     "geo",
+     "mkt"
+    ]
+   ]
+  },
   {
    "cat": "Evening edition (Taipei 12/28 18:01) additions (all headlines only, bodies not read)",
    "items": [
@@ -1099,34 +1111,34 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "Dollar index 106.372 (+0.29%, this site's daily_fx Taipei 12/28 18:01), a small gain, not a sharp rise",
+   "Dollar index 106.365 (+0.29%, this site's daily_fx, Taipei 12/28 18:16), a small gain, not a sharp spike",
    "Gold -0.83%, WTI +0.32%, Brent -2.47%; US index pre-market is lower, only the semiconductor ETFs are beyond -2%, with no sign of stocks and commodities falling together",
    "USD/JPY +0.67% (162.886); VIX 17.2 (previous close 14.82); does not match a sharp dollar rally or capital flight from dollar assets, classified as not dollar-driven"
   ],
   "twd_reasons": [],
   "holders": {
-   "etf": "Nasdaq-100 +0.50% at the 12/24 close; QQQ pre-market estimate -1.00% (not a close). Look again after the Taipei 22:30 open.",
+   "etf": "Nasdaq-100 closed +0.50% on 12/24; pre-market QQQ implied -0.95% (not a close). Check again after the 22:30 Taipei open.",
    "usd": "USD/TWD 33.053 (this site, Taipei 12/28 18:01, not a close), almost unchanged today.",
    "tw": "TAIEX closed 12/28 at 37,870.34 (-0.45%, this site's tw.json); the headline about the Taiwan index futures plunge in the night session (Liberty Times Finance 15:56) will matter at tomorrow's open."
   },
   "foreign": null,
-  "asof": "2026-12-28T10:09:38Z",
+  "asof": "2026-12-28T10:17:19Z",
   "data": {
    "dxy": {
-    "v": 106.361,
+    "v": 106.366,
     "prev": 106.06,
     "wk": 106.06,
-    "d1": 0.28,
-    "w1": 0.28,
-    "t": "2026-12-28T09:58:59Z"
+    "d1": 0.29,
+    "w1": 0.29,
+    "t": "2026-12-28T10:07:00Z"
    },
    "usdtwd": {
-    "v": 33.053,
+    "v": 33.009,
     "prev": 33.0537,
     "wk": 33.0537,
-    "d1": -0.0,
-    "w1": -0.0,
-    "t": "2026-12-28T10:09:01Z"
+    "d1": -0.14,
+    "w1": -0.14,
+    "t": "2026-12-28T10:17:01Z"
    },
    "us10y": {
     "v": 5.028,
@@ -1137,20 +1149,20 @@
     "t": "2026-12-24T19:59:54Z"
    },
    "gold": {
-    "v": 3617.9,
+    "v": 3616.0,
     "prev": 3646.7,
     "wk": 3646.7,
-    "d1": -0.79,
-    "w1": -0.79,
-    "t": "2026-12-28T09:59:00Z"
+    "d1": -0.84,
+    "w1": -0.84,
+    "t": "2026-12-28T10:06:55Z"
    },
    "wti": {
-    "v": 81.24,
+    "v": 81.15,
     "prev": 80.93,
     "wk": 80.93,
-    "d1": 0.38,
-    "w1": 0.38,
-    "t": "2026-12-28T09:58:55Z"
+    "d1": 0.27,
+    "w1": 0.27,
+    "t": "2026-12-28T10:06:51Z"
    },
    "ndx": {
     "v": 28003.512,
@@ -1188,17 +1200,17 @@
     "d1": -0.96,
     "etf": "QQQ",
     "phase": "盤前",
-    "px": 674.31,
+    "px": 674.33,
     "base": 680.84,
-    "t": "2026-12-28T10:07:14Z"
+    "t": "2026-12-28T10:16:55Z"
    },
    "spx_now": {
-    "d1": -0.5,
+    "d1": -0.51,
     "etf": "SPY",
     "phase": "盤前",
-    "px": 736.53,
+    "px": 736.46,
     "base": 740.23,
-    "t": "2026-12-28T10:07:27Z"
+    "t": "2026-12-28T10:16:44Z"
    }
   }
  },
