@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-28",
  "session": "2026-12-24",
- "generated": "2026-12-28T07:04:42Z",
+ "generated": "2026-12-28T08:17:27Z",
  "indices": [
   {
    "key": "NDX",
@@ -59,9 +59,9 @@
    "note": "(Taipei 12/28 15:01, this site's mb.q re-read, quotes same as the previous edition, no new close; 12/25 market holiday, 12/26-27 weekend) 12/24 US early close: close 25,187.15÷12/23 close 25,028.96−1＝+0.63%; vs 12/18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%. No ONEQ pre-market trade price this time, so no estimate."
   }
  ],
- "headline": "下午版：TAIEX closed 12/28 at 37,870.34 (-0.45%); the US session is still 12/24 (all six indexes closed within ±2%: Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%); pre-market ETF estimates: semiconductors about -2.2% (SOXQ -2.27%, SOXX -2.17%, not a close), Nasdaq-100 -0.77% (QQQ)",
+ "headline": "下午版：US premarket (Taipei 12/28 16:17, ETF-based estimate, not a close): SOX -2.84% (SOXX), Nasdaq-100 -1.14% (QQQ); at the 12/24 close all six indices were within ±2% (Nasdaq-100 +0.50%, SOX -0.90%); the chip export control bill and memory worries are the main causes (headline only)",
  "summary": [
-  "①US market status: afternoon edition (Taipei 12/28 15:01). This site's us.json session is still 12/24 and the close is final; 12/25 holiday, 12/26-27 weekend. us.json shows pre-market (ext=pre); the regular open is Taipei 22:30.",
+  "①US market status: Afternoon edition (Taipei 12/28 16:17): this site's us.json session is still 12/24 and the close is final; 12/25 was a holiday and 12/26-27 a weekend. Premarket ETF estimates (not a close): QQQ -1.14% (673.05÷680.84−1), SPY -0.59%, DIA -0.29%, IWM -0.44%, SOXX -2.84% (137.74÷141.76−1), SOXQ -2.50% (74.79÷76.71−1, older trade). The SOX-related ETFs are beyond -2%, so big_move is triggered. The regular open is 22:30 Taipei time.",
   "②Index table: the six index closes carry over from 12/24, all within ±2%. Pre-market ETF estimates (not closes): QQQ -0.77%, SPY -0.39%, DIA -0.15%, IWM -0.25%, SOXQ -2.27%, SOXX -2.17%. Both semiconductor ETFs are beyond -2%, so big_move is marked triggered in this edition.",
   "③Taiwan and Asia: TAIEX closed 12/28 at 37,870.34, -0.45% vs the 12/24 close of 38,040.02 (37,870.34÷38,040.02−1, this site's tw.json, Taipei 13:31). TVBS headline says it fell 169 points at the finish. Nikkei 225 fell 0.4% in the morning session (CMoney headline, not a close). Foreign investor net buy/sell: not found today.",
   "④New news (headlines only, body unread): the chip export-control bill taking effect automatically is still the biggest variable; Singapore charged former Nvidia customer Megaspeed (CNBC and Commercial Times headlines); Anue (13:35) says mini Dow futures fell 89 points and mini Nasdaq-100 futures fell 226.5 points. Trump called the Fed the \"most dangerous enemy\" of the US (CNBC headline).",
@@ -268,7 +268,7 @@
  "big_move": {
   "threshold": 2,
   "triggered": true,
-  "intro": "Afternoon edition (Taipei 12/28 15:01): all six US indexes closed within ±2% on 12/24, but pre-market (estimate, not a close) SOXQ -2.27% and SOXX -2.17% are beyond ±2%; other ETFs QQQ -0.77%, SPY -0.39%, DIA -0.15%, IWM -0.25%. The three probabilities below are subjective estimates that sum to 100, not statistical results; causes rely on headlines only, body unread. Previous edition: Afternoon edition (Taipei 12/28 12:01): all six US indexes were within ±2% on the 12/24 early close. The largest overnight extended-hours estimated drop is SOXQ -1.58%, also within ±2%, so no big-move causes are listed and no big_move.live is added.",
+  "intro": "Afternoon edition (Taipei 12/28 16:17): at the 12/24 close all six indices were within ±2% for the day, but in premarket (ETF estimate, not a close) SOXX -2.84% and SOXQ -2.50% are beyond ±2%; QQQ -1.14%, SPY -0.59%, DIA -0.29%, IWM -0.44%. The three probabilities below are subjective estimates that sum to 100, not statistical results; causes rely on headlines only, body unread. Previous edition: Afternoon edition (Taipei 12/28 15:01) premarket SOXQ -2.27%, SOXX -2.17%, QQQ -0.77%, likewise only estimates.",
   "causes": [
    {
     "p": 45,
@@ -284,7 +284,7 @@
    {
     "p": 35,
     "title": "Memory and AI financing worries",
-    "evidence": "Anue (10:10, headline): BNP Paribas warns of a 2027 memory winter; Economic Daily News (08:09, headline): AI debt alarm, default hedging costs at a record; this site's us.json mb.x: MU -2.43%, LRCX -2.97%, MRVL -3.25%, WDC -2.99% (pre-market, not a close).",
+    "evidence": "Anue (10:10, headline): BNP Paribas warns of a memory chip winter in 2027; Economic Daily News (08:09, headline): AI debt alarm, default hedging cost at a record; this site's us.json mb.x: MU -2.43%, LRCX -2.97%, MRVL -3.25%, WDC -2.99% (premarket, not a close). This site's us.json mb.x (Taipei 16:17): TSM 342.67÷348.11−1＝-1.56% (premarket, not a close).",
     "counter": "AASTOCKS (12:43, headline) says BofA raised its Micron target to $1,100 and made it a 2027 top pick, so views are mixed.",
     "tags": [
      "tech",
@@ -302,7 +302,20 @@
      "mkt"
     ]
    }
-  ]
+  ],
+  "live": {
+   "session": "2026-12-24",
+   "phase": "盤前",
+   "asof": "2026-12-28T08:17:27Z",
+   "moves": {
+    "NDX": -1.14,
+    "SOX": -2.84,
+    "SPX": -0.59,
+    "DJI": -0.29,
+    "RUT": -0.44,
+    "IXIC": -1.14
+   }
+  }
  },
  "weekly": {
   "range": "2026-12-18 (Friday close) → 2026-12-24 (Thursday early close)",
@@ -1033,34 +1046,34 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "US dollar index 106.237 (+0.17%, this site's daily_fx, Taipei 12/28 15:02); the rise is small, not a sharp spike",
-   "Gold -0.72%, WTI +0.19%, Bitcoin -1.79%; US indexes closed higher on 12/24, with no joint drop in stocks and commodities",
-   "Does not match a dollar spike, a cash panic or capital fleeing US assets; classified as not dollar-driven"
+   "US Dollar Index 106.408 (+0.33%, this site's daily_fx, Taipei 12/28 16:17), a modest gain, not a sharp rise",
+   "Gold -1.04%, WTI +0.2%; US index premarket is down and SOX ETFs are beyond -2%, with no sign of stocks and commodities plunging together",
+   "Does not match a sharp dollar rally or a flight out of US dollar assets, so classified as not dollar-driven"
   ],
   "twd_reasons": [],
   "holders": {
-   "etf": "Nasdaq-100 closed +0.50% on 12/24; pre-market QQQ estimate -0.77% (not a close). USD/TWD 33.034; after the open, US stock moves still matter.",
-   "usd": "USD/TWD 33.034 (this site, Taipei 12/28 15:01, not a close); versus the previous close of 33.0537 the US dollar is 0.06% weaker.",
+   "etf": "Nasdaq-100 closed +0.50% on 12/24; premarket QQQ estimate -1.14% (not a close). USD/TWD 33.04; after the open, US stock moves still matter.",
+   "usd": "USD/TWD 33.04 (this site, Taipei 12/28 16:17, not a close).",
    "tw": "TAIEX closed 12/28 at 37,870.34 (-0.45%, this site's tw.json)."
   },
   "foreign": null,
-  "asof": "2026-12-28T07:04:42Z",
+  "asof": "2026-12-28T08:17:27Z",
   "data": {
    "dxy": {
-    "v": 106.256,
+    "v": 106.408,
     "prev": 106.06,
     "wk": 106.06,
-    "d1": 0.18,
-    "w1": 0.18,
-    "t": "2026-12-28T06:54:00Z"
+    "d1": 0.33,
+    "w1": 0.33,
+    "t": "2026-12-28T08:06:59Z"
    },
    "usdtwd": {
-    "v": 33.033,
+    "v": 33.04,
     "prev": 33.0537,
     "wk": 33.0537,
-    "d1": -0.06,
-    "w1": -0.06,
-    "t": "2026-12-28T07:04:01Z"
+    "d1": -0.04,
+    "w1": -0.04,
+    "t": "2026-12-28T08:17:00Z"
    },
    "us10y": {
     "v": 5.028,
@@ -1071,20 +1084,20 @@
     "t": "2026-12-24T19:59:54Z"
    },
    "gold": {
-    "v": 3619.6,
+    "v": 3608.8,
     "prev": 3646.7,
     "wk": 3646.7,
-    "d1": -0.74,
-    "w1": -0.74,
-    "t": "2026-12-28T06:53:46Z"
+    "d1": -1.04,
+    "w1": -1.04,
+    "t": "2026-12-28T08:06:56Z"
    },
    "wti": {
-    "v": 81.08,
+    "v": 81.09,
     "prev": 80.93,
     "wk": 80.93,
-    "d1": 0.19,
-    "w1": 0.19,
-    "t": "2026-12-28T06:53:44Z"
+    "d1": 0.2,
+    "w1": 0.2,
+    "t": "2026-12-28T08:06:56Z"
    },
    "ndx": {
     "v": 28003.512,
@@ -1119,20 +1132,20 @@
     "t": "2026-12-28T05:31:00Z"
    },
    "ndx_now": {
-    "d1": -0.75,
+    "d1": -1.15,
     "etf": "QQQ",
     "phase": "盤前",
-    "px": 675.7,
+    "px": 673.04,
     "base": 680.84,
-    "t": "2026-12-28T07:03:10Z"
+    "t": "2026-12-28T08:16:11Z"
    },
    "spx_now": {
-    "d1": -0.38,
+    "d1": -0.58,
     "etf": "SPY",
     "phase": "盤前",
-    "px": 737.43,
+    "px": 735.94,
     "base": 740.23,
-    "t": "2026-12-28T07:01:19Z"
+    "t": "2026-12-28T08:16:24Z"
    }
   }
  },
