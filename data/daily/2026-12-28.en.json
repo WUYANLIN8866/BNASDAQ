@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-28",
  "session": "2026-12-24",
- "generated": "2026-12-27T22:02:22Z",
+ "generated": "2026-12-28T01:02:49Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": 0.5,
    "prev_week": 27826.76,
    "wk": 0.64,
-   "note": "(Taipei 12/28 06:01, this site's mb.q re-read; quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 US early close: close 28,003.51÷12/23 close 27,865.04−1＝+0.50%; vs 12/18 close 27,826.76: 28,003.51÷27,826.76−1＝+0.64%."
+   "note": "(Taipei 12/28 09:01, this site's mb.q re-read; quotes same as previous edition, no new close; 12/25 closed, 12/26-27 weekend) Early close on 12/24: close 28,003.51÷12/23 close 27,865.04−1＝+0.50%; vs 12/18 close 27,826.76: 28,003.51÷27,826.76−1＝+0.64%."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -0.9,
    "prev_week": 10194.41,
    "wk": -4.43,
-   "note": "(Taipei 12/28 06:01, this site's mb.q re-read; quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 US early close: close 9,743.25÷12/23 close 9,831.27−1＝-0.90%; vs 12/18 close 10,194.41: 9,743.25÷10,194.41−1＝-4.43%."
+   "note": "(Taipei 12/28 09:01, this site's mb.q re-read; quotes same as previous edition, no new close; 12/25 closed, 12/26-27 weekend) Early close on 12/24: close 9,743.25÷12/23 close 9,831.27−1＝-0.90%; vs 12/18 close 10,194.41: 9,743.25÷10,194.41−1＝-4.43%."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": 0.71,
    "prev_week": 7301.33,
    "wk": 1.78,
-   "note": "(Taipei 12/28 06:01, this site's mb.q re-read; quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 US early close: close 7,430.93÷12/23 close 7,378.44−1＝+0.71%; vs 12/18 close 7,301.33: 7,430.93÷7,301.33−1＝+1.78%."
+   "note": "(Taipei 12/28 09:01, this site's mb.q re-read; quotes same as previous edition, no new close; 12/25 closed, 12/26-27 weekend) Early close on 12/24: close 7,430.93÷12/23 close 7,378.44−1＝+0.71%; vs 12/18 close 7,301.33: 7,430.93÷7,301.33−1＝+1.78%."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": 0.86,
    "prev_week": 49574.63,
    "wk": 1.95,
-   "note": "(Taipei 12/28 06:01, this site's mb.q re-read; quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 US early close: close 50,539.15÷12/23 close 50,106.46−1＝+0.86%; vs 12/18 close 49,574.63: 50,539.15÷49,574.63−1＝+1.95%."
+   "note": "(Taipei 12/28 09:01, this site's mb.q re-read; quotes same as previous edition, no new close; 12/25 closed, 12/26-27 weekend) Early close on 12/24: close 50,539.15÷12/23 close 50,106.46−1＝+0.86%; vs 12/18 close 49,574.63: 50,539.15÷49,574.63−1＝+1.95%."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": 0.47,
    "prev_week": 2687.17,
    "wk": 0.53,
-   "note": "(Taipei 12/28 06:01, this site's mb.q re-read; quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 US early close: close 2,701.40÷12/23 close 2,688.78−1＝+0.47%; vs 12/18 close 2,687.17: 2,701.40÷2,687.17−1＝+0.53%."
+   "note": "(Taipei 12/28 09:01, this site's mb.q re-read; quotes same as previous edition, no new close; 12/25 closed, 12/26-27 weekend) Early close on 12/24: close 2,701.40÷12/23 close 2,688.78−1＝+0.47%; vs 12/18 close 2,687.17: 2,701.40÷2,687.17−1＝+0.53%."
   },
   {
    "key": "IXIC",
@@ -56,16 +56,16 @@
    "chg": 0.63,
    "prev_week": 24888.18,
    "wk": 1.2,
-   "note": "(Taipei 12/28 06:01, this site's mb.q re-read; quotes same as the previous edition, no new close; 12/25 holiday, 12/26-27 weekend) 12/24 US early close: close 25,187.15÷12/23 close 25,028.96−1＝+0.63%; vs 12/18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%."
+   "note": "(Taipei 12/28 09:01, this site's mb.q re-read; quotes same as previous edition, no new close; 12/25 closed, 12/26-27 weekend) Early close on 12/24: close 25,187.15÷12/23 close 25,028.96−1＝+0.63%; vs 12/18 close 24,888.18: 25,187.15÷24,888.18−1＝+1.20%."
   }
  ],
- "headline": "早上版：Morning edition: all six US indexes within ±2% on the 12/24 early close (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); no new close on Sunday; ahead of the US open on Monday 12/28 the focus is the Fed minutes and the chip export control bill; new headlines: Google restricts Gemini cryptography research, Israel strikes eastern Lebanon (headline only)",
+ "headline": "早上版：US stocks' 12/24 early close left all six indexes within ±2% (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%); no new close Monday morning. New headlines: Trump lets the chip export-control bill become law without his signature, US futures slightly lower, Nikkei -0.3%, TAIEX -0.48% intraday (not a close).",
  "summary": [
-  "①US market status: Morning edition (Taipei 12/28 06:01), read from this site's us.json, tw.json, news.json. The US session is still 12/24, state＝closed; 12/25 holiday, 12/26 Saturday, 12/27 Sunday, no new close. Taipei 06:01 is 17:01 on 12/27 US Eastern; no premarket or regular session on Sunday. The next trading day is Monday 12/28 US Eastern, opening at 22:30 Taipei time.",
+  "①US market status: Morning edition (Taipei 12/28 09:01) read this site's us.json, tw.json and news.json. The US session is still 12/24, state=closed; 12/25 closed, 12/26-27 weekend, no new close. Taipei 09:01 is 20:01 on 12/27 Eastern, a Sunday with no pre-market or regular session. The next trading day is Monday 12/28 Eastern, opening at 22:30 Taipei. The latest quote time in us.json is stuck at Taipei 12/25 09:08.",
   "②Index table: all six indexes carry over the 12/24 early close, same as the previous edition (Nasdaq-100 +0.50%, PHLX Semiconductor -0.90%, S&P 500 +0.71%, Dow +0.86%, Russell 2000 +0.47%, Nasdaq Composite +0.63%), all within ±2%.",
-  "③New news (all headline only, body unread): Economic Daily News (Taipei 12/28 01:58) says US value stocks still have a case next year; Sun Media (00:53) says the year-end US rebound is fragile with inflation stubbornly high; CMoney (00:16) says Nvidia faces a chip ban test, the Dow rose nearly 2% on the week and money is rotating into non-tech stocks; Anue Hao (12/27 23:07) says big short Michael Burry bought Broadcom and says Nvidia's dominance is fading; CMoney (00:29) says US stocks all closed higher over the holiday while the PHLX Semiconductor index alone closed lower. The previous edition's headlines still apply. New at 06:01 (headline only): Cash Gather (Taipei 12/28 04:18) says Claude's restriction on research use sparked debate and Nvidia responded; China Times (04:10) says Nvidia's HBM demand share is estimated to fall to 43% next year; Business Insider Taiwan (03:34) says Google restricts Gemini cryptography research; CNBC (03:33) says Israel struck eastern Lebanon after killing a Hezbollah military commander. Body unread.",
-  "④Commodities and FX use this site's quotes (last quotes before Taipei 12/25; numbers unchanged on the 06:01 re-read): US dollar index 106.064 (-0.29%), USD/TWD 32.987 (-0.2%), 10-year Treasury yield 5.028%, gold 3,646.7 (+0.78%), WTI crude 80.93 (-0.44%).",
-  "⑤What to watch: the US open and the PHLX Semiconductor index from the morning of 12/28 US Eastern, the release time of the Fed minutes, and whether the chip export control bill is signed. These rest on headlines only; no official calendar body was read, so follow official announcements for times."
+  "③New news (headlines only, body unread): CNBC (Taipei 12/28 06:58) says Trump will let the chip export-control bill become law without his signature. Anue (08:16), BigGo (08:05) and CMoney (08:53) say the same, and CMoney says the bill takes effect on New Year's Day. A Bastille Post headline (08:39) says he will sign by January 2 at the latest; the two accounts differ, so go with CNBC pending official documents. FTV Finance (08:33) says mini Dow futures are down 126 points and mini Nasdaq-100 futures down 160.25 points; AASTOCKS (08:28) says Japanese stocks are down 0.3%. Headlines from the previous edition still apply.",
+  "④Commodities and FX (this site's daily_fx, read Taipei 12/28 09:01, not a close): Dollar index 106.113 (+0.05% on the day), USD/TWD 33.022, gold 3,634.0 (-0.35%), WTI crude 80.0 (-1.15%), 10-year yield 5.028% (last quote Taipei 12/25 03:59). TAIEX 37,858.01, -0.48% versus the 12/24 close of 38,040.02 (intraday, not a close; 37,858.01÷38,040.02−1).",
+  "⑤What to watch today: TAIEX intraday moves, the US open and PHLX Semiconductor from the morning of 12/28 Eastern, the release time of the Fed minutes, and the details of the chip export-control bill taking effect. These rest on headlines only; no official schedule text was found, so go by official announcements for timing."
  ],
  "week_path": {
   "dates": [
@@ -268,7 +268,7 @@
  "big_move": {
   "threshold": 2,
   "triggered": false,
-  "intro": "Morning edition (Taipei 12/28 03:01): On the 12/24 early close all six US indices moved within ±2% on the day, so no big-move causes are listed; US stocks have not opened in the early hours of 12/28, so big_move.live does not apply.",
+  "intro": "Morning edition (Taipei 12/28 09:01): All six indexes moved within ±2% on the 12/24 early close, so no big-move causes are listed; US markets are closed now, so big_move.live does not apply.",
   "causes": []
  },
  "weekly": {
@@ -415,9 +415,43 @@
    ],
    "text": "Afternoon edition (Taipei Dec 25 12:05): Bitcoin 49353.65÷46998.785−1＝+5.01% (this site's mb.q, 09:07 Taipei, not a close); other figures same as the morning edition."
   },
-  "text": "Morning edition (Taipei 12/26 00:10): the weekly tables carry over the 12/24 close (this site's mb.q, read Taipei 12/26 00:01); 12/25 holiday and 12/26 Saturday, no new close."
+  "text": "Morning edition (Taipei 12/28 09:01): This week's table carries over the 12/24 close; no new close. Previous edition: Morning edition (Taipei 12/26 00:10): the weekly tables carry over the 12/24 close (this site's mb.q, read Taipei 12/26 00:01); 12/25 holiday and 12/26 Saturday, no new close."
  },
  "events": [
+  {
+   "cat": "Morning edition (Taipei 12/28 09:01) additions (headlines only, body unread)",
+   "items": [
+    "This site's us.json, tw.json, news.json and daily_fx (read Taipei 12/28 09:01; news.json fetched 09:01): The US session is still 12/24, state=closed, and the six index quotes match the previous edition. Dollar index 106.113 (+0.05%), USD/TWD 33.022, gold 3,634.0 (-0.35%), WTI 80.0 (-1.15%); TAIEX 37,858.01 (intraday, not a close, -0.48% versus the 12/24 close of 38,040.02).",
+    "CNBC (Taipei 12/28 06:58, headline): Trump says he will let the export-control bill become law without his signature. Anue (08:16, headline): Trump says he will let the China AI chip control bill through; the White House warns it could make a Chinese attack on Taiwan 'inevitable'. BigGo (08:05, headline): the bill takes effect automatically and US futures are under pressure. Bastille Post (08:39, headline) says he will sign by January 2 at the latest, which differs from CNBC; go by official documents. Body unread.",
+    "FTV Finance (Taipei 12/28 08:33, headline): US futures at 08:30, mini Dow futures down 126 points, mini Nasdaq-100 futures down 160.25 points (futures, not the cash index). CNBC (09:00, headline): futures slightly lower heading into the last trading week of 2026. AASTOCKS (08:28, headline): Japanese stocks down 0.3% as investors weigh US chip export legislation. Body unread.",
+    "Economic Daily News (Taipei 12/28 08:09, headline): The AI feast's debt alarm rings loudly; default-hedging costs hit a record and SoftBank is back at financial-crisis levels. Sun Media (06:51, headline): Wall Street bets on another 25 bp hike in January; the Fed minutes are this week's focus. FTV Finance (07:35, headline): Anthropic up nearly 14% over two days to a record, market value back to $2 trillion. Body unread.",
+    "CMoney (Taipei 12/28 06:53, headline): The US proposes direct talks with Iran on oil trade. CMoney (06:52, headline): A US warship off Cuba draws bipartisan opposition. AASTOCKS (07:56, headline): Vodafone confirms a recent cyberattack. SinoPac Securities (07:47, headline): Foreign investors buy back, TAIEX returns above 38,000, and the Taiwan market is closed tomorrow (12/25). Body unread."
+   ],
+   "tags": [
+    [
+     "mkt"
+    ],
+    [
+     "pol",
+     "tech",
+     "trade"
+    ],
+    [
+     "mkt",
+     "tech"
+    ],
+    [
+     "mkt",
+     "tech",
+     "rate"
+    ],
+    [
+     "geo",
+     "oil",
+     "mkt"
+    ]
+   ]
+  },
   {
    "cat": "Morning edition (Taipei 12/28 06:01) additions (all headline only, body unread)",
    "items": [
@@ -616,7 +650,7 @@
     "cap": "About 3.04 trillion (carried over from the previous edition, estimated)",
     "px": "141.83",
     "wk": "+0.72%",
-    "news": "Morning edition (Taipei 12/28 03:01): CMoney (00:16, headline) says Nvidia faces a chip-ban test; body unread. Previous edition: Morning edition (Taipei 12/28 00:01): Epoch Times (12/27 21:41, headline): Nvidia smuggling storm hits Taiwan, scholar says tighter US controls favor Taiwan; Commercial Times (21:36, headline): HBM demand diversifies, gradually reducing reliance on Nvidia. Body unread. Previous edition: Evening edition (Taipei 12/27 21:01): Jucai Net (12/27 20:08, headline) says Wall Street's 2027 buy call is an AI dark horse other than Nvidia; Yahoo News (17:44, headline) says Nvidia was reportedly targeted by drug traffickers who allegedly spent US$3.3 million bribing executives for chips. Body unread. Previous edition: Evening edition (Taipei 12/27 18:01): Anue (12/27 16:10, headline) says US AI chip export controls are hitting the Nvidia GPU market, with used inventory hard to sell; body unread.",
+    "news": "Morning edition (Taipei 12/28 09:01): CNBC (12/28 06:58, headline) says Trump will let the chip export-control bill become law without his signature; CMoney (08:53, headline) says high-end chips are banned from sale to China and the bill takes effect on New Year's Day; body unread. Previous edition: Morning edition (Taipei 12/28 03:01): CMoney (00:16, headline) says Nvidia faces a chip-ban test; body unread. Previous edition: Morning edition (Taipei 12/28 00:01): Epoch Times (12/27 21:41, headline): Nvidia smuggling storm hits Taiwan, scholar says tighter US controls favor Taiwan; Commercial Times (21:36, headline): HBM demand diversifies, gradually reducing reliance on Nvidia. Body unread. Previous edition: Evening edition (Taipei 12/27 21:01): Jucai Net (12/27 20:08, headline) says Wall Street's 2027 buy call is an AI dark horse other than Nvidia; Yahoo News (17:44, headline) says Nvidia was reportedly targeted by drug traffickers who allegedly spent US$3.3 million bribing executives for chips. Body unread. Previous edition: Evening edition (Taipei 12/27 18:01): Anue (12/27 16:10, headline) says US AI chip export controls are hitting the Nvidia GPU market, with used inventory hard to sell; body unread.",
     "impact": "The export-control bill awaits signature and a headline says the rating was cut to AA-; export compliance and oversight are risks, and the revenue impact was not read in any article body.",
     "win": [
      "NVDA",
@@ -885,34 +919,34 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "Dollar index 106.064 (prior close 106.37, -0.29%), no sharp rise",
-   "On Dec 24 five US indexes rose, SOX -0.90%, gold +0.78%, WTI -0.44%; there was no combination of stocks and commodities falling together with a sharp dollar rise",
+   "Dollar index 106.113 (+0.05% on the day; this site's daily_fx, Taipei 12/28 09:01), no sharp rise",
+   "After 12/24, five US indexes rose and PHLX Semiconductor fell 0.90%; gold -0.35% and WTI -1.15% (09:01, not a close); no combination of a sharp dollar rise with stocks and commodities falling together",
    "Does not match a dollar spike, a cash panic or capital fleeing US assets; classified as not dollar-driven"
   ],
   "twd_reasons": [],
   "holders": {
    "etf": "Nasdaq-100 Dec 24 close +0.50%, USD/TWD 32.987 (-0.20%); converted to TWD about +0.30% (approximation, +0.50＋(-0.20)).",
-   "usd": "USD/TWD 32.987 (previous close 33.0537, -0.2%); USD deposits convert to slightly fewer TWD.",
-   "tw": "TAIEX 12/24 close 38,040.02 (+2.06%, this site's tw.json); no new close on 12/25."
+   "usd": "USD/TWD 33.022 (this site's daily_fx, Taipei 12/28 09:01, not a close); dollar deposits convert to slightly more TWD than at the 12/24 close of 32.987.",
+   "tw": "TAIEX 12/24 close 38,040.02; 12/28 09:01 intraday 37,858.01 (-0.48%, not a close)."
   },
   "foreign": null,
-  "asof": "2026-12-27T22:02:22Z",
+  "asof": "2026-12-28T01:02:49Z",
   "data": {
    "dxy": {
-    "v": 106.064,
-    "prev": 106.37,
+    "v": 106.138,
+    "prev": 106.06,
     "wk": 106.29,
-    "d1": -0.29,
-    "w1": -0.21,
-    "t": "2026-12-24T23:04:34Z"
+    "d1": 0.07,
+    "w1": -0.14,
+    "t": "2026-12-28T00:52:33Z"
    },
    "usdtwd": {
-    "v": 32.987,
+    "v": 33.025,
     "prev": 33.0537,
-    "wk": 33.0989,
-    "d1": -0.2,
-    "w1": -0.34,
-    "t": "2026-12-25T01:04:32Z"
+    "wk": 33.0537,
+    "d1": -0.09,
+    "w1": -0.09,
+    "t": "2026-12-28T01:02:33Z"
    },
    "us10y": {
     "v": 5.028,
@@ -923,20 +957,20 @@
     "t": "2026-12-24T19:59:54Z"
    },
    "gold": {
-    "v": 3646.7,
-    "prev": 3618.6,
+    "v": 3633.1,
+    "prev": 3646.7,
     "wk": 3677.9,
-    "d1": 0.78,
-    "w1": -0.85,
-    "t": "2026-12-24T18:44:57Z"
+    "d1": -0.37,
+    "w1": -1.22,
+    "t": "2026-12-28T00:52:30Z"
    },
    "wti": {
-    "v": 80.93,
-    "prev": 81.29,
+    "v": 80.01,
+    "prev": 80.93,
     "wk": 81.25,
-    "d1": -0.44,
-    "w1": -0.39,
-    "t": "2026-12-24T18:44:59Z"
+    "d1": -1.14,
+    "w1": -1.53,
+    "t": "2026-12-28T00:52:34Z"
    },
    "ndx": {
     "v": 28003.512,
@@ -963,12 +997,12 @@
     "t": "2026-12-24T19:15:59Z"
    },
    "twii": {
-    "v": 38040.02,
-    "prev": 37271.13,
+    "v": 37961.16,
+    "prev": 38040.02,
     "wk": null,
-    "d1": 2.06,
+    "d1": -0.21,
     "w1": null,
-    "t": "2026-12-24T05:31:00Z"
+    "t": "2026-12-28T01:02:35Z"
    },
    "ndx_now": null,
    "spx_now": null
@@ -1018,7 +1052,7 @@
    {
     "kind": "Industry",
     "title": "Nvidia and export controls",
-    "plain": "Nvidia is the biggest seller of AI chips. Trump has not yet signed the chip export control bill; Anue's headline says he has signaled he will. Nvidia closed +4.36% on 12/23 and +0.72% at the early close on 12/24 (this site).",
+    "plain": "Nvidia is the biggest seller of AI chips. On the chip export-control bill, a CNBC headline says Trump will not sign it and will let it take effect automatically. Nvidia closed +4.36% on 12/23 and +0.72% at the 12/24 early close (this site).",
     "steps": [
      {
       "t": "Dec 21: the House passes the chip-control bill 331 to 0 (AP)",
@@ -1037,7 +1071,7 @@
       "tag": "已查"
      },
      {
-      "t": "12/25: Trump signals he will sign the bill (Anue headline)",
+      "t": "December 28: Trump says he will let the bill take effect without his signature (CNBC headline)",
       "tag": "報導"
      },
      {
@@ -1104,6 +1138,22 @@
   ]
  },
  "sources": [
+  {
+   "t": "This site's live snapshots us.json / tw.json / news.json (read Taipei 12/28 09:01)",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+  },
+  {
+   "t": "CNBC: Trump lets export-control bill become law without his signature (headline, Taipei 12/28 06:58)",
+   "u": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html"
+  },
+  {
+   "t": "Anue: Trump says he will let the China AI chip control bill through (headline, Taipei 12/28 08:16)",
+   "u": "https://news.cnyes.com/news/id/6706049"
+  },
+  {
+   "t": "CNBC: Stock futures slightly lower (headline, Taipei 12/28 09:00)",
+   "u": "https://www.cnbc.com/2026/12/27/stock-market-today-live-updates.html"
+  },
   {
    "t": "This site's live snapshot us.json, tw.json, news.json (read Taipei 12/28 06:01; news.json fetched 05:10)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
