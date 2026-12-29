@@ -122,7 +122,8 @@
 .evt ul{margin:0;padding:0;list-style:none}
 .evt li{position:relative;padding:8px 0 8px 18px;border-bottom:1px solid var(--line-2);font-size:15px}
 .evt li::before{content:"";position:absolute;left:2px;top:17px;width:6px;height:6px;background:var(--gold-hi);border-radius:50%}
-.mega{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 10px}
+.mega{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:12px;margin:14px 0 10px}   /* 2026-12-29 站主：卡片右邊不要空著 → 寬螢幕一列並排兩到三張，同一列等高 */
+.mcard{min-width:0}
 .mcard{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold-hi);padding:14px 16px;scroll-margin-top:72px}
 .mcard .mh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;border-bottom:1px solid var(--line-2);padding-bottom:8px;margin-bottom:8px}
 .mcard .mh b{font-family:var(--serif);font-size:19px}
