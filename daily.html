@@ -99,7 +99,7 @@
 .cause .bar{height:6px;background:var(--band);border:1px solid var(--line-2);margin:8px 0 10px}
 .yc{position:relative;margin:4px 0 14px}
 .yc .fsub{font-size:14px;color:var(--ink-2);margin:0 0 6px}
-.yc svg{display:block;width:100%;height:auto;max-width:960px}
+.yc svg{display:block;width:100%;height:auto}
 .yc .band{fill:var(--band)}
 .yc .bl{font-size:12.5px;font-weight:700;fill:var(--ink-2)}
 .yc .bs{font-size:11px;fill:var(--muted)}
@@ -416,8 +416,9 @@ function ycDays(TC,session){ // 動態走勢：約一個月前到最新，每個
   const m1=ld.toISOString().slice(0,10); let k=L; while(k>0&&rows[k][0]>m1) k--;
   return rows.slice(k,L+1).map(r=>{const o={};TC.tenors.forEach((t,i)=>{o[t]=r[i+1];});return {d:r[0],v:o};});
 }
+let YCW=760;   // 2026-12-29 站主：殖利率曲線右邊不要留空白 → 圖的寬度跟著區塊寬度走（字級不變、只拉長橫軸）
 function ycChart(P,fr,days){ // P: [{d,v}]，第 0 條＝最新；fr＝動態走勢的一格 {lo,hi}（只回傳圖，P[1] 可以是空的）；days＝動態走勢要播的每日曲線
-  const W=760,H=300,pl=46,pr=58,pt=34,pb=34,n=YC_T.length;
+  const W=YCW,H=300,pl=46,pr=58,pt=34,pb=34,n=YC_T.length;
   const vals=P.filter(Boolean).flatMap(p=>YC_T.map(t=>p.v[t]).filter(v=>v!=null));
   const lo=fr?fr.lo:Math.floor((Math.min(...vals)-0.05)*4)/4, hi=fr?fr.hi:Math.ceil((Math.max(...vals)+0.05)*4)/4;
   let pk='';
@@ -475,6 +476,7 @@ function ycLoad(){
   fetch('data/treasury_curve.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(TC=>{
     const P=ycPick(TC,box.dataset.session);
     if(!P){box.innerHTML='<p class="small" style="color:var(--muted)">這一天沒有財政部殖利率曲線資料。</p>';return;}
+    YCW=Math.max(760,Math.round((box.clientWidth||960)/1.26));
     box.innerHTML='<div class="fsub">美國公債各天期殖利率曲線（財政部每日公布，'+esc(P[0].d)+'；短期 1 個月～1 年／中期 2～7 年／長期 10～30 年）</div>'+ycChart(P,null,ycDays(TC,box.dataset.session))+
       '<p class="small" style="color:var(--muted);margin-top:6px">來源：<a href="'+esc(TC.u)+'" target="_blank" rel="noopener">'+esc(TC.source)+'</a>（par yield，年化）。下表週表為報告當時多來源收盤區間，與財政部官方值可能差 1～3 bp。</p>';
     ycWire(box,P); if(PLAY) BN.play.scan(box);
