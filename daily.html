@@ -688,7 +688,8 @@ function sumTitle(raw,i){for(const g of segsOf(raw)){const m=/^[\u2460-\u2473]\s
 // 2026-12-29 站主：這一塊禁止出現任何指數、股價（熱力圖與下面各節已經有）。帶指數或股價數字的句子整句不顯示。
 const PXK=/指數|那指|費半|標普|道瓊|羅素|那斯達克|加權|台股|美股|期貨|VIX|ETF|QQQ|SPY|SOX|DIA|IWM|ONEQ|ADR|收盤|盤前|盤中|盤後|股價|台積電|Nasdaq|S&P|Dow|Russell|TAIEX|index|indices|futures|premarket|pre-market|after-hours|intraday|clos(?:e|ed|es|ing)\b/i;
 const PXN=/\d[\d,]*(?:\.\d+)?\s?(?:%|點|元|美元|points?\b)|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d{2}(?!\d)/;
-const isPx=x=>/[+\-−±]\s?\d[\d,.]*\s?%/.test(x)||(PXK.test(x)&&PXN.test(x));
+const PXV=/(?:漲|跌|飆|摔|挫|彈|升值|貶值|收高|收低|收紅|收黑|rose|fell|jumped|slid|gained|dropped)[逾近超約達了至]{0,2}\s?\d[\d,.]*\s?(?:%|點|元|成|美元|points?\b)|台指期|期指|夜盤|電子盤/i;
+const isPx=x=>/[+\-−±]\s?\d[\d,.]*\s?%/.test(x)||(PXK.test(x)&&PXN.test(x))||PXV.test(x);
 function sumCards(arr){const seen=new Set();let h='',n=0;
   arr.forEach((raw,i)=>{const sg=segsOf(raw);if(!sg.length)return;const ttl=sumTitle(raw,i);
     const fresh=g=>sents(tidy(g)).filter(x=>{const k=nkey(x);if(!k||seen.has(k))return false;seen.add(k);return !isPx(x);});
@@ -772,8 +773,8 @@ function render(d){
     // 這一塊不顯示指數、股價：帶這類數字的句子不顯示，整則都是就整則不顯示
     const SRC=/^(.{1,24}?)（(?:台北\s*)?(?:\d+\/\d+\s*)?(\d{1,2}:\d{2})，標題）|^(.{1,30}?)\s\((?:Taipei\s*)?(?:\d+\/\d+\s*)?(\d{1,2}:\d{2}),\s*headline\)/i;
     const noPx=x=>{const a=sents(String(x)).filter(y=>{if(isPx(y))return false;const m=SRC.exec(y);return !(m&&SEENSRC.has((m[1]||m[3]).trim()+'|'+(m[2]||m[4])));});
-      return a.some(y=>!/^(?:內文沒有讀到|body unread)/i.test(y))?a.join(EN?' ':'。'):'';};let e='';
-    (d.events||[]).forEach(g=>{const li=g.items.map((x,i)=>{const t=noPx(x);return t?`<li>${evtHTML(t)}${dmLine(x,g.tags&&g.tags[i])}</li>`:'';}).join('');if(li)e+=`<h3>${esc(tidy(g.cat)||g.cat)}</h3><ul>${li}</ul>`;});
+      return a.some(y=>!/沒有(?:查到|讀到)|^這是標題|標題數字|not found|unread/i.test(y))?a.join(EN?' ':'。'):'';};let e='',last=null;
+    (d.events||[]).forEach(g=>{const li=g.items.map((x,i)=>{const t=noPx(x);return t?`<li>${evtHTML(t)}${dmLine(x,g.tags&&g.tags[i])}</li>`:'';}).join('');if(!li)return;let c=tidy(g.cat)||g.cat;if(/^新增|^New/i.test(c))c=EN?'New today (headlines only)':'今天新增（只讀到標題）';if(c===last)e=e.replace(/<\/ul>$/,'')+li+'</ul>';else e+=`<h3>${esc(c)}</h3><ul>${li}</ul>`;last=c;});
     return e?`<div class="dl-r" id="events"><h4>24 小時國際大事</h4><div class="evt">${e}</div></div>`:'';});
   h+=headHTML(d.headline,d.generated)+S(()=>plainHTML(d.plain))+sumHTML(d.summary);SUMX=null;
   // 1. indices（tiles／長條圖／表的內容由 ixTiles、ixBar、ixTbl 產生；有即時快照時 lvApply 換成最新數字）
