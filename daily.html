@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0b0c">
 <title>每日市場分析｜BNASDAQ</title>
 <meta name="description" content="BNASDAQ 每日市場分析：美股五大指數、單日漲跌主因、股匯債一週趨勢、24 小時國際大事、兆元企業新聞與影響。">
-<script src="assets/i18n.js?v=60ce9c3d65" data-dict="en-daily" data-dv="eb795d02cf"></script>
+<script src="assets/i18n.js?v=60ce9c3d65" data-dict="en-daily" data-dv="d22d9690e5"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
@@ -392,11 +392,11 @@ function lineChart(wp,upto){ // cumulative path from 10/30 base；upto＝動態�
   const pk=upto!=null||!PLAY||n<3?'':BN.play.reg({n,ms:800,frame:f=>lineChart(wp,f),label:f=>(f?wp.dates[0]+' → ':'')+wp.dates[f]+'（第 '+(f+1)+'／'+n+' 天）'});
   const cum=wp.series.map(se=>{let v=100,arr=[100];for(let i=1;i<se.chg.length;i++){v*=1+se.chg[i]/100;arr.push(v);}return arr;});
   const all=cum.flat(),mn=Math.min(...all),mx=Math.max(...all);
-  const lo=Math.floor((mn-0.5)/1)*1,hi=Math.ceil((mx+0.5)/1)*1;
+  const st=[1,2,5,10,20,50].find(k=>(mx-mn+1)/k<=7)||100,lo=Math.floor((mn-0.3)/st)*st,hi=Math.ceil((mx+0.3)/st)*st,xs=Math.ceil(n/10);   // 2026-12-29：刻度最多約 7 條、日期最多約 10 個，不再疊在一起
   const X=i=>pl+(W-pl-pr)*i/(n-1), Y=v=>pt+(H-pt-pb)*(hi-v)/(hi-lo);
-  let s=`<svg class="viz"${pk} viewBox="0 0 ${W} ${H}" role="img" aria-label="本週累積走勢">`;
-  for(let g=lo;g<=hi;g+=1){const y=Y(g);s+=`<line class="${g===100?'ax':'gl'}" x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}"/><text class="viz-lbl" x="${pl-6}" y="${y+4}" text-anchor="end">${g}</text>`;}
-  wp.dates.forEach((d,i)=>{s+=`<text class="viz-lbl" x="${X(i)}" y="${H-10}" text-anchor="middle">${esc(d)}</text>`;});
+  let s=`<svg class="viz"${pk} viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(wp.label||'累積走勢')}">`;
+  for(let g=lo;g<=hi;g+=st){const y=Y(g);s+=`<line class="${g===100?'ax':'gl'}" x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}"/><text class="viz-lbl" x="${pl-6}" y="${y+4}" text-anchor="end">${g}</text>`;}
+  wp.dates.forEach((d,i)=>{if((n-1-i)%xs===0)s+=`<text class="viz-lbl" x="${X(i)}" y="${H-10}" text-anchor="${i===n-1?'end':'middle'}">${esc(d)}</text>`;});
   cum.forEach((full,k)=>{const arr=upto==null?full:full.slice(0,upto+1),pts=arr.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');s+=`<polyline class="ln" style="stroke:${SERIES[k%SERIES.length]}" points="${pts}"/>`;
     arr.forEach((v,i)=>{s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${SERIES[k%SERIES.length]}"/>`;});});
   s+='</svg>';
@@ -591,12 +591,21 @@ function ixTbl(d,L){const MB=MBASE&&MBASE.m===String(d.session).slice(0,7)?MBASE
   d.indices.forEach((ix,i)=>{const wk=(ix.close/ix.prev_week-1)*100;
     h+=`<tr><td>${esc(ix.name)}<span class="tagfix" style="font-size:11px;color:var(--muted);margin-left:6px">${esc(ix.key)}</span></td>${on?lvCell(lv[i]):''}<td>${fmt(ix.close,2)}</td><td class="${cls(ix.chg)}">${pct(ix.chg)}</td><td>${fmt(ix.prev_week,2)}</td><td class="${cls(wk)}">${pct(wk)}</td>${MB?(MB.c[ix.key]?`<td>${fmt(MB.c[ix.key],2)}</td><td class="${cls((ix.close/MB.c[ix.key]-1)*100)}">${pct((ix.close/MB.c[ix.key]-1)*100)}</td>`:'<td>—</td><td>—</td>'):''}</tr>`;});
   return h+`</tbody><tfoot><tr><td colspan="${(on?6:5)+(MB?2:0)}">一週欄位由收盤÷上週五收盤現算；${MB?'本月欄位由收盤÷上個月最後一個交易日（'+MD+'）收盤現算；':''}${on?'「最新」欄約每分鐘自動更新，盤前盤後的指數點位為追蹤 ETF 推估；':''}資料來源見頁尾。</td></tr></tfoot></table>`;}
-function wkLine(d,L){const wp=d.week_path,note=esc(wp.note||'那指 100 與費半缺每日收盤公開來源，僅以週線呈現於下表。');let w2=null,lab='';
-  if(L&&L.session>d.session&&wp.dates.length&&wp.dates[wp.dates.length-1]===mdd(d.session)){
-    const add=wp.series.map(se=>{const k=rowSym(se.name),ix=IXS[k]&&d.indices.find(x=>x.key===k),v=ix&&ixLive(L,k);return v&&ix.close>0?(v.v/ix.close-1)*100:null;});
-    if(add.every(x=>x!=null&&isFinite(x))){lab=mdd(L.session)+'*';w2={dates:wp.dates.concat([lab]),series:wp.series.map((se,i)=>Object.assign({},se,{chg:se.chg.concat([+add[i].toFixed(2)])}))};}}
+// 2026-12-29 站主：這張圖的數字要修。原本用報告的 week_path（跨了好幾週後混進單日與累計兩種數字，畫出來是錯的），
+// 改用 data/daily/closes.json（每個交易日六個指數的收盤，取自本站當日報告）現算「本月累積走勢」：上個月最後一個交易日收盤＝100。
+let CLOSES=null;
+function clLoad(){if(CLOSES)return;fetch('data/daily/closes.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{if(!j||j.schema!=='bnasdaq-daily-closes/1'||!Array.isArray(j.rows))return;CLOSES=j;
+  const el=document.getElementById('wk-line');if(el&&RPT&&!(PLAY&&BN.play.busy(el))){el.innerHTML=wkLine(RPT,lvSnap());if(PLAY)BN.play.scan(el);}}).catch(()=>{});}
+function wkLine(d,L){if(!CLOSES)return `<div class="fsub">本月累積走勢</div><p class="small" style="color:var(--muted)">載入中…</p>`;
+  const m=String(d.session).slice(0,7),rows=CLOSES.rows.filter(r=>r[0]<=d.session),bi=rows.map(r=>r[0]<m+'-01').lastIndexOf(true);
+  if(bi<0||bi>=rows.length-1)return `<div class="fsub">本月累積走勢</div><p class="small" style="color:var(--muted)">這個月還沒有可以畫的交易日。</p>`;
+  const use=rows.slice(bi),md=x=>String(+x.slice(5,7))+'/'+String(+x.slice(8,10)),dates=use.map(r=>md(r[0]));
+  const series=d.indices.map(ix=>{const k=CLOSES.keys.indexOf(ix.key);return k<0?null:{name:ix.name,key:ix.key,chg:use.map((r,i)=>i?(r[k+1]/use[i-1][k+1]-1)*100:0)};}).filter(Boolean);
+  let lab='';
+  if(L&&L.session>d.session&&use[use.length-1][0]===d.session){const add=series.map(se=>{const ix=d.indices.find(x=>x.key===se.key),v=ixLive(L,se.key);return v&&ix&&ix.close>0?(v.v/ix.close-1)*100:null;});
+    if(add.every(x=>x!=null&&isFinite(x))){lab=mdd(L.session)+'*';dates.push(lab);series.forEach((se,i)=>se.chg.push(add[i]));}}
   const ext=L&&(lvPh(L)==='pre'||lvPh(L)==='post');
-  return `<div class="fsub">本週累積走勢（${esc(wp.dates[0])} 收盤＝100，逐日單日漲跌累乘${w2?'；最後一點＝最新':''}）</div>${lineChart(w2||wp)}<p class="fnote">${w2?esc(lab)+'＝'+esc(lvWhat(L))+'的最新點位，相對 '+esc(mdd(d.session))+' 收盤'+(ext?'（盤前盤後以追蹤 ETF 推估）':'')+'。':''}${note}</p>`;}
+  return `<div class="fsub">本月累積走勢（${esc(dates[0])} 收盤＝100${lab?'；最後一點＝最新':''}）</div>${lineChart({dates,series,label:'本月累積走勢'})}<p class="fnote">${lab?esc(lab)+'＝'+esc(lvWhat(L))+'的最新點位，相對 '+esc(mdd(d.session))+' 收盤'+(ext?'（盤前盤後以追蹤 ETF 推估）':'')+'。':''}每一點＝當日收盤 ÷ ${esc(dates[0])}（上個月最後一個交易日）收盤 × 100，收盤取自本站每個交易日的報告；沒有報告的交易日圖上沒有那一點。</p>`;}
 function wkTbl(sec,heads,L){const lv=L?sec.rows.map(r=>rowLive(L,r[0])):[],on=lv.some(Boolean),H=on?[heads[0],heads[1],heads[2],'最新',heads[3]]:heads;
   return `<table class="tbl"><thead><tr>${H.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>`+
     sec.rows.map((r,k)=>{const c=r.map((x,i)=>`<td class="${i===3&&/^[−-]/.test(x)?'neg':i===3&&/^\+/.test(x)?'pos':''}">${esc(x)}</td>`);if(on)c.splice(3,0,lvCell(lv[k]));return `<tr>${c.join('')}</tr>`;}).join('')+`</tbody></table>`;}
@@ -845,7 +854,7 @@ function render(d){
   if(LVOK) h+=`<p class="small" style="color:var(--muted);font-size:13px">即時報價：Yahoo Finance，由本站伺服器在美東 04:00～20:00 約每分鐘轉存（指數的盤前盤後點位以追蹤 ETF 推估；2 年期公債殖利率沒有即時來源）。即時新聞：鉅亨網、Google 新聞、CNBC、MarketWatch，每小時更新，只列標題與連結。報告內文（主因、國際大事、各公司新聞摘要）是報告產出當時的分析，不會自動改寫。</p>`;
   el.innerHTML=h;
   RPT=d;
-  [()=>{if(PLAY) BN.play.scan(el);},()=>{if(DM) DM.mount(el,d);},ycLoad,lvApply,newsLoad,mbLoad].forEach(f=>S(()=>{f();}));   // 畫完之後的加工各自獨立，其中一項失敗不影響已經畫好的報告
+  [()=>{if(PLAY) BN.play.scan(el);},()=>{if(DM) DM.mount(el,d);},ycLoad,lvApply,newsLoad,mbLoad,clLoad].forEach(f=>S(()=>{f();}));   // 畫完之後的加工各自獨立，其中一項失敗不影響已經畫好的報告
   const pk=document.getElementById('pick'); if(pk&&PICK) pk.appendChild(PICK);   // 重畫報告時把日期選單放回去
 }
 // 2026-11-23 使用者開著網頁時，AI 改寫了分析（盤前版、盤中大漲大跌版），網頁卻還是開啟當時的舊分析 → 每 5 分鐘看一次有沒有新版：

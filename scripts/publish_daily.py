@@ -176,6 +176,11 @@ def main():
         for e in errs:
             print('  ❌ ' + e)
         sys.exit(1)
+    try:  # 2026-12-29：重建六個指數的逐日收盤小檔（網頁「本月累積走勢」圖用）；失敗不影響這次發布
+        import daily_closes
+        daily_closes.build()
+    except Exception as e:  # noqa: BLE001
+        print('（closes.json 沒有更新：%s）' % e)
     act = '更新' if old_raw is not None else '新增'
     print(f'已{act} data/daily/{day}.json（台北日期 {day}，美股 {s} 收盤，generated {out["generated"]}）；index.json latest＝{day}；檢查 0 問題')
     print('美元與台幣視角：情境「%s」；數字已由程式寫入（%d 項有資料、%d 項資料暫缺）' % (dfx.SCENARIOS[rep['fx']['scenario']], sum(1 for v in fxres['data'].values() if v), sum(1 for v in fxres['data'].values() if not v)))
