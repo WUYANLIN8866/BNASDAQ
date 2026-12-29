@@ -65,7 +65,9 @@
 .dl-pt .no{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .dl-one{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold-hi);padding:2px 18px;margin:0 0 18px}
 .dl-r{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}.dl-r:first-child{border-top:0}
-.dl-r h4{margin:3px 0 0;font-size:15px;font-family:var(--sans);font-weight:700;color:var(--ink)}.dl-r .fx-l{margin:0}.dl-r .nmore{margin-top:6px}.dl-r .evt>ul{max-width:none;margin:6px 0 12px}.dl-r .evt h3{margin:10px 0 4px;font-size:15px}.dl-r .evt h3:first-child{margin-top:0}.dl-r .news-box{margin:0}.dl-r .news-cols h3{margin:4px 0;font-size:15px}.dl-all>li{margin:0 0 8px}.dl-all a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}.dl-all a:hover{color:var(--gold-hi)}.dl-src{margin:2px 0 4px}.dl-src li{margin:2px 0}
+.dl-r h4{margin:3px 0 0;font-size:15px;font-family:var(--sans);font-weight:700;color:var(--ink)}.dl-r .fx-l{margin:0}.dl-r .nmore{margin-top:6px}.dl-r .evt>ul{max-width:none;margin:6px 0 12px}.dl-r .evt h3{margin:10px 0 4px;font-size:15px}.dl-r .evt h3:first-child{margin-top:0}.dl-r .news-box{margin:0}.dl-r .news-cols h3{margin:4px 0;font-size:15px}/* 2026-12-29 站主：右邊不要留空白 → 這一塊用多欄把寬度用滿（窄螢幕自動變回一欄） */
+.dl-all{columns:3 300px;column-gap:30px}.dl-all>li{margin:0 0 10px;break-inside:avoid;-webkit-column-break-inside:avoid}.dl-r>div>.fx-l:not(.dl-all){columns:2 340px;column-gap:30px}.dl-r>div>.fx-l:not(.dl-all)>li{break-inside:avoid}.dl-r .fx-l,.dl-r .fx-l li{max-width:none}.dl-r .evt>ul{display:block;columns:2 380px;column-gap:16px}.dl-r .evt>ul>li{break-inside:avoid;margin:0 0 8px}
+.dl-all>li{}.dl-all a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}.dl-all a:hover{color:var(--gold-hi)}.dl-src{margin:2px 0 4px}.dl-src li{margin:2px 0}
 @media(max-width:560px){.dl-r{grid-template-columns:1fr;gap:4px}}
 .dl-pt h4{margin:2px 0 6px;font-size:16px;font-family:var(--sans);font-weight:700}
 .fx-l{list-style:none;margin:0;padding:0}
@@ -699,7 +701,7 @@ function sumCards(arr){const seen=new Set();let h='',n=0;
     old=old.filter(x=>!/^(?:新消息|New items)[^。]*[：:]?$/.test(x));
     if(!now.length&&!old.length)return;
     const isNews=/新消息|消息|新聞|news|items/i.test(ttl);
-    if(isNews){now.concat(old).forEach(x=>{const m=NSRC.exec(x);NM.sum.push(m?{s:(m[1]||m[4]).trim(),t:m[2]||m[5],x:m[3]||m[6]}:{s:'',t:'',x});});return;}   // 新消息併進「新聞」那一份清單
+    if(isNews){now.concat(old).forEach(x=>{const m=NSRC.exec(x),m2=m?null:/^(.{1,24}?)（標題）\s*[：:]?\s*寫?\s*(.+)$/.exec(x);NM.sum.push(m?{s:(m[1]||m[4]).trim(),t:m[2]||m[5],x:m[3]||m[6]}:m2?{s:m2[1].trim(),t:'',x:m2[2]}:{s:'',t:'',x});});return;}   // 新消息併進「新聞」那一份清單
     n++;h+=`<div class="dl-r"><h4>${esc(ttl||String(n))}</h4><div><ul class="fx-l">${now.map(x=>`<li>${fx(x)}</li>`).join('')}</ul></div></div>`;});
   const x=SUMX?SUMX():'';return newsRow()+h+x?`<div class="dl-one" id="dl-one">${newsRow()}${h}${x}</div>`:'';}   // 2026-12-29 站主：所有板塊合而為一
 // 2026-12-29 站主：「即時新聞」「最近 24 小時國際大事」和新消息併成同一塊。SUMX＝要接在這一塊後面的列（render 時填）
