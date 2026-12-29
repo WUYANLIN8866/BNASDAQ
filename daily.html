@@ -585,7 +585,7 @@ function mbLoad(){const d=RPT;if(!d||!IDXITEMS)return;const m=String(d.session).
   const c=IDXITEMS.filter(x=>x&&x.session&&x.session<m+'-01').sort((a,b)=>a.session<b.session?1:a.session>b.session?-1:(a.date<b.date?1:-1))[0];if(!c)return;
   fetch('data/daily/'+c.date+'.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{if(!j||j.session!==c.session||!Array.isArray(j.indices))return;
     const o={};j.indices.forEach(x=>{if(x&&+x.close>0)o[x.key]=+x.close;});
-    const w={};['stock','fx','bond','other'].forEach(k=>(((j.weekly||{})[k]||{}).rows||[]).forEach(r=>{const sy=rowSym(r[0]),v=wnum(r[2]);if(sy&&isFinite(v)&&v>0&&!/到期/.test(String(r[0])))w[sy]=v;   // 標明「到期」的期貨合約和現在的近月不是同一口，不拿來比}));Object.assign(w,o);MBASE={m,session:j.session,c:o,w};
+    const w={};['stock','fx','bond','other'].forEach(k=>(((j.weekly||{})[k]||{}).rows||[]).forEach(r=>{const sy=rowSym(r[0]),v=wnum(r[2]);if(sy&&isFinite(v)&&v>0&&!/到期/.test(String(r[0])))w[sy]=v;}));Object.assign(w,o);MBASE={m,session:j.session,c:o,w};
     document.querySelectorAll('[data-wk]').forEach(e=>{const k=e.dataset.wk;if(RPT&&RPT.weekly[k]&&WKH[k])e.innerHTML=wkTbl(RPT.weekly[k],WKH[k],lvSnap());});
     const el=document.getElementById('ix-tbl');if(el&&RPT&&String(RPT.session).slice(0,7)===m)el.innerHTML=ixTbl(RPT,lvSnap());}).catch(()=>{});}
 function ixTbl(d,L){const MB=MBASE&&MBASE.m===String(d.session).slice(0,7)?MBASE:null,MD=MB?esc(mdd(MB.session)):'';const W=esc((d.weekly.cols||['10/30'])[0]),S=esc(mdd(d.session)),lv=L?d.indices.map(ix=>ixLive(L,ix.key)):[],on=lv.some(Boolean);
