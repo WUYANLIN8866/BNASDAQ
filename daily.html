@@ -571,7 +571,9 @@ function vixTile(L){const q=L&&L.mb&&L.mb.q&&L.mb.q['^VIX'];if(!okQ(q))return ''
 function ixBar(d,L){const lv=L?d.indices.map(ix=>ixLive(L,ix.key)):[];
   if(!lv.length||lv.some(x=>!x)) return `<div class="fsub">單日漲跌幅（${esc(d.session)} 收盤）</div>${barChart(d.indices.map(i=>({name:i.name,chg:i.chg})))}<p class="fnote">虛線為 ±50%／±100% 刻度（以當日最大跌幅為 100%）。</p>`;
   const ph=lv[0].ph,ext=ph==='pre'||ph==='post';
-  return `<div class="fsub">最新漲跌幅（${esc(lvWhat(L))}；${ph==='post'?'盤後對當天收盤':'對前一交易日收盤'}）</div>${barChart(d.indices.map((ix,i)=>({name:ix.name,chg:lv[i].c})))}<p class="fnote">${ext?'指數沒有盤前盤後報價，點位與漲跌以追蹤 ETF（QQQ、SOXQ／SOXX、SPY、DIA、IWM、ONEQ）的'+PHN[ph]+'成交推估；':''}報告收盤日 ${esc(mdd(d.session))} 的漲跌見下表。虛線為 ±50%／±100% 刻度（以最大漲跌為 100%）。</p>`;}
+  return `<div class="fsub">最新漲跌幅（${esc(lvWhat(L))}；${ph==='post'?'盤後對當天收盤':'對前一交易日收盤'}）</div>${barChart(d.indices.map((ix,i)=>({name:ix.name,chg:lv[i].c})).concat(vixBar(L)))}<p class="fnote">${okQ(L.mb.q['^VIX'])?'VIX 是它自己的報價對前收，不是推估；':''}${ext?'指數沒有盤前盤後報價，點位與漲跌以追蹤 ETF（QQQ、SOXQ／SOXX、SPY、DIA、IWM、ONEQ）的'+PHN[ph]+'成交推估；':''}報告收盤日 ${esc(mdd(d.session))} 的漲跌見下表。虛線為 ±50%／±100% 刻度（以最大漲跌為 100%）。</p>`;}
+// 2026-12-29 站主：長條圖最下面加一條 VIX（即時報價板的 ^VIX：最新÷前收−1）
+function vixBar(L){const q=L&&L.mb&&L.mb.q&&L.mb.q['^VIX'];return okQ(q)?[{name:'VIX',chg:(+q[0]/+q[1]-1)*100}]:[];}
 function ixTbl(d,L){const W=esc((d.weekly.cols||['10/30'])[0]),S=esc(mdd(d.session)),lv=L?d.indices.map(ix=>ixLive(L,ix.key)):[],on=lv.some(Boolean);
   let h=`<table class="tbl"><caption>五大指數＋那斯達克綜合：${on?'最新（'+esc(lvWhat(L))+'）、':''}收盤、單日、一週（vs 上週五 ${W}）</caption><thead><tr><th>指數</th>${on?'<th>最新</th>':''}<th>${on?S+' 收盤':'收盤'}</th><th>${on?S+' 單日':'單日'}</th><th>上週五收盤</th><th>一週</th></tr></thead><tbody>`;
   d.indices.forEach((ix,i)=>{const wk=(ix.close/ix.prev_week-1)*100;
