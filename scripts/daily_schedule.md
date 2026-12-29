@@ -39,9 +39,14 @@
 
 【三、寫報告】（寫成 WORK/report.json）
 1. 以底稿為範本，欄位結構照抄、不可少任何欄位：session、headline、summary、indices、week_path、big_move、weekly（range、cols、stock、fx、bond、other，每張表有 title、rows、text）、events、mega（intro、wk_label、rows）、fx、sources、plain。date、generated 不用填（發布程式會寫）。
-2. 底稿是今天的 → 在它上面更新：新消息加在最前面並標明版別與台北時間，舊內容保留在後面。底稿是前幾天的 → 今天重新開始：events 只留還在發展的事，mega.rows[].news 只留最近兩天，sources 只列這一份用到的；指數表、週表、week_path 全部用現在的數字重算。
+2. 底稿是今天的 → 每個文字欄位都改寫成「現在的狀態」，整段換掉；不要把上一版接在後面，不寫「前一版：」，不保留上一版的原句（2026-12-29 站主：重複的資訊不要顯示）。底稿是前幾天的 → 今天重新開始：events 只留還在發展的事，mega.rows[].news 只留最近兩天，sources 只列這一份用到的；指數表、週表、week_path 全部用現在的數字重算。
+2a. 給讀者看的文字（headline、summary、big_move.intro、weekly 各表的 text、mega.intro、mega.rows[].news、events）要讓人願意停下來看：
+   ・同一個數字、同一句話整份報告只寫一次。summary 各段不互相重複（② 不重寫 ① 寫過的指數漲跌）；沒有變的事不寫（不寫「數字沒變」「仍是 12/28 收盤」這類話）。
+   ・不寫版別與產出時間（網頁會自己標產出時間），不寫檔名與欄位名（us.json、tw.json、mb.q、mb.x、state、big_move、px），不寫算式。來源、讀取時間、算式用到的兩個數只放在 indices[].note 與 sources。
+   ・只讀到標題的消息仍要標「（來源 時間，標題）」；推估或非收盤的數字仍要標「推估」「非收盤」。
+   ・③新消息只列這一版新查到的；上一版列過的消息已經在 events，不留在 summary。mega.rows[].news 每則消息只寫一次，今天都沒有新消息就只寫一句「沒有查到新的公司消息」。
 3. headline 第一個字起必須是版別加全形冒號（見最上面「這一版」的規定），接著一句話寫最重要的事與各指數漲跌。
-4. summary：①②③④⑤ 五段，每段「主題：內容」。
+4. summary：五段的陣列，依序以 ①美股狀態：、②指數表：、③新消息：、④台股與亞洲：、⑤今天要看： 開頭，每段只寫現在的狀態，每段不超過 6 句。
 5. indices：六個指數（鍵與順序照底稿）；close、chg（單日 %）、prev_week（上週最後收盤）、wk（本週 %）、note 寫明數字的來源與讀取時間。漲跌一律現算，並在 note 留下算式用到的兩個數。
 6. big_move：threshold 2；任一指數單日（或盤前、盤中、盤後即時）超過 ±2% → triggered true，列前三大原因 causes（p＝機率 %，三項合計 100，標明是主觀估計；title；evidence 列事證與來源；counter 寫反面證據；tags）。沒有超過 → triggered false，intro 說明各指數漲跌都在 ±2% 內，causes 給 []。
 7. events：依類別分組（投資與金融市場、科技與那斯達克、貨幣政策與央行、經濟數據、美國政治與政策、國際情勢，再加這一版新增的一組放最前面）；每則一句到三句，附來源名稱與時間；每組的 tags 是和 items 一一對應的陣列的陣列，每則 1～4 個主題代碼（只能用 data/daily-topics.json 裡的代碼）。
