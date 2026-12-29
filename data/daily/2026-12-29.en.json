@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-29",
  "session": "2026-12-28",
- "generated": "2026-12-29T10:03:28Z",
+ "generated": "2026-12-29T12:23:12Z",
  "indices": [
   {
    "key": "NDX",
@@ -59,9 +59,9 @@
    "note": "(Taipei 12/29 18:01, this site us.json mb.q, 12/28 close; 12/25 market holiday, 12/26-27 weekend) 25,090.63÷25,187.15−1＝-0.38%; First trading day of the week, so the weekly change equals the daily change. No matching ETF quote in premarket (ONEQ is not in mb.x), so no estimate."
   }
  ],
- "headline": "晚上版：Evening edition: US stocks closed 12/28 with Nasdaq-100 -0.28%, PHLX Semiconductor +0.84%, S&P 500 -0.16%, all six indexes within ±1%; TAIEX closed 12/29 at 38,774.44 (+2.39%); US premarket QQQ -0.24%, SOXX -0.46% (estimate, not a close)",
+ "headline": "晚上版：US premarket (ETF-based estimate, not a close): SOXX -1.09%, beyond ±1%; Nasdaq 100 QQQ -0.35%, S&P 500 SPY -0.13%; 12/28 close Nasdaq 100 -0.28%, PHLX Semiconductor +0.84%; TAIEX closed +2.39% on 12/29",
  "summary": [
-  "①US market status: US stocks closed 12/28: Nasdaq-100 -0.28%, PHLX Semiconductor +0.84%, S&P 500 -0.16%, Dow -0.11%, Russell 2000 -0.34%, Nasdaq Composite -0.38% (vs the 12/24 close; 12/25 market holiday). Tonight 12/29 is still premarket; the open is 22:30 Taipei time.",
+  "① US market status: US stocks closed Dec 28: Nasdaq-100 -0.28%, PHLX Semiconductor +0.84%, S&P 500 -0.16%, Dow -0.11%, Russell 2000 -0.34%, Nasdaq Composite -0.38%. Dec 29 premarket (Taipei 20:20, ETF-based estimate, not a close): SOXX 141.06÷142.61−1＝-1.09%, the only index beyond ±1%; QQQ -0.35%, SPY -0.13%, IWM -0.37%, ONEQ -0.66%. Premarket stocks: AMAT -1.46%, LRCX -1.48%, KLAC -1.59%, AMD -1.32%, MRVL -1.28%, NVDA -0.47%. Market opens at 22:30 Taipei.",
   "②Index table: premarket ETFs vs previous close (Taipei 18:00, estimate, not a close): QQQ 677.05÷678.67−1＝-0.24%, SPY 737.76÷738.58−1＝-0.11%, DIA 502.95÷504.08−1＝-0.22%, IWM 266.48÷267.21−1＝-0.27%, SOXX 141.96÷142.61−1＝-0.46%. All six indexes, daily and premarket estimate, are within ±1%. TAIEX closed 12/29 at 38,774.44÷37,870.34−1＝+2.39%. VIX is 15.85 now vs 15.43 at the 12/28 close (15.85÷15.43−1＝+2.72%, Taipei 17:45, not a close).",
   "③New items: all headline only, body unread. CNBC (17:05, headline): Trump said at a press conference that Cuba is a \"direct threat\" to the US homeland; Pocket Securities (17:05, headline): TSMC and AMD named by a ransomware group, no company confirmation of a leak found; Chain News (16:40, headline): TSMC advanced-node prices for 2027 reportedly up another 10%; Hong Kong Economic Times (16:13, headline): an Anthropic engineer apologized over the \"doxxing\" controversy, and TechBang (16:30, headline): Anthropic reportedly discussed giving Claude \"rights\" and a bank account, the company rushed out a clarification; Anue (15:00, headline): Strategy paused bitcoin purchases and turned to buying back preferred shares; Anue (14:30, headline): Goldman sees the S&P 500 rising again in 2027 but corporate earnings growth slowing.",
   "④TAIEX and Asia: TAIEX closed at 13:30. Yahoo Finance Taiwan (14:15, headline): TAIEX surged intraday and closed sharply higher; Wantrich (15:15, headline): Japan, Korea and Taiwan stocks rebounded strongly while US stocks stayed calm. Closing figures for Japan, Korea, Hong Kong and Europe, and foreign investor net buying or selling, were not found in a verifiable form this round.",
@@ -274,9 +274,69 @@
  },
  "big_move": {
   "threshold": 1,
-  "triggered": false,
-  "intro": "All six indexes were within ±1% at the 12/28 close; premarket ETF estimates are also within ±1% (QQQ -0.24%, SPY -0.11%, DIA -0.22%, IWM -0.27%, SOXX -0.46%, not a close). Not triggered.",
-  "causes": []
+  "triggered": true,
+  "intro": "Only the PHLX Semiconductor index is beyond ±1% in premarket: SOXX 141.06÷142.61−1＝-1.09% (Taipei 20:20, ETF-based estimate, not a close). All other indices are within ±1%. The news behind the three causes below was read by headline only, body unread; probabilities are subjective estimates and total 100%.",
+  "causes": [
+   {
+    "p": 45,
+    "title": "Tougher US chip export law and the US-China trade truce under test",
+    "evidence": [
+     "CNBC (Dec 29, headline only): \"Tougher U.S. chip curbs put Washington and Beijing's trade truce to test\"",
+     "Anue (Dec 29, headline only): new US chip law takes effect in January; analyst says AI-stock focus shifts to cloud spending in mid-January",
+     "FTV News (headline only): US index futures fall as chip curbs on China and geopolitical tension rise",
+     "Equipment stocks fall most in premarket: KLAC -1.59%, LRCX -1.48%, AMAT -1.46% (this site's premarket quotes, Taipei 20:20)"
+    ],
+    "counter": "Headline only; details and effective date not checked. NVDA is down only -0.47% and TSM -0.49% in premarket, less than the equipment names.",
+    "tags": [
+     "tech",
+     "mkt",
+     "intl"
+    ]
+   },
+   {
+    "p": 30,
+    "title": "US military action in Cuba and rising bond yields",
+    "evidence": [
+     "CNBC (Dec 28, headline only): Trump says Cuba is a \"direct threat to our homeland\"; American Airlines pauses Cuba flights until at least Jan. 2",
+     "CNBC (Dec 29, headline only): \"Treasury yields rise as investors await Fed Minutes\"",
+     "This site's 10-year yield is 5.036%, +0.008 percentage point on the day (quote from Taipei 03:59, not current)",
+     "Anue and FTV (headline only): US futures fall on AI trade and Cuba worries; yields rise"
+    ],
+    "counter": "All indices are only -0.13% to -0.66% in premarket, so risk sentiment has not turned broadly bad; VIX 15.99 vs 15.43 at the Dec 28 close is +3.63%, a limited rise (not a close).",
+    "tags": [
+     "bond",
+     "intl",
+     "mkt"
+    ]
+   },
+   {
+    "p": 25,
+    "title": "AI valuation concerns and year-end profit taking",
+    "evidence": [
+     "PHLX Semiconductor closed +0.84% on Dec 28 and is giving it back in premarket today",
+     "Famous short seller warns AI investment may peak next year (Chuan Ye Talks US Stocks, headline only)",
+     "Goldman sees the S&P 500 rising further in 2027 but corporate earnings growth slowing (Anue, Dec 29 14:30, headline only)"
+    ],
+    "counter": "No premarket negative news on individual companies was found today; thin year-end volume lets a single sell order magnify moves (no data support, an inference).",
+    "tags": [
+     "mkt",
+     "tech"
+    ]
+   }
+  ],
+  "live": {
+   "session": "2026-12-29",
+   "phase": "盤前",
+   "asof": "2026-12-29T12:23:00Z",
+   "moves": {
+    "NDX": -0.35,
+    "SOX": -1.09,
+    "SPX": -0.13,
+    "DJI": -0.2,
+    "RUT": -0.37,
+    "IXIC": -0.66
+   }
+  }
  },
  "weekly": {
   "range": "2026-12-24 (Thursday early close) → 2026-12-28 (Monday close)",
@@ -1067,34 +1127,34 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "Dollar index 106.411 (+0.01% on the day), 10-year yield 5.036% (+0.008 percentage points), neither moved much (this site, around Taipei 12/29 18:00)",
-   "US stocks fell slightly at the 12/28 close, gold +0.48%, WTI +1.36%; stocks and commodities did not fall together",
-   "VIX is 15.85 now (not a close) vs 15.43 at the 12/28 close; it does not fit a sharp dollar rally, a dash for cash or capital leaving US assets, so it is classed as not dollar-driven"
+   "Dollar index 106.373 (-0.03% on the day), 10-year yield 5.036% (+0.008 percentage point, Taipei 03:59 quote); neither moved much (this site, Taipei Dec 29 20:22)",
+   "In premarket only the PHLX Semiconductor index is at -1.09%, others -0.13% to -0.66%; gold +0.05%, WTI +0.19%; stocks and commodities are not falling together",
+   "The dollar index is not surging, so this is neither a dollar spike nor a cash scramble; classified as not dollar-driven"
   ],
   "twd_reasons": [],
   "holders": {
-   "etf": "Nasdaq-100 closed 12/28 at -0.28% (this site); premarket QQQ 677.05÷678.67−1＝-0.24% (not a close, Taipei 18:00, estimate).",
-   "usd": "USD/TWD 33.033 (+0.15%, this site, Taipei 12/29 18:00): dollar slightly up, Taiwan dollar slightly weaker.",
+   "etf": "Nasdaq-100 closed -0.28% on Dec 28 (this site); premarket QQQ 676.28÷678.67−1＝-0.35% (not a close, Taipei 20:20, estimate).",
+   "usd": "USD/TWD 33.037 (+0.16%, this site, Taipei Dec 29 20:22): the dollar is slightly higher, the Taiwan dollar slightly weaker.",
    "tw": "TAIEX closed 12/29 at 38,774.44 (+2.39%, this site); when converting US-dollar assets into Taiwan dollars, subtract the Taiwan dollar's depreciation as well."
   },
   "foreign": null,
-  "asof": "2026-12-29T10:03:28Z",
+  "asof": "2026-12-29T12:23:12Z",
   "data": {
    "dxy": {
-    "v": 106.431,
+    "v": 106.389,
     "prev": 106.4,
     "wk": 106.06,
-    "d1": 0.03,
-    "w1": 0.35,
-    "t": "2026-12-29T09:52:58Z"
+    "d1": -0.01,
+    "w1": 0.31,
+    "t": "2026-12-29T12:12:59Z"
    },
    "usdtwd": {
-    "v": 33.024,
+    "v": 33.037,
     "prev": 32.985,
     "wk": 33.0537,
-    "d1": 0.12,
-    "w1": -0.09,
-    "t": "2026-12-29T10:02:53Z"
+    "d1": 0.16,
+    "w1": -0.05,
+    "t": "2026-12-29T12:22:53Z"
    },
    "us10y": {
     "v": 5.036,
@@ -1105,20 +1165,20 @@
     "t": "2026-12-28T19:59:53Z"
    },
    "gold": {
-    "v": 3618.4,
+    "v": 3603.3,
     "prev": 3603.1,
     "wk": 3646.7,
-    "d1": 0.42,
-    "w1": -0.78,
-    "t": "2026-12-29T09:52:58Z"
+    "d1": 0.01,
+    "w1": -1.19,
+    "t": "2026-12-29T12:12:58Z"
    },
    "wti": {
-    "v": 80.89,
+    "v": 80.05,
     "prev": 79.89,
     "wk": 80.93,
-    "d1": 1.25,
-    "w1": -0.05,
-    "t": "2026-12-29T09:52:57Z"
+    "d1": 0.2,
+    "w1": -1.09,
+    "t": "2026-12-29T12:12:56Z"
    },
    "ndx": {
     "v": 27924.635,
@@ -1153,20 +1213,20 @@
     "t": "2026-12-29T05:31:00Z"
    },
    "ndx_now": {
-    "d1": -0.24,
+    "d1": -0.37,
     "etf": "QQQ",
     "phase": "盤前",
-    "px": 677.05,
+    "px": 676.17,
     "base": 678.67,
-    "t": "2026-12-29T10:00:57Z"
+    "t": "2026-12-29T12:23:00Z"
    },
    "spx_now": {
-    "d1": -0.11,
+    "d1": -0.12,
     "etf": "SPY",
     "phase": "盤前",
-    "px": 737.76,
+    "px": 737.6972,
     "base": 738.58,
-    "t": "2026-12-29T10:00:10Z"
+    "t": "2026-12-29T12:22:48Z"
    }
   }
  },
