@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-29",
  "session": "2026-12-28",
- "generated": "2026-12-29T07:02:47Z",
+ "generated": "2026-12-29T10:03:28Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": -0.28,
    "prev_week": 28003.51,
    "wk": -0.28,
-   "note": "(Afternoon edition (Taipei 12/29 15:01) check: this site's us.json state=pre, closing figures unchanged, still the 12/28 close; premarket QQQ 679.40÷678.67−1=+0.11% (this site mb.x, estimate, not a close).) Previous edition: (Afternoon edition (Taipei 12/29 12:01) check: this site's us.json state=pre; closing figures unchanged, still the 12/28 close; pre-market QQQ 679.45÷678.67−1＝+0.11% (this site mb.x, estimate, not a close).) Previous edition: (Morning edition (Taipei 12/29 09:01) check: this site's us.json state = closed, numbers unchanged, still the 12/28 close.) Previous edition: (Taipei 12/29 06:01, this site's us.json mb.q, 12/28 close; 12/25 market closed, 12/26-27 weekend) 12/28 close 27,924.63÷12/24 close 28,003.51−1＝-0.28%; first trading day of the week, so the weekly change equals the daily change."
+   "note": "(Taipei 12/29 18:01, this site us.json mb.q, 12/28 close; 12/25 market holiday, 12/26-27 weekend) 27,924.63÷28,003.51−1＝-0.28%; First trading day of the week, so the weekly change equals the daily change. Premarket QQQ 677.05÷678.67−1＝-0.24% (mb.x, Taipei 18:00, estimate, not a close)."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": 0.84,
    "prev_week": 9743.25,
    "wk": 0.84,
-   "note": "(Afternoon edition (Taipei 12/29 15:01) check: this site's us.json state=pre, closing figures unchanged, still the 12/28 close; premarket SOXX 143.07÷142.61−1=+0.32% (this site mb.x, estimate, not a close).) Previous edition: (Afternoon edition (Taipei 12/29 12:01) check: this site's us.json state=pre; closing figures unchanged, still the 12/28 close; pre-market SOXQ 77.35÷77.31−1＝+0.05% (this site mb.x, estimate, not a close); SOXX 143.32÷142.61−1＝+0.50%.) Previous edition: (Morning edition (Taipei 12/29 09:01) check: this site's us.json state = closed, numbers unchanged, still the 12/28 close.) Previous edition: (Taipei 12/29 06:01, this site's us.json mb.q, 12/28 close; 12/25 market closed, 12/26-27 weekend) 12/28 close 9,825.07÷12/24 close 9,743.25−1＝+0.84%; first trading day of the week, so the weekly change equals the daily change."
+   "note": "(Taipei 12/29 18:01, this site us.json mb.q, 12/28 close; 12/25 market holiday, 12/26-27 weekend) 9,825.07÷9,743.25−1＝+0.84%; First trading day of the week, so the weekly change equals the daily change. Premarket SOXX 141.96÷142.61−1＝-0.46% (mb.x, Taipei 18:00, estimate, not a close)."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": -0.16,
    "prev_week": 7430.93,
    "wk": -0.16,
-   "note": "(Afternoon edition (Taipei 12/29 15:01) check: this site's us.json state=pre, closing figures unchanged, still the 12/28 close; premarket SPY 738.93÷738.58−1=+0.05% (this site mb.x, estimate, not a close).) Previous edition: (Afternoon edition (Taipei 12/29 12:01) check: this site's us.json state=pre; closing figures unchanged, still the 12/28 close; pre-market SPY 738.79÷738.58−1＝+0.03% (this site mb.x, estimate, not a close).) Previous edition: (Morning edition (Taipei 12/29 09:01) check: this site's us.json state = closed, numbers unchanged, still the 12/28 close.) Previous edition: (Taipei 12/29 06:01, this site's us.json mb.q, 12/28 close; 12/25 market closed, 12/26-27 weekend) 12/28 close 7,418.97÷12/24 close 7,430.93−1＝-0.16%; first trading day of the week, so the weekly change equals the daily change."
+   "note": "(Taipei 12/29 18:01, this site us.json mb.q, 12/28 close; 12/25 market holiday, 12/26-27 weekend) 7,418.97÷7,430.93−1＝-0.16%; First trading day of the week, so the weekly change equals the daily change. Premarket SPY 737.76÷738.58−1＝-0.11% (mb.x, Taipei 18:00, estimate, not a close)."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": -0.11,
    "prev_week": 50539.15,
    "wk": -0.11,
-   "note": "(Afternoon edition (Taipei 12/29 15:01) check: this site's us.json state=pre, closing figures unchanged, still the 12/28 close; premarket DIA 503.57÷504.08−1=-0.10% (this site mb.x, estimate, not a close).) Previous edition: (Afternoon edition (Taipei 12/29 12:01) check: this site's us.json state=pre; closing figures unchanged, still the 12/28 close; pre-market DIA 503.85÷504.08−1＝-0.05% (this site mb.x, estimate, not a close).) Previous edition: (Morning edition (Taipei 12/29 09:01) check: this site's us.json state = closed, numbers unchanged, still the 12/28 close.) Previous edition: (Taipei 12/29 06:01, this site's us.json mb.q, 12/28 close; 12/25 market closed, 12/26-27 weekend) 12/28 close 50,481.92÷12/24 close 50,539.15−1＝-0.11%; first trading day of the week, so the weekly change equals the daily change."
+   "note": "(Taipei 12/29 18:01, this site us.json mb.q, 12/28 close; 12/25 market holiday, 12/26-27 weekend) 50,481.92÷50,539.15−1＝-0.11%; First trading day of the week, so the weekly change equals the daily change. Premarket DIA 502.95÷504.08−1＝-0.22% (mb.x, Taipei 18:00, estimate, not a close)."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": -0.34,
    "prev_week": 2701.4,
    "wk": -0.34,
-   "note": "(Afternoon edition (Taipei 12/29 15:01) check: this site's us.json state=pre, closing figures unchanged, still the 12/28 close; premarket IWM 267.11÷267.21−1=-0.04% (this site mb.x, estimate, not a close).) Previous edition: (Afternoon edition (Taipei 12/29 12:01) check: this site's us.json state=pre; closing figures unchanged, still the 12/28 close; pre-market IWM 267.07÷267.21−1＝-0.05% (this site mb.x, estimate, not a close).) Previous edition: (Morning edition (Taipei 12/29 09:01) check: this site's us.json state = closed, numbers unchanged, still the 12/28 close.) Previous edition: (Taipei 12/29 06:01, this site's us.json mb.q, 12/28 close; 12/25 market closed, 12/26-27 weekend) 12/28 close 2,692.19÷12/24 close 2,701.40−1＝-0.34%; first trading day of the week, so the weekly change equals the daily change."
+   "note": "(Taipei 12/29 18:01, this site us.json mb.q, 12/28 close; 12/25 market holiday, 12/26-27 weekend) 2,692.19÷2,701.40−1＝-0.34%; First trading day of the week, so the weekly change equals the daily change. Premarket IWM 266.48÷267.21−1＝-0.27% (mb.x, Taipei 18:00, estimate, not a close)."
   },
   {
    "key": "IXIC",
@@ -56,16 +56,16 @@
    "chg": -0.38,
    "prev_week": 25187.15,
    "wk": -0.38,
-   "note": "(Afternoon edition (Taipei 12/29 15:01) check: this site's us.json state=pre, closing figures unchanged, still the 12/28 close; premarket ONEQ has no new quote this round (this site mb.x, estimate, not a close).) Previous edition: (Afternoon edition (Taipei 12/29 12:01) check: this site's us.json state=pre; closing figures unchanged, still the 12/28 close; no matching pre-market ETF quote (ONEQ is not in this site's mb.x).) Previous edition: (Morning edition (Taipei 12/29 09:01) check: this site's us.json state = closed, numbers unchanged, still the 12/28 close.) Previous edition: (Taipei 12/29 06:01, this site's us.json mb.q, 12/28 close; 12/25 market closed, 12/26-27 weekend) 12/28 close 25,090.63÷12/24 close 25,187.15−1＝-0.38%; first trading day of the week, so the weekly change equals the daily change."
+   "note": "(Taipei 12/29 18:01, this site us.json mb.q, 12/28 close; 12/25 market holiday, 12/26-27 weekend) 25,090.63÷25,187.15−1＝-0.38%; First trading day of the week, so the weekly change equals the daily change. No matching ETF quote in premarket (ONEQ is not in mb.x), so no estimate."
   }
  ],
- "headline": "下午版：Nasdaq-100 -0.28%, PHLX Semiconductor +0.84%, S&P 500 -0.16% at the 12/28 US close, all six indices within ±1%; TAIEX closed 12/29 at 38,774.44 (+2.39%), US premarket QQQ +0.11% (estimate, not a close)",
+ "headline": "晚上版：Evening edition: US stocks closed 12/28 with Nasdaq-100 -0.28%, PHLX Semiconductor +0.84%, S&P 500 -0.16%, all six indexes within ±1%; TAIEX closed 12/29 at 38,774.44 (+2.39%); US premarket QQQ -0.24%, SOXX -0.46% (estimate, not a close)",
  "summary": [
-  "Afternoon edition (Taipei 12/29 15:01): the US 12/28 session is closed (this site's us.json state=pre, i.e. 12/29 premarket) and the closing figures are unchanged: Nasdaq-100 -0.28%, PHLX Semiconductor +0.84%, S&P 500 -0.16%, Dow -0.11%, Russell 2000 -0.34%, Nasdaq Composite -0.38%. Premarket ETFs (this site mb.x, around Taipei 12/29 15:00, estimates, not closes): QQQ 679.40÷678.67−1=+0.11%, SPY 738.93÷738.58−1=+0.05%, SOXX 143.07÷142.61−1=+0.32%, DIA 503.57÷504.08−1=-0.10%, IWM 267.11÷267.21−1=-0.04%. Previous edition: ①US market status: Afternoon edition (Taipei 12/29 12:01) The 12/28 US session has closed (this site's us.json state=pre, i.e. pre-market for 12/29); closing figures are unchanged: Nasdaq-100 -0.28%, PHLX Semiconductor +0.84%, S&P 500 -0.16%, Dow -0.11%, Russell 2000 -0.34%, Nasdaq Composite -0.38%. Pre-market ETFs (this site mb.x, around Taipei 12/29 12:00, estimate, not a close): QQQ 679.45÷678.67−1＝+0.11%, SPY 738.79÷738.58−1＝+0.03%, SOXX 143.32÷142.61−1＝+0.50%, DIA 503.85÷504.08−1＝-0.05%, IWM 267.07÷267.21−1＝-0.05%. Previous edition: Morning edition (Taipei 12/29 09:01) The 12/28 US session has closed (this site's us.json state=closed, session=12/28); index figures unchanged: Nasdaq-100 -0.28%, PHLX Semiconductor +0.84%, S&P 500 -0.16%, Dow -0.11%, Russell 2000 -0.34%, Nasdaq Composite -0.38% (this site mb.q, vs. the 12/24 close). After-hours ETFs (this site mb.x, Taipei 12/29 08:59, not a close): QQQ 678.86 (678.86÷680.84−1＝-0.29%), SPY 738.27 (738.27÷740.23−1＝-0.26%). Previous edition: ①US market status: Morning edition (Taipei 12/29 06:01) US stocks closed 12/28 (this site's us.json state＝closed, session＝12/28). Close vs 12/24 close (this site's mb.q): Nasdaq-100 -0.28% (27,924.63÷28,003.51−1), PHLX Semiconductor +0.84% (9,825.07÷9,743.25−1), S&P 500 -0.16%, Dow -0.11%, Russell 2000 -0.34%, Nasdaq Composite -0.38%.",
-  "Afternoon edition (Taipei 12/29 15:01): all six indices moved within ±2% at the 12/28 close, so big_move is not triggered; premarket estimates are also within ±1%. VIX closed at 15.43 vs 14.82 prior (15.43÷14.82−1=+4.12%, this site mb.q). Previous edition: ②Index table: Afternoon edition (Taipei 12/29 12:01) All six indices were within ±2% on the 12/28 close, so big_move is not triggered; the pre-market estimates are also all within ±1%. VIX closed at 15.43 vs. a prior close of 14.82 (this site mb.q). Previous edition: All six indices were within ±2% on the 12/28 close, so big_move is not triggered. VIX closed at 15.43 vs. a prior close of 14.82 (15.43÷14.82−1＝+4.12%, this site mb.q). Previous edition: ②Index table: all six indices closed within ±2% on 12/28 and big_move was not triggered. PHLX Semiconductor was the only one up, +0.84%, after turning negative intraday at -1.03% (previous edition 23:58, not a close). VIX closed at 15.43 vs previous close 14.82, +4.12% (15.43÷14.82−1, this site's mb.q).",
-  "Afternoon edition (Taipei 12/29 15:01) New items (headline only, body unread): Anue (14:00, headline) says 61 new Polymarket accounts bet before Trump announced the Cuba strike, raising questions; Anue (13:50, headline) says Trump called Iran in the \"final stage\", Tehran doubts US sincerity in talks, oil rebounded; CNBC (13:17, headline) says Trump claims \"total control\" of Hormuz while Iran questions Washington's commitment to talks; Anue (13:00, headline) says Goldman expects the Fed to hike twice next year; Anue (13:30, headline) says AI moved Claude to AMD chips in 3 days, questioning Nvidia's CUDA moat; CNBC (12:42, headline) says tougher US chip curbs test the US-China trade truce. Previous edition: ③New items (headline only, body unread): Afternoon edition (Taipei 12/29 12:01) New items (headline only, body unread): FTV Finance (09:08, headline) says Globalwafers and TSMC led gains and the index rose nearly 500 points; CMoney (10:21, headline) says on how the US strike on Cuba and the China chip ban affect US stocks, TSMC rose NT$20 against the trend; Anue (10:40, headline) says Flex's spin-off Axiom joins the S&P 500 and IonQ joins the S&P MidCap 400; Anue (10:30, headline) says four US states jointly sued OpenAI, Anthropic and Meta; AASTOCKS.com (09:11, headline) says Goldman Sachs warns 2027 will be harder for US stocks, with S&P 500 earnings growth slowing to 18%. Previous edition: Fubon-linked Money Link (Taipei 12/29 08:30, headline) says mini Dow futures rose 1 point and mini Nasdaq-100 futures rose 15 points; CNBC (08:48, headline) says S&P 500 futures were flat; CMoney (07:29, headline) says the US says its military operation achieved its goal and Cuba announced it is cutting ties with the US; CNBC (08:43, headline) says American Airlines suspends Cuba flights until at least Jan. 2; Anue (08:40, headline) says Trump calls the Fed the biggest enemy while Morgan Stanley sees rates hitting 5% by next April; Anue (08:55, headline) says SK Hynix is first to mass-produce HBM4E. Previous edition: ③New news (headline only, body unread): FTV Finance (Taipei 12/29 05:06, headline) says the US strike on Cuba raised geopolitical risk and major US indices closed lower; Anue (05:04, headline) says Trump slammed the Fed as the top enemy and the market puts the January hike odds at 85%; MarketWatch (04:59, headline) says Trump calls the Fed America's biggest enemy but cannot stop rate hikes; CNBC (04:13, headline) says oil edged lower, shaking off the US strike on Cuba; CMoney (05:06, headline) says Nvidia is down 24% this year and PHLX Semiconductor volatility hit its highest since 2002.",
-  "Afternoon edition (Taipei 12/29 15:01) TAIEX closed 12/29 at 38,774.44 (38,774.44÷37,870.34−1=+2.39%, this site tw.json, Taipei 13:31); TSMC 2330 closed at 2,140 (+0.94%, this site tw.json). TSMC ADR (TSM) premarket 349.42÷348.03−1=+0.40% (this site mb.x, not a close). Foreign investor net buy/sell, other Asian markets and Europe: no verifiable figures found this round. Previous edition: ④TAIEX and Asia: Afternoon edition (Taipei 12/29 12:01) TAIEX intraday 38,632.65 (38,632.65÷37,870.34−1＝+2.01%, this site's tw.json, Taipei 12/29 12:01, not a close; the close is at 13:30); TSMC (2330) intraday 2,135 (+0.71%, this site's tw.json). TSMC ADR (TSM) pre-market 349.0÷348.03−1＝+0.28% (this site mb.x, not a close). No verifiable figures were found this round for foreign-investor flows, other Asian markets or Europe. Previous edition: TAIEX 12/29 intraday 38,219.42 (38,219.42÷37,870.34−1＝+0.92%, this site's tw.json, Taipei 09:01, not a close); Yahoo Stock (07:10, headline) says Taiwan index futures night session surged 644 points. TSMC ADR (TSM) after-hours 348.58 (348.58÷348.07−1＝+0.15%, this site mb.x, 08:57, not a close). No verifiable figures were found this round for foreign-investor flows or Europe. Previous edition: ④Taiwan and Asia: TAIEX closed 12/28 at 37,870.34 (-0.45%, this site's tw.json, 13:31). TSMC ADR (TSM) closed 12/28 at 348.07 (-0.01%, this site's us.json). Foreign investor net buy/sell and the European session: no verifiable figures found this round.",
-  "Afternoon edition (Taipei 12/29 15:01) Whether US stocks follow Taiwan's rally at tonight's 12/29 open; Cuba follow-up (flights suspended until Jan 2, headline); Iran talks and Hormuz (headline); details of the chip export control bill taking effect on New Year's Day; January rate-hike expectations and Trump's remarks on the Fed. No calendar of today's data releases or earnings was found this round; follow official announcements. Previous edition: ⑤What to watch today: Afternoon edition (Taipei 12/29 12:01) Whether TAIEX holds a gain of about 2% at the 13:30 Taipei close; whether the US pre-market follows Taiwan tonight; follow-ups on Cuba (flights suspended until Jan. 2, headline); details of the chip export control bill taking effect on Jan. 1; January rate-hike expectations and Trump's remarks on the Fed. No list of today's data releases or earnings was found this round; follow official calendars. Previous edition: Whether TAIEX holds its gain after the open; follow-ups on Cuba (US says the operation achieved its goal, Cuba cuts ties, flights suspended until Jan. 2, all headlines); details of the chip export control bill taking effect on Jan. 1; January rate-hike expectations and Trump's remarks on the Fed. No list of today's data releases or earnings was found this round; follow official calendars. Previous edition: ⑤What to watch today: whether the TAIEX open at Taipei 12/29 09:00 follows the US close; developments in Cuba and the scope of the FAA flight ban; details of the chip export control act taking effect on New Year's Day (CMoney headline); January rate hike expectations and Trump's remarks on the Fed (Anue, MarketWatch headlines). No list of today's data releases or earnings was found this round; follow official calendars."
+  "①US market status: US stocks closed 12/28: Nasdaq-100 -0.28%, PHLX Semiconductor +0.84%, S&P 500 -0.16%, Dow -0.11%, Russell 2000 -0.34%, Nasdaq Composite -0.38% (vs the 12/24 close; 12/25 market holiday). Tonight 12/29 is still premarket; the open is 22:30 Taipei time.",
+  "②Index table: premarket ETFs vs previous close (Taipei 18:00, estimate, not a close): QQQ 677.05÷678.67−1＝-0.24%, SPY 737.76÷738.58−1＝-0.11%, DIA 502.95÷504.08−1＝-0.22%, IWM 266.48÷267.21−1＝-0.27%, SOXX 141.96÷142.61−1＝-0.46%. All six indexes, daily and premarket estimate, are within ±1%. TAIEX closed 12/29 at 38,774.44÷37,870.34−1＝+2.39%. VIX is 15.85 now vs 15.43 at the 12/28 close (15.85÷15.43−1＝+2.72%, Taipei 17:45, not a close).",
+  "③New items: all headline only, body unread. CNBC (17:05, headline): Trump said at a press conference that Cuba is a \"direct threat\" to the US homeland; Pocket Securities (17:05, headline): TSMC and AMD named by a ransomware group, no company confirmation of a leak found; Chain News (16:40, headline): TSMC advanced-node prices for 2027 reportedly up another 10%; Hong Kong Economic Times (16:13, headline): an Anthropic engineer apologized over the \"doxxing\" controversy, and TechBang (16:30, headline): Anthropic reportedly discussed giving Claude \"rights\" and a bank account, the company rushed out a clarification; Anue (15:00, headline): Strategy paused bitcoin purchases and turned to buying back preferred shares; Anue (14:30, headline): Goldman sees the S&P 500 rising again in 2027 but corporate earnings growth slowing.",
+  "④TAIEX and Asia: TAIEX closed at 13:30. Yahoo Finance Taiwan (14:15, headline): TAIEX surged intraday and closed sharply higher; Wantrich (15:15, headline): Japan, Korea and Taiwan stocks rebounded strongly while US stocks stayed calm. Closing figures for Japan, Korea, Hong Kong and Europe, and foreign investor net buying or selling, were not found in a verifiable form this round.",
+  "⑤What to watch today: whether the US open at 22:30 Taipei follows Taiwan's rally; Cuba developments and flights suspended until January 2 (headline); Iran talks and Hormuz (CNBC headline); details of the chip export control bill taking effect on New Year's Day; this week's Fed minutes and PMI (Anue headline). No list of tonight's data releases and earnings was found this round; follow official calendars."
  ],
  "week_path": {
   "dates": [
@@ -275,7 +275,7 @@
  "big_move": {
   "threshold": 1,
   "triggered": false,
-  "intro": "Afternoon edition (Taipei 12/29 15:01): all six indices moved within ±1% at the 12/28 close and the figures are unchanged; premarket ETF estimates QQQ +0.11%, SPY +0.05%, IWM -0.04% (not closes) are also within ±1%, so big_move is not triggered. Previous edition: Afternoon edition (Taipei 12/29 12:01): All six indices were within ±2% on the 12/28 close, figures unchanged; pre-market ETF estimates QQQ +0.11%, SPY +0.03%, IWM -0.05% (not a close) are also within ±2%, so big_move is not triggered. Previous edition: Morning edition (Taipei 12/29 09:01): all six indices stayed within ±2% on the 12/28 close, numbers unchanged; after-hours ETFs QQQ -0.29% and SPY -0.26% (not a close) are also within ±2%, so big_move is not triggered. Previous edition: Morning edition (Taipei 12/29 06:01): all six indices closed within ±2% on 12/28: Nasdaq-100 -0.28%, PHLX Semiconductor +0.84%, S&P 500 -0.16%, Dow -0.11%, Russell 2000 -0.34%, Nasdaq Composite -0.38% (this site's mb.q, close vs 12/24 close).",
+  "intro": "All six indexes were within ±1% at the 12/28 close; premarket ETF estimates are also within ±1% (QQQ -0.24%, SPY -0.11%, DIA -0.22%, IWM -0.27%, SOXX -0.46%, not a close). Not triggered.",
   "causes": []
  },
  "weekly": {
@@ -342,22 +342,22 @@
      "+2.39% (38,774.44÷37,870.34−1, this site tw.json, Taipei 13:31)"
     ]
    ],
-   "text": "Afternoon edition (Taipei 12/29 15:01): TAIEX 38,774.44÷37,870.34−1=+2.39% (this site tw.json, closed 13:31); premarket QQQ 679.40÷678.67−1=+0.11%, SPY 738.93÷738.58−1=+0.05% (not closes). Previous edition: Afternoon edition (Taipei 12/29 12:01): TAIEX 38,632.65÷37,870.34−1＝+2.01% (this site's tw.json, 12:01, not a close); pre-market QQQ 679.45÷678.67−1＝+0.11%, SPY 738.79÷738.58−1＝+0.03% (not a close). Previous edition: Morning edition (Taipei 12/29 06:01): 12/28 close vs 12/24 close (12/25 closed, 12/26-27 weekend): Nasdaq-100 27,924.63÷28,003.51−1＝-0.28%; PHLX Semiconductor 9,825.07÷9,743.25−1＝+0.84%; S&P 500 7,418.97÷7,430.93−1＝-0.16%. TAIEX 37,870.34÷38,040.02−1＝-0.45%."
+   "text": "Six indexes moved -0.38% to +0.84% at the 12/28 close; TAIEX 38,774.44÷37,870.34−1＝+2.39% (this site, closed 13:31 Taipei); premarket QQQ 677.05÷678.67−1＝-0.24%, SPY 737.76÷738.58−1＝-0.11% (Taipei 18:00, not a close, estimate)."
   },
   "fx": {
-   "title": "FX: Dollar index 106.461 (+0.38% vs last week's close), USD/TWD 33.05 (+0.20%) (this site, around Taipei 12/29 15:00, vs previous close)",
+   "title": "FX: Dollar index 106.411 (+0.01% vs previous close), USD/TWD 33.033 (+0.15%) (this site, around Taipei 12/29 18:00, vs previous close)",
    "rows": [
     [
      "US Dollar Index DXY",
      "106.400 (prev. close)",
-     "106.461",
-     "+0.06%"
+     "106.411",
+     "+0.01%"
     ],
     [
      "USD/JPY",
      "161.907 (previous close)",
-     "162.711",
-     "+0.50%"
+     "162.752",
+     "+0.52%"
     ],
     [
      "EUR/USD",
@@ -368,11 +368,11 @@
     [
      "USD/TWD",
      "32.985 (previous close)",
-     "33.050",
-     "+0.20%"
+     "33.033",
+     "+0.15%"
     ]
    ],
-   "text": "Afternoon edition (Taipei 12/29 15:01): Dollar index 106.461÷106.4−1=+0.06%; USD/JPY 162.711÷161.907−1=+0.50%; EUR/USD 1.0669÷1.0698−1=-0.27%; USD/TWD 33.05÷32.985−1=+0.20% (this site mb.q). Previous edition: Afternoon edition (Taipei 12/29 12:01): Dollar index 106.457÷106.06−1＝+0.37%; USD/TWD 33.095÷32.985−1＝+0.33% (this site mb.q). Previous edition: Morning edition (Taipei 12/29 09:01): Dollar index 106.36÷106.06−1 = +0.28%; USD/JPY 162.643÷161.907−1 = +0.45%; EUR/USD 1.0678÷1.0698−1 = -0.19%; USD/TWD 33.066÷32.985−1 = +0.25% (this site's mb.q). Previous edition: Dollar index 106.433÷106.06−1 = +0.35%; USD/JPY 162.672÷161.809−1 = +0.53%; EUR/USD 1.067÷1.0675−1 = -0.05%; USD/TWD 33.057÷33.0537−1 = +0.01% (this site's mb.q)."
+   "text": "Dollar index 106.411÷106.4−1＝+0.01%; USD/JPY 162.752÷161.907−1＝+0.52%; EUR/USD 1.0669÷1.0698−1＝-0.27%; USD/TWD 33.033÷32.985−1＝+0.15% (this site mb.q)."
   },
   "bond": {
    "title": "Bonds: this site's 10-year yield 5.036% (previous close 5.028: +0.008 percentage points), quoted Taipei 12/29 03:59",
@@ -396,50 +396,158 @@
      "+0.006 percentage points"
     ]
    ],
-   "text": "Afternoon edition (Taipei 12/29 15:01): 10-year yield 5.036% (prev. 5.028, +0.008 points, quote at Taipei 03:59, not updated this round). Previous edition: Afternoon edition (Taipei 12/29 12:01): 10-year yield 5.036% (prior close 5.028, +0.008 percentage points, quoted Taipei 03:59, not updated this round). Previous edition: Morning edition (Taipei 12/29 06:01): 10-year 5.036−5.028＝+0.008, 5-year 4.87−4.862＝+0.008, 30-year 5.438−5.432＝+0.006 percentage points (this site's mb.q)."
+   "text": "10-year 5.036−5.028＝+0.008, 5-year 4.87−4.862＝+0.008, 30-year 5.438−5.432＝+0.006 percentage points (this site mb.q; quotes stopped at Taipei 03:59, not updated)."
   },
   "other": {
-   "title": "Commodities: WTI 80.64 (+0.94%), gold 3628.8 (+0.71%) (this site, around Taipei 12/29 15:00, vs previous close)",
+   "title": "Commodities: WTI 80.98 (+1.36%), gold 3620.3 (+0.48%) (this site, around Taipei 12/29 18:00, vs previous close)",
    "rows": [
     [
      "WTI (front month)",
      "79.89 (prev. close)",
-     "80.64",
-     "+0.94%"
+     "80.98",
+     "+1.36%"
     ],
     [
      "Brent (front month)",
      "90.15 (prev. close)",
-     "88.61",
-     "-1.71%"
+     "88.96",
+     "-1.32%"
     ],
     [
      "Gold (front month)",
      "3,603.1 (prev. close)",
-     "3,628.8",
-     "+0.71%"
+     "3,620.3",
+     "+0.48%"
     ],
     [
      "Bitcoin",
-     "49,236.99 (previous close)",
-     "48,881.82",
-     "-0.72%"
+     "48,965.03 (previous close)",
+     "48,592.98",
+     "-0.76%"
     ]
    ],
-   "text": "Afternoon edition (Taipei 12/29 15:01): WTI 80.64÷79.89−1=+0.94%; Brent 88.61÷90.15−1=-1.71%; gold 3628.8÷3603.1−1=+0.71%; Bitcoin 48881.82÷49236.99−1=-0.72% (this site mb.q). Previous edition: Afternoon edition (Taipei 12/29 12:01): WTI 80.81÷80.93−1＝-0.15%; gold 3625.0÷3646.7−1＝-0.60% (this site mb.q). Previous edition: Morning edition (Taipei 12/29 09:01): WTI 80.11÷80.93−1 = -1.01%; Brent 88.02÷90.8−1 = -3.06%; gold 3617.7÷3646.7−1 = -0.80%; bitcoin 48892.91÷49236.99−1 = -0.70% (this site's mb.q). Previous edition: WTI 80.08÷80.93−1 = -1.05%; Brent 88.0÷90.8−1 = -3.08%; gold 3607.3÷3646.7−1 = -1.08%; bitcoin 48594.09÷49236.99−1 = -1.31% (this site's mb.q)."
+   "text": "WTI 80.98÷79.89−1＝+1.36%; Brent 88.96÷90.15−1＝-1.32%; gold 3620.3÷3603.1−1＝+0.48%; bitcoin 48592.98÷48965.03−1＝-0.76% (this site mb.q)."
   },
   "text": "Morning edition (Taipei 12/29 06:01): the weekly table now uses the 12/28 close (vs 12/24 close, 12/25 closed); commodities, FX and yields are the latest quote board prices, not closes."
  },
  "events": [
   {
-   "cat": "Afternoon edition (Taipei 12/29 15:01) additions (all headline only, body unread)",
+   "cat": "New this round (all headline only, body unread)",
+   "items": [
+    "CNBC (17:05, headline): Trump said at a press conference that Cuba is a \"direct threat\" to the US homeland, and the US military has attacked the island. Body unread.",
+    "Pocket Securities (17:05, headline): TSMC and AMD named by a ransomware group, no company confirmation of a data leak found; Chain News (16:40, headline): Nvidia cannot get capacity, TSMC advanced-node prices for 2027 reportedly up another 10%. Body unread.",
+    "Hong Kong Economic Times (16:13, headline): an Anthropic engineer apologized over the \"doxxing\" controversy; TechBang (16:30, headline): Anthropic reportedly discussed giving Claude \"rights\" and a bank account, the company issued a statement to clarify. Body unread.",
+    "Anue (15:00, headline): Strategy paused bitcoin purchases and turned to buying back preferred shares; this site's bitcoin 48,592.98÷48,965.03−1＝-0.76% (Taipei 18:00, not a close). Body unread.",
+    "Anue (14:30, headline): Goldman sees the S&P 500 rising a fourth straight year in 2027 but corporate earnings growth possibly halving; Yahoo News (16:56, headline): Goldman says 2027 will be more volatile with at least one big drop. Body unread.",
+    "Yahoo Finance Taiwan (14:15, headline): TAIEX surged intraday past the thousand-point mark and closed sharply higher; this site's TAIEX 38,774.44÷37,870.34−1＝+2.39% (closed 13:31 Taipei). Foreign investor net buying or selling not found."
+   ],
+   "tags": [
+    [
+     "geo",
+     "pol",
+     "sentiment"
+    ],
+    [
+     "tech",
+     "corp",
+     "intl"
+    ],
+    [
+     "tech",
+     "corp"
+    ],
+    [
+     "mkt",
+     "corp"
+    ],
+    [
+     "mkt",
+     "sentiment"
+    ],
+    [
+     "mkt",
+     "intl"
+    ]
+   ]
+  },
+  {
+   "cat": "Earlier additions (all headline only, body unread)",
+   "items": [],
+   "tags": []
+  },
+  {
+   "cat": "New this round (all headline only, body unread)",
+   "items": [
+    "CNBC (17:05, headline): Trump said at a press conference that Cuba is a \"direct threat\" to the US homeland, and the US military has attacked the island. Body unread.",
+    "Pocket Securities (17:05, headline): TSMC and AMD named by a ransomware group, no company confirmation of a data leak found; Chain News (16:40, headline): Nvidia cannot get capacity, TSMC advanced-node prices for 2027 reportedly up another 10%. Body unread.",
+    "Hong Kong Economic Times (16:13, headline): an Anthropic engineer apologized over the \"doxxing\" controversy; TechBang (16:30, headline): Anthropic reportedly discussed giving Claude \"rights\" and a bank account, the company issued a statement to clarify. Body unread.",
+    "Anue (15:00, headline): Strategy paused bitcoin purchases and turned to buying back preferred shares; this site's bitcoin 48,592.98÷48,965.03−1＝-0.76% (Taipei 18:00, not a close). Body unread.",
+    "Anue (14:30, headline): Goldman sees the S&P 500 rising a fourth straight year in 2027 but corporate earnings growth possibly halving; Yahoo News (16:56, headline): Goldman says 2027 will be more volatile with at least one big drop. Body unread.",
+    "Yahoo Finance Taiwan (14:15, headline): TAIEX surged intraday past the thousand-point mark and closed sharply higher; this site's TAIEX 38,774.44÷37,870.34−1＝+2.39% (closed 13:31 Taipei). Foreign investor net buying or selling not found."
+   ],
+   "tags": [
+    [
+     "geo",
+     "pol",
+     "sentiment"
+    ],
+    [
+     "tech",
+     "corp",
+     "intl"
+    ],
+    [
+     "tech",
+     "corp"
+    ],
+    [
+     "mkt",
+     "corp"
+    ],
+    [
+     "mkt",
+     "sentiment"
+    ],
+    [
+     "mkt",
+     "intl"
+    ]
+   ]
+  },
+  {
+   "cat": "Earlier additions (all headline only, body unread)",
    "items": [
     "Anue (14:00, headline): 61 new Polymarket accounts bet right after opening before Trump announced the Cuba strike, raising national-security insider-trading questions. Body unread; authenticity and scale not found.",
     "Anue (13:50, headline): Trump says Iran is in the \"final stage\", Tehran questions US sincerity in talks, oil rebounds; CNBC (13:17, headline): Trump says the US has \"total control\" of Hormuz, Iran questions Washington's commitment to talks. This site WTI 80.64÷79.89−1=+0.94% (around Taipei 15:00, not a close). Body unread.",
     "Anue (13:00, headline): Goldman changes its call, sees the Fed hiking twice next year then cutting in November; Anue (12:10, headline): the biggest risk to US bulls is not rate hikes, a Wall Street veteran says. Body unread.",
     "Anue (13:30, headline): Nvidia's 20-year CUDA moat breached? AI moved Claude to AMD chips in just 3 days; CNBC (12:42, headline): tougher US chip curbs test the US-China trade truce; Anue (13:50, headline): Jensen Huang donates 933,000 Nvidia shares. Body unread.",
     "Anue (12:20, headline): Anthropic reportedly hides scanning software in Claude that collects user device information; Anue (12:40, headline): UK financial regulator urges consumers not to share bank data with AI agents. Body unread.",
-    "TAIEX (this site tw.json, closed Taipei 13:31): 38,774.44 (38,774.44÷37,870.34−1=+2.39%); TSMC 2,140 (+0.94%). Foreign investor net buy/sell not found."
+    "TAIEX (this site tw.json, closed Taipei 13:31): 38,774.44 (38,774.44÷37,870.34−1=+2.39%); TSMC 2,140 (+0.94%). Foreign investor net buy/sell not found.",
+    "FTV Finance (09:08, headline): TAIEX opened with Globalwafers and TSMC leading, the index up nearly 500 points; this site's tw.json at 12:01 shows TAIEX 38,632.65 (+2.01%, not a close). Body unread.",
+    "CMoney (10:21, headline): on how the US strike on Cuba and the China chip ban affect US stocks, Nvidia and the TSMC ADR, TSMC rose NT$20 against the trend; TVBS News (10:48, headline): Singapore charges 7 companies and 5 people over smuggling Nvidia chips. Body unread.",
+    "CNBC (10:47, headline) (CNBC, English): Trump says Cuba posed a \"direct threat to our homeland\"; CNBC (09:13, headline): American Airlines pauses Cuba flights until at least Jan. 2; CNBC (09:46, headline): S&P 500 futures are flat. Body unread.",
+    "Anue (09:47, headline): Trump calls the Fed America's biggest enemy, but he still cannot stop rate hikes. Body unread.",
+    "Anue (10:40, headline): Flex's spin-off Axiom joins the S&P 500 and IonQ joins the S&P MidCap 400; Anue (10:30, headline): four US states jointly sue OpenAI, Anthropic and Meta; AASTOCKS.com (09:11, headline): Goldman Sachs warns 2027 will be harder for US stocks, with S&P 500 earnings growth slowing to 18%. Body unread.",
+    "Ufuture (Taipei 12/29 08:30, headline): mini Dow futures +1 point, mini Nasdaq-100 futures +15 points; CNBC (08:48, headline): S&P 500 futures flat, as major averages opened the final trading week of 2026 lower. Body unread.",
+    "CMoney (07:29, headline): the US says its military operation met its goals, Cuba announced a break in relations with the US; CNBC (06:49, headline): Trump says Cuba posed a \"direct threat to our homeland\"; CNBC (08:43, headline): American Airlines pauses Cuba flights until at least Jan. 2. Body unread; scale and aftermath of the strike not found.",
+    "Anue (08:40, headline): Trump calls the Fed the biggest enemy and pushes for cuts, while Morgan Stanley expects rates to reach 5% by next April; Ufuture (08:19, headline): Morgan Stanley flags two hurdles for US stocks next year, the Fed may keep hiking before spring, and AI giants face a cash-flow test. Body unread.",
+    "Anue (08:55, headline): SK Hynix is first to mass-produce HBM4E, and the memory race turns to 3D-stacked DRAM; Anue (08:50, headline): McKinsey's token usage jumped 30 times and next year's spending is still expected to double. Body unread.",
+    "Taiwan stocks (this site's tw.json, Taipei 12/29 09:01, not a close): TAIEX 38,219.42 (38,219.42÷37,870.34−1 = +0.92%); Yahoo Finance Taiwan (07:10, headline): Taiwan index futures night session jumped 644 points. TSMC ADR after hours 348.58 (+0.15%, this site's mb.x, not a close). Foreign investor net buy/sell not found.",
+    "FTV Finance (Taipei 12/29 05:06 and 03:46, headlines): the US strike on Cuba raised geopolitical risk, and chip curbs on China plus the Cuba strike pushed all three major US indices lower. This site's close: Nasdaq-100 -0.28%, S&P 500 -0.16%.",
+    "Anue (05:04, headline): Trump slammed the Fed as America's top enemy, and the market puts January hike odds at 85%; MarketWatch (04:59, headline): Trump calls the Fed America's biggest enemy, and why he cannot stop rate hikes. 85% is a headline figure; its source was not read.",
+    "CMoney (05:06, headline): Nvidia is down 24% this year and PHLX Semiconductor volatility hit its highest since 2002; Anue (04:10, headline): Nvidia shares fell 40%, an expert calls it a \"coiled spring\"; CNBC (00:59, headline): how Mike Khouw is trading Nvidia. This site's Nvidia close on 12/28 was 141.85 (+0.01%).",
+    "CNBC (04:13, headline): oil edged lower, shaking off the US strike on Cuba; MarketWatch (04:55, headline): natural gas fell on a mild weather outlook, with Cuba shipping risks raising supply-glut fears. This site's WTI 80.08 (-1.05%), Brent 88.0 (-3.08%, not a close).",
+    "Anue (02:33, headline): China's DRAM leader CXMT was removed from a US military list, adding pressure on Micron and SK Hynix; CMoney (03:11, headline): US stocks flash a warning not seen in 11 years. Body of both unread.",
+    "CNBC (Taipei 12/29 02:11, headline): Trump says Cuba is a \"direct threat to the homeland\"; CNBC (00:52, headline): FAA bars US commercial flights from Cuban airspace, flights rerouted. Scale of the strike and aftermath: not found.",
+    "AASTOCKS (01:07, headline): big tech slips and US indexes fall after Trump paves the way for chip controls; UAnalyze (01:13, headline): Nasdaq down 0.79%, Micron down 3%, rare-earth stocks surge against the trend; BigGo (00:55, headline): Nvidia down over 2%. This site intraday (Taipei 12/29 03:00, not a close): Nasdaq-100 -0.52%, PHLX Semiconductor -0.34%.",
+    "CNBC (02:01, headline): biggest midday movers include Moderna, Dollar Tree, Coinbase and Norwegian Cruise Line; CNBC (01:16, headline): Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds; Anue (00:40, headline): Nvidia restructures a key testing unit.",
+    "Anue (02:05, headline): US stocks flash their first warning in 11 years; after the last one the S&P 500 fell 13% in under a month. This is the headline's claim; the indicator and body unread.",
+    "CNBC (Taipei 12/28 23:08, headline): FAA bars US commercial flights from Cuban airspace; CNBC (23:08, headline): Trump says Cuba poses a \"direct threat to the homeland\"; MarketWatch (20:16, headline): US strikes Cuba, tech stocks were already falling. The scale of the strike and what follows were not found.",
+    "Anue (22:40, headline): the Cuba strike plus chip controls hit at once, major indexes opened lower, rare-earth stocks surged against the trend; Anue (23:01, headline): will China play the rare-earth card in retaliation? Critical Metals jumped more than 20% at one point. This site's intraday (23:58, not a close): Nasdaq-100 -0.92%, PHLX Semiconductor -1.03%.",
+    "CNBC (22:21, headline): Trump will let the chip export control bill become law without his signature; Anue (20:50, headline): three bad news items hit Nvidia, and its yearly candle may close red for the first time in 4 years; Anue (15:00, headline): Megaspeed indicted in Singapore, allegedly imported at least US$4.6 billion of Nvidia hardware.",
+    "CNBC (22:33, headline): Trump calls the Fed America's \"most dangerous enemy\" and demands lower rates; MarketWatch (23:01, headline): Goldman's 2027 playbook, two hikes then a surprise cut?; Anue (19:50, headline): US inflation may be stuck at 3%, Fed faces a policy dilemma.",
+    "Anue (16:10, headline): OpenAI's November revenue trails its Q4 target by 42%; Anue (20:10, headline): a former Sequoia Capital executive says AI financing will face a winter in 2027; Anue (19:40, headline): Intel goes after China's AI chip market.",
+    "CNBC (21:00, headline): Trump could raise tariffs on Canadian vehicles and parts to 50% on Jan. 1; Anue (20:40, headline): US stock funds see their largest net inflow in five weeks."
    ],
    "tags": [
     [
@@ -469,19 +577,7 @@
     [
      "mkt",
      "intl"
-    ]
-   ]
-  },
-  {
-   "cat": "Afternoon edition (Taipei 12/29 12:01) new items (all headline only, body unread)",
-   "items": [
-    "FTV Finance (09:08, headline): TAIEX opened with Globalwafers and TSMC leading, the index up nearly 500 points; this site's tw.json at 12:01 shows TAIEX 38,632.65 (+2.01%, not a close). Body unread.",
-    "CMoney (10:21, headline): on how the US strike on Cuba and the China chip ban affect US stocks, Nvidia and the TSMC ADR, TSMC rose NT$20 against the trend; TVBS News (10:48, headline): Singapore charges 7 companies and 5 people over smuggling Nvidia chips. Body unread.",
-    "CNBC (10:47, headline) (CNBC, English): Trump says Cuba posed a \"direct threat to our homeland\"; CNBC (09:13, headline): American Airlines pauses Cuba flights until at least Jan. 2; CNBC (09:46, headline): S&P 500 futures are flat. Body unread.",
-    "Anue (09:47, headline): Trump calls the Fed America's biggest enemy, but he still cannot stop rate hikes. Body unread.",
-    "Anue (10:40, headline): Flex's spin-off Axiom joins the S&P 500 and IonQ joins the S&P MidCap 400; Anue (10:30, headline): four US states jointly sue OpenAI, Anthropic and Meta; AASTOCKS.com (09:11, headline): Goldman Sachs warns 2027 will be harder for US stocks, with S&P 500 earnings growth slowing to 18%. Body unread."
-   ],
-   "tags": [
+    ],
     [
      "mkt",
      "intl"
@@ -505,19 +601,7 @@
      "mkt",
      "tech",
      "corp"
-    ]
-   ]
-  },
-  {
-   "cat": "Morning edition (Taipei 12/29 09:01) additions (all headline only, body unread)",
-   "items": [
-    "Ufuture (Taipei 12/29 08:30, headline): mini Dow futures +1 point, mini Nasdaq-100 futures +15 points; CNBC (08:48, headline): S&P 500 futures flat, as major averages opened the final trading week of 2026 lower. Body unread.",
-    "CMoney (07:29, headline): the US says its military operation met its goals, Cuba announced a break in relations with the US; CNBC (06:49, headline): Trump says Cuba posed a \"direct threat to our homeland\"; CNBC (08:43, headline): American Airlines pauses Cuba flights until at least Jan. 2. Body unread; scale and aftermath of the strike not found.",
-    "Anue (08:40, headline): Trump calls the Fed the biggest enemy and pushes for cuts, while Morgan Stanley expects rates to reach 5% by next April; Ufuture (08:19, headline): Morgan Stanley flags two hurdles for US stocks next year, the Fed may keep hiking before spring, and AI giants face a cash-flow test. Body unread.",
-    "Anue (08:55, headline): SK Hynix is first to mass-produce HBM4E, and the memory race turns to 3D-stacked DRAM; Anue (08:50, headline): McKinsey's token usage jumped 30 times and next year's spending is still expected to double. Body unread.",
-    "Taiwan stocks (this site's tw.json, Taipei 12/29 09:01, not a close): TAIEX 38,219.42 (38,219.42÷37,870.34−1 = +0.92%); Yahoo Finance Taiwan (07:10, headline): Taiwan index futures night session jumped 644 points. TSMC ADR after hours 348.58 (+0.15%, this site's mb.x, not a close). Foreign investor net buy/sell not found."
-   ],
-   "tags": [
+    ],
     [
      "mkt",
      "sentiment"
@@ -538,19 +622,7 @@
     [
      "mkt",
      "intl"
-    ]
-   ]
-  },
-  {
-   "cat": "Morning edition (Taipei 12/29 06:01) new items (all headline only, body unread)",
-   "items": [
-    "FTV Finance (Taipei 12/29 05:06 and 03:46, headlines): the US strike on Cuba raised geopolitical risk, and chip curbs on China plus the Cuba strike pushed all three major US indices lower. This site's close: Nasdaq-100 -0.28%, S&P 500 -0.16%.",
-    "Anue (05:04, headline): Trump slammed the Fed as America's top enemy, and the market puts January hike odds at 85%; MarketWatch (04:59, headline): Trump calls the Fed America's biggest enemy, and why he cannot stop rate hikes. 85% is a headline figure; its source was not read.",
-    "CMoney (05:06, headline): Nvidia is down 24% this year and PHLX Semiconductor volatility hit its highest since 2002; Anue (04:10, headline): Nvidia shares fell 40%, an expert calls it a \"coiled spring\"; CNBC (00:59, headline): how Mike Khouw is trading Nvidia. This site's Nvidia close on 12/28 was 141.85 (+0.01%).",
-    "CNBC (04:13, headline): oil edged lower, shaking off the US strike on Cuba; MarketWatch (04:55, headline): natural gas fell on a mild weather outlook, with Cuba shipping risks raising supply-glut fears. This site's WTI 80.08 (-1.05%), Brent 88.0 (-3.08%, not a close).",
-    "Anue (02:33, headline): China's DRAM leader CXMT was removed from a US military list, adding pressure on Micron and SK Hynix; CMoney (03:11, headline): US stocks flash a warning not seen in 11 years. Body of both unread."
-   ],
-   "tags": [
+    ],
     [
      "mkt",
      "geo"
@@ -573,18 +645,7 @@
      "tech",
      "trade",
      "sentiment"
-    ]
-   ]
-  },
-  {
-   "cat": "Morning edition (Taipei 12/29 03:00) additions (all headline only, body unread)",
-   "items": [
-    "CNBC (Taipei 12/29 02:11, headline): Trump says Cuba is a \"direct threat to the homeland\"; CNBC (00:52, headline): FAA bars US commercial flights from Cuban airspace, flights rerouted. Scale of the strike and aftermath: not found.",
-    "AASTOCKS (01:07, headline): big tech slips and US indexes fall after Trump paves the way for chip controls; UAnalyze (01:13, headline): Nasdaq down 0.79%, Micron down 3%, rare-earth stocks surge against the trend; BigGo (00:55, headline): Nvidia down over 2%. This site intraday (Taipei 12/29 03:00, not a close): Nasdaq-100 -0.52%, PHLX Semiconductor -0.34%.",
-    "CNBC (02:01, headline): biggest midday movers include Moderna, Dollar Tree, Coinbase and Norwegian Cruise Line; CNBC (01:16, headline): Singapore charges former Nvidia customer Megaspeed over $162 million in alleged criminal proceeds; Anue (00:40, headline): Nvidia restructures a key testing unit.",
-    "Anue (02:05, headline): US stocks flash their first warning in 11 years; after the last one the S&P 500 fell 13% in under a month. This is the headline's claim; the indicator and body unread."
-   ],
-   "tags": [
+    ],
     [
      "geo",
      "mkt"
@@ -601,20 +662,7 @@
     ],
     [
      "mkt"
-    ]
-   ]
-  },
-  {
-   "cat": "Morning edition (Taipei 12/29 00:01) new items (all headlines only; article bodies not read)",
-   "items": [
-    "CNBC (Taipei 12/28 23:08, headline): FAA bars US commercial flights from Cuban airspace; CNBC (23:08, headline): Trump says Cuba poses a \"direct threat to the homeland\"; MarketWatch (20:16, headline): US strikes Cuba, tech stocks were already falling. The scale of the strike and what follows were not found.",
-    "Anue (22:40, headline): the Cuba strike plus chip controls hit at once, major indexes opened lower, rare-earth stocks surged against the trend; Anue (23:01, headline): will China play the rare-earth card in retaliation? Critical Metals jumped more than 20% at one point. This site's intraday (23:58, not a close): Nasdaq-100 -0.92%, PHLX Semiconductor -1.03%.",
-    "CNBC (22:21, headline): Trump will let the chip export control bill become law without his signature; Anue (20:50, headline): three bad news items hit Nvidia, and its yearly candle may close red for the first time in 4 years; Anue (15:00, headline): Megaspeed indicted in Singapore, allegedly imported at least US$4.6 billion of Nvidia hardware.",
-    "CNBC (22:33, headline): Trump calls the Fed America's \"most dangerous enemy\" and demands lower rates; MarketWatch (23:01, headline): Goldman's 2027 playbook, two hikes then a surprise cut?; Anue (19:50, headline): US inflation may be stuck at 3%, Fed faces a policy dilemma.",
-    "Anue (16:10, headline): OpenAI's November revenue trails its Q4 target by 42%; Anue (20:10, headline): a former Sequoia Capital executive says AI financing will face a winter in 2027; Anue (19:40, headline): Intel goes after China's AI chip market.",
-    "CNBC (21:00, headline): Trump could raise tariffs on Canadian vehicles and parts to 50% on Jan. 1; Anue (20:40, headline): US stock funds see their largest net inflow in five weeks."
-   ],
-   "tags": [
+    ],
     [
      "geo",
      "mkt"
@@ -722,7 +770,7 @@
   }
  ],
  "mega": {
-  "intro": "Afternoon edition (Taipei 12/29 15:01): px and daily columns remain the 12/28 close (this site us.json, vs the 12/24 close). Previous edition: Afternoon edition (Taipei 12/29 12:01): px and daily-change columns are still the 12/28 close (this site's us.json, vs. the 12/24 close). Previous edition: Morning edition (Taipei 12/29 09:01): px and daily columns use the 12/28 close (this site's us.json, vs the 12/24 close; no BRK.B quote on this site, 12/24 carried over). 12/25 market holiday, 12/26-27 weekend.",
+  "intro": "Prices and daily changes are still the 12/28 close (this site us.json, vs the 12/24 close); BRK.B has no quote on this site, so the 12/24 value is kept. 12/25 market holiday, 12/26-27 weekend.",
   "wk_label": "12/28 close daily change (vs 12/24 close)",
   "rows": [
    {
@@ -731,7 +779,7 @@
     "cap": "About 4.92 trillion (carried over from the previous edition, estimated)",
     "px": "343.76",
     "wk": "-0.55%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): no new company news found; px and daily columns remain the 12/28 close (this site). Previous edition: Afternoon edition (Taipei 12/29 12:01): TechNews (10:50, headline): Apple's Depth Pro 2 model can estimate real distances from an ordinary camera, licensed for non-commercial research only. Body unread. Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 343.76 (-0.55%); BigGo (02:35, headline): Lemkin's 2027 Magnificent Seven strategy goes long Apple; Economic Daily News (01:56, headline): Apple pushes AI glasses, expected to launch at end of 2027. Body unread.",
+    "news": "No new company news found",
     "impact": "If the EU fine stands it is a one-off cost; no new operating news.",
     "win": [
      "AAPL"
@@ -750,7 +798,7 @@
     "cap": "About 3.04 trillion (carried over from the previous edition, estimated)",
     "px": "141.85",
     "wk": "+0.01%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): Anue (13:30, headline): Nvidia's CUDA moat breached? AI moved Claude to AMD chips in 3 days; Anue (13:50, headline): Jensen Huang donates 933,000 Nvidia shares. Body unread. Previous edition: Afternoon edition (Taipei 12/29 12:01): TVBS News (10:48, headline): Hard proof of smuggled Nvidia chips? Singapore charges 7 companies and 5 people, including Dell and ASUS servers. Body unread. Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 141.85 (+0.01%); CMoney (05:06, headline): Nvidia is down 24% this year; Anue (04:10, headline): shares fell 40%, expert calls it a coiled spring; CNBC (01:16, headline): Singapore charges former Nvidia customer Megaspeed. Body unread.",
+    "news": "Yahoo News (16:57, headline): Jensen Huang gave away 933,000 Nvidia shares for free, not a cash-out sale; Fan News (16:43, headline): Nvidia chips suspected of being transshipped to China, a US senator is investigating. Body unread.",
     "impact": "The export-control bill awaits signature and a headline says the rating was cut to AA-; export compliance and oversight are risks, and the revenue impact was not read in any article body.",
     "win": [
      "NVDA",
@@ -771,7 +819,7 @@
     "cap": "About 3.35 trillion (carried over from the previous edition, estimated)",
     "px": "290.16",
     "wk": "-0.94%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): no new company news found; px and daily columns remain the 12/28 close (this site). Previous edition: Afternoon edition (Taipei 12/29 12:01): Jiwen Tianxia (11:00, headline): Google rolls out its Gemini home voice assistant in Taiwan in batches; the first-generation Home Mini can also upgrade. Body unread. Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 290.16 (-0.94%); Commercial Times (04:10, headline): Google bans Gemini from cracking encryption. Body unread.",
+    "news": "HK MoneyClub (16:24, headline): Google AI is catching up with OpenAI and Anthropic; can it win back Wall Street in 2027. Body unread.",
     "impact": "No new operating news.",
     "win": [
      "GOOGL"
@@ -789,7 +837,7 @@
     "cap": "About 3.25 trillion (carried over from the previous edition, estimated)",
     "px": "463.73",
     "wk": "-0.62%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): no new company news found; px and daily columns remain the 12/28 close (this site). Previous edition: Afternoon edition (Taipei 12/29 12:01): CMoney (09:50, headline): AI giants Nvidia (NVDA) and Microsoft (MSFT) have fallen sharply from their highs, yet Wall Street still expects AI spending to keep growing. Body unread. Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 463.73 (-0.62%); CMoney (04:16, headline): tighter AI data center regulation makes big cloud stocks the biggest winners; BigGo (02:15, headline): Citi cuts Microsoft's price target to 650 but keeps a buy. Body unread.",
+    "news": "Technews Island (16:44, headline): Microsoft CEO warns AI agents must have an emergency brake; ETtoday (15:06, headline): Microsoft expected to affect 3,000 people. Body unread.",
     "impact": "No new operating news.",
     "win": [
      "—"
@@ -808,7 +856,7 @@
     "cap": "About 2.79 trillion (carried over from the previous edition, estimated)",
     "px": "274.04",
     "wk": "-0.06%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): no new company news found; px and daily columns remain the 12/28 close (this site). Previous edition: Afternoon edition (Taipei 12/29 12:01): Yahoo News (10:37, headline): Rti featured report: a mistaken block of Amazon cloud caused a web service outage; experts urge a dedicated RPZ law. Body unread. Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 274.04 (-0.06%); Yahoo Finance Taiwan (04:12, headline): Amazon integrates cloud and Twitch; BigGo (02:35, headline): Lemkin's strategy goes long Amazon. Body unread.",
+    "news": "No new company news found",
     "impact": "If the bill passes, delivery costs in New York City may rise (headline level, body unread).",
     "win": [
      "—"
@@ -827,7 +875,7 @@
     "cap": "About 1.74 trillion (carried over from the previous edition, estimated)",
     "px": "348.07",
     "wk": "-0.01%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): premarket ADR 349.42÷348.03−1=+0.40% (this site mb.x, around Taipei 15:00, not a close); TSMC 2330 closed in Taiwan at 2,140 (+0.94%, this site tw.json). Previous edition: Afternoon edition (Taipei 12/29 12:01): No new company news found; px and daily-change columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 09:01): after-hours ADR 348.58 (348.58÷348.07−1 = +0.15%, this site's mb.x, Taipei 08:57, not a close); Newtalk (08:16, headline): TSMC ADR down 0.02%. Body unread. Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 348.07 (-0.01%); FTNN (12/28 22:45, headline): US foreign brokers back TSMC, target price up to 3,500 (TWD). Body unread.",
+    "news": "Pocket Securities (17:05, headline): TSMC and AMD named by a ransomware group; Chain News (16:40, headline): TSMC advanced-node prices for 2027 reportedly up another 10%. Body unread.",
     "impact": "Revenue up 63.5% year on year and AI demand still strong; foreign investors net sold for 4 straight days.",
     "win": [
      "TSM",
@@ -848,7 +896,7 @@
     "cap": "About 2.00 trillion (carried over from the previous edition, estimated)",
     "px": "154.47",
     "wk": "-0.44%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): no new company news found; px and daily columns remain the 12/28 close (this site). Previous edition: Afternoon edition (Taipei 12/29 12:01): Jucaiwang (08:42, headline): Global IPO fundraising doubles in 2026, with Anthropic and SpaceX making up half. Body unread. Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 154.47 (-0.44%); AASTOCKS (00:53, headline): Wedbush says SpaceX's chip buildout will lift Nvidia's 2027 upside. Body unread.",
+    "news": "Hong Kong Economic Times (16:26, headline): does SpaceX get discounts buying chips from Nvidia? Musk responds that everyone pays the same price. Body unread.",
     "impact": "Investment is large; power and environmental disputes remain unresolved.",
     "win": [
      "SPCX"
@@ -867,7 +915,7 @@
     "cap": "About 1.71 trillion (carried over from the previous edition, estimated)",
     "px": "26.16",
     "wk": "+0.31%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): no new company news found; px and daily columns remain the 12/28 close (this site). Previous edition: Afternoon edition (Taipei 12/29 12:01): No new company news found; px and daily-change columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's mb.q Saudi 12/28 close 26.16 (vs previous close 26.08: 26.16÷26.08−1＝+0.31%); no new company news found.",
+    "news": "No new company news found",
     "impact": "Lower oil prices hurt revenue; no new company news.",
     "win": [
      "—"
@@ -887,7 +935,7 @@
     "cap": "About 1.45 trillion (carried over from the previous edition, estimated)",
     "px": "385.83",
     "wk": "-1.95%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): no new company news found; px and daily columns remain the 12/28 close (this site). Previous edition: Afternoon edition (Taipei 12/29 12:01): 5news.com.hk (08:38, headline): A US judge closes the SEC settlement compensation fund for Musk and Tesla. Body unread. Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 385.83 (-1.95%); TTV (01:03, headline): the US losers special includes TSLA; USTV (02:10, headline): Tesla's driver-assist system in Taiwan to be submitted for review as early as next quarter. Body unread.",
+    "news": "CMoney Blog (15:53, headline): Musk's take-private tweet case ends, Tesla compensation fund closes after payouts. Body unread.",
     "impact": "No new operating news found.",
     "win": [
      "—"
@@ -906,7 +954,7 @@
     "cap": "About 1.64 trillion (carried over from the previous edition, estimated)",
     "px": "404.12",
     "wk": "+1.44%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): no new company news found; px and daily columns remain the 12/28 close (this site). Previous edition: Afternoon edition (Taipei 12/29 12:01): Jucaiwang (10:38, headline): Broadcom leads the way; ASIC chip shipments will surpass GPUs for the first time in 2027. Body unread. Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 404.12 (+1.44%); etnet (03:55, headline): UBS stays bullish on chip stocks in the short term, top picks Broadcom, AMD and Micron. Body unread.",
+    "news": "TechNews (15:41, headline): MediaTek ASIC challenges Broadcom, TSMC and Advantest are the biggest beneficiaries. Body unread.",
     "impact": "No evidence of fewer AI chip orders; positive on balance for the AI infrastructure chain.",
     "win": [
      "AVGO"
@@ -925,7 +973,7 @@
     "cap": "About 1.69 trillion (carried over from the previous edition, estimated)",
     "px": "729.11",
     "wk": "-1.06%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): Anue (11:40, headline): four US states jointly sue OpenAI, Anthropic and Meta, demanding independent review of AI safety. Body unread. Previous edition: Afternoon edition (Taipei 12/29 12:01): East Week (09:30, headline): Issue 1218: Meta Muse and Google Antigravity enter Hong Kong in a big US-China AI contest, plus a close look at the private life of viral satire star Hong Kong A-ha. Body unread. Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 729.11 (-1.06%); BigGo (02:05, headline): Meta Q3 ad revenue 63.1 billion dollars, up 26% year on year; Lemkin's strategy goes long Meta. Body unread.",
+    "news": "VOCO News (17:00, headline): German consumer center criticizes Meta Muse terms for shifting consent responsibility to users. Body unread.",
     "impact": "EU regulation may raise compliance costs (headline level).",
     "win": [
      "—"
@@ -945,7 +993,7 @@
     "cap": "About 2.07 trillion (StockAnalysis, 12/18 close 155.07 × 13.37 billion shares)",
     "px": "154.16",
     "wk": "-1.84%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): Anue (12:20, headline): Anthropic reportedly hides scanning software in Claude that collects user device information; this site premarket ANT 156.4÷154.16−1=+1.45% (mb.x, not a close). Body unread. Previous edition: Afternoon edition (Taipei 12/29 12:01): Dongqu (10:50, headline): Anthropic, which stresses AI safety, is reported to hide a module in Claude that inspects users' computers. Body unread. Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 154.16 (-1.84%); HKET (04:00, headline): 7 AI researchers say a new model that missed safety standards was waved through after rules were changed; iThome (04:17, headline): GitHub adds blocking of 3 types of Anthropic OAuth credentials. Body unread.",
+    "news": "Hong Kong Economic Times (16:13, headline): an Anthropic engineer admitted fault over the \"doxxing\" controversy; TechBang (16:30, headline): Anthropic reportedly discussed giving Claude \"rights\" and a bank account, the company rushed out a clarification. Body unread.",
     "impact": "Paused data-center projects may delay compute supply (headline level, body unread).",
     "win": [
      "—"
@@ -965,7 +1013,7 @@
     "cap": "About 1.31 trillion (carried over from the previous edition, estimated)",
     "px": "1,346.15",
     "wk": "-0.27%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): no new company news found; px and daily columns remain the 12/28 close (this site). Previous edition: Afternoon edition (Taipei 12/29 12:01): No new company news found; px and daily-change columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 1346.15 (-0.27%); no new company news found (only the headlines listed above). Body unread.",
+    "news": "No new company news found",
     "impact": "No new operating news.",
     "win": [
      "LLY"
@@ -983,7 +1031,7 @@
     "cap": "1.26 兆",
     "px": "585.34",
     "wk": "+0.23%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): no new company news found; px and daily columns remain the 12/28 close (this site). Previous edition: Afternoon edition (Taipei 12/29 12:01): BigGo Finance (08:05, headline): Alphabet shares are about 20% below Berkshire's purchase price; analysts expect a rebound in 2027. Body unread. Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site has no BRK.B quote, so px keeps the 12/24 value. BigGo (12/28 02:05, headline): Abel's first year running Berkshire beat the S&P 500 by nearly 1 percentage point. Body unread.",
+    "news": "No new company news found",
     "impact": "No new operating news.",
     "win": [
      "BRK.B"
@@ -1002,7 +1050,7 @@
     "cap": "About 0.96 trillion (carried over from the previous edition, estimated)",
     "px": "124.33",
     "wk": "-0.30%",
-    "news": "Afternoon edition (Taipei 12/29 15:01): no new company news found; px and daily columns remain the 12/28 close (this site). Previous edition: Afternoon edition (Taipei 12/29 12:01): No new company news found; px and daily-change columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 09:01): no new company news found; px and daily columns are still the 12/28 close (this site). Previous edition: Morning edition (Taipei 12/29 06:01): this site's us.json 12/28 close 124.33 (-0.30%); BigGo (12/28 22:05, headline): Walmart's digital business margin is near breakeven. Body unread.",
+    "news": "No new company news found",
     "impact": "No new operating news.",
     "win": [
      "WMT"
@@ -1019,34 +1067,34 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "Dollar index 106.461 (+0.06% on the day, this site, Taipei 12/29 14:51), a small move; 10-year yield 5.036% (+0.008 points)",
-   "US stocks fell slightly at the 12/28 close (Nasdaq-100 -0.28%, S&P 500 -0.16%), gold +0.71%, WTI +0.94%; stocks and commodities did not fall together",
-   "VIX 15.43 (prior close 14.82); it does not fit a sharp dollar surge, a dash for cash or capital leaving dollar assets, so it is classified as not dollar-driven"
+   "Dollar index 106.411 (+0.01% on the day), 10-year yield 5.036% (+0.008 percentage points), neither moved much (this site, around Taipei 12/29 18:00)",
+   "US stocks fell slightly at the 12/28 close, gold +0.48%, WTI +1.36%; stocks and commodities did not fall together",
+   "VIX is 15.85 now (not a close) vs 15.43 at the 12/28 close; it does not fit a sharp dollar rally, a dash for cash or capital leaving US assets, so it is classed as not dollar-driven"
   ],
   "twd_reasons": [],
   "holders": {
-   "etf": "Nasdaq-100 -0.28% at the 12/28 close (this site); premarket QQQ +0.11% (not a close, Taipei 12/29 15:00).",
-   "usd": "USD/TWD 33.05 (+0.20%, this site, Taipei 12/29 15:00): the dollar is slightly up and the Taiwan dollar slightly down.",
-   "tw": "TAIEX closed 12/29 at 38,774.44 (+2.39%, this site tw.json); converting dollar assets to Taiwan dollars also needs the Taiwan dollar's depreciation subtracted."
+   "etf": "Nasdaq-100 closed 12/28 at -0.28% (this site); premarket QQQ 677.05÷678.67−1＝-0.24% (not a close, Taipei 18:00, estimate).",
+   "usd": "USD/TWD 33.033 (+0.15%, this site, Taipei 12/29 18:00): dollar slightly up, Taiwan dollar slightly weaker.",
+   "tw": "TAIEX closed 12/29 at 38,774.44 (+2.39%, this site); when converting US-dollar assets into Taiwan dollars, subtract the Taiwan dollar's depreciation as well."
   },
   "foreign": null,
-  "asof": "2026-12-29T07:02:47Z",
+  "asof": "2026-12-29T10:03:28Z",
   "data": {
    "dxy": {
-    "v": 106.462,
+    "v": 106.431,
     "prev": 106.4,
     "wk": 106.06,
-    "d1": 0.06,
-    "w1": 0.38,
-    "t": "2026-12-29T06:51:58Z"
+    "d1": 0.03,
+    "w1": 0.35,
+    "t": "2026-12-29T09:52:58Z"
    },
    "usdtwd": {
-    "v": 33.048,
+    "v": 33.024,
     "prev": 32.985,
     "wk": 33.0537,
-    "d1": 0.19,
-    "w1": -0.02,
-    "t": "2026-12-29T07:01:59Z"
+    "d1": 0.12,
+    "w1": -0.09,
+    "t": "2026-12-29T10:02:53Z"
    },
    "us10y": {
     "v": 5.036,
@@ -1057,20 +1105,20 @@
     "t": "2026-12-28T19:59:53Z"
    },
    "gold": {
-    "v": 3629.0,
+    "v": 3618.4,
     "prev": 3603.1,
     "wk": 3646.7,
-    "d1": 0.72,
-    "w1": -0.49,
-    "t": "2026-12-29T06:51:59Z"
+    "d1": 0.42,
+    "w1": -0.78,
+    "t": "2026-12-29T09:52:58Z"
    },
    "wti": {
-    "v": 80.59,
+    "v": 80.89,
     "prev": 79.89,
     "wk": 80.93,
-    "d1": 0.88,
-    "w1": -0.42,
-    "t": "2026-12-29T06:51:29Z"
+    "d1": 1.25,
+    "w1": -0.05,
+    "t": "2026-12-29T09:52:57Z"
    },
    "ndx": {
     "v": 27924.635,
@@ -1105,25 +1153,25 @@
     "t": "2026-12-29T05:31:00Z"
    },
    "ndx_now": {
-    "d1": 0.1,
+    "d1": -0.24,
     "etf": "QQQ",
     "phase": "盤前",
-    "px": 679.36,
+    "px": 677.05,
     "base": 678.67,
-    "t": "2026-12-29T07:01:15Z"
+    "t": "2026-12-29T10:00:57Z"
    },
    "spx_now": {
-    "d1": 0.04,
+    "d1": -0.11,
     "etf": "SPY",
     "phase": "盤前",
-    "px": 738.86,
+    "px": 737.76,
     "base": 738.58,
-    "t": "2026-12-29T07:01:13Z"
+    "t": "2026-12-29T10:00:10Z"
    }
   }
  },
  "plain": {
-  "one": "US stocks fell slightly on 12/28 (Dec 28, month 12); Taiwan stocks closed sharply higher on 12/29, +2.39%.",
+  "one": "US stocks fell slightly on 12 28 (December 28); TAIEX closed sharply higher on 12 29 (December 29); US premarket is slightly lower tonight (estimate).",
   "chains": [
    {
     "kind": "Industry",
@@ -1188,7 +1236,7 @@
    {
     "kind": "Global politics",
     "title": "Middle East conflict, from oil prices to interest rates",
-    "plain": "War in the Middle East makes oil dearer and prices rise; the Fed raised rates on December 9. Around 05:50 on December 29, WTI was 80.08 (-1.05%) and the 10-year yield 5.036% (this site, not a close). Trump again called the Fed the top enemy, and an Anue headline says the market puts January hike odds at 85%.",
+    "plain": "War in the Middle East makes oil more expensive and prices rise; the Fed hiked rates on December 9. On the evening of December 29 WTI was 80.98 (+1.36%, not a close) and the 10-year yield 5.036% (this site, not a close). Trump again called the Fed the number one enemy, and an Anue headline says the market prices an 85% chance of a January hike.",
     "steps": [
      {
       "t": "Dec 15 and 18: Fed bank officials say more hikes are coming",
@@ -1199,7 +1247,7 @@
       "tag": "已查"
      },
      {
-      "t": "Around 05:50 on December 29: WTI 80.08 (this site, not a close)",
+      "t": "On the evening of December 29 WTI was 80.98 (this site, not a close)",
       "tag": "已查"
      },
      {
@@ -1263,7 +1311,7 @@
  },
  "sources": [
   {
-   "t": "This site's live snapshot: heatmap-live branch us.json, tw.json, news.json (fetched Taipei 12/29 15:01)",
+   "t": "This site's live snapshot: heatmap-live branch us.json, tw.json, news.json (fetched Taipei 12/29 18:01)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
   },
   {
@@ -1505,6 +1553,30 @@
   {
    "t": "CNBC headline: Trump says Cuba is a direct threat to the homeland",
    "u": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html"
+  },
+  {
+   "t": "CNBC headline: Trump says Cuba posed 'direct threat to our homeland' after U.S. attacks island",
+   "u": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html"
+  },
+  {
+   "t": "Anue headline: Strategy pauses bitcoin purchases, turns to buying back preferred shares",
+   "u": "https://news.cnyes.com/news/id/6707706"
+  },
+  {
+   "t": "Anue headline: Four straight years up! Goldman: S&P 500 to rise another 17% in 2027 but corporate earnings growth may halve",
+   "u": "https://news.cnyes.com/news/id/6707694"
+  },
+  {
+   "t": "CNBC headline: Trump says Cuba posed 'direct threat to our homeland' after U.S. attacks island",
+   "u": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html"
+  },
+  {
+   "t": "Anue headline: Strategy pauses bitcoin purchases, turns to buying back preferred shares",
+   "u": "https://news.cnyes.com/news/id/6707706"
+  },
+  {
+   "t": "Anue headline: Four straight years up! Goldman: S&P 500 to rise another 17% in 2027 but corporate earnings growth may halve",
+   "u": "https://news.cnyes.com/news/id/6707694"
   }
  ],
  "lang": "en"
