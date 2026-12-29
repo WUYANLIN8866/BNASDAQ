@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0b0c">
 <title>每日市場分析｜BNASDAQ</title>
-<meta name="description" content="BNASDAQ 每日市場分析：美股五大指數、大漲大跌主因、股匯債一週趨勢、24 小時國際大事、兆元企業新聞與影響。">
-<script src="assets/i18n.js?v=60ce9c3d65" data-dict="en-daily" data-dv="11815e4f9c"></script>
+<meta name="description" content="BNASDAQ 每日市場分析：美股五大指數、單日漲跌主因、股匯債一週趨勢、24 小時國際大事、兆元企業新聞與影響。">
+<script src="assets/i18n.js?v=60ce9c3d65" data-dict="en-daily" data-dv="b4edd6c1f6"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
@@ -302,7 +302,7 @@ a.dm-mo:hover{border-color:var(--gold);color:var(--gold)}
 </div></header>
 <nav class="nav" aria-label="主導覽"><div class="wrap"><button class="burger" aria-expanded="false" aria-controls="mainmenu" aria-label="選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><ul id="mainmenu"><li><a href="index.html">首頁</a></li><li><a href="daily.html" aria-current=page>每日市場分析</a></li><li><a href="taiwan.html">個股對比</a></li><li><a href="valuation.html">個股目標價試算</a></li><li><a href="lookthrough.html">投資組合透視</a></li><li><a href="research.html">研究與回測</a></li><li><a href="dca.html">定期定額與退休</a></li><li><a href="calculator.html">目標資產試算</a></li><li><a href="explore.html">最新策略探索進度</a></li><li><a href="risk.html">風險與代價</a></li><li><a href="plans.html">會員方案</a></li><li><a href="about.html">關於 BNASDAQ</a></li><li><a href="faq.html">常見問題</a></li><li><a class="acct" href="login.html" data-acct>登入／會員專區</a></li></ul></div></nav>
 <main id="main">
-<div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">首頁</a> › 每日市場分析</div><h1>每日市場分析</h1><p class="lede">每個美股交易日收盤後更新：五大指數、單日漲跌逾 2% 的主因分析、股匯債一週趨勢、24 小時內與投資相關的國際大事，以及市值逾一兆美元企業的新聞與影響。所有數字附來源，可逐項查證。</p></div></div>
+<div class="pagehead"><div class="wrap"><div class="crumbs"><a href="index.html">首頁</a> › 每日市場分析</div><h1>每日市場分析</h1><p class="lede">每個美股交易日收盤後更新：五大指數、單日漲跌逾 1% 的主因分析、股匯債一週趨勢、24 小時內與投資相關的國際大事，以及市值逾一兆美元企業的新聞與影響。所有數字附來源，可逐項查證。</p></div></div>
 <section class="mychg" id="mychg" hidden aria-labelledby="mychg-h"><div class="wrap"></div></section>
 <section class="hm" id="heatmap" aria-labelledby="hm-h"><div class="wrap">
   <div class="hm-head"><h2 id="hm-h">市值熱力圖</h2><div class="hm-tabs" role="tablist" aria-label="選擇指數"><button type="button" role="tab" aria-selected="true" data-set="ndx">那斯達克 100</button><button type="button" role="tab" aria-selected="false" data-set="spx">標普 500</button><button type="button" role="tab" aria-selected="false" data-set="sox">費城半導體</button><button type="button" role="tab" aria-selected="false" data-set="usall">美股全指數公司</button><button type="button" role="tab" aria-selected="false" data-set="tw50">台灣 50</button><button type="button" role="tab" aria-selected="false" data-set="twse">台股全上市</button><button type="button" role="tab" aria-selected="false" data-set="tpex">台股全上櫃</button><button type="button" role="tab" aria-selected="false" data-set="twall">台股全公司</button></div><div class="hm-ses" id="hm-ses" role="group" aria-label="美股時段"><button type="button" data-ses="auto" title="依現在時間自動顯示（盤前時段看盤前、盤後時段看盤後，其他時間看盤中或收盤）">自動</button><button type="button" data-ses="pre">盤前</button><button type="button" data-ses="open">盤中</button></div><span class="hm-meta" id="hm-meta">載入中…</span></div>
@@ -323,7 +323,7 @@ a.dm-mo:hover{border-color:var(--gold);color:var(--gold)}
   <div class="side toc"><h3>本頁內容</h3><ul>
     <li><a href="#plain">白話重點與因果鏈</a></li>
     <li><a href="#idx">1. 美股主要指數</a></li>
-    <li><a href="#why">2. 大漲大跌主因</a></li>
+    <li><a href="#why">2. 單日漲跌主因</a></li>
     <li><a href="#week">3. 股匯債一週趨勢</a></li>
     <li><a href="#fx">美元與台幣視角</a></li>
     <li><a href="#news">即時新聞（每小時更新）</a></li>
@@ -573,10 +573,10 @@ function ixBar(d,L){const lv=L?d.indices.map(ix=>ixLive(L,ix.key)):[];
   const ph=lv[0].ph,ext=ph==='pre'||ph==='post';
   return `<div class="fsub">最新漲跌幅（${esc(lvWhat(L))}；${ph==='post'?'盤後對當天收盤':'對前一交易日收盤'}）</div>${barChart(d.indices.map((ix,i)=>({name:ix.name,chg:lv[i].c})))}<p class="fnote">${ext?'指數沒有盤前盤後報價，點位與漲跌以追蹤 ETF（QQQ、SOXQ／SOXX、SPY、DIA、IWM、ONEQ）的'+PHN[ph]+'成交推估；':''}報告收盤日 ${esc(mdd(d.session))} 的漲跌見下表。虛線為 ±50%／±100% 刻度（以最大漲跌為 100%）。</p>`;}
 function ixTbl(d,L){const W=esc((d.weekly.cols||['10/30'])[0]),S=esc(mdd(d.session)),lv=L?d.indices.map(ix=>ixLive(L,ix.key)):[],on=lv.some(Boolean);
-  let h=`<table class="tbl"><caption>五大指數＋那斯達克綜合：${on?'最新（'+esc(lvWhat(L))+'）、':''}收盤、單日、一週（vs 上週五 ${W}）</caption><thead><tr><th>指數</th>${on?'<th>最新</th>':''}<th>${on?S+' 收盤':'收盤'}</th><th>${on?S+' 單日':'單日'}</th><th>上週五收盤</th><th>一週</th><th class="l">備註</th></tr></thead><tbody>`;
+  let h=`<table class="tbl"><caption>五大指數＋那斯達克綜合：${on?'最新（'+esc(lvWhat(L))+'）、':''}收盤、單日、一週（vs 上週五 ${W}）</caption><thead><tr><th>指數</th>${on?'<th>最新</th>':''}<th>${on?S+' 收盤':'收盤'}</th><th>${on?S+' 單日':'單日'}</th><th>上週五收盤</th><th>一週</th></tr></thead><tbody>`;
   d.indices.forEach((ix,i)=>{const wk=(ix.close/ix.prev_week-1)*100;
-    h+=`<tr><td>${esc(ix.name)}<span class="tagfix" style="font-size:11px;color:var(--muted);margin-left:6px">${esc(ix.key)}</span></td>${on?lvCell(lv[i]):''}<td>${fmt(ix.close,2)}</td><td class="${cls(ix.chg)}">${pct(ix.chg)}</td><td>${fmt(ix.prev_week,2)}</td><td class="${cls(wk)}">${pct(wk)}</td><td class="l" style="white-space:normal;min-width:240px">${esc(latestNote(ix.note))}</td></tr>`;});
-  return h+`</tbody><tfoot><tr><td colspan="${on?7:6}">一週欄位由收盤÷上週五收盤現算；${on?'「最新」欄約每分鐘自動更新，盤前盤後的指數點位為追蹤 ETF 推估；':''}資料來源見頁尾。</td></tr></tfoot></table>`;}
+    h+=`<tr><td>${esc(ix.name)}<span class="tagfix" style="font-size:11px;color:var(--muted);margin-left:6px">${esc(ix.key)}</span></td>${on?lvCell(lv[i]):''}<td>${fmt(ix.close,2)}</td><td class="${cls(ix.chg)}">${pct(ix.chg)}</td><td>${fmt(ix.prev_week,2)}</td><td class="${cls(wk)}">${pct(wk)}</td></tr>`;});
+  return h+`</tbody><tfoot><tr><td colspan="${on?6:5}">一週欄位由收盤÷上週五收盤現算；${on?'「最新」欄約每分鐘自動更新，盤前盤後的指數點位為追蹤 ETF 推估；':''}資料來源見頁尾。</td></tr></tfoot></table>`;}
 function wkLine(d,L){const wp=d.week_path,note=esc(wp.note||'那指 100 與費半缺每日收盤公開來源，僅以週線呈現於下表。');let w2=null,lab='';
   if(L&&L.session>d.session&&wp.dates.length&&wp.dates[wp.dates.length-1]===mdd(d.session)){
     const add=wp.series.map(se=>{const k=rowSym(se.name),ix=IXS[k]&&d.indices.find(x=>x.key===k),v=ix&&ixLive(L,k);return v&&ix.close>0?(v.v/ix.close-1)*100:null;});
@@ -598,7 +598,7 @@ function megaTbl(d,L){const wl=esc(d.mega.wk_label||'一週'),lv=L?d.mega.rows.m
 function mmHTML(d,r,L){const w=parseFloat(String(r.wk).replace('−','-')),wl=esc(d.mega.wk_label||'一週'),v=L&&megaLive(r,L);
   return `<span>市值 ${esc(v&&v.cap||tidy(r.cap))}</span>`+(v?`<span>最新 <b>${valTxt(v)}</b> <span class="${cls(v.c)}">${pct(v.c)}</span> ${badge(v)}<span class="lvt">${esc(tpeAt(v.t))}</span></span>`:`<span>股價 ${esc(r.px)}</span>`)+`<span class="${isNaN(w)?'':cls(w)}">${wl} ${esc(r.wk)}</span>`;}
 // 第 2 節最上面的即時提示（2026-11-23 使用者：大漲大跌時主因要跟著更新）：即時漲跌超過門檻、而下面的分析還不是這個交易日的 → 先提示；已經是這個交易日的盤中分析 → 標出分析時間與最新漲跌
-function bmLive(d,L){const th=+((d.big_move||{}).threshold)||2,bl=(d.big_move||{}).live;
+function bmLive(d,L){const th=+((d.big_move||{}).threshold)||1,bl=(d.big_move||{}).live;
   if(!(L.session>d.session)) return '';
   const lv=d.indices.map(ix=>({ix,v:ixLive(L,ix.key)})).filter(o=>o.v).map(o=>Object.assign(o,{c:o.v.ph==='post'&&o.v.ref&&isFinite(o.v.ref.c)?o.v.ref.c:o.v.c}));   // 盤後看當天正規時段漲跌
   if(!lv.length) return '';
@@ -671,7 +671,7 @@ function tidy(t){t=String(t==null?'':t).trim();
   if(/^[（(]/.test(String(arguments[0]||'').trim())&&!/^[（(]/.test(t))t=t.replace(/[。.]?\s*[）)]\s*$/,'');
   t=t.replace(/[\d,]+(?:\.\d+)?\s*÷\s*[\d,]+(?:\.\d+)?\s*[−-]\s*1\s*[＝=]\s*/g,'');
   for(let i=0;i<3;i++){t=t.replace(/（([^（）]*)）/g,(m,a)=>{const k=tidyIn(a,/[，；]/);return k?`（${k}）`:'';}).replace(/\s\(([^()]*)\)/g,(m,a)=>{const k=tidyIn(a,/[,;]\s*/);return k?` (${k})`:'';});}
-  t=t.replace(/[，,]\s*(?:so\s+)?big_move\s*(?:沒有觸發|is not triggered)/gi,'').replace(/big_move/g,EN?'big-move check':'大漲大跌').replace(/px 與單日欄/g,'股價與單日漲跌');
+  t=t.replace(/[，,]\s*(?:so\s+)?big_move\s*(?:沒有觸發|is not triggered)/gi,'').replace(/big_move/g,EN?'daily-move check':'單日漲跌').replace(/px 與單日欄/g,'股價與單日漲跌');
   return t.replace(/\s+([，。；、])/g,'$1').replace(/([，；、])\s*(?=[。；）])/g,'').replace(/^[，。；、\s]+/,'').trim();}
 const sents=t=>EN?String(t).split(/(?<=[.;])\s+(?=[A-Z"“])/).map(x=>x.trim()).filter(Boolean):fxSplit(t,'。；');
 const nkey=x=>String(x).replace(/[\s，,。.；;、：:（）()「」"“”]/g,'').toLowerCase();
@@ -771,13 +771,13 @@ function render(d){
   // 2. big move
   h+=S(()=>{let h='';
   const BL=(d.big_move||{}).live;   // 盤中／盤前版的主因分析（2026-11-23 起）：{session 美股交易日, phase 盤前／盤中／盤後, asof 分析時間}
-  h+=`<h2 id="why">2. 大漲大跌主因（單日 ±${d.big_move.threshold}% 以上才啟用${BL&&BL.session?'；美股 '+esc(mdd(BL.session))+' '+esc(BL.phase||'盤中')+'分析':''}）</h2>`;
+  h+=`<h2 id="why">2. 單日漲跌主因（單日 ±${d.big_move.threshold}% 以上才啟用${BL&&BL.session?'；美股 '+esc(mdd(BL.session))+' '+esc(BL.phase||'盤中')+'分析':''}）</h2>`;
   if(LVOK) h+=`<div id="bm-live"></div>`;
   if(d.big_move.triggered){
     h+=`<p class="lead">${esc(latest(d.big_move.intro))}</p>`;
     h+=pieChart(d.big_move.causes.map(c=>({p:+c.p,t:c.title})));
     d.big_move.causes.forEach((c,i)=>{h+=`<div class="cause"><div class="ph"><div class="p">${c.p}%<small>可能性</small></div><div><h3><i class="sw" style="background:${SERIES[i%SERIES.length]}"></i>${i+1}. ${esc(c.title)}</h3><ul>${c.evidence.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p class="ct">為何不給更高：${esc(c.counter)}</p>${dmLine(c.title+'；'+(c.evidence||[]).join('；'),c.tags)}</div></div></div>`;});
-  } else { h+=`<p class="lead">${esc(latest(d.big_move.intro)||'當日五大指數漲跌皆未超過 2%，本節不啟用。')}</p>`; }
+  } else { h+=`<p class="lead">${esc(latest(d.big_move.intro)||'當日五大指數漲跌皆未超過 '+(+d.big_move.threshold||1)+'%，本節不啟用。')}</p>`; }
   return h;});
   // 3. weekly
   h+=S(()=>{let h='';
