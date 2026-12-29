@@ -584,7 +584,9 @@ let MBASE=null,IDXITEMS=null;
 function mbLoad(){const d=RPT;if(!d||!IDXITEMS)return;const m=String(d.session).slice(0,7);if(MBASE&&MBASE.m===m)return;
   const c=IDXITEMS.filter(x=>x&&x.session&&x.session<m+'-01').sort((a,b)=>a.session<b.session?1:a.session>b.session?-1:(a.date<b.date?1:-1))[0];if(!c)return;
   fetch('data/daily/'+c.date+'.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{if(!j||j.session!==c.session||!Array.isArray(j.indices))return;
-    const o={};j.indices.forEach(x=>{if(x&&+x.close>0)o[x.key]=+x.close;});MBASE={m,session:j.session,c:o};
+    const o={};j.indices.forEach(x=>{if(x&&+x.close>0)o[x.key]=+x.close;});
+    const w={};['stock','fx','bond','other'].forEach(k=>(((j.weekly||{})[k]||{}).rows||[]).forEach(r=>{const sy=rowSym(r[0]),v=wnum(r[2]);if(sy&&isFinite(v)&&v>0&&!/到期/.test(String(r[0])))w[sy]=v;   // 標明「到期」的期貨合約和現在的近月不是同一口，不拿來比}));Object.assign(w,o);MBASE={m,session:j.session,c:o,w};
+    document.querySelectorAll('[data-wk]').forEach(e=>{const k=e.dataset.wk;if(RPT&&RPT.weekly[k]&&WKH[k])e.innerHTML=wkTbl(RPT.weekly[k],WKH[k],lvSnap());});
     const el=document.getElementById('ix-tbl');if(el&&RPT&&String(RPT.session).slice(0,7)===m)el.innerHTML=ixTbl(RPT,lvSnap());}).catch(()=>{});}
 function ixTbl(d,L){const MB=MBASE&&MBASE.m===String(d.session).slice(0,7)?MBASE:null,MD=MB?esc(mdd(MB.session)):'';const W=esc((d.weekly.cols||['10/30'])[0]),S=esc(mdd(d.session)),lv=L?d.indices.map(ix=>ixLive(L,ix.key)):[],on=lv.some(Boolean);
   let h=`<table class="tbl"><caption>五大指數＋那斯達克綜合：${on?'最新（'+esc(lvWhat(L))+'）、':''}收盤、單日、一週（vs 上週五 ${W}）${MB?'、本月（vs '+MD+' 收盤）':''}</caption><thead><tr><th>指數</th>${on?'<th>最新</th>':''}<th>${on?S+' 收盤':'收盤'}</th><th>${on?S+' 單日':'單日'}</th><th>上週五收盤</th><th>一週</th>${MB?'<th>'+MD+' 收盤</th><th>本月</th>':''}</tr></thead><tbody>`;
@@ -606,9 +608,15 @@ function wkLine(d,L){if(!CLOSES)return `<div class="fsub">本月累積走勢</di
     if(add.every(x=>x!=null&&isFinite(x))){lab=mdd(L.session)+'*';dates.push(lab);series.forEach((se,i)=>se.chg.push(add[i]));}}
   const ext=L&&(lvPh(L)==='pre'||lvPh(L)==='post');
   return `<div class="fsub">本月累積走勢（${esc(dates[0])} 收盤＝100${lab?'；最後一點＝最新':''}）</div>${lineChart({dates,series,label:'本月累積走勢'})}<p class="fnote">${lab?esc(lab)+'＝'+esc(lvWhat(L))+'的最新點位，相對 '+esc(mdd(d.session))+' 收盤'+(ext?'（盤前盤後以追蹤 ETF 推估）':'')+'。':''}每一點＝當日收盤 ÷ ${esc(dates[0])}（上個月最後一個交易日）收盤 × 100，收盤取自本站每個交易日的報告；沒有報告的交易日圖上沒有那一點。</p>`;}
-function wkTbl(sec,heads,L){const lv=L?sec.rows.map(r=>rowLive(L,r[0])):[],on=lv.some(Boolean),H=on?[heads[0],heads[1],heads[2],'最新',heads[3]]:heads;
+const wnum=x=>parseFloat(String(x==null?'':x).replace(/[約,\s]/g,''));
+// 2026-12-29 站主：股匯債表也要有「本月」。上月底的值＝本站上個月最後一個交易日那份報告裡同一列的值（MBASE.w）；沒有那一列（例如台股加權）就寫「—」。
+function wkTbl(sec,heads,L){const lv=L?sec.rows.map(r=>rowLive(L,r[0])):[],on=lv.some(Boolean),MB=MBASE&&RPT&&MBASE.w&&MBASE.m===String(RPT.session).slice(0,7)?MBASE:null;
+  const H=(on?[heads[0],heads[1],heads[2],'最新',heads[3]]:heads.slice()).concat(MB?['本月（vs '+mdd(MB.session)+'）']:[]);
+  const mcell=r=>{const sy=rowSym(r[0]),b=sy&&MB.w[sy],cur=wnum(r[2]);if(!(b>0)||!isFinite(cur))return '<td>—</td>';
+    if(/%/.test(String(r[2]))){const dd=cur-b;return `<td class="${dd<0?'neg':dd>0?'pos':''}">${dd<0?'−':'+'}${Math.abs(dd).toFixed(2)} 個百分點</td>`;}
+    const v=(cur/b-1)*100;return `<td class="${cls(v)}">${pct(v)}</td>`;};
   return `<table class="tbl"><thead><tr>${H.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>`+
-    sec.rows.map((r,k)=>{const c=r.map((x,i)=>`<td class="${i===3&&/^[−-]/.test(x)?'neg':i===3&&/^\+/.test(x)?'pos':''}">${esc(x)}</td>`);if(on)c.splice(3,0,lvCell(lv[k]));return `<tr>${c.join('')}</tr>`;}).join('')+`</tbody></table>`;}
+    sec.rows.map((r,k)=>{const c=r.map((x,i)=>`<td class="${i===3&&/^[−-]/.test(x)?'neg':i===3&&/^\+/.test(x)?'pos':''}">${esc(i===3?tidy(x):x)}</td>`);if(on)c.splice(3,0,lvCell(lv[k]));if(MB)c.push(mcell(r));return `<tr>${c.join('')}</tr>`;}).join('')+`</tbody>${MB?`<tfoot><tr><td colspan="${H.length}">本月＝${esc(heads[2])}那一欄 ÷ ${esc(mdd(MB.session))}（上個月最後一個交易日）的值 − 1 現算，殖利率是相減；上月底的值取自本站那一天的報告，來源可能和現在這一欄不同。</td></tr></tfoot>`:''}</table>`;}
 function megaLive(r,L){const v=L&&stLive(L,r.t);if(!v)return null;
   const px=parseFloat(String(r.px).replace(/,/g,'')),m=String(r.cap).match(/^(約\s*)?([\d.]+)\s*兆$/);let cap=null;
   if(m&&px>0&&!v.cur){const k=v.v/px;if(k>0.5&&k<2)cap=(m[1]||'')+(parseFloat(m[2])*k).toFixed(2)+' 兆';}
@@ -691,7 +699,7 @@ function tidy(t){t=String(t==null?'':t).trim();
   t=t.replace(/^[\u2460-\u2473]\s*[^：:。，；（）()]{1,24}[：:]\s*/,'').replace(/^[\u2460-\u2473]\s*/,'');
   t=t.replace(/^[（(]?\s*(?:(?:早上|下午|晚上|收盤後補)版|(?:morning|afternoon|evening)\s+edition)\s*(?:（[^（）]*）|\([^()]*\))?\s*(?:核對|check)?\s*[：:]?\s*/i,'');
   if(/^[（(]/.test(String(arguments[0]||'').trim())&&!/^[（(]/.test(t))t=t.replace(/[。.]?\s*[）)]\s*$/,'');
-  t=t.replace(/[\d,]+(?:\.\d+)?\s*÷\s*[\d,]+(?:\.\d+)?\s*[−-]\s*1\s*[＝=]\s*/g,'');
+  t=t.replace(/[\d,]+(?:\.\d+)?\s*÷\s*[\d,]+(?:\.\d+)?\s*(?:[−-]\s*1)?\s*(?:現算)?\s*[＝=]?\s*[，,]?\s*/g,'');
   for(let i=0;i<3;i++){t=t.replace(/（([^（）]*)）/g,(m,a)=>{const k=tidyIn(a,/[，；]/);return k?`（${k}）`:'';}).replace(/\s\(([^()]*)\)/g,(m,a)=>{const k=tidyIn(a,/[,;]\s*/);return k?` (${k})`:'';});}
   t=t.replace(/[，,]\s*(?:so\s+)?big_move\s*(?:沒有觸發|is not triggered)/gi,'').replace(/big_move/g,EN?'daily-move check':'單日漲跌').replace(/px 與單日欄/g,'股價與單日漲跌');
   return t.replace(/\s+([，。；、])/g,'$1').replace(/([，；、])\s*(?=[。；）])/g,'').replace(/^[，。；、\s]+/,'').trim();}
