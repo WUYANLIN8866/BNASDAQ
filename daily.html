@@ -65,7 +65,7 @@
 .dl-pt .no{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .dl-one{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold-hi);padding:2px 18px;margin:0 0 18px}
 .dl-r{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}.dl-r:first-child{border-top:0}
-.dl-r h4{margin:3px 0 0;font-size:15px;font-family:var(--sans);font-weight:700;color:var(--ink)}.dl-r .fx-l{margin:0}.dl-r .nmore{margin-top:6px}
+.dl-r h4{margin:3px 0 0;font-size:15px;font-family:var(--sans);font-weight:700;color:var(--ink)}.dl-r .fx-l{margin:0}.dl-r .nmore{margin-top:6px}.dl-src{margin:2px 0 4px}.dl-src li{margin:2px 0}
 @media(max-width:560px){.dl-r{grid-template-columns:1fr;gap:4px}}
 .dl-pt h4{margin:2px 0 6px;font-size:16px;font-family:var(--sans);font-weight:700}
 .fx-l{list-style:none;margin:0;padding:0}
@@ -564,7 +564,10 @@ function lvWhat(L){const ph=lvPh(L),x=(ph==='pre'||ph==='post')&&L.xstate==='clo
 function ixTiles(d,L){return d.indices.slice(0,5).map(ix=>{const v=L&&ixLive(L,ix.key);
   if(!v) return `<div class="tile"><div class="k"><b>${esc(ix.name)}</b> ${esc(ix.key)}</div><div class="v ${cls(ix.chg)}">${pct(ix.chg)}</div><div class="s">收 ${fmt(ix.close,2)}｜一週 ${pct(ix.wk)}</div></div>`;
   const ref=v.ph==='post'?`今收 ${fmt(v.ref.v,2)}（${pct(v.ref.c)}）`:`前收 ${fmt(v.ref.v,2)}`;   // 前一交易日的漲跌看下表報告的數字（Yahoo 與報告來源可能差 0.0x 個百分點，不並列）
-  return `<div class="tile lv"><div class="k"><b>${esc(ix.name)}</b> ${esc(ix.key)}</div><div class="v ${cls(v.c)}">${pct(v.c)}</div><div class="s">${badge(v)}${fmt(v.v,2)}<span class="lvt">${esc(tpeAt(v.t))}</span></div><div class="s s2">${ref}</div></div>`;}).join('');}
+  return `<div class="tile lv"><div class="k"><b>${esc(ix.name)}</b> ${esc(ix.key)}</div><div class="v ${cls(v.c)}">${pct(v.c)}</div><div class="s">${badge(v)}${fmt(v.v,2)}<span class="lvt">${esc(tpeAt(v.t))}</span></div><div class="s s2">${ref}</div></div>`;}).join('')+vixTile(L);}
+// 2026-12-29 站主：美股主要指數加入 VIX（即時報價板 mb.q 的 ^VIX：最新、前收、時間；沒有即時報價時不顯示）
+function vixTile(L){const q=L&&L.mb&&L.mb.q&&L.mb.q['^VIX'];if(!okQ(q))return '';const c=(+q[0]/+q[1]-1)*100;
+  return `<div class="tile lv"><div class="k"><b>${EN?'VIX volatility':'VIX 波動率'}</b> VIX</div><div class="v ${cls(c)}">${pct(c)}</div><div class="s">${fmt(+q[0],2)}<span class="lvt">${esc(tpeAt(+q[2]))}</span></div><div class="s s2">${EN?'Prev close':'前收'} ${fmt(+q[1],2)}</div></div>`;}
 function ixBar(d,L){const lv=L?d.indices.map(ix=>ixLive(L,ix.key)):[];
   if(!lv.length||lv.some(x=>!x)) return `<div class="fsub">單日漲跌幅（${esc(d.session)} 收盤）</div>${barChart(d.indices.map(i=>({name:i.name,chg:i.chg})))}<p class="fnote">虛線為 ±50%／±100% 刻度（以當日最大跌幅為 100%）。</p>`;
   const ph=lv[0].ph,ext=ph==='pre'||ph==='post';
@@ -691,7 +694,14 @@ function sumCards(arr){const seen=new Set();let h='',n=0;
     else sg.slice(1).forEach(g=>sents(tidy(g)).forEach(x=>seen.add(nkey(x))));
     old=old.filter(x=>!/^(?:新消息|New items)[^。]*[：:]?$/.test(x));
     if(!now.length&&!old.length)return;n++;
-    const li=a=>`<ul class="fx-l">${a.map(x=>`<li>${fx(x)}</li>`).join('')}</ul>`;
+    const isNews=/新消息|消息|新聞|news|items/i.test(ttl);
+    const li=a=>{if(!isNews)return `<ul class="fx-l">${a.map(x=>`<li>${fx(x)}</li>`).join('')}</ul>`;
+      // 同一個來源只說一次：依來源分組，來源名稱寫一次，底下列它的每一則（時間＋標題）
+      const g=new Map();a.forEach(x=>{const m=/^(.{1,24}?)（(?:台北\s*)?(?:\d+\/\d+\s*)?(\d{1,2}:\d{2})，標題）\s*[：:]?\s*寫?\s*(.+)$/.exec(x)||/^(.{1,30}?)\s\((?:Taipei\s*)?(?:\d+\/\d+\s*)?(\d{1,2}:\d{2}),\s*headline\)\s*:?\s*(?:says\s+)?(.+)$/i.exec(x);
+        const k=m?m[1].trim():'';if(!g.has(k))g.set(k,[]);g.get(k).push(m?{t:m[2],x:m[3]}:{t:'',x});});
+      let o='<ul class="fx-l">';g.forEach((v,k)=>{if(!k){o+=v.map(i=>`<li>${fx(i.x)}</li>`).join('');return;}
+        o+=`<li><b>${esc(k)}</b><span class="fx-s">${EN?' (headlines only)':'（只讀到標題）'}</span><ul class="fx-l dl-src">${v.map(i=>`<li><span class="fx-s">${esc(i.t)}</span>　${fx(i.x)}</li>`).join('')}</ul></li>`;});
+      return o+'</ul>';};
     h+=`<div class="dl-r"><h4>${esc(ttl||String(n))}</h4><div>${now.length?li(now):''}${old.length?`<details class="nmore"><summary>${EN?'Earlier today':'今天稍早的消息'}（${old.length}）</summary>${li(old)}</details>`:''}</div></div>`;});
   return h?`<div class="dl-one" id="dl-one">${h}</div>`:'';}   // 2026-12-29 站主：所有板塊合而為一（一個區塊、一列一個主題）
 function sumHTML(t){if(Array.isArray(t)){const a=t.filter(x=>x!=null&&String(x).trim());if(a.length>1||(a.length===1&&PREVRE.test(a[0])))return sumCards(a);t=a.join('');}
