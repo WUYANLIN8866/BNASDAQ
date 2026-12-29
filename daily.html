@@ -63,6 +63,10 @@
 .dl-pts{display:grid;gap:10px;margin:0 0 18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));align-items:start}
 .dl-pt{display:grid;grid-template-columns:30px 1fr;gap:12px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold-hi);padding:12px 14px}
 .dl-pt .no{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.dl-one{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold-hi);padding:2px 18px;margin:0 0 18px}
+.dl-r{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}.dl-r:first-child{border-top:0}
+.dl-r h4{margin:3px 0 0;font-size:15px;font-family:var(--sans);font-weight:700;color:var(--ink)}.dl-r .fx-l{margin:0}.dl-r .nmore{margin-top:6px}
+@media(max-width:560px){.dl-r{grid-template-columns:1fr;gap:4px}}
 .dl-pt h4{margin:2px 0 6px;font-size:16px;font-family:var(--sans);font-weight:700}
 .fx-l{list-style:none;margin:0;padding:0}
 .fx-l li{position:relative;padding:3px 0 3px 14px;font-size:15px;line-height:1.7;color:var(--ink-2)}
@@ -684,8 +688,8 @@ function sumCards(arr){const seen=new Set();let h='',n=0;
     old=old.filter(x=>!/^(?:新消息|New items)[^。]*[：:]?$/.test(x));
     if(!now.length&&!old.length)return;n++;
     const li=a=>`<ul class="fx-l">${a.map(x=>`<li>${fx(x)}</li>`).join('')}</ul>`;
-    h+=`<div class="dl-pt"><span class="no">${n}</span><div>${ttl?`<h4>${esc(ttl)}</h4>`:''}${now.length?li(now):''}${old.length?`<details class="nmore"><summary>${EN?'Earlier today':'今天稍早的消息'}（${old.length}）</summary>${li(old)}</details>`:''}</div></div>`;});
-  return h?`<div class="dl-pts">${h}</div>`:'';}
+    h+=`<div class="dl-r"><h4>${esc(ttl||String(n))}</h4><div>${now.length?li(now):''}${old.length?`<details class="nmore"><summary>${EN?'Earlier today':'今天稍早的消息'}（${old.length}）</summary>${li(old)}</details>`:''}</div></div>`;});
+  return h?`<div class="dl-one" id="dl-one">${h}</div>`:'';}   // 2026-12-29 站主：所有板塊合而為一（一個區塊、一列一個主題）
 function sumHTML(t){if(Array.isArray(t)){const a=t.filter(x=>x!=null&&String(x).trim());if(a.length>1||(a.length===1&&PREVRE.test(a[0])))return sumCards(a);t=a.join('');}
   t=String(t||'');const parts=t.split(/[\u2460-\u2473]/);
   if(PREVRE.test(t)&&parts.length>1){const m=t.match(/[\u2460-\u2473][^\u2460-\u2473]*/g)||[];return sumCards(m);}
