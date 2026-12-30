@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-30",
  "session": "2026-12-29",
- "generated": "2026-12-30T07:03:55Z",
+ "generated": "2026-12-30T10:03:19Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": -0.6,
    "prev_week": 28003.51,
    "wk": -0.88,
-   "note": "12/29 close (this site's quote board, read Taipei 12/30 15:02, 12/29 close): 27,755.77÷27,924.63−1＝-0.60%; this week 27,755.77÷28,003.51−1＝-0.88% (last close of prior week 12/24)."
+   "note": "12/29 close (this site's quote board, read Taipei 12/30 18:01, 12/29 close): 27,755.77÷27,924.63−1＝-0.60%; this week 27,755.77÷28,003.51−1＝-0.88% (last close of prior week 12/24)."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -1.94,
    "prev_week": 9743.25,
    "wk": -1.11,
-   "note": "12/29 close (this site's quote board, read Taipei 12/30 15:02, 12/29 close): 9,634.80÷9,825.07−1＝-1.94%; this week 9,634.80÷9,743.25−1＝-1.11% (last close of prior week 12/24)."
+   "note": "12/29 close (this site's quote board, read Taipei 12/30 18:01, 12/29 close): 9,634.80÷9,825.07−1＝-1.94%; this week 9,634.80÷9,743.25−1＝-1.11% (last close of prior week 12/24)."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": -0.34,
    "prev_week": 7430.93,
    "wk": -0.51,
-   "note": "12/29 close (this site's quote board, read Taipei 12/30 15:02, 12/29 close): 7,393.40÷7,418.97−1＝-0.34%; this week 7,393.40÷7,430.93−1＝-0.51% (last close of prior week 12/24)."
+   "note": "12/29 close (this site's quote board, read Taipei 12/30 18:01, 12/29 close): 7,393.40÷7,418.97−1＝-0.34%; this week 7,393.40÷7,430.93−1＝-0.51% (last close of prior week 12/24)."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": -0.05,
    "prev_week": 50539.15,
    "wk": -0.16,
-   "note": "12/29 close (this site's quote board, read Taipei 12/30 15:02, 12/29 close): 50,455.94÷50,481.92−1＝-0.05%; this week 50,455.94÷50,539.15−1＝-0.16% (last close of prior week 12/24)."
+   "note": "12/29 close (this site's quote board, read Taipei 12/30 18:01, 12/29 close): 50,455.94÷50,481.92−1＝-0.05%; this week 50,455.94÷50,539.15−1＝-0.16% (last close of prior week 12/24)."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": -0.22,
    "prev_week": 2701.4,
    "wk": -0.56,
-   "note": "12/29 close (this site's quote board, read Taipei 12/30 15:02, 12/29 close): 2,686.33÷2,692.19−1＝-0.22%; this week 2,686.33÷2,701.40−1＝-0.56% (last close of prior week 12/24)."
+   "note": "12/29 close (this site's quote board, read Taipei 12/30 18:01, 12/29 close): 2,686.33÷2,692.19−1＝-0.22%; this week 2,686.33÷2,701.40−1＝-0.56% (last close of prior week 12/24)."
   },
   {
    "key": "IXIC",
@@ -56,16 +56,16 @@
    "chg": -0.61,
    "prev_week": 25187.15,
    "wk": -1.0,
-   "note": "12/29 close (this site's quote board, read Taipei 12/30 15:02, 12/29 close): 24,936.33÷25,090.63−1＝-0.61%; this week 24,936.33÷25,187.15−1＝-1.00% (last close of prior week 12/24)."
+   "note": "12/29 close (this site's quote board, read Taipei 12/30 18:01, 12/29 close): 24,936.33÷25,090.63−1＝-0.61%; this week 24,936.33÷25,187.15−1＝-1.00% (last close of prior week 12/24)."
   }
  ],
- "headline": "下午版：TAIEX closed 12/30 at +0.78%; US 12/29 close PHLX Semiconductor -1.94%, Nasdaq-100 -0.60%; pre-market ETF estimates Nasdaq-100 +0.29%, PHLX Semiconductor +0.81% (not a close)",
+ "headline": "晚上版：12/29 close: PHLX Semiconductor -1.94%, Nasdaq-100 -0.60%; pre-market ETF estimates (not the close): Nasdaq-100 +0.33%, PHLX Semiconductor +0.55%, all six indexes within ±1%; TAIEX closed +0.78% on 12/30",
  "summary": [
-  "①US market status: US stocks closed 12/29; PHLX Semiconductor -1.94% is the only index beyond ±1%, and US stocks have not opened yet. Pre-market ETF trades vs prior close (estimate, not a close): QQQ 676.69÷674.72−1＝+0.29%, SPY 737.08÷736.27−1＝+0.11% (this site, Taipei 15:01–15:02); SOXX 141.11÷139.97−1＝+0.81% (15:00), DIA 504.1÷503.8−1＝+0.06% (14:52), IWM 266.95÷266.58−1＝+0.14% (14:15), all within ±1%. 10-year yield 5.064%, prior close 5.036 (Taipei 03:59 quote).",
+  "①US market status: The US market closed on 12/29 and is now in pre-market; PHLX Semiconductor's -1.94% on 12/29 is the only close beyond ±1%. Pre-market ETF trades vs prior close (estimate, not the close; this site, Taipei 17:00–18:00): QQQ 676.93÷674.72−1＝+0.33%, SPY 736.79÷736.27−1＝+0.07%, SOXX 140.74÷139.97−1＝+0.55%, IWM 266.86÷266.58−1＝+0.11%, DIA 503.81÷503.80−1＝+0.00% (17:20), all within ±1%. 10-year yield 5.064%, prior close 5.036 (quote at Taipei 03:59).",
   "②Index table: US closing figures are in the index table and weekly tables below. TAIEX 12/30 close 39,075.91÷38,774.44−1＝+0.78% (this site, Taipei 13:31).",
-  "③New items: all headline only, body unread. Anue (14:00, headline): crypto-related US stocks rise. Anue Hao (13:20, headline): tech stocks drag US stocks to a second straight drop, the dollar hits a year high, gold falls sharply. CMoney (13:53, headline): TSMC reportedly raising prices; breaking down Nvidia chip costs, memory matters more? Blockbeats (13:13, headline): New York court freezes US stock perpetual contracts. CNBC (13:31, headline): US stock futures edge higher as traders await Fed minutes. CNBC (12:09, headline): Trump says patience with Cuba is not unlimited; UN chief condemns US strikes.",
-  "④TAIEX and Asia: TAIEX closed higher today, see ②. Foreign investors' net buy/sell for 12/30 and today's closes in Japan, Korea and Hong Kong: no verifiable data found this round.",
-  "⑤What to watch today: Fed minutes are due 14:00 US Eastern on 12/30, which is 03:00 on 12/31 Taipei time (Newsquawk 12/24 headline and body; time zone converted). The new China chip law takes effect January 1; January 2 is the deadline for the pause in US airline flights to Cuba (CNBC headline)."
+  "③New items: all headline only, body unread. Anue (16:00, headline): Broadcom reportedly lends Oracle up to $15.7 billion to buy OpenAI's in-house chips. Anue (16:40, headline): OpenAI's Brockman says ChatGPT has 1.2 billion weekly active users and a 2027 IPO is the most likely option. Anue (16:46, headline): foreign investors are back from holiday, Taiwan stocks front-run the earnings-call season. CNBC (15:49, headline): Treasury yields edge higher, traders weigh a January hike. Anue (15:40, headline): the S&P 500 shows its first death cross in over a year, US yields break above 5.1%.",
+  "④TAIEX and Asia: TAIEX has closed for 12/30, figures in ②. Foreign investors' 12/30 net buy/sell and today's Japan, Korea and Hong Kong closes: no verifiable 2026 data found in this round.",
+  "⑤What to watch today: The US market opens tonight. The Fed minutes come out at 14:00 US Eastern on 12/30, which is 03:00 on 12/31 Taipei (Newsquawk 12/24 headline and body; time zone converted). The new China chip law takes effect on January 1, and January 2 is the deadline for the pause in US airline flights to Cuba (CNBC headline)."
  ],
  "week_path": {
   "dates": [
@@ -396,34 +396,34 @@
    "text": "The six US indices' 12/29 closes vs 12/28 closes, with formulas in the table; only PHLX Semiconductor is beyond ±1%. TAIEX is the 12/30 close vs the 12/29 close, one trading day later than the US."
   },
   "fx": {
-   "title": "FX: Dollar index 106.796 (-0.01%), USD/TWD 33.096 (+0.11%) (this site's quote board, read Taipei 12/30 15:01, vs prior close)",
+   "title": "FX: Dollar Index 106.93 (+0.11%), USD/TWD 33.078 (+0.05%) (this site's quote board, Taipei 12/30 17:51–18:01, vs prior close)",
    "rows": [
     [
      "US Dollar Index DXY",
      "106.81 (prior close)",
-     "106.796",
-     "-0.01%"
+     "106.93",
+     "+0.11%"
     ],
     [
      "USD/JPY",
      "162.583 (prev. close)",
-     "162.472",
-     "-0.07%"
+     "162.451",
+     "-0.08%"
     ],
     [
      "EUR/USD",
      "1.0676 (prev. close)",
-     "1.0625",
-     "-0.48%"
+     "1.0612",
+     "-0.60%"
     ],
     [
      "USD/TWD",
      "33.0607 (prev. close)",
-     "33.096",
-     "+0.11%"
+     "33.078",
+     "+0.05%"
     ]
    ],
-   "text": "Dollar index 106.796÷106.81−1＝-0.01%; USD/JPY 162.472÷162.583−1＝-0.07%; EUR/USD 1.0625÷1.0676−1＝-0.48%; USD/TWD 33.096÷33.0607−1＝+0.11% (this site mb.q; FX quotes run 24 hours, not a close)."
+   "text": "Dollar Index 106.93÷106.81−1＝+0.11%; USD/JPY 162.451÷162.583−1＝-0.08%; EUR/USD 1.0612÷1.0676−1＝-0.60%; USD/TWD 33.078÷33.0607−1＝+0.05% (this site's mb.q; FX trades 24 hours, not a close)."
   },
   "bond": {
    "title": "Bonds: this site's 10-year yield 5.064% (prior close 5.036: +0.028 percentage points), quote at 03:59 Taipei 12/30",
@@ -447,37 +447,37 @@
      "+0.022 percentage points"
     ]
    ],
-   "text": "5-year 4.896−4.87＝+0.026 percentage points; 10-year 5.064−5.036＝+0.028 percentage points; 30-year 5.46−5.438＝+0.022 percentage points (this site mb.q)."
+   "text": "5-year 4.896−4.87＝+0.026 points; 10-year 5.064−5.036＝+0.028 points; 30-year 5.46−5.438＝+0.022 points (this site's mb.q). Anue (15:40, 15:15, headline) says the 10-year broke above 5.1%; its quote time is later and differs from this site's 03:59 quote."
   },
   "other": {
-   "title": "Commodities: WTI 78.14 (-1.00%), gold 3577.7 (+0.38%) (this site's quote board, read Taipei 12/30 15:01, vs prior close)",
+   "title": "Commodities: WTI 77.46 (-1.86%), gold 3558.2 (-0.17%) (this site's quote board, Taipei 12/30 17:51, vs prior close)",
    "rows": [
     [
      "WTI (front month)",
      "78.93 (prior close)",
-     "78.14",
-     "-1.00%"
+     "77.46",
+     "-1.86%"
     ],
     [
      "Brent (front month)",
      "89.37 (prior close)",
-     "86.2",
-     "-3.55%"
+     "85.52",
+     "-4.31%"
     ],
     [
      "Gold (front month)",
      "3564.2 (prior close)",
-     "3577.7",
-     "+0.38%"
+     "3558.2",
+     "-0.17%"
     ],
     [
      "Bitcoin",
-     "48965.03 (prior close)",
-     "48567.4",
-     "-0.81%"
+     "48033.08 (prior close)",
+     "48619.66",
+     "+1.22%"
     ]
    ],
-   "text": "WTI 78.14÷78.93−1＝-1.00%; Brent 86.2÷89.37−1＝-3.55%; gold 3577.7÷3564.2−1＝+0.38%; Bitcoin 48567.4÷48965.03−1＝-0.81% (this site mb.q; futures and Bitcoin trade continuously, not settlement prices)."
+   "text": "WTI 77.46÷78.93−1＝-1.86%; Brent 85.52÷89.37−1＝-4.31%; gold 3558.2÷3564.2−1＝-0.17%; bitcoin 48619.66÷48033.08−1＝+1.22% (this site's mb.q; futures and bitcoin trade continuously, not settlement prices)."
   },
   "text": "Weekly tables are the 12/29 close (vs 12/28 close); TAIEX is the 12/30 close; commodities, FX and yields are the latest quote-board prices, not closes."
  },
@@ -485,32 +485,32 @@
   {
    "cat": "New this round (all headline only, body unread)",
    "items": [
-    "Anue Hao (12/30 13:20, headline): tech stocks drag US stocks to a second straight drop, the dollar hits a year high, gold falls sharply.",
-    "CMoney (12/30 13:53, headline): TSMC reportedly raising prices; breaking down Nvidia chip costs, memory matters more?",
-    "Blockbeats (12/30 13:13, headline): New York court freezes US stock perpetual contracts, HYPE loses about $1 billion in market value.",
-    "Anue (12/30 12:30, headline): Saudi prince cuts 12 holdings in 6 weeks, selling $2.07 billion of global stocks.",
-    "CNBC (12/30 12:09, headline): Trump says patience with the 'Cuban dictatorship' is not unlimited; UN chief condemns US strikes."
+    "Anue (12/30 16:00, headline): Broadcom reportedly lends Oracle up to $15.7 billion to buy OpenAI's in-house chips, then leases them back to OpenAI. CNBC (14:23, headline) also reports Oracle lining up as much as $15.7 billion from Broadcom.",
+    "Anue (12/30 16:40, headline): OpenAI's Brockman says ChatGPT has 1.2 billion weekly active users and a 2027 IPO is the most likely option.",
+    "Anue (12/30 16:46, headline): foreign investors are back from holiday, Taiwan stocks front-run the earnings-call season, a catch-up rally scenario before the year-end close.",
+    "CNBC (12/30 15:49, headline): Treasury yields edge higher, traders weigh a January hike. Anue (15:40, headline): the S&P 500 shows its first death cross in over a year, US yields break above 5.1%.",
+    "CNBC (12/30 12:51, headline): China's stock market is headed for its worst year since 2022. CNBC (12:37, headline): Claude Desktop privacy backlash tests Anthropic's safety pitch."
    ],
    "tags": [
     [
-     "mkt",
-     "tech"
+     "tech",
+     "corp"
     ],
     [
      "tech",
      "corp"
     ],
     [
-     "crypto",
-     "mkt"
-    ],
-    [
      "mkt",
      "corp"
     ],
     [
-     "geo",
-     "pol"
+     "rate",
+     "mkt"
+    ],
+    [
+     "intl",
+     "tech"
     ]
    ]
   },
@@ -760,7 +760,7 @@
     "cap": "About 1.74 trillion (estimate)",
     "px": "342.54",
     "wk": "-1.58%",
-    "news": "CMoney (12/30 13:53, headline): TSMC reportedly raising prices; breaking down Nvidia chip costs, memory matters more? Body unread.",
+    "news": "CMoney (12/30 13:53, headline): TSMC reportedly raising prices 10%, breaking down Nvidia chip costs, memory has a bigger impact? Body unread.",
     "impact": "No new operating news.",
     "win": [
      "TSM"
@@ -838,8 +838,8 @@
     "cap": "About 1.64 trillion (estimate)",
     "px": "397.98",
     "wk": "-1.52%",
-    "news": "No new company news found",
-    "impact": "No evidence of fewer AI chip orders; positive on balance for the AI infrastructure chain.",
+    "news": "Anue (12/30 16:00, headline): Broadcom reportedly lends Oracle up to $15.7 billion to buy OpenAI's in-house chips. Body unread.",
+    "impact": "If true, Broadcom's role in the AI chip supply chain grows; amounts and terms unread in the body.",
     "win": [
      "AVGO"
     ],
@@ -877,8 +877,8 @@
     "cap": "About 2.07 trillion (StockAnalysis, 12/18 close 155.07 × 13.37 billion shares)",
     "px": "150.34",
     "wk": "-2.48%",
-    "news": "Cnyes (01:40, headline): Anthropic abruptly halts and deletes data after a user backlash; TradingView (12/29 23:11, headline): Morgan Stanley estimates Anthropic's share of enterprise IT spending rises to 11% by 2031. Body unread.",
-    "impact": "Paused data-center projects may delay compute supply (headline level, body unread).",
+    "news": "CNBC (12/30 12:37, headline): Claude Desktop privacy backlash tests Anthropic's safety pitch. Anue (12/30 01:40, headline): Anthropic abruptly halted and deleted data after a user controversy. Body unread.",
+    "impact": "The operating impact of the privacy controversy is unread in the body.",
     "win": [
      "—"
     ],
@@ -951,34 +951,34 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "Dollar index 106.816 (daily +0.01%), no sharp rise; the 10-year yield is only 0.028 percentage points above the prior close (this site, Taipei 12/30 15:03)",
-   "PHLX Semiconductor closed -1.94% on 12/29, but the Dow was -0.05% and gold +0.35%, and pre-market ETF estimates are flat to slightly up; this is not stocks and commodities falling sharply together",
+   "Dollar Index 106.93 (+0.11% on the day), not a sharp rise; the 10-year yield is only 0.028 points above the prior close (this site, quote at Taipei 12/30 03:59)",
+   "PHLX Semiconductor closed -1.94% on 12/29, but the Dow -0.05%, gold -0.17%, crude -1.86%, and pre-market ETF estimates are flat to slightly up, so stocks and commodities are not falling sharply together",
    "The dollar index did not surge, so today is classed as not dollar-driven"
   ],
   "twd_reasons": [],
   "holders": {
-   "etf": "Nasdaq-100 closed -0.60% on 12/29; pre-market QQQ estimate +0.29% (this site, Taipei 15:01, not a close).",
-   "usd": "USD/TWD 33.053 (daily -0.02%, this site, Taipei 15:02), almost unchanged.",
+   "etf": "Nasdaq-100 closed -0.60% on 12/29; pre-market QQQ estimate +0.33% (this site, Taipei 18:00, not a close).",
+   "usd": "USD/TWD 33.078 (+0.05% on the day, this site, Taipei 18:00), barely moved.",
    "tw": "TAIEX 12/30 close 39,075.91 (+0.78%, this site, Taipei 13:31)."
   },
   "foreign": null,
-  "asof": "2026-12-30T07:03:55Z",
+  "asof": "2026-12-30T10:03:19Z",
   "data": {
    "dxy": {
-    "v": 106.816,
+    "v": 106.929,
     "prev": 106.81,
     "wk": 106.06,
-    "d1": 0.01,
-    "w1": 0.71,
-    "t": "2026-12-30T06:52:59Z"
+    "d1": 0.11,
+    "w1": 0.82,
+    "t": "2026-12-30T09:52:59Z"
    },
    "usdtwd": {
-    "v": 33.053,
+    "v": 33.078,
     "prev": 33.0607,
     "wk": 33.0537,
-    "d1": -0.02,
-    "w1": -0.0,
-    "t": "2026-12-30T07:02:58Z"
+    "d1": 0.05,
+    "w1": 0.07,
+    "t": "2026-12-30T10:02:35Z"
    },
    "us10y": {
     "v": 5.064,
@@ -989,20 +989,20 @@
     "t": "2026-12-29T19:59:53Z"
    },
    "gold": {
-    "v": 3576.7,
+    "v": 3559.3,
     "prev": 3564.2,
     "wk": 3646.7,
-    "d1": 0.35,
-    "w1": -1.92,
-    "t": "2026-12-30T06:53:00Z"
+    "d1": -0.14,
+    "w1": -2.4,
+    "t": "2026-12-30T09:52:59Z"
    },
    "wti": {
-    "v": 78.19,
+    "v": 77.4,
     "prev": 78.93,
     "wk": 80.93,
-    "d1": -0.94,
-    "w1": -3.39,
-    "t": "2026-12-30T06:52:56Z"
+    "d1": -1.94,
+    "w1": -4.36,
+    "t": "2026-12-30T09:53:01Z"
    },
    "ndx": {
     "v": 27755.77,
@@ -1037,25 +1037,25 @@
     "t": "2026-12-30T05:31:00Z"
    },
    "ndx_now": {
-    "d1": 0.29,
+    "d1": 0.27,
     "etf": "QQQ",
     "phase": "盤前",
-    "px": 676.69,
+    "px": 676.55,
     "base": 674.72,
-    "t": "2026-12-30T07:02:55Z"
+    "t": "2026-12-30T10:02:49Z"
    },
    "spx_now": {
-    "d1": 0.11,
+    "d1": 0.04,
     "etf": "SPY",
     "phase": "盤前",
-    "px": 737.08,
+    "px": 736.55,
     "base": 736.27,
-    "t": "2026-12-30T07:01:34Z"
+    "t": "2026-12-30T10:02:16Z"
    }
   }
  },
  "plain": {
-  "one": "US chip stocks fell more the day before, Taiwan stocks closed higher today, and tonight's US open and the Fed minutes are the next test.",
+  "one": "Chip stocks fell more in the US the day before; futures are slightly up before tonight's open, and everyone waits for the Fed minutes.",
   "chains": [
    {
     "kind": "Industry",
@@ -1083,11 +1083,15 @@
       "tag": "已查"
      },
      {
+      "t": "12/30 Anue headline: Broadcom reportedly lends Oracle 157 (100 million units) for chips",
+      "tag": "報導"
+     },
+     {
       "t": "Chipmakers get fewer orders and Taiwan's supply chain ships less",
       "tag": "推演"
      }
     ],
-    "now": 5,
+    "now": 6,
     "stop": "The rebound continues, no more data-center projects are halted, and borrowing goes smoothly",
     "watch": "US close on Taipei December 31; follow-up on OpenAI's data center financing"
    },
@@ -1132,7 +1136,7 @@
    {
     "kind": "Global politics",
     "title": "Middle East conflict, from oil prices to interest rates",
-    "plain": "War in the Middle East makes oil pricier and prices rise; the Fed hiked on December 9. December 30, Taipei 15:01: WTI 78.14 (this site, not a settlement price), 10-year yield 5.064%.",
+    "plain": "A war in the Middle East makes oil costlier and prices rise; the Fed raised rates on December 9. On December 30 at Taipei 17:51, WTI is 77.46 (this site, not a settlement price) and the 10-year yield is 5.064%.",
     "steps": [
      {
       "t": "Dec 15 and 18: Fed bank officials say more hikes are coming",
@@ -1143,7 +1147,7 @@
       "tag": "已查"
      },
      {
-      "t": "December 30, Taipei 15:01: WTI 78.14 (this site, not a settlement price)",
+      "t": "Dec 30, Taipei 17:51: WTI 77.46 (this site, not a settlement price)",
       "tag": "已查"
      },
      {
@@ -1215,7 +1219,7 @@
  },
  "sources": [
   {
-   "t": "This site's live snapshots: heatmap-live branch us.json, tw.json, news.json (fetched 12/30 09:01 Taipei)",
+   "t": "This site's live snapshot: heatmap-live branch us.json, tw.json, news.json (fetched Taipei 12/30 18:01)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
   },
   {
@@ -1303,8 +1307,24 @@
    "u": "https://www.regardsofwallstreet.com/news/fomc-minutes-december-30-2026-what-time-january-hike"
   },
   {
-   "t": "This site's live snapshot heatmap-live (us.json, tw.json, news.json), read Taipei 12/30 15:02",
-   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+   "t": "CNBC headline: Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says",
+   "u": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html"
+  },
+  {
+   "t": "CNBC headline: Treasury yields edge higher ahead of Fed minutes, as traders weigh a January hike",
+   "u": "https://www.cnbc.com/2026/12/30/us-treasurys-bonds-yields.html"
+  },
+  {
+   "t": "CNBC headline: Claude Desktop privacy backlash tests Anthropic's safety pitch",
+   "u": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html"
+  },
+  {
+   "t": "Anue headline: Broadcom reportedly lends Oracle up to $15.7 billion",
+   "u": "https://news.cnyes.com/news/id/6709097"
+  },
+  {
+   "t": "Anue headline: S&P 500 shows its first death cross in over a year",
+   "u": "https://news.cnyes.com/news/id/6708599"
   }
  ],
  "lang": "en"
