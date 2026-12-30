@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-30",
  "session": "2026-12-29",
- "generated": "2026-12-30T13:03:36Z",
+ "generated": "2026-12-30T14:17:53Z",
  "indices": [
   {
    "key": "NDX",
@@ -59,9 +59,9 @@
    "note": "Close of 12/29 (this site's quote board, read 12/30 21:01 Taipei time, 12/29 close): 24,936.33÷25,090.63−1=-0.61%; this week 24,936.33÷25,187.15−1=-1.00% (last close of last week: 12/24)."
   }
  ],
- "headline": "晚上版：US 12/29 close: SOX -1.94%, Nasdaq-100 -0.60%; pre-market ETF estimates (not close): Nasdaq-100 +0.56%, S&P 500 +0.20%, SOX +0.71% to +1.00%, SOX not clearly beyond ±1%; TAIEX closed 12/30 at +0.78%",
+ "headline": "晚上版：US close 12/29: PHLX Semiconductor -1.94%, Nasdaq-100 -0.60%; pre-market ETF estimates (not closing): SOXX +1.01% slightly above ±1%, Nasdaq-100 +0.49%, S&P 500 +0.14%; TAIEX closed 12/30 at +0.78%",
  "summary": [
-  "①US market status: US stocks closed 12/29 and it is now pre-market. SOX's -1.94% on 12/29 is the only close beyond ±1%. Pre-market ETF trades vs prior close (estimate, not close, this site, 21:00 Taipei): QQQ 678.50÷674.72−1=+0.56%, SPY 737.71÷736.27−1=+0.20%, SOXX 141.37÷139.97−1=+1.00%, IWM 267.19÷266.58−1=+0.23%, DIA 504.48÷503.80−1=+0.13% (20:55). The other SOX ETF, SOXQ, last traded 76.40÷75.86−1=+0.71% (20:17); one ETF sits right at the threshold and one below it, so SOX is not clearly beyond ±1%. TSMC ADR pre-market 350.35÷342.59−1=+2.27%. 10-year yield 5.064%, prior close 5.036 (quote at 03:59 Taipei time).",
+  "①US market status: The US market closed 12/29 and is now in pre-market. PHLX Semiconductor -1.94% on 12/29 was the only close beyond ±1%. Pre-market ETF trades versus previous close (estimates, not closing; this site, Taipei 22:15): SOXX 141.38÷139.97−1＝+1.01%, QQQ 678.05÷674.72−1＝+0.49%, SPY 737.28÷736.27−1＝+0.14%, IWM 266.87÷266.58−1＝+0.11%, DIA 503.94÷503.80−1＝+0.03%. The other semiconductor ETF, SOXQ, last traded at 76.60÷75.86−1＝+0.98% (Taipei 21:11, more than 1 hour old, not used). TSMC ADR pre-market 349.78÷342.59−1＝+2.10%. 10-year yield 5.072%, previous close 5.064 (quote at Taipei 22:00).",
   "②Index table: US closing figures are in the index table and weekly tables below. TAIEX closed 12/30 at 39,075.91÷38,774.44−1=+0.78% (this site, 13:31 Taipei time). WTI crude 76.76÷78.93−1=-2.75%, gold 3,538.0÷3,564.2−1=-0.74% (this site, 20:50 Taipei time, futures, not settlement).",
   "③New items: headlines only, body unread. CMoney (19:57, headline): Google AI model code stolen by hackers; cybersecurity stocks benefit pre-market. AASTOCKS (17:15, headline): several US states declare emergencies over cyberattacks; cybersecurity stocks up pre-market. FTV (19:48, headline): Nvidia again pledges NT$15 x 100 million (NT$1.5 billion) investment in Taiwan, approved by the Ministry of Economic Affairs today. Anue (18:20, headline): a research firm says mobile DRAM prices to rise 21% while NAND stays weak; memory market splits. Fortune Insight (19:47, headline): SpaceX applies to deploy a lunar communications network with 605 satellites. MarketWatch (19:47, headline): a strategist argues the Fed may finish hiking sooner than markets expect.",
   "④TAIEX and Asia: TAIEX has closed for 12/30; figures in ②. UDN (19:08, headline): Amazon AWS raises compute prices; Taiwan supply chain in focus. TaiSounds (19:10, headline): outlook for TSMC advanced nodes in 2027; Morgan Stanley's latest target price revealed. Body unread. Foreign investor net buying/selling on 12/30 and today's Japan, Korea and Hong Kong closes: no verifiable 2026 data found in this run.",
@@ -289,51 +289,60 @@
  "big_move": {
   "threshold": 1,
   "triggered": true,
-  "intro": "SOX closed 12/29 at 9,634.80÷9,825.07−1=-1.94%, beyond ±1%; the other five indices were between -0.61% and -0.05%. Pre-market ETF estimates: SOX via SOXX +1.00% (right at the threshold) and SOXQ +0.71%; ETFs for the other indices are all within ±1%, so there is no clear pre-market move beyond ±1%. The three causes below are subjective estimates based on headlines; bodies unread.",
+  "intro": "PHLX Semiconductor closed 12/29 at 9,634.80÷9,825.07−1＝-1.94%, beyond ±1%; the other five indices were between -0.61% and -0.05%. Pre-market ETF estimates (not closing): SOXX +1.01%, just above the threshold; ETFs for the other indices are all within ±1%. The three causes below are subjective estimates based on headlines only, body text unread, and there is no single clear explanation for the pre-market rebound in semiconductors.",
   "causes": [
    {
     "p": 40,
-    "title": "Memory and chip stocks led the decline",
+    "title": "Rebound in chip stocks after the previous day's sharp drop",
     "evidence": [
-     "World Journal (06:50, headline): Micron plunges, chip stocks fall together",
-     "CMoney (04:38, headline): AI worries plus surging yields squeeze stocks; Google code leak, chip stocks lead decline",
-     "This site's close: Micron -4.54%, Broadcom -1.52%, Nvidia -1.23%, TSMC ADR -1.58%"
+     "This site's close: Micron -4.54%, Broadcom -1.52%, Nvidia -1.23%, TSMC ADR -1.58%, PHLX Semiconductor -1.94%",
+     "This site's pre-market (Taipei 22:15): TSMC ADR 349.78÷342.59−1＝+2.10%, SOXX +1.01% (estimate, not closing)"
     ],
-    "counter": "Nvidia and TSMC ADR fell less than the semiconductor index and Micron fell the most; body unread, cannot confirm which news drove it.",
+    "counter": "Pre-market volume is thin, and the gain may narrow after the 22:30 open; no body text explaining the rebound was read.",
     "tags": [
      "tech",
-     "trade",
      "mkt"
     ]
    },
    {
-    "p": 30,
-    "title": "Long-dated Treasury yields rose",
+    "p": 35,
+    "title": "Positive headlines on TSMC, Nvidia and computing power",
     "evidence": [
-     "CNBC (05:05, headline): S&P 500 books back-to-back losses as long-dated Treasury yields climb",
-     "This site's 10-year yield 5.064−5.036＝+0.028 percentage points (03:59 Taipei quote); Anue (08:05, headline) says weak demand at the Treasury auction"
+     "FTV (19:48, headline only): Nvidia again mentions investing NT$1.5 billion in Taiwan, approved by the Ministry of Economic Affairs today",
+     "UDN (19:08, headline only): Amazon AWS raises computing-power prices, Taiwan supply chain in focus"
     ],
-    "counter": "Yields are only about 0.03 percentage points above the prior close and the Dow fell just -0.05%, so rates do not look like the sole cause.",
-    "tags": [
-     "rate",
-     "mkt"
-    ]
-   },
-   {
-    "p": 30,
-    "title": "AI worries and the theft of Google's Gemini code",
-    "evidence": [
-     "CNBC (05:08, headline): Google says attacker stole code of Gemini AI models in cyber breach",
-     "FTV Finance (03:48, headline): AI worries and rising US yields; US stocks close lower, tech giants lead the decline",
-     "This site's close: Alphabet -1.59%"
-    ],
-    "counter": "Body unread, so the actual impact of the leak on Google's business is unknown; Microsoft closed down only -0.41%.",
+    "counter": "Both items were read as headlines only, body unread; no figures show they drove the pre-market gain in semiconductors.",
     "tags": [
      "tech",
      "corp"
     ]
+   },
+   {
+    "p": 25,
+    "title": "Memory price news",
+    "evidence": [
+     "Anue (18:20, headline only): An institution says mobile DRAM prices are up 21% while NAND is weak, a polarized memory market"
+    ],
+    "counter": "The headline says memory is polarized and NAND is weak; this site's pre-market board has no Micron pre-market price, so it could not be checked.",
+    "tags": [
+     "tech",
+     "trade"
+    ]
    }
-  ]
+  ],
+  "live": {
+   "session": "2026-12-30",
+   "phase": "盤前",
+   "asof": "2026-12-30T14:17:53Z",
+   "moves": {
+    "NDX": 0.49,
+    "SOX": 1.01,
+    "SPX": 0.14,
+    "DJI": 0.03,
+    "RUT": 0.11,
+    "IXIC": 0.49
+   }
+  }
  },
  "weekly": {
   "range": "2026-12-28 (Mon) → 2026-12-29 (Tue) close",
@@ -981,58 +990,58 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "Dollar Index 106.93 (+0.11% on the day), not a sharp rise; the 10-year yield is only 0.028 points above the prior close (this site, quote at Taipei 12/30 03:59)",
-   "SOX closed 12/29 at -1.94%, but the Dow was -0.05% and gold -0.74%, and pre-market ETF estimates are flat to slightly up; stocks and commodities are not sliding together",
+   "US Dollar Index 106.872 (+0.06% on the day), not a sharp rise; 10-year yield 5.072%, only 0.008 percentage points above the previous close (this site, quotes at Taipei 12/30 22:00 to 22:05)",
+   "PHLX Semiconductor closed -1.94% on 12/29, but the Dow was -0.05% and gold -0.23%; pre-market ETF estimates show semiconductors slightly up and the rest flat to slightly up, not stocks and commodities falling sharply together",
    "The dollar index did not surge, so today is classed as not dollar-driven"
   ],
   "twd_reasons": [],
   "holders": {
-   "etf": "Nasdaq-100 closed 12/29 at -0.60%; pre-market QQQ estimate +0.56% (this site, 21:00 Taipei time, not a close).",
-   "usd": "USD/TWD 33.07 (+0.03% on the day, this site, 21:00 Taipei time), almost unchanged.",
+   "etf": "Nasdaq-100 closed -0.60% on 12/29; pre-market QQQ estimate +0.49% (this site, Taipei 22:15, not closing).",
+   "usd": "USD/TWD 33.078 (+0.05% on the day, this site, Taipei 22:15), almost unchanged.",
    "tw": "TAIEX 12/30 close 39,075.91 (+0.78%, this site, Taipei 13:31)."
   },
   "foreign": null,
-  "asof": "2026-12-30T13:03:36Z",
+  "asof": "2026-12-30T14:17:53Z",
   "data": {
    "dxy": {
-    "v": 106.929,
+    "v": 106.868,
     "prev": 106.81,
     "wk": 106.06,
-    "d1": 0.11,
-    "w1": 0.82,
-    "t": "2026-12-30T12:52:59Z"
+    "d1": 0.05,
+    "w1": 0.76,
+    "t": "2026-12-30T14:06:59Z"
    },
    "usdtwd": {
-    "v": 33.071,
+    "v": 33.078,
     "prev": 33.0607,
     "wk": 33.0537,
-    "d1": 0.03,
-    "w1": 0.05,
-    "t": "2026-12-30T13:01:45Z"
+    "d1": 0.05,
+    "w1": 0.07,
+    "t": "2026-12-30T14:16:57Z"
    },
    "us10y": {
-    "v": 5.064,
-    "prev": 5.036,
+    "v": 5.074,
+    "prev": 5.064,
     "wk": 5.028,
-    "d1": 0.028,
-    "w1": 0.036,
-    "t": "2026-12-29T19:59:53Z"
+    "d1": 0.01,
+    "w1": 0.046,
+    "t": "2026-12-30T14:01:54Z"
    },
    "gold": {
-    "v": 3547.9,
+    "v": 3555.6,
     "prev": 3564.2,
     "wk": 3646.7,
-    "d1": -0.46,
-    "w1": -2.71,
-    "t": "2026-12-30T12:04:57Z"
+    "d1": -0.24,
+    "w1": -2.5,
+    "t": "2026-12-30T14:06:54Z"
    },
    "wti": {
-    "v": 76.72,
+    "v": 77.11,
     "prev": 78.93,
     "wk": 80.93,
-    "d1": -2.8,
-    "w1": -5.2,
-    "t": "2026-12-30T12:04:55Z"
+    "d1": -2.31,
+    "w1": -4.72,
+    "t": "2026-12-30T14:06:58Z"
    },
    "ndx": {
     "v": 27755.77,
@@ -1067,20 +1076,20 @@
     "t": "2026-12-30T05:31:00Z"
    },
    "ndx_now": {
-    "d1": 0.54,
+    "d1": 0.5,
     "etf": "QQQ",
     "phase": "盤前",
-    "px": 678.34,
+    "px": 678.1234,
     "base": 674.72,
-    "t": "2026-12-30T13:03:00Z"
+    "t": "2026-12-30T14:16:56Z"
    },
    "spx_now": {
-    "d1": 0.17,
+    "d1": 0.15,
     "etf": "SPY",
     "phase": "盤前",
-    "px": 737.5416,
+    "px": 737.37,
     "base": 736.27,
-    "t": "2026-12-30T13:02:58Z"
+    "t": "2026-12-30T14:16:50Z"
    }
   }
  },
