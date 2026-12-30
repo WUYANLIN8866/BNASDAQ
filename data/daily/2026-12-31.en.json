@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-31",
  "session": "2026-12-29",
- "generated": "2026-12-30T16:04:50Z",
+ "generated": "2026-12-30T16:23:04Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": -0.6,
    "prev_week": 28003.51,
    "wk": -0.88,
-   "note": "12/29 close (this site's quote board, read at 12/31 00:02 Taipei, 12/29 close): 27,755.77÷27,924.63−1＝-0.60%; this week 27,755.77÷28,003.51−1＝-0.88% (last close of the prior week 12/24). 12/30 intraday (not a close) 27,677.05÷27,755.77−1＝-0.28%."
+   "note": "12/29 close (this site's quote board, read 12/31 00:02 Taipei, 12/29 close): 27,755.77÷27,924.63−1＝-0.60%; week: 27,755.77÷28,003.51−1＝-0.88% (last close of prior week 12/24). 12/30 intraday (not a close; this site's quote board, read 12/31 00:22 Taipei) 27,620.68÷27,755.77−1＝-0.49%."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -1.94,
    "prev_week": 9743.25,
    "wk": -1.11,
-   "note": "12/29 close (this site's quote board, read at 12/31 00:02 Taipei, 12/29 close): 9,634.80÷9,825.07−1＝-1.94%; this week 9,634.80÷9,743.25−1＝-1.11% (last close of the prior week 12/24). 12/30 intraday (not a close) 9,553.53÷9,634.80−1＝-0.84%."
+   "note": "12/29 close (this site's quote board, read 12/31 00:02 Taipei, 12/29 close): 9,634.80÷9,825.07−1＝-1.94%; week: 9,634.80÷9,743.25−1＝-1.11% (last close of prior week 12/24). 12/30 intraday (not a close; this site's quote board, read 12/31 00:22 Taipei) 9,527.89÷9,634.80−1＝-1.11%."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": -0.34,
    "prev_week": 7430.93,
    "wk": -0.51,
-   "note": "12/29 close (this site's quote board, read at 12/31 00:02 Taipei, 12/29 close): 7,393.40÷7,418.97−1＝-0.34%; this week 7,393.40÷7,430.93−1＝-0.51% (last close of the prior week 12/24). 12/30 intraday (not a close) 7,366.09÷7,393.40−1＝-0.37%."
+   "note": "12/29 close (this site's quote board, read 12/31 00:02 Taipei, 12/29 close): 7,393.40÷7,418.97−1＝-0.34%; week: 7,393.40÷7,430.93−1＝-0.51% (last close of prior week 12/24). 12/30 intraday (not a close; this site's quote board, read 12/31 00:22 Taipei) 7,354.63÷7,393.40−1＝-0.52%."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": -0.05,
    "prev_week": 50539.15,
    "wk": -0.16,
-   "note": "12/29 close (this site's quote board, read at 12/31 00:02 Taipei, 12/29 close): 50,455.94÷50,481.92−1＝-0.05%; this week 50,455.94÷50,539.15−1＝-0.16% (last close of the prior week 12/24). 12/30 intraday (not a close) 50,232.41÷50,455.94−1＝-0.44%."
+   "note": "12/29 close (this site's quote board, read 12/31 00:02 Taipei, 12/29 close): 50,455.94÷50,481.92−1＝-0.05%; week: 50,455.94÷50,539.15−1＝-0.16% (last close of prior week 12/24). 12/30 intraday (not a close; this site's quote board, read 12/31 00:22 Taipei) 50,172.64÷50,455.94−1＝-0.56%."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": -0.22,
    "prev_week": 2701.4,
    "wk": -0.56,
-   "note": "12/29 close (this site's quote board, read at 12/31 00:02 Taipei, 12/29 close): 2,686.33÷2,692.19−1＝-0.22%; this week 2,686.33÷2,701.40−1＝-0.56% (last close of the prior week 12/24). 12/30 intraday (not a close) 2,659.96÷2,686.33−1＝-0.98%."
+   "note": "12/29 close (this site's quote board, read 12/31 00:02 Taipei, 12/29 close): 2,686.33÷2,692.19−1＝-0.22%; week: 2,686.33÷2,701.40−1＝-0.56% (last close of prior week 12/24). 12/30 intraday (not a close; this site's quote board, read 12/31 00:22 Taipei) 2,656.52÷2,686.33−1＝-1.11%."
   },
   {
    "key": "IXIC",
@@ -56,12 +56,12 @@
    "chg": -0.61,
    "prev_week": 25187.15,
    "wk": -1.0,
-   "note": "12/29 close (this site's quote board, read at 12/31 00:02 Taipei, 12/29 close): 24,936.33÷25,090.63−1＝-0.61%; this week 24,936.33÷25,187.15−1＝-1.00% (last close of the prior week 12/24). 12/30 intraday (not a close) 24,819.40÷24,936.33−1＝-0.47%."
+   "note": "12/29 close (this site's quote board, read 12/31 00:02 Taipei, 12/29 close): 24,936.33÷25,090.63−1＝-0.61%; week: 24,936.33÷25,187.15−1＝-1.00% (last close of prior week 12/24). 12/30 intraday (not a close; this site's quote board, read 12/31 00:22 Taipei) 24,776.34÷24,936.33−1＝-0.64%."
   }
  ],
- "headline": "早上版：US 12/30 intraday (not a close), all six indices within ±1%, SOX -0.84%, Nasdaq-100 -0.28%; latest close 12/29 SOX -1.94%; awaiting Fed minutes (12/31 03:00 Taipei)",
+ "headline": "晚上版：US stocks, 12/30 intraday (not a close): SOX -1.11% and Russell 2000 -1.11% are beyond ±1%; Nasdaq-100 -0.49%, S&P 500 -0.52%; Fed minutes due 12/31 03:00 Taipei",
  "summary": [
-  "①US market status: The US market is in session on 12/30 (read at 12/31 00:02 Taipei, not a close). Versus the 12/29 close: Nasdaq-100 27,677.05÷27,755.77−1＝-0.28%, SOX 9,553.53÷9,634.80−1＝-0.84%, S&P 500 -0.37%, Dow -0.44%, Russell 2000 -0.98% (closest to ±1%), Nasdaq Composite -0.47%, all six within ±1%. The latest close is 12/29, and SOX -1.94% is the only close beyond ±1%. 10-year yield 5.068% (prior close 5.064%), VIX 16.08 (prior close 15.55).",
+  "①US market status: US stocks 12/30 intraday (read 12/31 00:22 Taipei, not a close) vs the 12/29 close: SOX 9,527.89÷9,634.80−1＝-1.11% and Russell 2000 2,656.52÷2,686.33−1＝-1.11%, both beyond ±1%; Nasdaq-100 -0.49%, S&P 500 -0.52%, Dow -0.56%, Nasdaq Composite -0.64%, all within ±1%. 10-year yield 5.064%, same as the prior close; VIX 15.99 (prior close 15.55). The latest close is 12/29, with SOX -1.94%.",
   "②Index table: The index table and weekly table below are 12/29 closes. TAIEX 12/30 close 39,075.91÷38,774.44−1＝+0.78% (13:31 Taipei). WTI 76.92÷78.93−1＝-2.55%, Brent 84.98÷89.37−1＝-4.91%, gold 3,566.4÷3,564.2−1＝+0.06% (futures, not settlement prices, 23:04 Taipei). Dollar index 106.80 (prior close 106.81), USD/TWD 33.062 (prior close 33.0607).",
   "③New items: All headline only, body unread. FTV Finance (23:00 Taipei, headline): US stocks opened with AI shares steadier, market awaits Fed minutes. TradingView (22:37, headline): cybersecurity stocks strong, Goldman expects AI security spending growth as high as 50%. CMoney (22:17, headline): Apple reportedly agreed to pay Samsung about a 30% premium for mobile memory, DRAM price-hike warning extends into 2027. Anue (22:05, headline): SK Hynix plans to buy $7 billion of DUV lithography tools, Google AI chip output may match Nvidia next year. Anue (22:10, headline): \"The Big Short\" Burry warns the AI bubble has burst, capex may peak within a year. CNBC (22:09, headline): NRG to build a $3.2 billion Texas plant for AI hyperscalers under a 15-year deal. CNBC (21:25, headline): court ruling hits one of crypto's popular trades.",
   "④TAIEX and Asia: TAIEX closed on 12/30, figures in ②. China Times (22:36 Taipei, headline): Taiwan index futures night session holds up, US stocks open mixed. International Center (21:45, headline): Indonesia denies transshipping Nvidia chips to China, says equipment is for domestic data centers. Foreign investor net buy/sell for 12/30 and Japan, Korea and Hong Kong closes: no verifiable 2026 data found this round (search only returned 2025 articles with the wrong year, not used).",
@@ -282,16 +282,17 @@
  "big_move": {
   "threshold": 1,
   "triggered": true,
-  "intro": "SOX 12/29 close 9,634.80÷9,825.07−1＝-1.94%, beyond ±1%; the other five indices were between -0.61% and -0.05%. In 12/30 intraday trading (not a close) all six indices are within ±1%, Russell 2000 at -0.98% is closest. The three items below are subjective estimates based on headlines, body unread.",
+  "intro": "On 12/30 intraday (not a close) SOX and Russell 2000 are both -1.11%, beyond ±1%; the other four indices are between -0.49% and -0.64%. The three items below are subjective estimates from headlines and this site's quotes; CNBC article bodies could not be read this round, and other sources were read by headline only.",
   "causes": [
    {
     "p": 40,
-    "title": "AI capex and financing worries weigh on chip stocks",
+    "title": "Chip-equipment and AI chip stocks lead the decline",
     "evidence": [
-     "This site's 12/29 close: Micron -4.54%, Broadcom -1.52%, Nvidia -1.23%, TSMC ADR -1.58%, SOX -1.94%",
+     "This site's single-stock moves (00:22 Taipei, not a close): Lam Research LRCX -2.68%, ARM -2.37%, Applied Materials AMAT -2.24%, Nvidia NVDA -2.10%, Micron MU -1.57%",
+     "Yahoo Finance Taiwan (22:43 Taipei, headline only): TSMC ADR up over 1%, Nvidia opened higher then dropped sharply",
      "Anue (22:10, headline): Burry warns the AI bubble has burst, capex may peak within a year"
     ],
-    "counter": "Headline only, body unread; SOX intraday on 12/30 is -0.84%, the decline has not widened.",
+    "counter": "TSMC ADR -0.14% and AMD +0.10%, so the losses are concentrated in equipment makers and Nvidia; body unread.",
     "tags": [
      "tech",
      "mkt"
@@ -299,12 +300,13 @@
    },
    {
     "p": 35,
-    "title": "10-year yield above 5%, rate-hike expectations",
+    "title": "Yields near 5%, with the market waiting for the Fed minutes and the chance of a January hike",
     "evidence": [
-     "FTV Finance (12/30 03:48, headline): AI worries and rising US yields push US stocks lower",
-     "This site's 10-year yield at the 12/29 close 5.064%; CNBC (12/30, headline): traders weigh a January hike"
+     "Yahoo News (22:15 Taipei, headline only): US yields above 5% hit AI stocks, eyes on the Fed minutes",
+     "CNBC (21:48, headline only): Treasury yields edge higher ahead of the minutes as traders weigh a January hike",
+     "FTV Finance (00:00, headline only): US stocks flat ahead of the Fed minutes, tech stocks seesaw"
     ],
-    "counter": "Body unread; the 10-year yield intraday on 12/30 is 5.068%, nearly the same as the prior close.",
+    "counter": "This site's 10-year yield is 5.064% today, same as the prior close, so it has not risen further; body unread.",
     "tags": [
      "rate",
      "mkt"
@@ -312,18 +314,31 @@
    },
    {
     "p": 25,
-    "title": "Theft of Google AI model code and memory price news",
+    "title": "Google breach pushes money into cybersecurity stocks, while other tech and small caps come under pressure",
     "evidence": [
-     "CMoney (12/30 04:38, headline): Google code leak led chip stocks lower",
-     "Anue (12/30 18:20, headline): mobile DRAM prices rising, NAND weak, memory market polarized"
+     "This site's single stocks (00:22 Taipei, not a close): CrowdStrike +5.92%, Palo Alto Networks PANW +4.98%; Meta -1.86%, Alphabet -1.26%, Apple -0.95%",
+     "Anue (23:30, headline only): nuclear, bitcoin-mining and digital-media concept stocks fell broadly; TradingView (23:27, headline only): rare-earth stocks fell broadly, USA Rare Earth down over 7%"
     ],
-    "counter": "Cybersecurity stocks are strong intraday; the link to chip stocks is inferred from headlines only, body unread.",
+    "counter": "Cybersecurity stocks rose sharply, so this is not a broad decline; the headlines do not state the direct cause of the Russell 2000's -1.11%, so this item is an inference.",
     "tags": [
      "tech",
      "corp"
     ]
    }
-  ]
+  ],
+  "live": {
+   "session": "2026-12-30",
+   "phase": "盤中",
+   "asof": "2026-12-30T16:23:04Z",
+   "moves": {
+    "NDX": -0.49,
+    "SOX": -1.11,
+    "SPX": -0.52,
+    "DJI": -0.56,
+    "RUT": -1.11,
+    "IXIC": -0.64
+   }
+  }
  },
  "weekly": {
   "range": "2026-12-28 (Mon) → 2026-12-29 (Tue) close",
@@ -974,82 +989,81 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "Dollar index 106.80 (single day -0.01%), not a sharp rise; 10-year yield 5.068%, only 0.004 percentage points above the prior close (this site, quoted 12/31 00:02 Taipei)",
-   "On 12/30 intraday Nasdaq-100 and SOX are slightly lower but within ±1%, gold +0.06%, so stocks and commodities are not falling together sharply",
-   "The dollar index did not surge, so today is classed as not dollar-driven"
+   "Dollar index 106.874 (+0.06% on the day), not a sharp rise; 10-year yield 5.064%, same as the prior close (this site, 12/31 00:22 Taipei quote)",
+   "12/30 intraday Nasdaq-100 -0.49% and SOX -1.11%, WTI crude -2.7%, gold -0.58%; the dollar did not spike, so this is not dollar-driven"
   ],
   "twd_reasons": [],
   "holders": {
-   "etf": "Nasdaq-100 closed -0.60% on 12/29; on 12/30 intraday QQQ 672.83÷674.72−1＝-0.28% (this site, 00:02 Taipei, not a close).",
-   "usd": "USD/TWD 33.062 (single day +0.00%, this site, 00:01 Taipei), almost unchanged.",
+   "etf": "Nasdaq-100 12/30 intraday (not a close) 27,620.68÷27,755.77−1＝-0.49% (this site, 00:22 Taipei).",
+   "usd": "USD/TWD 33.066 (+0.02% on the day, this site, 00:21 Taipei), almost unchanged.",
    "tw": "TAIEX 12/30 close 39,075.91 (+0.78%, this site, Taipei 13:31)."
   },
   "foreign": null,
-  "asof": "2026-12-30T16:04:50Z",
+  "asof": "2026-12-30T16:23:04Z",
   "data": {
    "dxy": {
-    "v": 106.793,
+    "v": 106.877,
     "prev": 106.81,
     "wk": 106.06,
-    "d1": -0.02,
-    "w1": 0.69,
-    "t": "2026-12-30T15:53:58Z"
+    "d1": 0.06,
+    "w1": 0.77,
+    "t": "2026-12-30T16:12:58Z"
    },
    "usdtwd": {
-    "v": 33.061,
+    "v": 33.069,
     "prev": 33.0607,
     "wk": 33.0537,
-    "d1": 0.0,
-    "w1": 0.02,
-    "t": "2026-12-30T16:03:45Z"
+    "d1": 0.03,
+    "w1": 0.05,
+    "t": "2026-12-30T16:22:59Z"
    },
    "us10y": {
-    "v": 5.07,
+    "v": 5.064,
     "prev": 5.064,
     "wk": 5.028,
-    "d1": 0.006,
-    "w1": 0.042,
-    "t": "2026-12-30T15:48:54Z"
+    "d1": 0.0,
+    "w1": 0.036,
+    "t": "2026-12-30T16:07:54Z"
    },
    "gold": {
-    "v": 3548.8,
+    "v": 3543.7,
     "prev": 3564.2,
     "wk": 3646.7,
-    "d1": -0.43,
-    "w1": -2.68,
-    "t": "2026-12-30T15:53:58Z"
+    "d1": -0.58,
+    "w1": -2.82,
+    "t": "2026-12-30T16:04:58Z"
    },
    "wti": {
-    "v": 76.89,
+    "v": 76.8,
     "prev": 78.93,
     "wk": 80.93,
-    "d1": -2.58,
-    "w1": -4.99,
-    "t": "2026-12-30T15:53:57Z"
+    "d1": -2.7,
+    "w1": -5.1,
+    "t": "2026-12-30T16:04:53Z"
    },
    "ndx": {
-    "v": 27677.508,
+    "v": 27622.02,
     "prev": 27755.77,
     "wk": 28003.51,
-    "d1": -0.28,
-    "w1": -1.16,
-    "t": "2026-12-30T16:03:55Z"
+    "d1": -0.48,
+    "w1": -1.36,
+    "t": "2026-12-30T16:23:00Z"
    },
    "spx": {
-    "v": 7365.13,
+    "v": 7354.51,
     "prev": 7393.4,
     "wk": 7430.93,
-    "d1": -0.38,
-    "w1": -0.89,
-    "t": "2026-12-30T16:03:59Z"
+    "d1": -0.53,
+    "w1": -1.03,
+    "t": "2026-12-30T16:23:00Z"
    },
    "sox": {
-    "v": 9558.176,
+    "v": 9528.32,
     "prev": 9634.8,
     "wk": 9743.25,
-    "d1": -0.8,
-    "w1": -1.9,
-    "t": "2026-12-30T16:03:53Z"
+    "d1": -1.11,
+    "w1": -2.21,
+    "t": "2026-12-30T16:22:57Z"
    },
    "twii": {
     "v": 39075.91,
