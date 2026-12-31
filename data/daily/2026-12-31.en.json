@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2026-12-31",
  "session": "2026-12-30",
- "generated": "2026-12-30T22:03:22Z",
+ "generated": "2026-12-31T01:08:10Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": -0.72,
    "prev_week": 28003.51,
    "wk": -1.6,
-   "note": "12/30 close (this site's quote board, read 12/31 06:01 Taipei): 27,555.18÷27,755.77−1＝-0.72%; this week 27,555.18÷28,003.51−1＝-1.60% (last week's final close 12/24)."
+   "note": "12/30 close (this site's quote board, read Taipei 12/31 09:01): 27,555.18÷27,755.77−1＝-0.72%; week 27,555.18÷28,003.51−1＝-1.60% (last close of prior week 12/24)."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -1.49,
    "prev_week": 9743.25,
    "wk": -2.59,
-   "note": "12/30 close (this site's quote board, read 12/31 06:01 Taipei): 9,491.35÷9,634.80−1＝-1.49%; this week 9,491.35÷9,743.25−1＝-2.59% (last week's final close 12/24)."
+   "note": "12/30 close (this site's quote board, read Taipei 12/31 09:01): 9,491.35÷9,634.80−1＝-1.49%; week 9,491.35÷9,743.25−1＝-2.59% (last close of prior week 12/24)."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": -0.84,
    "prev_week": 7430.93,
    "wk": -1.34,
-   "note": "12/30 close (this site's quote board, read 12/31 06:01 Taipei): 7,331.44÷7,393.40−1＝-0.84%; this week 7,331.44÷7,430.93−1＝-1.34% (last week's final close 12/24)."
+   "note": "12/30 close (this site's quote board, read Taipei 12/31 09:01): 7,331.44÷7,393.40−1＝-0.84%; week 7,331.44÷7,430.93−1＝-1.34% (last close of prior week 12/24)."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": -0.98,
    "prev_week": 50539.15,
    "wk": -1.14,
-   "note": "12/30 close (this site's quote board, read 12/31 06:01 Taipei): 49,962.51÷50,455.94−1＝-0.98%; this week 49,962.51÷50,539.15−1＝-1.14% (last week's final close 12/24)."
+   "note": "12/30 close (this site's quote board, read Taipei 12/31 09:01): 49,962.51÷50,455.94−1＝-0.98%; week 49,962.51÷50,539.15−1＝-1.14% (last close of prior week 12/24)."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": -1.53,
    "prev_week": 2701.4,
    "wk": -2.08,
-   "note": "12/30 close (this site's quote board, read 12/31 06:01 Taipei): 2,645.17÷2,686.33−1＝-1.53%; this week 2,645.17÷2,701.40−1＝-2.08% (last week's final close 12/24)."
+   "note": "12/30 close (this site's quote board, read Taipei 12/31 09:01): 2,645.17÷2,686.33−1＝-1.53%; week 2,645.17÷2,701.40−1＝-2.08% (last close of prior week 12/24)."
   },
   {
    "key": "IXIC",
@@ -56,16 +56,16 @@
    "chg": -0.83,
    "prev_week": 25187.15,
    "wk": -1.82,
-   "note": "12/30 close (this site's quote board, read 12/31 06:01 Taipei): 24,729.82÷24,936.33−1＝-0.83%; this week 24,729.82÷25,187.15−1＝-1.82% (last week's final close 12/24)."
+   "note": "12/30 close (this site's quote board, read Taipei 12/31 09:01): 24,729.82÷24,936.33−1＝-0.83%; week 24,729.82÷25,187.15−1＝-1.82% (last close of prior week 12/24)."
   }
  ],
- "headline": "早上版：Morning edition: US 12/30 close: Russell 2000 -1.53% and PHLX Semiconductor -1.49% moved more than ±1%; Dow -0.98%, S&P 500 -0.84%, Nasdaq Composite -0.83%, Nasdaq-100 -0.72%; Fed minutes were due 12/31 03:00 Taipei, body not found",
+ "headline": "早上版：Morning edition: At the 12/30 US close the Russell 2000 -1.53% and SOX -1.49% moved beyond ±1%, the other four indices fell -0.72% to -0.98%; Fed minutes headlines lean hawkish, TAIEX is lower in early trade",
  "summary": [
   "①US market status: The US market closed on 12/30 (05:00 12/31 Taipei) with all six indexes lower, a third straight down day. Russell 2000 -1.53% and PHLX Semiconductor -1.49% moved more than ±1%; the other four stayed within ±1%. VIX closed at 16.82 against 15.55 previously, +8.17%. The 10-year yield is 5.056%, 0.008 percentage points below the previous close.",
-  "②Index table: The index table and weekly tables below are 12/30 closes. WTI 77.07÷78.93−1＝-2.36%, Brent 85.10÷89.37−1＝-4.78%, gold 3,532.4÷3,564.2−1＝-0.89% (futures, not settlement, 05:04 Taipei). Dollar index 106.981 (previous close 106.81, +0.16%), USD/TWD 33.043 (previous close 33.0607, -0.05%). TAIEX closed 12/30 at 39,075.91, +0.78% (this site, 13:31 Taipei).",
-  "③New items: all headline only, body unread. The Fed's December minutes were scheduled for 12/31 03:00 Taipei; this round found neither the minutes' content nor the market reaction after release. UAnalyze (01:22 Taipei, headline): odds of a January hike rose from 65% to 85%. CNBC (01:20, headline): Google says the Gemini hack had a major impact but gave no cause. AASTOCKS (22:56, headline): Chicago PMI fell more than expected in December.",
-  "④TAIEX and Asia: TAIEX closed on 12/30; figures are in ②. Foreign investors' 12/30 net buy/sell and the Japan, Korea and Hong Kong closes: no verifiable 2026 data was found this round, so none is used. Asian markets open on the morning of 12/31; no opening news was found this round.",
-  "⑤What to watch today: The US market trades as usual on 12/31 and closes 05:00 on 1/1 Taipei. The new China chip law takes effect January 1 (Storm Media 12/30, headline). January 2 is the deadline for the halt of US airline flights to Cuba (CNBC, headline). Officials' comments after the minutes and changes in rate-hike odds need the article bodies."
+  "②Index table: The index and weekly tables below are 12/30 closes. After-hours ETF estimates (not closes, Taipei 08:59): QQQ 669.42÷674.72−1＝-0.79%, SPY 729.52÷736.27−1＝-0.92%. WTI 77.24÷78.93−1＝-2.14%, Brent 85.30÷89.37−1＝-4.55%, gold 3,530.1÷3,564.2−1＝-0.96% (futures, not settlement, Taipei 08:04). Dollar index 106.953 (prior close 106.81, +0.13%), USD/TWD 33.052 (+0.14%, Taipei 09:01). TAIEX intraday 38,540.17, -1.37% (not a close, this site, Taipei 09:01).",
+  "③New items: all headline only, body unread. Anue (Taipei 12/31 05:56, headline): Fed minutes lean hawkish, Dow loses 50,000. Anue (03:45, headline): minutes say two officials considered a 2-notch hike. MarketWatch (around 12/31 03:00, headline): officials backed more aggressive hikes in 2027 as disinflation stalled. CNBC (08:04, headline): US futures flat as traders head into the final trading day of 2026. Anue (06:17, headline): Google hack, officials won't say whether Gemini model weights were stolen.",
+  "④TAIEX and Asia: After the 12/31 open most TAIEX heavyweights are lower, with electronics and semiconductor-related names down more (this site, Taipei 09:01, intraday, not a close). No verifiable 2026 data found for Japan, Korea and Hong Kong in this round, so not used. Foreign investors' 12/30 net buy/sell also not found.",
+  "⑤What to watch today: US markets trade as usual on 12/31, the last trading day of 2026, closing at Taipei 1/1 05:00. The new China chip law takes effect January 1 (Storm Media 12/30, headline). January 2 is the deadline for US airlines' Cuba flight suspension (CNBC, headline). Minutes body text and officials' remarks must wait for the body text."
  ],
  "week_path": {
   "dates": [
@@ -289,7 +289,7 @@
  "big_move": {
   "threshold": 1,
   "triggered": true,
-  "intro": "On the 12/30 close Russell 2000 -1.53% and PHLX Semiconductor -1.49% moved more than ±1%; Dow -0.98%, S&P 500 -0.84%, Nasdaq Composite -0.83% and Nasdaq-100 -0.72% stayed within ±1%. The three items below are subjective estimates from this site's quotes and headlines; no source body was read this round.",
+  "intro": "At the 12/30 close the Russell 2000 -1.53% and SOX -1.49% moved beyond ±1%; Dow -0.98%, S&P 500 -0.84%, Nasdaq Composite -0.83% and Nasdaq-100 -0.72% stayed within ±1%. The three items below are subjective estimates based on this site's quotes and headlines; no source body text was read.",
   "causes": [
    {
     "p": 40,
@@ -309,11 +309,11 @@
     "p": 35,
     "title": "Rate-hike expectations rise ahead of the Fed minutes",
     "evidence": [
-     "UAnalyze (12/31 01:22, headline): S&P and Nasdaq turn negative, odds of a January rate hike rise from 65% to 85%",
+     "Anue (12/31 05:56, headline): Fed minutes lean hawkish, Dow loses 50,000; minutes mention two officials considered a 2-notch hike (03:45, headline)",
      "CNBC (12/30 15:49, headline): Treasury yields edge up, traders weigh a January rate hike",
      "Anue (12/30 15:40, headline): S&P 500 shows its first death cross in over a year, Treasury yield breaks above 5.1%"
     ],
-    "counter": "This site's 10-year yield is 5.056%, 0.008 percentage points below the previous close of 5.064%, so no further rise; body unread.",
+    "counter": "This site's 10-year yield 5.056% is 0.008 percentage points below the prior close of 5.064%, not higher again; minutes body text unread.",
     "tags": [
      "rate",
      "mkt"
@@ -485,11 +485,11 @@
   {
    "cat": "New this round (all headline only, body unread)",
    "items": [
-    "The Fed's December minutes were scheduled for 12/31 03:00 Taipei (Newsquawk 12/24, time-zone converted). This round found neither the minutes' content nor the market reaction after release.",
-    "UAnalyze (12/31 01:22, headline): S&P and Nasdaq turned lower intraday, and odds of a January hike rose from 65% to 85%. CNBC (02:02, headline): tech stocks weakened and the US market fell for a third day.",
-    "CNBC (12/31 01:20, headline): Google says the Gemini hack was material but has not said why. CNBC (01:51, headline): biggest movers today include SpaceX, Okta, United Airlines and Snap.",
-    "Anue (12/31 00:22, headline): SpaceX reportedly used Claude to train Grok in secret, and Tesla was also suspended. CNBC (00:43, headline): Palo Alto shares hit a record, ignoring a downgrade.",
-    "CNBC (12/31 00:39, headline): Trump says his patience with Cuba is not unlimited, and the UN Secretary-General condemned the US attack. AASTOCKS (12/30 22:56, headline): Chicago PMI fell more than expected in December."
+    "Anue (12/31 05:56, headline): Fed minutes lean hawkish, Dow loses 50,000, Nvidia down over 2%. Anue (03:45, headline): two officials considered a 2-notch hike. MarketWatch (headline): officials backed more aggressive hikes in 2027.",
+    "CNBC (12/31 08:04, headline): US futures flat as markets head into the last trading day of 2026. CNBC (headline): short-term Treasury yields edge lower as investors digest the minutes.",
+    "Anue (12/31 06:17, headline): Google hack, officials won't say whether Gemini model weights were stolen. Anue (headline): Anthropic also targeted by the same hackers, says it blocked them with no data leak.",
+    "Anue (12/31 06:00, headline): Evercore warns the semiconductor rally is in its second half, sees inventory correction by end of 2027. Anue (headline): Apple reportedly agrees to a 30% Samsung mobile DRAM price rise.",
+    "Anue (12/31 08:20, headline): Trump convened national security chiefs twice in 3 days, reportedly may strike Iran within days. CNBC (headline): judge rejects Google, Meta, TikTok bid to block California youth social media law."
    ],
    "tags": [
     [
@@ -501,12 +501,12 @@
      "rate"
     ],
     [
-     "corp",
-     "tech"
+     "tech",
+     "corp"
     ],
     [
-     "corp",
-     "tech"
+     "tech",
+     "corp"
     ],
     [
      "geo",
@@ -994,33 +994,33 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "Dollar index 106.981 (+0.16% on the day) is not a sharp rise; 10-year yield 5.056%, 0.008 percentage points below the previous close (this site, 06:00 12/31 Taipei)",
-   "On the 12/30 close Nasdaq-100 -0.72%, PHLX Semiconductor -1.49%, WTI -2.36%, gold -0.89%; stocks, oil and gold fell together, but the dollar gain was small and yields did not rise, so this is not a dollar spike"
+   "Dollar index 106.953 (+0.13% on the day), not a sharp rise; 10-year yield 5.056%, 0.008 percentage points below the prior close (this site, Taipei 12/31 09:01)",
+   "At the 12/30 close Nasdaq-100 -0.72% and SOX -1.49%, WTI -2.14%, gold -0.96%; stocks, oil and gold fell together while the dollar gained little and yields did not rise, so no sharp dollar rally"
   ],
   "twd_reasons": [],
   "holders": {
-   "etf": "Nasdaq-100 12/30 close 27,555.18÷27,755.77−1＝-0.72% (this site, 06:01 Taipei).",
-   "usd": "USD/TWD 33.043 (-0.05% on the day, this site, 05:58 Taipei), nearly unchanged.",
-   "tw": "TAIEX 12/30 close 39,075.91 (+0.78%, this site, Taipei 13:31)."
+   "etf": "Nasdaq-100 12/30 close 27,555.18÷27,755.77−1＝-0.72% (this site, Taipei 12/31 09:01).",
+   "usd": "USD/TWD 33.052 (+0.14% on the day, this site, Taipei 09:01), slightly weaker TWD.",
+   "tw": "TAIEX intraday 38,540.17, -1.37% (not a close, this site, Taipei 09:01)."
   },
   "foreign": null,
-  "asof": "2026-12-30T22:03:22Z",
+  "asof": "2026-12-31T01:08:10Z",
   "data": {
    "dxy": {
-    "v": 106.976,
+    "v": 106.962,
     "prev": 106.81,
     "wk": 106.06,
-    "d1": 0.16,
-    "w1": 0.86,
-    "t": "2026-12-30T21:53:00Z"
+    "d1": 0.14,
+    "w1": 0.85,
+    "t": "2026-12-31T00:58:04Z"
    },
    "usdtwd": {
-    "v": 33.043,
-    "prev": 33.0607,
+    "v": 33.082,
+    "prev": 33.006,
     "wk": 33.0537,
-    "d1": -0.05,
-    "w1": -0.03,
-    "t": "2026-12-30T21:58:28Z"
+    "d1": 0.23,
+    "w1": 0.09,
+    "t": "2026-12-31T01:08:04Z"
    },
    "us10y": {
     "v": 5.056,
@@ -1031,20 +1031,20 @@
     "t": "2026-12-30T19:59:54Z"
    },
    "gold": {
-    "v": 3532.4,
+    "v": 3530.1,
     "prev": 3564.2,
     "wk": 3646.7,
-    "d1": -0.89,
-    "w1": -3.13,
-    "t": "2026-12-30T21:04:58Z"
+    "d1": -0.96,
+    "w1": -3.2,
+    "t": "2026-12-31T00:04:59Z"
    },
    "wti": {
-    "v": 77.07,
+    "v": 77.24,
     "prev": 78.93,
     "wk": 80.93,
-    "d1": -2.36,
-    "w1": -4.77,
-    "t": "2026-12-30T21:04:38Z"
+    "d1": -2.14,
+    "w1": -4.56,
+    "t": "2026-12-31T00:04:57Z"
    },
    "ndx": {
     "v": 27555.184,
@@ -1052,7 +1052,7 @@
     "wk": 28003.51,
     "d1": -0.72,
     "w1": -1.6,
-    "t": "2026-12-30T22:03:02Z"
+    "t": "2026-12-30T22:15:59Z"
    },
    "spx": {
     "v": 7331.44,
@@ -1068,36 +1068,22 @@
     "wk": 9743.25,
     "d1": -1.49,
     "w1": -2.59,
-    "t": "2026-12-30T22:03:01Z"
+    "t": "2026-12-30T22:15:59Z"
    },
    "twii": {
-    "v": 39075.91,
-    "prev": 38774.44,
+    "v": 38601.19,
+    "prev": 39075.91,
     "wk": null,
-    "d1": 0.78,
+    "d1": -1.21,
     "w1": null,
-    "t": "2026-12-30T05:31:00Z"
+    "t": "2026-12-31T01:08:05Z"
    },
-   "ndx_now": {
-    "d1": -0.75,
-    "etf": "QQQ",
-    "phase": "盤後",
-    "px": 669.63,
-    "base": 674.72,
-    "t": "2026-12-30T22:01:44Z"
-   },
-   "spx_now": {
-    "d1": -0.89,
-    "etf": "SPY",
-    "phase": "盤後",
-    "px": 729.75,
-    "base": 736.27,
-    "t": "2026-12-30T22:03:00Z"
-   }
+   "ndx_now": null,
+   "spx_now": null
   }
  },
  "plain": {
-  "one": "US stocks closed lower on December 30 for a third straight day, with chips and small caps down most, and everyone is waiting for what the Fed minutes say.",
+  "one": "US stocks closed lower for a third straight day on December 30; headlines on the Fed minutes lean hawkish, and chips and small caps fell more.",
   "chains": [
    {
     "kind": "Industry",
@@ -1178,7 +1164,7 @@
    {
     "kind": "Global politics",
     "title": "Middle East conflict, from oil prices to interest rates",
-    "plain": "War in the Middle East makes oil costlier and prices rise; the Fed hiked on December 9. On December 31 at 05:04 Taipei, WTI was 77.07 (this site, not a settlement price) and the 10-year yield 5.056%.",
+    "plain": "War in the Middle East makes oil pricier and prices rise; the Fed hiked on December 9. On December 31 at Taipei 09:01 WTI is 77.24 (this site, not settlement) and the 10-year yield is 5.056%.",
     "steps": [
      {
       "t": "Dec 15 and 18: Fed bank officials say more hikes are coming",
@@ -1189,7 +1175,7 @@
       "tag": "已查"
      },
      {
-      "t": "December 31, 05:04 Taipei: WTI 77.07 (this site, not a settlement price)",
+      "t": "December 31, Taipei 09:01: WTI 77.24 (this site, not settlement)",
       "tag": "已查"
      },
      {
@@ -1261,8 +1247,24 @@
  },
  "sources": [
   {
-   "t": "This site's live snapshot: heatmap-live branch us.json, tw.json, news.json (fetched 03:01 Taipei 12/31)",
+   "t": "This site's live snapshots us.json, tw.json, news.json (fetched Taipei 12/31 09:01)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+  },
+  {
+   "t": "Anue headline: Fed minutes reveal hawkish signal",
+   "u": "https://news.cnyes.com/news/id/6709348"
+  },
+  {
+   "t": "Anue headline: two officials considered a 2-notch hike",
+   "u": "https://news.cnyes.com/news/id/6709690"
+  },
+  {
+   "t": "CNBC headline: US futures flat",
+   "u": "https://www.cnbc.com/2026/12/30/stock-market-today-live-updates.html"
+  },
+  {
+   "t": "Anue headline: Google hack",
+   "u": "https://news.cnyes.com/news/id/6709688"
   },
   {
    "t": "CMoney headline: Apple reportedly agreed to pay Samsung about a 30% premium for mobile memory",
