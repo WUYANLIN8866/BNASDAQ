@@ -40,13 +40,17 @@ jobs:
           python-version: '3.12'
 
       - name: Fetch Taiwan stock data (Yahoo Finance adjusted close)
+        env:
+          IN_MODE: ${{ github.event.inputs.mode }}
+          IN_CODES: ${{ github.event.inputs.codes }}
+          IN_FORCE: ${{ github.event.inputs.force }}
         run: |
-          if [ "${{ github.event.inputs.mode }}" = "universe-check" ]; then
+          if [ "$IN_MODE" = "universe-check" ]; then
             python3 scripts/fetch_stocks.py --universe-check
-          elif [ -n "${{ github.event.inputs.codes }}" ]; then
-            python3 scripts/fetch_stocks.py --codes "${{ github.event.inputs.codes }}" $([ "${{ github.event.inputs.force }}" = "true" ] && echo --force)
+          elif [ -n "$IN_CODES" ]; then
+            python3 scripts/fetch_stocks.py --codes "$IN_CODES" $([ "$IN_FORCE" = "true" ] && echo --force)
           else
-            python3 scripts/fetch_stocks.py --all --budget-sec 19000 $([ "${{ github.event.inputs.force }}" = "true" ] && echo --force)
+            python3 scripts/fetch_stocks.py --all --budget-sec 19000 $([ "$IN_FORCE" = "true" ] && echo --force)
           fi
 
       - name: Fetch 10 international indices (month-end closes)
