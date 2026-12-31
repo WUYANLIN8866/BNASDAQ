@@ -35,6 +35,7 @@
 <div class="main"><div class="wrap"><div class="cols">
 <div>
   <div class="note warn" id="ref"><p><b>特別說明：本頁的費用試算功能僅供參考，實際費用請以正式報價為準。</b></p></div>
+  <div class="panel" id="plan-subs" data-i18n-skip style="background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold-hi);padding:16px 20px;margin:18px 0;">載入中…</div>
   <h2 id="quote">依資產等級試算月費</h2>
   <p>拖曳滑桿或直接輸入金額選擇客戶資產（以 1 萬元為單位），即可查看這個資產金額可訂閱的模型、月費與相當的年費率。</p>
   <div class="plan-tool" style="background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold-hi);padding:20px 22px;margin:18px 0 22px;">
@@ -63,10 +64,10 @@
   var LV=['100 萬～300 萬元','300 萬～500 萬元','500 萬～1,000 萬元','1,000 萬～3,000 萬元','3,000 萬～1 億元','1 億元以上'];
   var LO=[1e6,3e6,5e6,1e7,3e7,1e8], HI=[3e6,5e6,1e7,3e7,1e8,Infinity];
   var M=[
-    {code:'BNASDAQ-26113',tier:'旗艦',color:'var(--s-sat3)',min:1e8,custom:true},
-    {code:'BNASDAQ-26112',tier:'專業',color:'var(--s-sat2)',min:5e7,f:[12000,13000,14000,16000,22000,41000]},
-    {code:'BNASDAQ-26111',tier:'進階',color:'var(--s-sat)',min:1e7,f:[8000,8000,9000,10000,14000,26000]},
-    {code:'BNASDAQ-26110',tier:'入門',color:'var(--s-fund)',min:1e6,f:[5000,6000,6000,7000,10000,19000]}];
+    {code:'BNASDAQ-26113',tier:'旗艦',color:'var(--s-sat3)',min:1e8,custom:true,floor:3e5,sk:'sat3'},
+    {code:'BNASDAQ-26112',tier:'專業',color:'var(--s-sat2)',min:5e7,f:[55000,59000,64000,73000,100000,186000],sk:'sat2'},
+    {code:'BNASDAQ-26111',tier:'進階',color:'var(--s-sat)',min:1e7,f:[20000,20000,23000,25000,35000,65000],sk:'sat'},
+    {code:'BNASDAQ-26110',tier:'入門',color:'var(--s-fund)',min:1e6,f:[5000,6000,6000,7000,10000,19000],sk:'fund'}];
   var box=document.getElementById('plan-rows'), out=document.getElementById('plan-lv-txt'), sl=document.getElementById('plan-lv'), amt=document.getElementById('plan-amt');
   // 2026-12-23 站主：資產不要以 100 萬的級距為單位，改以 1 萬元為單位（滑桿＋輸入框）；月費仍照級距，年費率改用所選金額算
   var EN=!!(window.BN&&BN.i18n&&BN.i18n.lang==='en'), U=1e4, VMIN=1e6, VMAX=1e9, SEG=200, SHI=[3e6,5e6,1e7,3e7,1e8,1e9], V=3e6;
@@ -91,7 +92,7 @@
     var mx=0; SHOW.forEach(function(m){ if(m.f) mx=Math.max(mx,m.f[i]); });
     box.innerHTML=SHOW.map(function(m){
       var s=status(m,i), head='<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px;font-size:15px;"><span style="color:var(--ink);font-weight:600;">'+m.code+' <span style="font-weight:400;color:var(--ink-2);">'+m.tier+'</span></span><span style="font-size:13.5px;color:'+s[1]+';">'+s[0]+'</span></div>';
-      if(m.custom) return '<div style="margin:0 0 16px;">'+head+'<div style="display:flex;align-items:center;gap:10px;"><div style="height:20px;flex:1;border:1px dashed var(--line);"></div><span style="font-size:16px;font-weight:600;white-space:nowrap;color:var(--ink);">費用專屬客製</span></div></div>';
+      if(m.custom) return '<div style="margin:0 0 16px;">'+head+'<div style="display:flex;align-items:center;gap:10px;"><div style="height:20px;flex:1;border:1px dashed var(--line);"></div><span style="font-size:16px;font-weight:600;white-space:nowrap;color:var(--ink);">NT$'+m.floor.toLocaleString('en-US')+(EN?'/mo and up':'／月起')+'</span></div><p style="margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.6;">'+(EN?'At least NT$300,000/month; the final quote is set by our bespoke team.':'至少 NT$300,000／月；實際報價請以客製化團隊為準。')+'</p></div>';
       var w=Math.max(8,Math.round(m.f[i]/mx*100)), rate=(m.f[i]*12/V*100).toFixed(2);
       return '<div style="margin:0 0 16px;">'+head+'<div style="display:flex;align-items:center;gap:10px;"><div style="height:20px;width:'+w+'%;max-width:70%;background:'+m.color+';opacity:'+(s[2]?1:.4)+';"></div><span style="font-size:16px;font-weight:600;white-space:nowrap;color:var(--ink);">NT$'+m.f[i].toLocaleString('en-US')+'／月</span><span style="font-size:13.5px;color:var(--muted);white-space:nowrap;">年費率約 '+rate+'%</span></div></div>';
     }).join('');
@@ -105,6 +106,34 @@
   amt.addEventListener('input',function(){var n=parseFloat(amt.value); if(!isFinite(n)) return; n=EN?n:n*U; if(n>=VMIN) setV(n,'a');});
   amt.addEventListener('change',function(){var n=parseFloat(amt.value); setV(isFinite(n)?(EN?n:n*U):V);});
   setV(V);
+  // 2026-12-31 站主：各模型目前訂閱人數（後台於 data/site.json 的 subs 設定，前台方案頁顯示）
+  (function(){var el=document.getElementById('plan-subs'); if(!el) return;
+    var TEN={'入門':'Entry','進階':'Advanced','專業':'Professional','旗艦':'Flagship'};
+    var order=['BNASDAQ-26110','BNASDAQ-26111','BNASDAQ-26112','BNASDAQ-26113'];
+    function pie(title,items,fmt,total){
+      var sum=items.reduce(function(t,x){return t+x.v;},0),R=54,C=2*Math.PI*R,off=0;
+      var arcs=sum>0?items.map(function(x){var L=x.v/sum*C,o=off;off+=L;return x.v>0?'<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+x.c+'" stroke-width="28" stroke-dasharray="'+L.toFixed(2)+' '+(C-L).toFixed(2)+'" stroke-dashoffset="'+(-o).toFixed(2)+'" transform="rotate(-90 70 70)"/>':'';}).join(''):'<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="28"/>';
+      var leg=items.map(function(x){var pct=sum>0?(x.v/sum*100).toFixed(1):'0.0';
+        return '<div style="display:flex;align-items:baseline;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);"><span style="flex:none;width:10px;height:10px;border-radius:2px;background:'+x.c+';align-self:center;"></span><span style="flex:1;min-width:0;color:var(--ink);">'+x.name+(x.tier?' <span style="color:var(--ink-2);font-size:13px;white-space:nowrap;">'+x.tier+'</span>':'')+'</span><span style="font-weight:600;color:var(--ink);white-space:nowrap;">'+fmt(x.v)+'</span><span style="flex:none;width:52px;text-align:right;color:var(--ink-2);white-space:nowrap;">'+pct+'%</span></div>';}).join('');
+      return '<div style="flex:1 1 320px;min-width:0;"><h3 style="margin:0 0 10px;font-size:16px;color:var(--ink);">'+title+'</h3><div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;"><svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="'+title+'" style="flex:none;">'+arcs+'</svg><div style="flex:1 1 270px;min-width:0;font-size:14.5px;">'+leg+'<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0 0;font-weight:600;color:var(--ink);"><span>'+(EN?'Total':'合計')+'</span><span>'+total(sum)+'</span></div></div></div></div>';
+    }
+    function render(subs){
+      var ms=M.slice().sort(function(a,b){return order.indexOf(a.code)-order.indexOf(b.code);}).map(function(m){
+        var n=subs&&subs[m.sk]; n=(n==null||isNaN(+n))?0:Math.max(0,Math.round(+n));
+        return {name:m.code,tier:EN?TEN[m.tier]:m.tier,c:m.color,n:n,low:m.custom?m.floor:m.f[idx(m.min)]};});
+      var ppl=function(v){return EN?(v.toLocaleString('en-US')+(v===1?' subscriber':' subscribers')):(v.toLocaleString('en-US')+' 人');};
+      var nt=function(v){return 'NT$'+v.toLocaleString('en-US');};
+      el.innerHTML='<div style="clear:both;display:flex;flex-wrap:wrap;gap:24px 36px;">'
+        +pie(EN?'Subscribers by model':'各模型訂閱人數比例',ms.map(function(x){return {name:x.name,tier:x.tier,c:x.c,v:x.n};}),ppl,ppl)
+        +pie(EN?'Monthly subscription total by model (minimum fee)':'各模型每月訂閱總金額（低標）',ms.map(function(x){return {name:x.name,tier:'',c:x.c,v:x.n*x.low};}),nt,function(v){return nt(v)+(EN?'/mo':'／月');})
+        +'</div><p style="margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.6;">'+(EN?'Minimum-fee basis: subscribers × each model\'s starting monthly fee. Actual fees depend on each client\'s asset tier.':'低標算法：訂閱人數 × 該模型最低月費；實際費用依每位客戶的資產級距而定。')+'</p>';
+    }
+    render(null);
+    fetch('data/site.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.subs&&!fresh)render(j.subs);}).catch(function(){});
+    // 後台剛存完、網站還在部署（約 1～2 分鐘）時：直接讀 GitHub 上 main 的最新那份，重新整理就看得到
+    var fresh=false;
+    fetch('https://api.github.com/repos/WUYANLIN8866/BNASDAQ/contents/data/site.json?ref=main&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.subs){fresh=true;render(j.subs);}}).catch(function(){});
+  })();
   // 動態走勢（2026-11-21 站主：所有功能都要）：從最低的資產級距依序播到最高（每格約 1.3 秒），看月費怎麼隨資產變化；播完回到原本選的金額
   if(window.BN&&BN.play){var keep=null,tool=document.querySelector('.plan-tool');
     BN.play.attach(tool,{n:LV.length,ms:1300,target:sl,onStart:function(){keep=V;},

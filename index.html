@@ -109,36 +109,8 @@
   </div>
 </div></section>
 </div>
-<section class="band"><div class="wrap">
-  <div class="sechead"><h2>最新發布</h2><a class="more" href="news.html">全部發布 ›</a></div>
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="ann">公告</button><button role="tab" aria-selected="false" data-tab="res">研究更新</button><button role="tab" aria-selected="false" data-tab="vid">影片</button></div>
-  <ul class="dev" id="dev-ann"><li><time>載入中</time><span>公告由管理員發布，請稍候。</span></li></ul>
-  <ul class="dev" id="dev-res" hidden>
-    <li><time>2026-11-21</time><span><a href="#compare">新增 <span data-mo>會員專屬</span>（專案規則 B.5）：首頁、研究、定期定額、個股對比、風險、目標資產試算與會員專區並列四個策略（同一套回測引擎）</a><span class="tag">研究</span></span></li>
-    <li><time>2026-11-18</time><span><a href="#compare">新增 BNASDAQ-26112（專案規則 B.4）：首頁、研究、定期定額、個股對比、風險、目標資產試算與會員專區並列三個策略（同一套回測引擎）</a><span class="tag">研究</span></span></li>
-    <li><time>2026-11-07</time><span><a href="#performance">首頁回測改為每月初自動延伸到上個月最後一個交易日（研究、定期定額、個股對比頁維持 2026-09-30 研究區間）</a><span class="tag">研究</span></span></li>
-    <li><time>2026-11-07</time><span><a href="#compare">首頁新增策略對比：BNASDAQ-26110 與 BNASDAQ-26111 並列（同一套回測引擎，可自訂起點）</a><span class="tag">研究</span></span></li>
-    <li><time>2026-11-03</time><span><a href="research.html">網站改版：回測起點可自訂（1986-09～2025-09），所有回測圖表同步重算；介紹全面改寫</a><span class="tag">研究</span></span></li>
-    <li><time>2026-10-28</time><span><a href="research.html">BNASDAQ 研究站上線：影片 v6 全部數字重算，與影片 0 差異</a><span class="tag">研究</span></span></li>
-    <li><time>2026-10-26</time><span><a href="research.html#periods">全策略 CAGR 回測更新（資料至 2026-10-23）</a><span class="tag">回測</span></span></li>
-    <li><time>2026-10-23</time><span><a href="risk.html#robust">壓力測試：參數鄰域、決策日挪動、逐步前推</a><span class="tag">驗證</span></span></li>
-    <li><time>2026-10-20</time><span><a href="risk.html#walk">穩健性檢查與週線引擎比對</a><span class="tag">驗證</span></span></li>
-  </ul>
-  <ul class="dev" id="dev-vid" hidden>
-    <li><time>2026-10-26</time><span><a href="news.html#video">影片 v6：六個一起比（只存／QQQ／0050／台積電／QLD／BNASDAQ-26110；BNASDAQ-26111 於影片後推出）</a><span class="tag">影片</span></span></li>
-    <li><time>2026-10-19</time><span><a href="news.html#video">影片 v5：BNASDAQ-26110 完整回測（BNASDAQ-26111 於影片後推出）</a><span class="tag">影片</span></span></li>
-    <li><time>2026-10-13</time><span><a href="news.html#video">影片 v4：台股對比版</a><span class="tag">影片</span></span></li>
-  </ul>
-</div></section>
 
 <script src="assets/site.js?v=af5043c1e4"></script><script src="assets/data.js?v=969d80a426"></script><script src="assets/bt.js?v=ab9f4c282c"></script><script src="assets/bt-sat.js?v=ac94f89839"></script><script src="assets/bt-sat30.js?v=4746283f1f"></script><script src="assets/bt-sat2.js?v=45e5bef40a"></script><script src="assets/bt-sat2-30.js?v=e7f14ffed0"></script><script>window.BT_LIVE=true</script><script src="assets/flag.js?v=7df4522fca"></script><script src="assets/period.js?v=bfadfa3e9b"></script><script src="assets/charts.js?v=ef9c5581cc"></script>
-<script>
-(function(){
-  // 最新發布分頁與公告
-  document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs [data-tab]').forEach(x=>x.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');['ann','res','vid'].forEach(k=>document.getElementById('dev-'+k).hidden=(k!==b.dataset.tab));}));
-  fetch('data/site.json').then(r=>r.json()).then(j=>{const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const ul=document.getElementById('dev-ann');ul.innerHTML='';(j.announcements||[]).slice(0,5).forEach(a=>{const li=document.createElement('li');li.innerHTML='<time>'+esc(a.date)+'</time><span>'+esc(a.title)+(a.body?'<br><small>'+esc(a.body)+'</small>':'')+'</span>';ul.appendChild(li);});if(!ul.children.length)ul.innerHTML='<li><time>—</time><span>目前沒有公告。</span></li>';}).catch(()=>{document.getElementById('dev-ann').innerHTML='<li><time>—</time><span>目前沒有公告。</span></li>';});
-})();
-</script>
 <script>
 (function(){
 const S=window.SITE,f=BN.fmt,B=BN.bt,$=id=>document.getElementById(id);
