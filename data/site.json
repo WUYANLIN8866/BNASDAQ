@@ -41,5 +41,11 @@
   "BNASDAQ-26112",
   "BNASDAQ-26111",
   "BNASDAQ-26110"
- ]
+ ],
+ "subs": {
+  "fund": 76,
+  "sat": 61,
+  "sat2": 45,
+  "sat3": 8
+ }
 }
