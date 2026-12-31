@@ -107,13 +107,23 @@
   (function(){var el=document.getElementById('plan-subs'); if(!el) return;
     var TEN={'入門':'Entry','進階':'Advanced','專業':'Professional','旗艦':'Flagship'};
     var order=['BNASDAQ-26110','BNASDAQ-26111','BNASDAQ-26112','BNASDAQ-26113'];
+    function pie(title,items,fmt,total){
+      var sum=items.reduce(function(t,x){return t+x.v;},0),R=54,C=2*Math.PI*R,off=0;
+      var arcs=sum>0?items.map(function(x){var L=x.v/sum*C,o=off;off+=L;return x.v>0?'<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+x.c+'" stroke-width="28" stroke-dasharray="'+L.toFixed(2)+' '+(C-L).toFixed(2)+'" stroke-dashoffset="'+(-o).toFixed(2)+'" transform="rotate(-90 70 70)"/>':'';}).join(''):'<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="28"/>';
+      var leg=items.map(function(x){var pct=sum>0?(x.v/sum*100).toFixed(1):'0.0';
+        return '<div style="display:flex;align-items:baseline;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);"><span style="flex:none;width:10px;height:10px;border-radius:2px;background:'+x.c+';align-self:center;"></span><span style="flex:1;min-width:0;color:var(--ink);">'+x.name+(x.tier?' <span style="color:var(--ink-2);font-size:13px;white-space:nowrap;">'+x.tier+'</span>':'')+'</span><span style="font-weight:600;color:var(--ink);white-space:nowrap;">'+fmt(x.v)+'</span><span style="flex:none;width:52px;text-align:right;color:var(--ink-2);white-space:nowrap;">'+pct+'%</span></div>';}).join('');
+      return '<div style="flex:1 1 320px;min-width:0;"><h3 style="margin:0 0 10px;font-size:16px;color:var(--ink);">'+title+'</h3><div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;"><svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="'+title+'" style="flex:none;">'+arcs+'</svg><div style="flex:1 1 270px;min-width:0;font-size:14.5px;">'+leg+'<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0 0;font-weight:600;color:var(--ink);"><span>'+(EN?'Total':'合計')+'</span><span>'+total(sum)+'</span></div></div></div></div>';
+    }
     function render(subs){
-      var rows=M.slice().sort(function(a,b){return order.indexOf(a.code)-order.indexOf(b.code);}).map(function(m){
+      var ms=M.slice().sort(function(a,b){return order.indexOf(a.code)-order.indexOf(b.code);}).map(function(m){
         var n=subs&&subs[m.sk]; n=(n==null||isNaN(+n))?0:Math.max(0,Math.round(+n));
-        var cnt=EN?(n.toLocaleString('en-US')+' subscriber'+(n===1?'':'s')):('目前 '+n.toLocaleString('zh-TW')+' 人訂閱');
-        return '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;border-bottom:1px solid var(--line);"><span style="color:var(--ink);">'+m.code+' <span style="color:var(--ink-2);font-size:13.5px;">'+(EN?TEN[m.tier]:m.tier)+'</span></span><span style="font-weight:600;color:var(--ink);white-space:nowrap;">'+cnt+'</span></div>';
-      }).join('');
-      el.innerHTML='<h3 style="margin:0 0 8px;font-size:16px;color:var(--ink);">'+(EN?'Current subscribers':'目前訂閱人數')+'</h3><div style="clear:both;">'+rows+'</div>';
+        return {name:m.code,tier:EN?TEN[m.tier]:m.tier,c:m.color,n:n,low:m.custom?m.floor:m.f[idx(m.min)]};});
+      var ppl=function(v){return EN?(v.toLocaleString('en-US')+(v===1?' subscriber':' subscribers')):(v.toLocaleString('en-US')+' 人');};
+      var nt=function(v){return 'NT$'+v.toLocaleString('en-US');};
+      el.innerHTML='<div style="clear:both;display:flex;flex-wrap:wrap;gap:24px 36px;">'
+        +pie(EN?'Subscribers by model':'各模型訂閱人數比例',ms.map(function(x){return {name:x.name,tier:x.tier,c:x.c,v:x.n};}),ppl,ppl)
+        +pie(EN?'Monthly subscription total by model (minimum fee)':'各模型每月訂閱總金額（低標）',ms.map(function(x){return {name:x.name,tier:'',c:x.c,v:x.n*x.low};}),nt,function(v){return nt(v)+(EN?'/mo':'／月');})
+        +'</div><p style="margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.6;">'+(EN?'Minimum-fee basis: subscribers × each model\'s starting monthly fee. Actual fees depend on each client\'s asset tier.':'低標算法：訂閱人數 × 該模型最低月費；實際費用依每位客戶的資產級距而定。')+'</p>';
     }
     render(null);
     fetch('data/site.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.subs&&!fresh)render(j.subs);}).catch(function(){});
