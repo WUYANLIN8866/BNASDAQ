@@ -147,6 +147,18 @@
     <p class="small">圖片與名稱會公開顯示在網站上；請只上傳已取得授權使用的客戶標誌。</p>
   </div>
 
+  <h2 id="subs">各模型訂閱人數</h2>
+  <div class="panel">
+    <p class="small">設定每個模型「目前訂閱人數」，儲存後顯示於前台「會員方案」頁。只影響顯示，不影響任何帳號或模型權限。</p>
+    <div class="row2" id="subs-fields">
+      <div class="field"><label for="subs-fund">BNASDAQ-26110（入門）</label><input id="subs-fund" type="number" min="0" step="1" inputmode="numeric" value="0"></div>
+      <div class="field"><label for="subs-sat">BNASDAQ-26111（進階）</label><input id="subs-sat" type="number" min="0" step="1" inputmode="numeric" value="0"></div>
+      <div class="field"><label for="subs-sat2">BNASDAQ-26112（專業）</label><input id="subs-sat2" type="number" min="0" step="1" inputmode="numeric" value="0"></div>
+      <div class="field"><label for="subs-sat3">BNASDAQ-26113（旗艦）</label><input id="subs-sat3" type="number" min="0" step="1" inputmode="numeric" value="0"></div>
+    </div>
+    <div class="actions"><button class="btn navy" type="button" id="subs-save">儲存訂閱人數</button></div>
+    <div id="subs-msg"></div>
+  </div>
   <h2 id="ann">公告</h2>
   <div class="panel">
     <div class="tblwrap"><table class="tbl" id="ann-table"><thead><tr><th class="l">日期</th><th class="l">內容</th><th class="l">操作</th></tr></thead><tbody id="ann-body"></tbody></table></div>
@@ -456,11 +468,17 @@
 
   // ---------- announcements ----------
   async function loadSite(){SITE=null;if(pat){try{const cur=await BN.auth.ghGet(pat,'data/site.json');if(cur&&cur.content)SITE=JSON.parse(new TextDecoder().decode(BN.auth.b64.dec(cur.content.replace(/\n/g,''))));}catch(e){SITE=null;}}   // 有 PAT：讀 GitHub 上最新那份（剛存完、網站還在部署時也是新的）
-    if(!SITE){try{SITE=await BN.auth.fetchJSON('data/site.json');}catch(e){SITE={announcements:[]};}}if(!Array.isArray(SITE.announcements))SITE.announcements=[];renderAnn();}
+    if(!SITE){try{SITE=await BN.auth.fetchJSON('data/site.json');}catch(e){SITE={announcements:[]};}}if(!Array.isArray(SITE.announcements))SITE.announcements=[];renderAnn();renderSubs();}
   function renderAnn(){$('#ann-body').innerHTML=(SITE.announcements||[]).map((a,i)=>'<tr><td class="l">'+esc(a.date)+'</td><td class="l"><b>'+esc(a.title)+'</b><br><span class="small">'+esc(a.body||'')+'</span></td><td class="l"><button class="sm danger" data-del="'+i+'">刪除</button></td></tr>').join('')||'<tr><td colspan="3">沒有公告</td></tr>';}
   async function saveSite(message){const text=JSON.stringify(SITE,null,1);if(!pat){msg('#ann-msg','沒有 PAT，無法寫回；請下載後手動上傳到 data/site.json。','err');$('#dl2').href='data:application/json;charset=utf-8,'+encodeURIComponent(text);$('#dl2').hidden=false;return;}msg('#ann-msg','寫入中…');try{await BN.auth.ghPut(pat,'data/site.json',text,message);msg('#ann-msg','已儲存，網站約 1 分鐘後更新。','ok');}catch(e){msg('#ann-msg',e.message,'err');}}
   $('#ann-table').addEventListener('click',async e=>{const b=e.target.closest('button[data-del]');if(!b)return;SITE.announcements.splice(+b.dataset.del,1);renderAnn();await saveSite('admin: remove announcement');});
   $('#annf').addEventListener('submit',async e=>{e.preventDefault();const t=$('#at').value.trim();if(!t)return;SITE.announcements=SITE.announcements||[];SITE.announcements.unshift({date:$('#ad').value||new Date().toISOString().slice(0,10),title:t,body:$('#ab').value.trim()});renderAnn();$('#at').value='';$('#ab').value='';await saveSite('admin: add announcement');});
+  // 各模型訂閱人數（2026-12-31）：寫入 site.json 的 subs，前台會員方案頁顯示
+  const SUBK=['fund','sat','sat2','sat3'];
+  function renderSubs(){const s=(SITE&&SITE.subs)||{};SUBK.forEach(k=>{const el=$('#subs-'+k);if(el)el.value=String(Math.max(0,Math.round(+s[k]||0)));});}
+  $('#subs-save').addEventListener('click',async()=>{if(!SITE)SITE={announcements:[]};SITE.subs=SITE.subs||{};SUBK.forEach(k=>{const v=parseInt($('#subs-'+k).value,10);SITE.subs[k]=(isFinite(v)&&v>0)?v:0;});
+    if(!pat){msg('#subs-msg','沒有寫入權限（PAT），無法儲存；可用公告區的「下載 site.json」手動上傳。','err');return;}
+    msg('#subs-msg','寫入中…');try{await BN.auth.ghPut(pat,'data/site.json',JSON.stringify(SITE,null,1),'admin: update model subscriber counts');msg('#subs-msg','已儲存，前台會員方案頁約 1 分鐘後更新。','ok');}catch(e){msg('#subs-msg',e.message,'err');}});
   $('#ad').value=new Date().toISOString().slice(0,10);
 
   // ---------- signals（條件名稱、數值、門檻都由規則提供；頁面不寫任何策略內容）----------
