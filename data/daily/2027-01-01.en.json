@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2027-01-01",
  "session": "2026-12-30",
- "generated": "2026-12-31T18:17:32Z",
+ "generated": "2026-12-31T19:02:49Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": -0.72,
    "prev_week": 28003.51,
    "wk": -1.6,
-   "note": "12/30 close (this site's quote board, read 1/1 00:01 Taipei): 27,555.18÷27,755.77−1＝-0.72%; week 27,555.18÷28,003.51−1＝-1.60% (last week's final close 12/24)."
+   "note": "12/30 close (this site's quote board, re-read Taipei 1/1 03:01): 27,555.18÷27,755.77−1＝-0.72%; week 27,555.18÷28,003.51−1＝-1.60% (last close of prior week 12/24)."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -1.49,
    "prev_week": 9743.25,
    "wk": -2.59,
-   "note": "12/30 close (this site's quote board, read 1/1 00:01 Taipei): 9,491.35÷9,634.80−1＝-1.49%; week 9,491.35÷9,743.25−1＝-2.59% (last week's final close 12/24)."
+   "note": "12/30 close (this site's quote board, re-read Taipei 1/1 03:01): 9,491.35÷9,634.80−1＝-1.49%; week 9,491.35÷9,743.25−1＝-2.59% (last close of prior week 12/24)."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": -0.84,
    "prev_week": 7430.93,
    "wk": -1.34,
-   "note": "12/30 close (this site's quote board, read 1/1 00:01 Taipei): 7,331.44÷7,393.40−1＝-0.84%; week 7,331.44÷7,430.93−1＝-1.34% (last week's final close 12/24)."
+   "note": "12/30 close (this site's quote board, re-read Taipei 1/1 03:01): 7,331.44÷7,393.40−1＝-0.84%; week 7,331.44÷7,430.93−1＝-1.34% (last close of prior week 12/24)."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": -0.98,
    "prev_week": 50539.15,
    "wk": -1.14,
-   "note": "12/30 close (this site's quote board, read 1/1 00:01 Taipei): 49,962.51÷50,455.94−1＝-0.98%; week 49,962.51÷50,539.15−1＝-1.14% (last week's final close 12/24)."
+   "note": "12/30 close (this site's quote board, re-read Taipei 1/1 03:01): 49,962.51÷50,455.94−1＝-0.98%; week 49,962.51÷50,539.15−1＝-1.14% (last close of prior week 12/24)."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": -1.53,
    "prev_week": 2701.4,
    "wk": -2.08,
-   "note": "12/30 close (this site's quote board, read 1/1 00:01 Taipei): 2,645.17÷2,686.33−1＝-1.53%; week 2,645.17÷2,701.40−1＝-2.08% (last week's final close 12/24)."
+   "note": "12/30 close (this site's quote board, re-read Taipei 1/1 03:01): 2,645.17÷2,686.33−1＝-1.53%; week 2,645.17÷2,701.40−1＝-2.08% (last close of prior week 12/24)."
   },
   {
    "key": "IXIC",
@@ -56,16 +56,16 @@
    "chg": -0.83,
    "prev_week": 25187.15,
    "wk": -1.82,
-   "note": "12/30 close (this site's quote board, read 1/1 00:01 Taipei): 24,729.82÷24,936.33−1＝-0.83%; week 24,729.82÷25,187.15−1＝-1.82% (last week's final close 12/24)."
+   "note": "12/30 close (this site's quote board, re-read Taipei 1/1 03:01): 24,729.82÷24,936.33−1＝-0.83%; week 24,729.82÷25,187.15−1＝-1.82% (last close of prior week 12/24)."
   }
  ],
- "headline": "晚上版：US stocks on the last trading day of 2026 (intraday, not the close): all six indices down, SOX -2.37%, Nasdaq-100 -1.80%, Nasdaq Composite -1.70%; the Dow is down more than 680 points, WTI +5.50%, 10-year yield 5.20%",
+ "headline": "早上版：US stocks on the 12/31 year-end session (intraday, not the close) are still down across all six indexes: PHLX Semiconductor -2.22%, Nasdaq-100 -1.58%, Nasdaq Composite -1.47%; WTI +5.50%, 10-year yield 5.204%",
  "summary": [
-  "① US market: 12/31 is the last trading day of 2026; the close is 05:00 Taipei time on 1/1, then markets are closed. At 02:16 Taipei on 1/1 (intraday, not the close), all six indices are down from the 12/30 close and all beyond ±1%: Nasdaq-100 27,057.93÷27,555.18−1＝-1.80%, SOX 9,266.57÷9,491.35−1＝-2.37%, S&P 500 7,224.66÷7,331.44−1＝-1.46%, Dow 49,281.72÷49,962.51−1＝-1.36% (about -681 points), Russell 2000 -1.53%, Nasdaq Composite -1.70%. VIX 19.08÷16.82−1＝+13.44%. TSMC ADR -1.27%, Anthropic 142.22÷153.37−1＝-7.27% (all intraday, not the close; this site's quote board, read at 02:16 Taipei).",
-  "② Index table: the index table and weekly tables below are 12/30 closes; intraday figures appear only in ① and section 2. TAIEX closed the year-end session at 38,835.27, -0.62% (this site, 13:31 Taipei on 12/31). Dollar index 107.408÷107.0−1＝+0.38%, USD/TWD 33.111÷33.006−1＝+0.32%. 10-year yield 5.20%, previous close 5.056%, +0.144 percentage points. WTI 80.56÷76.36−1＝+5.50%, Brent 89.49÷87.03−1＝+2.83%, gold +1.62% (futures, not settlement), Bitcoin -1.76%.",
-  "③New items: headline only for all of them, body unread. CNBC (21:02 Taipei, headline): a report says Trump is weighing a new round of major strikes on Iran, oil jumped at one point and is heading for its biggest annual gain in five years; CNBC (20:29, headline): Iran says it is ready to return to war. CNBC (21:11, headline) and Anue (21:22, headline): Trump puts a 15% tariff on refined copper, effective New Year's Day, and US copper surged at one point. Anue (21:43, headline): US initial jobless claims rose slightly to 188,000, still near a 57-year low. TradingView (22:52, headline) and CMoney (23:07, headline): Anthropic hit by a user class action and fell sharply intraday. Yahoo Finance TW (22:24, headline): Google Cloud test environment breached, code of two Gemini models leaked. TradingView (22:33, headline): airline stocks fell together.",
-  "④TAIEX and Asia: the Taiwan market has closed for the year-end session. vocus.cc (19:40, headline): foreign investors net sold NT$21.5 billion, TSMC dragged the index; BigGo Finance (18:35, headline): TSMC's January 14 earnings call is seen as the key for Taiwan stocks. TVBS (22:48, headline): TAIEX night-session futures turned negative, swinging more than 400 points. Japan, Korea, Hong Kong and China stock data could not be verified this round and are not used.",
-  "⑤What to watch today: US stocks are mid-session on 12/31 and close at 05:00 on 1/1 Taipei, then are shut on January 1 (CMoney headline: bond market closes early, crypto trades as usual). Whether a second source confirms the Iran report will decide whether oil and yields hold their highs. From January 1 the refined-copper tariff and the new law on chips to China take effect. January 2 is the deadline for the US airline suspension of Cuba flights (CNBC, headline). The first-week-of-year jobs report and January rate-hike expectations."
+  "①US market status: 12/31 is the last trading day of 2026; it closes at 05:00 Taipei time on 1/1, then markets are shut. At 03:00 Taipei on 1/1 (intraday, not the close), all six indexes are down versus the 12/30 close and all beyond ±1%: Nasdaq-100 27,118.73÷27,555.18−1＝-1.58%, PHLX Semiconductor 9,280.27÷9,491.35−1＝-2.22%, S&P 500 7,238.78÷7,331.44−1＝-1.26%, Dow 49,378.86÷49,962.51−1＝-1.17% (about -584 points), Russell 2000 -1.48%, Nasdaq Composite -1.47%. Losses narrowed a little from 02:16. VIX 18.68÷16.82−1＝+11.06%. TSMC ADR -1.15%, Anthropic 143.905÷153.37−1＝-6.17% (all intraday, not the close; this site's quote board, read at Taipei 03:00).",
+  "②Index table: the index and weekly tables below use the 12/30 close; intraday numbers appear only in ① and section 2. US dollar index 107.438÷107.0−1＝+0.41%, USD/TWD 33.112÷33.006−1＝+0.32%. 10-year yield 5.204%, prior close 5.056%, +0.148 percentage points. WTI 80.56÷76.36−1＝+5.50%, Brent 89.49÷87.03−1＝+2.83%, gold +1.62% (futures, not settlement), Bitcoin -1.71%.",
+  "③New items: all headline only, body unread. Anue (Taipei 02:08, headline): Trump bans Chinese cars for 15 years; who wins and loses among global automakers. Yahoo News (01:25, headline): on the year-end session the Dow fell more than 600 points and Taiwan index futures fell 588 points. KTSF (01:26, headline): a Meta AI executive apologized for a remark after a recording leaked. Economic Daily News (01:46, headline): AI giants become new hacker targets; Anthropic fended off an attack. BigGo Finance (00:35, headline): Google TPU output to approach Nvidia's in 2027. Anue (00:35, headline): Trump signs the Death Wagers Act, banning prediction-market bets on war and assassination.",
+  "④TAIEX and Asia: the Taiwan market has closed for the year-end session; during the Asian New Year holiday no new post-close Taiwan news was found this round. Yahoo News (01:25, headline) reports Taiwan index futures fell 588 points in the night session; body unread. No verifiable data was found for Japan, Korea, Hong Kong or China stocks this round, so none is used.",
+  "⑤What to watch today: the US year-end session closes at 05:00 Taipei on 1/1, then markets are closed on January 1 (bond market closed early, crypto trades as usual). The Iran report currently has only one source, CNBC; a second source would decide whether oil and yields hold high. From January 1 the refined copper tariff and the new law on chips for China take effect. January 2 is the deadline for the American Airlines Cuba flight suspension. Next week's focus is the first-week nonfarm payrolls data and January rate-hike expectations."
  ],
  "week_path": {
   "dates": [
@@ -289,7 +289,7 @@
  "big_move": {
   "threshold": 1,
   "triggered": true,
-  "intro": "12/31 intraday (not the close; 02:16 Taipei on 1/1, this site's quotes): Nasdaq-100 -1.80%, SOX -2.37%, S&P 500 -1.46%, Dow -1.36%, Russell 2000 -1.53%, Nasdaq Composite -1.70%; all six indices are beyond ±1%. The three items below are subjective estimates based on this site's quotes and headlines; article bodies were not read.",
+  "intro": "12/31 intraday (not the close, Taipei 1/1 03:00, this site's quotes): Nasdaq-100 -1.58%, PHLX Semiconductor -2.22%, S&P 500 -1.26%, Dow -1.17%, Russell 2000 -1.48%, Nasdaq Composite -1.47%; all six indexes are beyond ±1%. The three items below are subjective estimates based on this site's quotes and headlines; bodies unread.",
   "causes": [
    {
     "p": 45,
@@ -297,7 +297,7 @@
     "evidence": [
      "CNBC (00:52 Taipei, headline only): a report says Trump is weighing a new round of major strikes on Iran, oil jumped 6%, and crude is heading for its biggest annual gain in five years",
      "UAnalyze (01:53, headline only): midday losses widen, Nasdaq down 1.4%, oil surges 6%",
-     "This site: WTI 80.56÷76.36−1＝+5.50% (futures, not settlement); 10-year yield 5.20%, previous close 5.056%"
+     "This site's WTI 80.56÷76.36−1＝+5.50% (futures, not settlement); 10-year yield 5.204%, prior close 5.056%"
     ],
     "counter": "CNBC article body was not read, and no second source confirming the strike plan was found in this round; WTI's gain has narrowed from +6.43% earlier to +5.50%.",
     "tags": [
@@ -310,11 +310,11 @@
     "p": 30,
     "title": "Cooling AI enthusiasm and rate-hike worries, selling in chip stocks widens",
     "evidence": [
-     "This site, intraday SOX 9,266.57÷9,491.35−1＝-2.37%, the biggest drop of the six indices",
+     "This site's intraday PHLX Semiconductor 9,280.27÷9,491.35−1＝-2.22%, the largest drop of the six indexes",
      "FTV News (01:17, headline only): cooling AI enthusiasm and rate-hike fears squeeze the market; US stocks post their weakest annual performance since 2022",
-     "CMoney (00:37, headline only): AI doubts, rate hikes and geopolitical risk squeeze stocks; the year's performance may be among the worst in recent years"
+     "BigGo Finance (00:35, headline): Google TPU output to approach Nvidia's in 2027"
     ],
-    "counter": "All three were read by headline only; TSMC ADR is -1.27% intraday, a smaller drop than SOX.",
+    "counter": "All headline only; TSMC ADR is -1.15% intraday, a smaller drop than the semiconductor index.",
     "tags": [
      "tech",
      "mkt"
@@ -325,8 +325,7 @@
     "title": "Year-end settlement and single-stock events",
     "evidence": [
      "CNBC (02:04, headline only): the Dow tumbles 600 points in the final session, and the S&P 500's 2026 gain is cut to less than 6%",
-     "TradingView (22:52, headline only): Anthropic hit by a user class-action lawsuit; this site's ANT is -7.27% intraday",
-     "CNBC (02:04, headline only): Trump puts a 15% tariff on refined copper, and copper prices surge",
+     "TradingView (22:52, headline): Anthropic hit by a user class-action suit; this site's ANT -6.17% intraday",
      "UAnalyze (01:51, headline only): the S&P 500 is nearly 12% below its high, and the Buffett indicator rises to 252%"
     ],
     "counter": "Individual events and year-end settlement alone cannot explain all six indices falling together; article bodies were not read.",
@@ -339,14 +338,14 @@
   "live": {
    "session": "2026-12-31",
    "phase": "盤中",
-   "asof": "2026-12-31T18:20:00Z",
+   "asof": "2026-12-31T19:01:00Z",
    "moves": {
-    "NDX": -1.8,
-    "SOX": -2.37,
-    "SPX": -1.46,
-    "DJI": -1.36,
-    "RUT": -1.53,
-    "IXIC": -1.7
+    "NDX": -1.58,
+    "SOX": -2.22,
+    "SPX": -1.26,
+    "DJI": -1.17,
+    "RUT": -1.48,
+    "IXIC": -1.47
    }
   }
  },
@@ -417,94 +416,120 @@
    "text": "The six US indexes' 12/30 close against their 12/29 close, with calculations in the table; Russell 2000 and PHLX Semiconductor exceeded ±1%. The 12/31 intraday figures are in the summary and section 2, not in this closing table."
   },
   "fx": {
-   "title": "FX: US Dollar Index 107.18 (+0.17%), USD/TWD 33.098 (+0.28%) (this site's quote board, 00:00 on 1/1 Taipei, versus prior close)",
+   "title": "FX: US dollar index 107.438 (+0.41%), USD/TWD 33.112 (+0.32%) (this site's quote board, Taipei 1/1 02:30–02:50, versus prior close)",
    "rows": [
     [
      "US Dollar Index DXY",
      "107.0 (prior close)",
-     "107.18",
-     "+0.17%"
+     "107.438",
+     "+0.41%"
     ],
     [
      "USD/JPY",
      "162.736 (previous close)",
-     "162.81",
-     "+0.05%"
+     "162.889",
+     "+0.09%"
     ],
     [
      "EUR/USD",
      "1.0629 (previous close)",
-     "1.057",
-     "-0.56%"
+     "1.0547",
+     "-0.77%"
     ],
     [
      "USD/TWD",
      "33.006 (previous close)",
-     "33.098",
-     "+0.28%"
+     "33.112",
+     "+0.32%"
     ]
    ],
-   "text": "US Dollar Index 107.18÷107.0−1＝+0.17%; USD/JPY 162.81÷162.736−1＝+0.05%; EUR/USD 1.057÷1.0629−1＝-0.56%; USD/TWD 33.098÷33.006−1＝+0.28% (this site's quote board; FX quotes run 24 hours, not a close)."
+   "text": "US dollar index 107.438÷107.0−1＝+0.41%; USD/JPY 162.889÷162.736−1＝+0.09%; EUR/USD 1.0547÷1.0629−1＝-0.77%; USD/TWD 33.112÷33.006−1＝+0.32% (this site's quote board; FX quotes run 24 hours, not a close)."
   },
   "bond": {
-   "title": "Bonds: this site's 10-year yield 5.181% (prior close 5.056: +0.125 percentage points), quoted 23:45 on 12/31 Taipei",
+   "title": "Bonds: this site's 10-year yield 5.204% (prior close 5.056: +0.148 percentage points), quoted Taipei 1/1 02:45",
    "rows": [
     [
      "5-year (^FVX)",
      "4.87% (previous close)",
-     "5.009%",
-     "+0.139 percentage points"
+     "5.032%",
+     "+0.162 percentage points"
     ],
     [
      "10-year (^TNX)",
      "5.056% (prior close)",
-     "5.181%",
-     "+0.125 percentage points"
+     "5.204%",
+     "+0.148 percentage points"
     ],
     [
      "30-year (^TYX)",
      "5.471% (prior close)",
-     "5.56%",
-     "+0.089 percentage points"
+     "5.584%",
+     "+0.113 percentage points"
     ]
    ],
-   "text": "5-year 5.009−4.87＝+0.139 percentage points; 10-year 5.181−5.056＝+0.125 percentage points; 30-year 5.56−5.471＝+0.089 percentage points (this site's quote board). The 10-year at 5.1% or higher matches the earlier CNBC headline \"breaks above 5.1%\". CMoney (21:46, headline): the bond market closes early before New Year's Day."
+   "text": "5-year 5.032−4.87＝+0.162 percentage points; 10-year 5.204−5.056＝+0.148 percentage points; 30-year 5.584−5.471＝+0.113 percentage points (this site's quote board). CMoney (12/31 21:46, headline): bond market closed early before New Year's Day."
   },
   "other": {
-   "title": "Commodities and crypto (futures and Bitcoin trade continuously, not settlement prices; this site's quote board, 00:00 on 1/1 Taipei, versus prior close)",
+   "title": "Commodities and crypto (futures and Bitcoin keep trading, not settlement prices; this site's quote board, Taipei 1/1 02:04–03:00, versus prior close)",
    "rows": [
     [
      "WTI (front month)",
      "76.36 (previous close)",
-     "81.27",
-     "+6.43%"
+     "80.56",
+     "+5.50%"
     ],
     [
      "Brent (front month)",
      "87.03 (previous close)",
-     "89.88",
-     "+3.27%"
+     "89.49",
+     "+2.83%"
     ],
     [
      "Gold (front month)",
      "3,533.6 (prior close)",
-     "3,603.2",
-     "+1.97%"
+     "3,590.8",
+     "+1.62%"
     ],
     [
      "Bitcoin",
      "49,938.203 (prior close)",
-     "49,560.59",
-     "-0.76%"
+     "49,082.03",
+     "-1.71%"
     ]
    ],
-   "text": "WTI 81.27÷76.36−1＝+6.43%; Brent 89.88÷87.03−1＝+3.27%; gold 3,603.2÷3,533.6−1＝+1.97%; Bitcoin 49,560.59÷49,938.203−1＝-0.76% (this site's quote board, not settlement prices)."
+   "text": "WTI 80.56÷76.36−1＝+5.50%; Brent 89.49÷87.03−1＝+2.83%; gold 3,590.8÷3,533.6−1＝+1.62%; Bitcoin 49,082.03÷49,938.203−1＝-1.71% (this site's quote board, not settlement prices)."
   },
   "text": "The weekly table is the 12/30 close (versus the 12/29 close); FX, yields and commodities are the latest quote-board prices, not closes."
  },
  "events": [
   {
    "cat": "New this round (all headline only, body unread)",
+   "items": [
+    "Anue (1/1 02:08, headline): Trump bans Chinese cars for 15 years; who wins and loses among global automakers. Anue (00:35, headline): Trump signs the Death Wagers Act, banning prediction-market bets on war and assassination.",
+    "Yahoo News (1/1 01:25, headline): on the year-end session the Dow fell more than 600 points and Taiwan index futures fell 588 points. Yahoo Finance Taiwan (01:26, headline): Wall Street strategists warn multiple headwinds could make 2027 turbulent for US stocks.",
+    "Economic Daily News (1/1 01:46, headline): AI giants become new hacker targets; Anthropic fended off an attack. KTSF (01:26, headline): a Meta AI executive apologized for a remark after a recording leaked.",
+    "BigGo Finance (1/1 00:35, headline): Google TPU output to approach Nvidia's in 2027; optical supplier Lumentum draws attention."
+   ],
+   "tags": [
+    [
+     "trade",
+     "pol"
+    ],
+    [
+     "mkt"
+    ],
+    [
+     "tech",
+     "corp"
+    ],
+    [
+     "tech",
+     "corp"
+    ]
+   ]
+  },
+  {
+   "cat": "Evening of December 31 (previous round, still developing)",
    "items": [
     "SET News (12/31 23:06, headline): on the final trading day the Dow plunged more than 300 points and all four major indexes fell. Anue (22:48, headline): Iran war fears may reignite, oil and copper surge.",
     "CNBC (12/31 21:11, headline): Trump puts a 15% tariff on refined copper, copper surges. Anue (21:22, headline): effective New Year's Day and doubling in 2028, US copper surged at one point. TradingView (22:40, headline): copper stocks all surge.",
@@ -640,7 +665,7 @@
     "cap": "About 4.92 trillion (estimate)",
     "px": "339.98",
     "wk": "-1.00%",
-    "news": "TradingView (12/31 21:54, headline): an Apple executive sold 2,480 shares, cashing out about US$854,000. Body unread.",
+    "news": "No new company news found",
     "impact": "A personal share sale, little effect on operations.",
     "win": [
      "—"
@@ -659,7 +684,7 @@
     "cap": "About 3.04 trillion (estimate)",
     "px": "136.67",
     "wk": "-2.46%",
-    "news": "Yahoo Finance TW (12/31 23:00, headline): Cathie Wood trims Nvidia. Commercial Times (22:36, headline): reportedly pours US$6.745 billion into Samsung Electro-Mechanics. CMoney (22:11, headline): Nvidia has lost US$1.2 trillion in market value. Body unread.",
+    "news": "CMoney (1/1 00:09, headline): Nvidia's market value slips to $3.2 trillion as Trump's chip ban and AI worries hit tech stocks. Futu (00:11, headline): Nvidia reportedly plans to invest $6.8 billion to support Samsung Electro-Mechanics. Body unread.",
     "impact": "Substrate capacity is a supply-chain theme; amounts and effects unread in the body.",
     "win": [
      "Samsung Electro-Mechanics 009150.KS"
@@ -679,7 +704,7 @@
     "cap": "About 3.35 trillion (estimate)",
     "px": "282.05",
     "wk": "-1.23%",
-    "news": "Yahoo Finance TW (12/31 22:24, headline): cloud test environment breached, code of two Gemini models leaked. Yahoo News (22:09, headline): in-house AI chips rise. Body unread.",
+    "news": "BigGo Finance (1/1 00:35, headline): Google TPU output to approach Nvidia's in 2027. Body unread.",
     "impact": "Costs and follow-up of the security incident are in the unread body.",
     "win": [
      "Cybersecurity stocks"
@@ -697,7 +722,7 @@
     "cap": "About 3.25 trillion (estimate)",
     "px": "462.17",
     "wk": "+0.07%",
-    "news": "BigGo Finance (12/31 20:55, headline): AI chief warns of a major runaway-AI incident before 2027. Body unread.",
+    "news": "No new company news found",
     "impact": "Predictions only, no new operating news.",
     "win": [
      "—"
@@ -716,7 +741,7 @@
     "cap": "About 2.79 trillion (estimate)",
     "px": "271.84",
     "wk": "-0.78%",
-    "news": "Yahoo News (12/31 22:09, headline): Omdia expects in-house AI chips to rise. Body unread.",
+    "news": "No new company news found",
     "impact": "No new operating news.",
     "win": [
      "—"
@@ -735,7 +760,7 @@
     "cap": "About 1.74 trillion (estimate)",
     "px": "341.52",
     "wk": "-0.31%",
-    "news": "vocus.cc (12/31 19:40, headline): foreign investors net sold NT$21.5 billion at the Taiwan year-end close, TSMC dragged. BigGo Finance (18:35, headline): the January 14 earnings call is key. Yahoo Finance TW (22:40, headline): ADR rises against the trend intraday. Body unread.",
+    "news": "No new company news found",
     "impact": "No new operating news.",
     "win": [
      "—"
@@ -755,7 +780,7 @@
     "cap": "About 2.00 trillion (estimate)",
     "px": "151.00",
     "wk": "-2.27%",
-    "news": "Singtaousa (12/31 23:00, headline): SpaceX accused of secretly using Claude to train Grok. Body unread.",
+    "news": "No new company news found",
     "impact": "No new operating news; the accusation was not verified.",
     "win": [
      "—"
@@ -774,7 +799,7 @@
     "cap": "About 1.71 trillion (estimate)",
     "px": "26.28",
     "wk": "+0.15%",
-    "news": "Investing.com (12/31 18:20, headline): cuts official January propane and butane prices, ending five straight months of increases. LINE TODAY (06:18, headline): Yemeni youth movement attacks four Saudi sites, Red Sea tanker affected. Body unread.",
+    "news": "No new company news found",
     "impact": "Attacks on energy facilities are an operating risk; losses are in the unread body.",
     "win": [
      "—"
@@ -794,7 +819,7 @@
     "cap": "About 1.45 trillion (estimate)",
     "px": "387.54",
     "wk": "+0.86%",
-    "news": "AASTOCKS (12/31 20:55, headline): analysts expect Tesla sales to end two straight years of decline. Body unread.",
+    "news": "No new company news found",
     "impact": "No new operating news.",
     "win": [
      "—"
@@ -813,7 +838,7 @@
     "cap": "About 1.64 trillion (estimate)",
     "px": "393.69",
     "wk": "-1.08%",
-    "news": "MEXC (12/31 16:18, headline): Broadcom reportedly provides Oracle up to US$15.7 billion in AI chip financing. Body unread.",
+    "news": "SinoPac Securities (1/1 00:12, headline): Oracle reportedly gets $15.7 billion financing from Broadcom. Body unread.",
     "impact": "If true, Broadcom's role in the AI chip supply chain grows; terms are in the unread body.",
     "win": [
      "AVGO"
@@ -832,7 +857,7 @@
     "cap": "About 1.69 trillion (estimate)",
     "px": "705.19",
     "wk": "-2.34%",
-    "news": "Commercial Times (12/31 22:30, headline): Meta's Muse lures away a major Claude user. Body unread.",
+    "news": "KTSF (1/1 01:26, headline): a Meta AI executive apologized for a remark after a recording leaked. Body unread.",
     "impact": "No new operating news.",
     "win": [
      "META"
@@ -852,7 +877,7 @@
     "cap": "About 2.07 trillion (StockAnalysis, 12/18 close 155.07 × 13.37 billion shares)",
     "px": "153.37",
     "wk": "+2.02%",
-    "news": "TradingView (12/31 22:52, headline): Anthropic hit by a user class action, down intraday. CMoney (23:07, headline): privacy and competition pressure rise. Body unread.",
+    "news": "Economic Daily News (1/1 01:46, headline): Anthropic fended off a hacker attack. TradingView (12/31 22:52, headline): hit by a user class-action suit. Body unread.",
     "impact": "Impact on Anthropic's operations: body text unread.",
     "win": [
      "—"
@@ -871,7 +896,7 @@
     "cap": "About 1.31 trillion (estimate)",
     "px": "1,339.37",
     "wk": "-0.82%",
-    "news": "CMoney (12/31 21:52, headline): Eli Lilly offers self-pay Zepbound patients a limited-time US$100 monthly discount. Body unread.",
+    "news": "No new company news found",
     "impact": "A promotion, no new operating news.",
     "win": [
      "—"
@@ -889,7 +914,7 @@
     "cap": "1.26 兆",
     "px": "590.96",
     "wk": "+0.01%",
-    "news": "CMoney (12/31 20:08, headline): its unit See's Candies closes three California stores. Body unread.",
+    "news": "No new company news found",
     "impact": "A store adjustment at one subsidiary; effect unread in the body.",
     "win": [
      "—"
@@ -908,7 +933,7 @@
     "cap": "About 0.96 trillion (estimate)",
     "px": "123.30",
     "wk": "-1.05%",
-    "news": "CMoney (12/31 22:10, headline): Walmart uses AI to predict shopping baskets. Body unread.",
+    "news": "No new company news found",
     "impact": "No new operating news.",
     "win": [
      "WMT"
@@ -925,13 +950,13 @@
  "fx": {
   "scenario": "none",
   "basis": [
-   "Dollar index 107.408 (+0.38%), not a sharp surge",
-   "10-year yield 5.20% is rising and US stocks are down intraday; but gold +1.62% and WTI +5.50%, so commodities are up and stocks and commodities are not falling together"
+   "US dollar index 107.438 (+0.41%), not a sharp surge",
+   "10-year yield 5.204% is rising and US stocks are down intraday; but gold +1.62% and WTI +5.50%, so commodities are up and stocks and commodities are not falling together"
   ],
   "twd_reasons": [],
   "holders": {
-   "etf": "Nasdaq-100 intraday -1.80% (not the close; this site, 02:16 Taipei).",
-   "usd": "USD/TWD 33.111 (+0.32%, this site, 02:15 Taipei); the Taiwan dollar weakened slightly, giving a small boost to returns from holding US-dollar assets converted into TWD.",
+   "etf": "Nasdaq-100 intraday -1.58% (not the close, this site, Taipei 03:00).",
+   "usd": "USD/TWD 33.112 (+0.32%, this site, Taipei 02:30); the Taiwan dollar weakened slightly, a small plus for holders converting US-dollar assets into Taiwan dollars.",
    "tw": "TAIEX closed the year-end session at 38,835.27, -0.62% (this site, closed 13:31 Taipei on 12/31)."
   },
   "foreign": {
@@ -939,15 +964,15 @@
    "date": "12/31",
    "src": "vocus.cc (headline)"
   },
-  "asof": "2026-12-31T18:17:32Z",
+  "asof": "2026-12-31T19:02:49Z",
   "data": {
    "dxy": {
-    "v": 107.41,
+    "v": 107.436,
     "prev": 107.0,
     "wk": 106.06,
-    "d1": 0.38,
-    "w1": 1.27,
-    "t": "2026-12-31T18:06:59Z"
+    "d1": 0.41,
+    "w1": 1.3,
+    "t": "2026-12-31T18:51:59Z"
    },
    "usdtwd": {
     "v": 33.112,
@@ -955,15 +980,15 @@
     "wk": 33.0537,
     "d1": 0.32,
     "w1": 0.18,
-    "t": "2026-12-31T18:16:59Z"
+    "t": "2026-12-31T18:30:02Z"
    },
    "us10y": {
-    "v": 5.196,
+    "v": 5.204,
     "prev": 5.056,
     "wk": 5.028,
-    "d1": 0.14,
-    "w1": 0.168,
-    "t": "2026-12-31T18:01:54Z"
+    "d1": 0.148,
+    "w1": 0.176,
+    "t": "2026-12-31T18:46:54Z"
    },
    "gold": {
     "v": 3590.8,
@@ -982,28 +1007,28 @@
     "t": "2026-12-31T18:04:59Z"
    },
    "ndx": {
-    "v": 27061.738,
+    "v": 27126.59,
     "prev": 27555.18,
     "wk": 28003.51,
-    "d1": -1.79,
-    "w1": -3.36,
-    "t": "2026-12-31T18:16:59Z"
+    "d1": -1.56,
+    "w1": -3.13,
+    "t": "2026-12-31T19:01:58Z"
    },
    "spx": {
-    "v": 7225.42,
+    "v": 7238.86,
     "prev": 7331.44,
     "wk": 7430.93,
-    "d1": -1.45,
-    "w1": -2.77,
-    "t": "2026-12-31T18:17:00Z"
+    "d1": -1.26,
+    "w1": -2.58,
+    "t": "2026-12-31T19:02:00Z"
    },
    "sox": {
-    "v": 9266.057,
+    "v": 9283.035,
     "prev": 9491.35,
     "wk": 9743.25,
-    "d1": -2.37,
-    "w1": -4.9,
-    "t": "2026-12-31T18:16:59Z"
+    "d1": -2.19,
+    "w1": -4.72,
+    "t": "2026-12-31T19:01:59Z"
    },
    "twii": {
     "v": 38835.27,
@@ -1018,12 +1043,12 @@
   }
  },
  "plain": {
-  "one": "Oil jumped overnight and pushed interest rates up; all six US indexes are down intraday on the final trading day.",
+  "one": "Oil jumped overnight and interest rates were pushed up; all six US indexes are down intraday on the year-end session, with losses narrowing a little before the close.",
   "chains": [
    {
     "kind": "Global politics",
     "title": "Middle East conflict, from oil prices to interest rates",
-    "plain": "If fighting in the Middle East flares again, oil gets pricier, prices rise and borrowing costs more. At 00:00 on 1/1 Taipei, WTI 81.27 (+6.43%, this site, not a settlement price) and the 10-year yield 5.181% (this site).",
+    "plain": "If the Middle East erupts again, oil gets pricier, prices rise, and borrowing costs more. At 02:04 Taipei on January 1, WTI 80.56 (+5.50%, this site, not settlement), 10-year yield 5.204% (this site).",
     "steps": [
      {
       "t": "Dec 15 and 18: Fed bank officials say more hikes are coming",
@@ -1038,11 +1063,11 @@
       "tag": "報導"
      },
      {
-      "t": "December 31: 10-year yield 5.181%, prior close 5.056% (this site)",
+      "t": "December 31: 10-year yield 5.204%, prior close 5.056% (this site)",
       "tag": "已查"
      },
      {
-      "t": "December 31 intraday Nasdaq-100 -1.18% (this site, not a close)",
+      "t": "December 31 intraday: Nasdaq-100 -1.58% (this site, not the close)",
       "tag": "已查"
      },
      {
@@ -1076,7 +1101,7 @@
       "tag": "已查"
      },
      {
-      "t": "December 31 intraday PHLX Semiconductor -1.28% (this site, not a close)",
+      "t": "December 31 intraday: PHLX Semiconductor -2.22% (this site, not the close)",
       "tag": "已查"
      },
      {
@@ -1110,7 +1135,7 @@
       "tag": "報導"
      },
      {
-      "t": "December 31 intraday Nvidia -1.10% (this site, not a close)",
+      "t": "December 31 intraday: Nvidia -1.79% (this site, not the close)",
       "tag": "已查"
      },
      {
