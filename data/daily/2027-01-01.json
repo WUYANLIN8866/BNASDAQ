@@ -1,0 +1,1289 @@
+{
+ "schema": "bnasdaq-daily/1",
+ "date": "2027-01-01",
+ "session": "2026-12-30",
+ "generated": "2026-12-31T16:04:36Z",
+ "indices": [
+  {
+   "key": "NDX",
+   "name": "那斯達克 100",
+   "close": 27555.18,
+   "chg": -0.72,
+   "prev_week": 28003.51,
+   "wk": -1.6,
+   "note": "12/30 收盤（本站報價板，台北 1/1 00:01 讀取）：27,555.18÷27,755.77−1＝-0.72%；本週 27,555.18÷28,003.51−1＝-1.60%（上週最後收盤 12/24）。"
+  },
+  {
+   "key": "SOX",
+   "name": "費城半導體",
+   "close": 9491.35,
+   "chg": -1.49,
+   "prev_week": 9743.25,
+   "wk": -2.59,
+   "note": "12/30 收盤（本站報價板，台北 1/1 00:01 讀取）：9,491.35÷9,634.80−1＝-1.49%；本週 9,491.35÷9,743.25−1＝-2.59%（上週最後收盤 12/24）。"
+  },
+  {
+   "key": "SPX",
+   "name": "標普 500",
+   "close": 7331.44,
+   "chg": -0.84,
+   "prev_week": 7430.93,
+   "wk": -1.34,
+   "note": "12/30 收盤（本站報價板，台北 1/1 00:01 讀取）：7,331.44÷7,393.40−1＝-0.84%；本週 7,331.44÷7,430.93−1＝-1.34%（上週最後收盤 12/24）。"
+  },
+  {
+   "key": "DJI",
+   "name": "道瓊工業",
+   "close": 49962.51,
+   "chg": -0.98,
+   "prev_week": 50539.15,
+   "wk": -1.14,
+   "note": "12/30 收盤（本站報價板，台北 1/1 00:01 讀取）：49,962.51÷50,455.94−1＝-0.98%；本週 49,962.51÷50,539.15−1＝-1.14%（上週最後收盤 12/24）。"
+  },
+  {
+   "key": "RUT",
+   "name": "羅素 2000",
+   "close": 2645.17,
+   "chg": -1.53,
+   "prev_week": 2701.4,
+   "wk": -2.08,
+   "note": "12/30 收盤（本站報價板，台北 1/1 00:01 讀取）：2,645.17÷2,686.33−1＝-1.53%；本週 2,645.17÷2,701.40−1＝-2.08%（上週最後收盤 12/24）。"
+  },
+  {
+   "key": "IXIC",
+   "name": "那斯達克綜合",
+   "close": 24729.82,
+   "chg": -0.83,
+   "prev_week": 25187.15,
+   "wk": -1.82,
+   "note": "12/30 收盤（本站報價板，台北 1/1 00:01 讀取）：24,729.82÷24,936.33−1＝-0.83%；本週 24,729.82÷25,187.15−1＝-1.82%（上週最後收盤 12/24）。"
+  }
+ ],
+ "headline": "早上版：美股 12/31 封關日盤中（非收盤）六指數全跌，費半 -1.28%、那指 100 -1.18%、羅素 2000 -1.11%；西德州 +6.43%、10 年期殖利率 5.181%",
+ "summary": [
+  "①美股狀態：美股 12/31 是 2026 年最後一個交易日，台北 22:30 開盤，1/1 05:00 收盤，1 月 1 日休市。台北 1/1 00:01 盤中（非收盤），六個指數相對 12/30 收盤全部下跌，連跌第四天的可能性升高。那指 100 27,228.76÷27,555.18−1＝-1.18%、費半 9,369.99÷9,491.35−1＝-1.28%、那斯達克綜合 -1.12%、羅素 2000 -1.11%，四個超過 ±1%；標普 500 -0.93%、道瓊 -0.92%。VIX 18.42÷16.82−1＝+9.51%。台積電 ADR 盤中 -0.61%，Anthropic 盤中 -5.46%。",
+  "②指數表：下方指數表與週表是 12/30 收盤，盤中數字只寫在這裡與第 2 節。台股加權封關日收盤 38,835.27，-0.62%（本站，台北 12/31 13:30）。美元指數 107.18÷107.0−1＝+0.17%，美元兌台幣 33.098÷33.006−1＝+0.28%。10 年期殖利率 5.181%，前收 5.056%，+0.125 個百分點。西德州 81.27÷76.36−1＝+6.43%、布蘭特 +3.27%、黃金 +1.97%（期貨、非結算價），比特幣 -0.76%。",
+  "③新消息：全部只讀到標題，內文沒有讀到。CNBC（台北 21:02，標題）：有報導說川普評估對伊朗新一輪大規模攻擊，油價一度大漲，原油走向五年來最大年度漲幅；CNBC（20:29，標題）：伊朗表示準備好重返戰爭。CNBC（21:11，標題）與鉅亨網（21:22，標題）：川普對精煉銅加徵 15% 關稅，元旦起生效，美銅一度大漲。鉅亨網（21:43，標題）：美國上週初領失業金微升至 18.8 萬人，仍近 57 年低點。TradingView（22:52，標題）與 CMoney（23:07，標題）：Anthropic 遭用戶集體訴訟，盤中重挫。Yahoo股市（22:24，標題）：Google 雲端測試環境遭駭，兩款 Gemini 模型程式碼外流。TradingView（22:33，標題）：航空股集體下跌。",
+  "④台股與亞洲：台股封關日已收盤。vocus.cc（19:40，標題）：外資賣超 215 億元，台積電拖累大盤；BigGo 財經（18:35，標題）：1 月 14 日台積電法說會被視為台股的關鍵。TVBS（22:48，標題）：台指期夜盤一度大幅翻黑，震盪逾 400 點。日韓港股與中國股市這一輪沒有查到可核對的資料，不採用。",
+  "⑤今天要看：美股 12/31 盤中，台北 1/1 05:00 收盤，之後 1 月 1 日休市（CMoney 標題：債市提前收盤、加密貨幣照常）。伊朗報導有沒有第二個來源確認，決定油價與殖利率能不能站穩高位。1 月 1 日起精煉銅關稅與對中晶片新法生效。1 月 2 日是美國航空古巴航班停飛期限（CNBC，標題）。新年首週的非農就業數據與 1 月升息預期。"
+ ],
+ "week_path": {
+  "dates": [
+   "11/20",
+   "11/23",
+   "11/24",
+   "11/25",
+   "11/27",
+   "11/30",
+   "12/1",
+   "12/2",
+   "12/3",
+   "12/4",
+   "12/7",
+   "12/9",
+   "12/10",
+   "12/11",
+   "12/14",
+   "12/15",
+   "12/16",
+   "12/17",
+   "12/18",
+   "12/21",
+   "12/22",
+   "12/23",
+   "12/24",
+   "12/28",
+   "12/29",
+   "12/30"
+  ],
+  "series": [
+   {
+    "name": "那斯達克 100",
+    "chg": [
+     0,
+     6.86,
+     -1.99,
+     -0.64,
+     2.61,
+     1.27,
+     1.69,
+     -0.57,
+     0.89,
+     -2.59,
+     -4.19,
+     -2.75,
+     -5.91,
+     -4.7,
+     -6.01,
+     -6.82,
+     -4.92,
+     -0.74,
+     0.78,
+     1.04,
+     -0.3,
+     0.92,
+     1.42,
+     1.14,
+     0.53,
+     -0.19
+    ]
+   },
+   {
+    "name": "費城半導體",
+    "chg": [
+     0,
+     14.03,
+     -7.88,
+     -0.65,
+     4.69,
+     2.74,
+     4.71,
+     -2.59,
+     3.9,
+     -6.4,
+     -10.11,
+     -7.74,
+     -12.07,
+     -8.34,
+     -11.16,
+     -11.62,
+     -6.32,
+     1.78,
+     1.92,
+     1.24,
+     -3.39,
+     -1.7,
+     -2.58,
+     -1.76,
+     -3.66,
+     -5.1
+    ]
+   },
+   {
+    "name": "標普 500",
+    "chg": [
+     0,
+     4.73,
+     -0.5,
+     -0.25,
+     1.6,
+     0.65,
+     0.81,
+     -0.04,
+     0.06,
+     -1.47,
+     -2.48,
+     -2.0,
+     -4.86,
+     -4.6,
+     -5.7,
+     -6.93,
+     -5.84,
+     -2.84,
+     -1.43,
+     -0.78,
+     -1.2,
+     -0.38,
+     0.33,
+     0.17,
+     -0.18,
+     -1.02
+    ]
+   },
+   {
+    "name": "道瓊",
+    "chg": [
+     0,
+     3.01,
+     0.85,
+     0.33,
+     1.18,
+     0.1,
+     0.22,
+     0.63,
+     -0.2,
+     -0.77,
+     -1.43,
+     -0.82,
+     -3.92,
+     -4.22,
+     -5.19,
+     -6.73,
+     -6.33,
+     -4.26,
+     -3.09,
+     -2.65,
+     -2.69,
+     -2.05,
+     -1.2,
+     -1.31,
+     -1.36,
+     -2.33
+    ]
+   },
+   {
+    "name": "那斯達克綜合",
+    "chg": [
+     0,
+     6.51,
+     -1.48,
+     -0.62,
+     2.31,
+     1.45,
+     1.31,
+     -0.45,
+     0.34,
+     -2.37,
+     -3.82,
+     -2.87,
+     -5.78,
+     -4.76,
+     -5.68,
+     -6.5,
+     -5.12,
+     -1.19,
+     0.7,
+     1.22,
+     0.12,
+     1.26,
+     1.9,
+     1.51,
+     0.89,
+     0.05
+    ]
+   },
+   {
+    "name": "羅素 2000",
+    "chg": [
+     0,
+     3.4,
+     0.57,
+     0.71,
+     1.71,
+     0.03,
+     0.54,
+     0.55,
+     -0.09,
+     -0.21,
+     -1.93,
+     -1.58,
+     -4.56,
+     -4.81,
+     -5.94,
+     -7.2,
+     -6.44,
+     -4.25,
+     -3.56,
+     -3.25,
+     -3.92,
+     -3.49,
+     -3.04,
+     -3.37,
+     -3.58,
+     -5.06
+    ]
+   }
+  ],
+  "note": "11/20 為基期（＝100），延伸到 12/30 收盤；每點＝(1＋前一點累計)×(當日收盤÷前一日收盤)−1 現算（本站報價板，12/30 收盤，台北 12/31 18:08 讀取）；12/25 休市、12/26～27 週末；12/8 收盤沒有可引用的來源，圖上沒有這一點。"
+ },
+ "big_move": {
+  "threshold": 1,
+  "triggered": true,
+  "intro": "12/31 盤中（非收盤，台北 1/1 00:01，本站報價）：那指 100 -1.18%、費半 -1.28%、羅素 2000 -1.11%、那斯達克綜合 -1.12%、標普 500 -0.93%、道瓊 -0.92%，前四項超過 ±1%。12/30 收盤羅素 2000 -1.53%、費半 -1.49% 也超過 ±1%。以下三項是依本站報價與標題做的主觀估計，內文沒有讀到。",
+  "causes": [
+   {
+    "p": 45,
+    "title": "伊朗新攻擊報導推升油價與殖利率，壓低成長股",
+    "evidence": [
+     "CNBC（台北 21:02，標題）：有報導說川普評估對伊朗新一輪大規模攻擊，油價大漲，原油走向五年來最大年度漲幅",
+     "CNBC（20:29，標題）：伊朗表示準備好重返戰爭",
+     "本站西德州 81.27÷76.36−1＝+6.43%（期貨、非結算價）；10 年期殖利率 5.181%，前收 5.056%",
+     "鉅亨網（22:48，標題）：伊朗戰火恐再起，油價、銅價大漲，封關日四大指數齊跌"
+    ],
+    "counter": "CNBC 內文沒有讀到，沒有第二個來源確認攻擊計畫；本站 VIX 漲幅與油價漲幅是否同步沒有逐筆核對。",
+    "tags": [
+     "geo",
+     "oil",
+     "rate"
+    ]
+   },
+   {
+    "p": 30,
+    "title": "晶片股延續賣壓、AI 投資疑慮",
+    "evidence": [
+     "本站盤中費半 -1.28%；LRCX -1.52%、AMAT -1.36%、MU -1.93%、AVGO -1.44%",
+     "民視新聞網（22:57，標題）：油價飆升與 AI 投資疑慮重挫市場",
+     "CMoney（22:11，標題）：輝達市值少 1.2 兆美元"
+    ],
+    "counter": "台積電 ADR 盤中只 -0.61%，Yahoo股市（22:40，標題）說逆勢上漲；三篇都只讀到標題。",
+    "tags": [
+     "tech",
+     "mkt"
+    ]
+   },
+   {
+    "p": 25,
+    "title": "個股事件與資安疑慮（Anthropic、Google）",
+    "evidence": [
+     "TradingView（22:52，標題）：Anthropic 遭用戶集體訴訟；本站 ANT 盤中 -5.46%",
+     "Yahoo股市（22:24，標題）：Google 雲端測試環境遭駭，Gemini 程式碼外流",
+     "本站 GOOGL 盤中 -0.80%"
+    ],
+    "counter": "兩家個別公司的跌幅不足以解釋六個指數同跌；內文沒有讀到。",
+    "tags": [
+     "tech",
+     "corp"
+    ]
+   }
+  ],
+  "live": {
+   "session": "2026-12-31",
+   "phase": "盤中",
+   "asof": "2026-12-31T16:01:00Z",
+   "moves": {
+    "NDX": -1.18,
+    "SOX": -1.28,
+    "SPX": -0.93,
+    "DJI": -0.92,
+    "RUT": -1.11,
+    "IXIC": -1.12
+   }
+  }
+ },
+ "weekly": {
+  "range": "2026-12-29（週二）→ 2026-12-30（週三）收盤",
+  "cols": [
+   "12/29 收盤",
+   "12/30 收盤"
+  ],
+  "stock": {
+   "title": "股市：美股 12/30 收盤羅素 2000 -1.53%、費半 -1.49%、那指 100 -0.72%；台股加權 12/31 封關日收盤 -0.62%（本站）",
+   "rows": [
+    [
+     "那指 100",
+     "27,755.77",
+     "27,555.18",
+     "-0.72%（27,555.18÷27,755.77−1，12/30 單日）"
+    ],
+    [
+     "費半",
+     "9,634.80",
+     "9,491.35",
+     "-1.49%（9,491.35÷9,634.80−1，12/30 單日）"
+    ],
+    [
+     "標普 500",
+     "7,393.40",
+     "7,331.44",
+     "-0.84%（7,331.44÷7,393.40−1，12/30 單日）"
+    ],
+    [
+     "道瓊工業",
+     "50,455.94",
+     "49,962.51",
+     "-0.98%（49,962.51÷50,455.94−1，12/30 單日）"
+    ],
+    [
+     "羅素 2000",
+     "2,686.33",
+     "2,645.17",
+     "-1.53%（2,645.17÷2,686.33−1，12/30 單日）"
+    ],
+    [
+     "那斯達克綜合",
+     "24,936.33",
+     "24,729.82",
+     "-0.83%（24,729.82÷24,936.33−1，12/30 單日）"
+    ],
+    [
+     "VIX",
+     "15.55（12/29 收盤）",
+     "16.82",
+     "+8.17%（16.82÷15.55−1，12/30 收盤）"
+    ],
+    [
+     "台股加權（12/30 收盤）",
+     "38,774.44（12/29 收盤）",
+     "39,075.91",
+     "+0.78%（39,075.91÷38,774.44−1，12/30 單日，本站 tw.json，台北 13:31）"
+    ],
+    [
+     "台股加權（12/31 封關日收盤）",
+     "39,075.91（12/30 收盤）",
+     "38,835.27",
+     "-0.62%（38,835.27÷39,075.91−1，12/31 單日，本站，台北 13:30 收盤）"
+    ]
+   ],
+   "text": "六個美股指數 12/30 收盤相對 12/29 收盤，算式列在表內；羅素 2000 與費半超過 ±1%。12/31 美股盤中的數字寫在摘要與第 2 節，不放在這張收盤表。"
+  },
+  "fx": {
+   "title": "匯市：美元指數 107.18（+0.17%）、美元兌台幣 33.098（+0.28%）（本站報價板，台北 1/1 00:00，相對前收）",
+   "rows": [
+    [
+     "美元指數 DXY",
+     "107.0（前收）",
+     "107.18",
+     "+0.17%"
+    ],
+    [
+     "USD/JPY",
+     "162.736（前收）",
+     "162.81",
+     "+0.05%"
+    ],
+    [
+     "EUR/USD",
+     "1.0629（前收）",
+     "1.057",
+     "-0.56%"
+    ],
+    [
+     "美元兌台幣",
+     "33.006（前收）",
+     "33.098",
+     "+0.28%"
+    ]
+   ],
+   "text": "美元指數 107.18÷107.0−1＝+0.17%；USD/JPY 162.81÷162.736−1＝+0.05%；EUR/USD 1.057÷1.0629−1＝-0.56%；美元兌台幣 33.098÷33.006−1＝+0.28%（本站報價板；外匯二十四小時報價，不是收盤）。"
+  },
+  "bond": {
+   "title": "債市：本站 10 年期殖利率 5.181%（前收 5.056：+0.125 個百分點），台北 12/31 23:45 報價",
+   "rows": [
+    [
+     "5 年（^FVX）",
+     "4.87%（前收）",
+     "5.009%",
+     "+0.139 個百分點"
+    ],
+    [
+     "10 年（^TNX）",
+     "5.056%（前收）",
+     "5.181%",
+     "+0.125 個百分點"
+    ],
+    [
+     "30 年（^TYX）",
+     "5.471%（前收）",
+     "5.56%",
+     "+0.089 個百分點"
+    ]
+   ],
+   "text": "5 年 5.009−4.87＝+0.139 個百分點；10 年 5.181−5.056＝+0.125 個百分點；30 年 5.56−5.471＝+0.089 個百分點（本站報價板）。10 年期站上 5.1% 以上，與 CNBC 先前標題「升破 5.1%」一致。CMoney（21:46，標題）：債市元旦前提早收盤。"
+  },
+  "other": {
+   "title": "商品與加密貨幣（期貨與比特幣持續交易，非結算價；本站報價板，台北 1/1 00:00，相對前收）",
+   "rows": [
+    [
+     "西德州（近月）",
+     "76.36（前收）",
+     "81.27",
+     "+6.43%"
+    ],
+    [
+     "布蘭特（近月）",
+     "87.03（前收）",
+     "89.88",
+     "+3.27%"
+    ],
+    [
+     "黃金（近月）",
+     "3,533.6（前收）",
+     "3,603.2",
+     "+1.97%"
+    ],
+    [
+     "比特幣",
+     "49,938.203（前收）",
+     "49,560.59",
+     "-0.76%"
+    ]
+   ],
+   "text": "西德州 81.27÷76.36−1＝+6.43%；布蘭特 89.88÷87.03−1＝+3.27%；黃金 3,603.2÷3,533.6−1＝+1.97%；比特幣 49,560.59÷49,938.203−1＝-0.76%（本站報價板，不是結算價）。"
+  },
+  "text": "本週表是 12/30 收盤（相對 12/29 收盤）；匯率、殖利率、商品是報價板最新價，不是收盤。"
+ },
+ "events": [
+  {
+   "cat": "這一輪新增（全部只讀到標題，內文沒有讀到）",
+   "items": [
+    "三立新聞（12/31 23:06，標題）：美股封關日道瓊重挫逾 300 點、四大指數齊跌。鉅亨網（22:48，標題）：伊朗戰火恐再起，油價、銅價大漲。",
+    "CNBC（12/31 21:11，標題）：川普對精煉銅加徵 15% 關稅，銅價大漲。鉅亨網（21:22，標題）：元旦起生效、2028 年翻倍，美銅一度大漲。TradingView（22:40，標題）：銅概念股全線大漲。",
+    "鉅亨網（12/31 21:43，標題）：美國上週初領失業金微升至 18.8 萬人，仍近 57 年低點。鉅亨網（20:47，標題）：美國經濟 2027 年面臨 4 大考驗，市場押注 Fed 連續升息。",
+    "TradingView（12/31 22:52，標題）：Anthropic 遭用戶集體訴訟，盤中下跌。Yahoo股市（22:24，標題）：Google 雲端測試環境遭駭，兩款 Gemini 模型程式碼外流。",
+    "TradingView（12/31 22:39，標題）：加密貨幣概念股開盤普漲，Strategy、BitMine 漲超 6%。TradingView（22:33，標題）：航空股集體下跌。",
+    "CMoney（12/31 22:21，標題）：iShares 排除美國的全球 ETF（ACWX）今年落後，美股 2027 年望續稱霸。鏡週刊（22:10，標題）：外媒揭 2027 年美股生存指南。"
+   ],
+   "tags": [
+    [
+     "mkt",
+     "geo",
+     "oil"
+    ],
+    [
+     "trade",
+     "oil"
+    ],
+    [
+     "jobs",
+     "rate"
+    ],
+    [
+     "tech",
+     "corp"
+    ],
+    [
+     "crypto",
+     "corp"
+    ],
+    [
+     "mkt",
+     "intl"
+    ]
+   ]
+  },
+  {
+   "cat": "科技與那斯達克",
+   "items": [
+    "Yahoo股市（12/31 23:00，標題）：木頭姐減持輝達、加碼台積電。工商時報（22:36，標題）：輝達傳砸 67.45 億美元投資三星電機擴大載板產能。",
+    "Yahoo新聞（12/31 22:09，標題）：Omdia 預估 Google、Amazon 自研 AI 晶片崛起，輝達全球需求占比將下滑。",
+    "BigGo 財經（12/31 20:55，標題）：微軟 AI 事業負責人示警，2027 年前恐出現失控的 AI 重大事故。",
+    "Singtaousa（12/31 23:00，標題）：SpaceX 被指偷用 Claude 訓練 Grok。工商時報（22:30，標題）：Meta 的 Muse 挖走 Claude 重量級用戶。"
+   ],
+   "tags": [
+    [
+     "tech",
+     "corp"
+    ],
+    [
+     "tech",
+     "corp"
+    ],
+    [
+     "tech"
+    ],
+    [
+     "tech",
+     "corp"
+    ]
+   ]
+  },
+  {
+   "cat": "貨幣政策與央行（還在發展）",
+   "items": [
+    "鉅亨網（12/31，標題）：Fed 會議紀錄曝鷹訊；兩官員曾考慮一次升 2 碼。內文沒有讀到。",
+    "鉅亨網（12/31 20:47，標題）：市場押注 Fed 連續升息。TradingView（12/31 19:00，標題）：新年首週有非農就業數據，市場緊盯 1 月升息。內文沒有讀到。"
+   ],
+   "tags": [
+    [
+     "rate",
+     "cb"
+    ],
+    [
+     "rate",
+     "cb",
+     "jobs"
+    ]
+   ]
+  },
+  {
+   "cat": "美國政治與政策（還在發展）",
+   "items": [
+    "鉅亨網（12/31 21:22，標題）：精煉銅關稅 15% 元旦起生效。風傳媒（12/30，標題）：1 月 1 日對中晶片新法生效。",
+    "CNBC（12/31 13:07，標題）：川普簽署法案，禁止中國汽車至少到 2042 年。",
+    "CNBC（12/30 03:01，標題）：美國眾議院民主黨議員點名馬斯克、阿莫迪、奧特曼、祖克柏 2 月出席作證。內文沒有讀到。"
+   ],
+   "tags": [
+    [
+     "trade",
+     "pol"
+    ],
+    [
+     "trade",
+     "pol"
+    ],
+    [
+     "pol",
+     "tech"
+    ]
+   ]
+  },
+  {
+   "cat": "國際情勢（還在發展）",
+   "items": [
+    "CNBC（12/31 20:29 與 21:02，標題）：伊朗警告準備好重返戰爭，有報導說川普評估恢復打擊，油價大漲。沒有第二個來源核對，內文被擋沒有讀到。",
+    "CNBC（12/31 13:39，標題）：五角大廈報告說，中國演練過阻止美軍介入台海衝突。內文沒有讀到。",
+    "CNBC（12/29 21:11，標題）：川普稱古巴對「本土構成直接威脅」；CNBC 稍早標題稱美航暫停古巴航班到 1 月 2 日。內文沒有讀到。"
+   ],
+   "tags": [
+    [
+     "geo",
+     "oil"
+    ],
+    [
+     "geo",
+     "intl"
+    ],
+    [
+     "geo",
+     "pol"
+    ]
+   ]
+  }
+ ],
+ "mega": {
+  "intro": "px 與單日欄是 12/30 收盤（本站，相對 12/29 收盤；沙烏地阿美為 12/30 當地收盤）。12/31 盤中的個股數字只寫在第 2 節。",
+  "wk_label": "12/30 收盤單日（相對 12/29 收盤）",
+  "rows": [
+   {
+    "t": "AAPL",
+    "n": "Apple",
+    "cap": "約 4.92 兆（推估）",
+    "px": "339.98",
+    "wk": "-1.00%",
+    "news": "TradingView（12/31 21:54，標題）：蘋果高管出售 2,480 股，套現約 85.4 萬美元。內文沒有讀到。",
+    "impact": "個人持股出售，對營運影響不大。",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "pol"
+    ]
+   },
+   {
+    "t": "NVDA",
+    "n": "Nvidia",
+    "cap": "約 3.04 兆（推估）",
+    "px": "136.67",
+    "wk": "-2.46%",
+    "news": "Yahoo股市（12/31 23:00，標題）：木頭姐減持輝達。工商時報（22:36，標題）：傳砸 67.45 億美元投資三星電機。CMoney（22:11，標題）：輝達市值少 1.2 兆美元。內文沒有讀到。",
+    "impact": "載板產能是供應鏈題材；金額與影響內文沒讀到。",
+    "win": [
+     "三星電機 009150.KS"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "pol",
+     "tech"
+    ]
+   },
+   {
+    "t": "GOOGL",
+    "n": "Alphabet",
+    "cap": "約 3.35 兆（推估）",
+    "px": "282.05",
+    "wk": "-1.23%",
+    "news": "Yahoo股市（12/31 22:24，標題）：雲端測試環境遭駭，兩款 Gemini 模型程式碼外流。Yahoo新聞（22:09，標題）：自研 AI 晶片崛起。內文沒有讀到。",
+    "impact": "資安事件的成本與後續內文沒讀到。",
+    "win": [
+     "資安概念股"
+    ],
+    "lose": [
+     "GOOGL"
+    ],
+    "tags": [
+     "corp"
+    ]
+   },
+   {
+    "t": "MSFT",
+    "n": "Microsoft",
+    "cap": "約 3.25 兆（推估）",
+    "px": "462.17",
+    "wk": "+0.07%",
+    "news": "BigGo 財經（12/31 20:55，標題）：AI 事業負責人示警 2027 年前恐出現失控的 AI 重大事故。內文沒有讀到。",
+    "impact": "預測性質，沒有新的營運消息。",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "tech"
+    ]
+   },
+   {
+    "t": "AMZN",
+    "n": "Amazon",
+    "cap": "約 2.79 兆（推估）",
+    "px": "271.84",
+    "wk": "-0.78%",
+    "news": "Yahoo新聞（12/31 22:09，標題）：Omdia 預估自研 AI 晶片崛起。內文沒有讀到。",
+    "impact": "沒有新的營運消息。",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "pol"
+    ]
+   },
+   {
+    "t": "TSM",
+    "n": "台積電",
+    "cap": "約 1.74 兆（推估）",
+    "px": "341.52",
+    "wk": "-0.31%",
+    "news": "vocus.cc（12/31 19:40，標題）：台股封關外資賣超 215 億元，台積電拖累。BigGo 財經（18:35，標題）：1 月 14 日法說會是關鍵。Yahoo股市（22:40，標題）：ADR 盤中逆勢上漲。內文沒有讀到。",
+    "impact": "沒有新的營運消息。",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "tech",
+     "mkt"
+    ]
+   },
+   {
+    "t": "SPCX",
+    "n": "SpaceX",
+    "cap": "約 2.00 兆（推估）",
+    "px": "151.00",
+    "wk": "-2.27%",
+    "news": "Singtaousa（12/31 23:00，標題）：SpaceX 被指偷用 Claude 訓練 Grok。內文沒有讀到。",
+    "impact": "沒有新的營運消息；指控真偽沒有核對。",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "tech"
+    ]
+   },
+   {
+    "t": "2222.SR",
+    "n": "沙烏地阿美",
+    "cap": "約 1.71 兆（推估）",
+    "px": "26.28",
+    "wk": "+0.15%",
+    "news": "Investing.com（12/31 18:20，標題）：下調 1 月丙烷與丁烷官方售價，結束連續五個月漲勢。LINE TODAY（06:18，標題）：葉門青年運動襲擊沙國 4 處據點，紅海油輪遭波及。內文沒有讀到。",
+    "impact": "能源設施受襲是營運風險；損失內文沒讀到。",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "2222.SR"
+    ],
+    "tags": [
+     "corp",
+     "geo",
+     "oil"
+    ]
+   },
+   {
+    "t": "TSLA",
+    "n": "Tesla",
+    "cap": "約 1.45 兆（推估）",
+    "px": "387.54",
+    "wk": "+0.86%",
+    "news": "AASTOCKS（12/31 20:55，標題）：分析師預估特斯拉銷量將結束連續兩年下滑。內文沒有讀到。",
+    "impact": "沒有新的營運消息。",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "tech"
+    ]
+   },
+   {
+    "t": "AVGO",
+    "n": "Broadcom",
+    "cap": "約 1.64 兆（推估）",
+    "px": "393.69",
+    "wk": "-1.08%",
+    "news": "MEXC（12/31 16:18，標題）：博通傳向甲骨文提供 157 億美元 AI 晶片融資。內文沒有讀到。",
+    "impact": "若屬實，博通在 AI 晶片供應鏈的角色更重；條件內文沒讀到。",
+    "win": [
+     "AVGO"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "tech"
+    ]
+   },
+   {
+    "t": "META",
+    "n": "Meta",
+    "cap": "約 1.69 兆（推估）",
+    "px": "705.19",
+    "wk": "-2.34%",
+    "news": "工商時報（12/31 22:30，標題）：Meta 的 Muse 挖走 Claude 重量級用戶。內文沒有讀到。",
+    "impact": "沒有新的營運消息。",
+    "win": [
+     "META"
+    ],
+    "lose": [
+     "ANT"
+    ],
+    "tags": [
+     "corp",
+     "pol",
+     "tech"
+    ]
+   },
+   {
+    "t": "ANT",
+    "n": "Anthropic",
+    "cap": "約 2.07 兆（StockAnalysis，12/18 收盤 155.07×133.7 億股）",
+    "px": "153.37",
+    "wk": "+2.02%",
+    "news": "TradingView（12/31 22:52，標題）：Anthropic 遭用戶集體訴訟，盤中下跌。CMoney（23:07，標題）：隱私與競爭壓力升溫。內文沒有讀到。",
+    "impact": "對 Anthropic 營運的影響內文沒讀到。",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "ANT"
+    ],
+    "tags": [
+     "tech",
+     "corp"
+    ]
+   },
+   {
+    "t": "LLY",
+    "n": "禮來",
+    "cap": "約 1.31 兆（推估）",
+    "px": "1,339.37",
+    "wk": "-0.82%",
+    "news": "CMoney（12/31 21:52，標題）：禮來為 Zepbound 自費患者提供每月 100 美元限時折抵。內文沒有讀到。",
+    "impact": "促銷活動，沒有新的營運消息。",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp"
+    ]
+   },
+   {
+    "t": "BRK.B",
+    "n": "波克夏",
+    "cap": "1.26 兆",
+    "px": "590.96",
+    "wk": "+0.01%",
+    "news": "CMoney（12/31 20:08，標題）：旗下時思糖果關閉加州 3 家門市。內文沒有讀到。",
+    "impact": "單一子公司門市調整，影響內文沒讀到。",
+    "win": [
+     "—"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp",
+     "mkt"
+    ]
+   },
+   {
+    "t": "WMT",
+    "n": "沃爾瑪",
+    "cap": "約 0.96 兆（推估）",
+    "px": "123.30",
+    "wk": "-1.05%",
+    "news": "CMoney（12/31 22:10，標題）：沃爾瑪用 AI 預測購物籃。內文沒有讀到。",
+    "impact": "沒有新的營運消息。",
+    "win": [
+     "WMT"
+    ],
+    "lose": [
+     "—"
+    ],
+    "tags": [
+     "corp"
+    ]
+   }
+  ]
+ },
+ "fx": {
+  "scenario": "none",
+  "basis": [
+   "美元指數 107.18（+0.17%），沒有急漲",
+   "10 年期殖利率 5.181% 上升、美股盤中下跌；但黃金 +1.97%、西德州 +6.43%，原物料上漲，沒有股票與原物料同跌"
+  ],
+  "twd_reasons": [],
+  "holders": {
+   "etf": "那指 100 12/30 收盤 -0.72%；盤中 -1.18%（非收盤，本站）。",
+   "usd": "美元兌台幣 33.098（+0.28%，本站，台北 00:00），台幣小幅走貶，持有美元資產換台幣的報酬略有加分。",
+   "tw": "台股加權封關日收盤 38,835.27，-0.62%（本站，台北 13:30 收盤）。"
+  },
+  "foreign": {
+   "net": "賣超 215 億元",
+   "date": "12/31",
+   "src": "vocus.cc（標題）"
+  },
+  "asof": "2026-12-31T16:04:36Z",
+  "data": {
+   "dxy": {
+    "v": 107.208,
+    "prev": 107.0,
+    "wk": 106.06,
+    "d1": 0.19,
+    "w1": 1.08,
+    "t": "2026-12-31T15:53:59Z"
+   },
+   "usdtwd": {
+    "v": 33.101,
+    "prev": 33.006,
+    "wk": 33.0537,
+    "d1": 0.29,
+    "w1": 0.14,
+    "t": "2026-12-31T16:03:57Z"
+   },
+   "us10y": {
+    "v": 5.183,
+    "prev": 5.056,
+    "wk": 5.028,
+    "d1": 0.127,
+    "w1": 0.155,
+    "t": "2026-12-31T15:48:54Z"
+   },
+   "gold": {
+    "v": 3603.2,
+    "prev": 3533.6,
+    "wk": 3646.7,
+    "d1": 1.97,
+    "w1": -1.19,
+    "t": "2026-12-31T15:04:58Z"
+   },
+   "wti": {
+    "v": 81.27,
+    "prev": 76.36,
+    "wk": 80.93,
+    "d1": 6.43,
+    "w1": 0.42,
+    "t": "2026-12-31T15:04:58Z"
+   },
+   "ndx": {
+    "v": 27202.658,
+    "prev": 27555.18,
+    "wk": 28003.51,
+    "d1": -1.28,
+    "w1": -2.86,
+    "t": "2026-12-31T16:03:59Z"
+   },
+   "spx": {
+    "v": 7259.57,
+    "prev": 7331.44,
+    "wk": 7430.93,
+    "d1": -0.98,
+    "w1": -2.31,
+    "t": "2026-12-31T16:04:00Z"
+   },
+   "sox": {
+    "v": 9356.56,
+    "prev": 9491.35,
+    "wk": 9743.25,
+    "d1": -1.42,
+    "w1": -3.97,
+    "t": "2026-12-31T16:03:58Z"
+   },
+   "twii": {
+    "v": 38835.27,
+    "prev": 39075.91,
+    "wk": null,
+    "d1": -0.62,
+    "w1": null,
+    "t": "2026-12-31T05:31:00Z"
+   },
+   "ndx_now": null,
+   "spx_now": null
+  }
+ },
+ "plain": {
+  "one": "油價一夜大漲、利息被推高，美股封關日盤中六個指數全跌。",
+  "chains": [
+   {
+    "kind": "國際政治",
+    "title": "中東衝突、油價到利息",
+    "plain": "中東要是再打起來，石油變貴，物價漲，借錢更貴。12 月 31 日台北 1 月 1 日 00:00 西德州 81.27（+6.43%，本站，非結算價），10 年期殖利率 5.181%（本站）。",
+    "steps": [
+     {
+      "t": "12 月 15 日、18 日聯準銀行官員說還會升息",
+      "tag": "報導"
+     },
+     {
+      "t": "12 月 31 日西德州前收 76.36（本站）",
+      "tag": "已查"
+     },
+     {
+      "t": "12 月 31 日 CNBC 標題：傳川普評估新攻擊伊朗、伊朗稱準備好重返戰爭",
+      "tag": "報導"
+     },
+     {
+      "t": "12 月 31 日 10 年期殖利率 5.181%，前收 5.056%（本站）",
+      "tag": "已查"
+     },
+     {
+      "t": "12 月 31 日盤中那指 100 -1.18%（本站，非收盤）",
+      "tag": "已查"
+     },
+     {
+      "t": "借錢更貴，AI 機房蓋得慢、晶片訂單變少",
+      "tag": "推演"
+     }
+    ],
+    "now": 5,
+    "stop": "伊朗報導被否認或沒有後續，油價回到前收 76.36 以下，殖利率退回 5.1% 以下",
+    "watch": "伊朗報導有沒有第二個來源；1 月 2 日開盤後的油價與殖利率"
+   },
+   {
+    "kind": "產業",
+    "title": "AI 賺不賺得到錢",
+    "plain": "做 ChatGPT 的 OpenAI 像大房客，房東借錢蓋機房，房東的生意靠房客付得起租金。12 月 30 日費半收盤 -1.49%（本站）。",
+    "steps": [
+     {
+      "t": "12 月 28 日鉅亨網標題：OpenAI 營收落後目標 42%",
+      "tag": "報導"
+     },
+     {
+      "t": "12 月 29 日費半收盤 -1.94%（本站）",
+      "tag": "已查"
+     },
+     {
+      "t": "12 月 30 日鉅亨網標題：博通傳貸甲骨文 157 億買晶片",
+      "tag": "報導"
+     },
+     {
+      "t": "12 月 30 日費半收盤 -1.49%（本站）",
+      "tag": "已查"
+     },
+     {
+      "t": "12 月 31 日盤中費半 -1.28%（本站，非收盤）",
+      "tag": "已查"
+     },
+     {
+      "t": "晶片廠訂單減少，台灣供應鏈出貨變少",
+      "tag": "推演"
+     }
+    ],
+    "now": 5,
+    "stop": "反彈延續，且沒有更多機房專案被叫停、借錢順利",
+    "watch": "美股收盤；OpenAI 融資；1 月 14 日法說會"
+   },
+   {
+    "kind": "產業",
+    "title": "輝達與出口管制",
+    "plain": "輝達是賣 AI 晶片最大的公司。對中晶片新法元旦生效，另有人說客戶自己做晶片。12 月 30 日輝達收盤 -2.46%（本站）。",
+    "steps": [
+     {
+      "t": "12 月 29 日輝達收盤 140.11（-1.23%，本站）",
+      "tag": "已查"
+     },
+     {
+      "t": "12 月 30 日風傳媒標題：對中晶片新法週五生效",
+      "tag": "報導"
+     },
+     {
+      "t": "12 月 30 日輝達收盤 136.67（-2.46%，本站）",
+      "tag": "已查"
+     },
+     {
+      "t": "12 月 31 日標題：Omdia 預估自研晶片崛起，輝達需求降",
+      "tag": "報導"
+     },
+     {
+      "t": "12 月 31 日盤中輝達 -1.10%（本站，非收盤）",
+      "tag": "已查"
+     },
+     {
+      "t": "美國出口管制更嚴，台灣出貨受影響",
+      "tag": "推演"
+     }
+    ],
+    "now": 5,
+    "stop": "新規沒有擴大到更多晶片，且大客戶訂單沒有轉向",
+    "watch": "1 月 1 日新法細節；北京的回應；輝達下一個收盤表現"
+   },
+   {
+    "kind": "國際政治",
+    "title": "銅關稅到物價",
+    "plain": "銅像是家電、電線和機房都要用的材料，進口變貴，下游也跟著變貴。12 月 31 日 CNBC 標題：川普對精煉銅加徵 15% 關稅。",
+    "steps": [
+     {
+      "t": "12 月 31 日標題：川普課銅關稅，元旦起徵 15%",
+      "tag": "報導"
+     },
+     {
+      "t": "12 月 31 日鉅亨網標題：美銅一度大漲",
+      "tag": "報導"
+     },
+     {
+      "t": "12 月 31 日 TradingView 標題：銅概念股全線大漲",
+      "tag": "報導"
+     },
+     {
+      "t": "電線、電機、資料中心的成本上升",
+      "tag": "推演"
+     },
+     {
+      "t": "物價壓力增加，升息預期更難降溫",
+      "tag": "推演"
+     }
+    ],
+    "now": 3,
+    "stop": "關稅範圍縮小或被延後，銅價回到關稅消息之前",
+    "watch": "1 月 1 日關稅細節；銅價；下游公司的反應"
+   }
+  ],
+  "dates": [
+   {
+    "d": "1 月 1 日",
+    "t": "精煉銅關稅與對中晶片新法生效；美股休市"
+   },
+   {
+    "d": "1 月 2 日",
+    "t": "美國航空古巴航班停飛期限"
+   },
+   {
+    "d": "1 月 14 日",
+    "t": "台積電法說會（BigGo 標題）"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "t": "本站即時快照（美股、台股、新聞；台北 1/1 00:01 抓）",
+   "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
+  },
+  {
+   "t": "鉅亨網標題：美股早盤伊朗戰火恐再起",
+   "u": "https://news.cnyes.com/news/id/6710673"
+  },
+  {
+   "t": "CNBC 標題：油價大漲 6%",
+   "u": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html"
+  },
+  {
+   "t": "CNBC 標題：伊朗準備重返戰爭",
+   "u": "https://www.cnbc.com/2026/12/31/trump-mulls-resuming-iran-strikes.html"
+  },
+  {
+   "t": "CNBC 標題：銅價與關稅",
+   "u": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html"
+  },
+  {
+   "t": "鉅亨網標題：課銅關稅",
+   "u": "https://news.cnyes.com/news/id/6710690"
+  },
+  {
+   "t": "鉅亨網標題：初領失業金",
+   "u": "https://news.cnyes.com/news/id/6710674"
+  },
+  {
+   "t": "鉅亨網標題：2027 四大考驗",
+   "u": "https://news.cnyes.com/news/id/6710688"
+  },
+  {
+   "t": "TradingView 標題：Anthropic 集體訴訟",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5uaENYcDZfWEpndjNCNFJCeUhwSUw2X3RHTklOTllMUXNVTzRpeHdLek5zNE1Ec2JQanVOcVlzTHFxNTdoaEljbzFIZXl4bXJmY25JWUdTd3NHTUZxRkV4Q2FVWGtpZElaYlE?oc=5"
+  },
+  {
+   "t": "CMoney 標題：Anthropic 重挫",
+   "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNnpRaTJWdzhyYVg4NUNzU3h4djl3NHVPSHIybmRRTlZJQVFRaVRuejBnb0VXRElZYXRwS0pXbi1jYnhDWDFObk04Y1lIaVpYQTBCUDQzUWZoLW9iRUNTcmRiVm9DNUNkVEdQRFB3Sk5jdXJickJFcXlZWFNpbjRxUGJiYTM3OHc4eHRrSmpR?oc=5"
+  },
+  {
+   "t": "Yahoo股市標題：Google 雲端遭駭",
+   "u": "https://news.google.com/rss/articles/CBMivAJBVV95cUxNeDhUWUxKcHRmQy1oRGkzVVBFNlRwM015LXFRSV9CdGNjVVc4dEdyanZvTzNHUUNlVlQ5SURWVjNlTFVscGs4OWg4QVVzcUZPQVBNLUZ6Y3NRakRqSTRaOEpvdVZjS0N2a29SZ0Y1Mi1NODJnWUI5MmEta1NyNDQ5QWJjYXQtUmt0OWMySXh6cEk3UHBFNmJnOEc2cFNHNWlTLXAtVks0LTBfWjhhLWhIbUgzRXJmYzRoWDA3clhwOGNHam9jNmdPZFVFbVFqMW1EUlhMZXhpYXRaUWN4dG9vU3RxUXMxbE9YV2Y2cEJYOVowNVhUbmpVWlpYYThPcUZhdENOS3VFWF81U2pubXJvYVpCVFdPRDZYS3A2ekxLMTJpZEFNWHBnUmlYdm05YjdSRXRZdzRkbHFIalpf?oc=5"
+  },
+  {
+   "t": "TradingView 標題：航空股下跌",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9IRURZNktXcFZPZE1CbW90bU1kZkpxUzJ4eDBtOTNoWE9Id2JSVlFNYVBYT0ZQSDFNdWRUZGRrWVdYeW9hcHd1R2l4REpPd3FfTzZ1a0toa25BWXFidHByZFhvUy1rMzhhOGc?oc=5"
+  },
+  {
+   "t": "TVBS 標題：台指期夜盤",
+   "u": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBTbFJBeGpxMjFiZzlfd1dmVTJvNXlnaDJoZTlUMm5PT0JsZWRwY0ptZW1hTDl0d3Y4LXJjcDZfQWdrcEYtNEZ4enBHa0sxQjA?oc=5"
+  },
+  {
+   "t": "三立新聞標題：道瓊重挫",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE53djhSNGxTV2lXaUZPeW9XMy1rWS1ZR3l4RF9GUnVEZmRiRFJaWGVaN1h0d0dmNlhHVy1Kb2Exa1NQSjVwNnBwcFA4Zw?oc=5"
+  },
+  {
+   "t": "TradingView 標題：加密貨幣概念股",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBYb1JhOUVldzJMamlrcnVxX2JxVHY4eGZpRHUtZ0wzRzRNN3FuR3p5YWdPektkUzlHYnkxSmQ1a1FUVVk0TXpVeUE5QlprZTJ3Z0dtQjVYMElvYVlUOVp1S3RnSGNtZw?oc=5"
+  },
+  {
+   "t": "CMoney 標題：ACWX",
+   "u": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQNVEwQTlBWW9uTjVfZW4zQ1lZUXZObUZSS3dYQlEzOXFXMHRTOUV2VzlFQ21nbk5LMkQxSFpuYldiUWo4bmxUVHZ6UGdVUGh3d0t4UXIwZkUycmt5SFpEYnBHZVNfYk5zbE1CVEEybnNOM3JFZzhqUVdxbXVhUTBfSjd6bC1HMmxDX1N0Y05GTnI?oc=5"
+  },
+  {
+   "t": "Yahoo股市標題：木頭姐減持輝達",
+   "u": "https://news.google.com/rss/articles/CBMikANBVV95cUxQQ05PdTdaa2k1V2lGU2k0SEJKWlU0V0NpOHdPeG1QanpBLVRQWWo1SjlUa2w2S0ZIdFROYUZpZ3draEhiMV9TUXNRNmZFck80ekZ0OUQzc2sxeHR4N1UyNWRNLTFhdEhZb2podC1EdFVLbHpDQXcxaktmdFFERlloVGlRUUh6WWpSdUt2eXlVZFZCaGNfb2xVOVpCbWJiYXRwUnJGbFEzSC1hVlVfc19oMll0ek5qSXNPUUY1UXpnSDBycllRV285WUl3OEhPbTZLRjBINTluUTd2MkNkZGIxLTNXQWZVdnU3eDB2QURQZVdHaVpVUFNRWTNkaldIMXVnLVZDalY1TkN1UTBnaEJuRTJGNWhhRElyOU5ySjBhanFBbzRwbHZYUElpRmRFdHhGbXQ1a1lJdzQtNVlSVjVzcGtYV0Vja0dmOEtueVJZMzJHRWNQVmF4elp3c0dsZ0o2aG5Eb2oxVC10cUhLUmYxMjRQeXB3cDlDeHlEX2k4MmxUMTdEb0NERUYtZ04tbE5z?oc=5"
+  },
+  {
+   "t": "工商時報標題：輝達投資三星電機",
+   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9YWi12ZG5ITjhHdjlIZ19COGlZMDhncWZIQ2dqZGtiR0l0QlFrOFg1aUR6VmFYbFZURzNMS2wwdE9jQ0ZjVTRQM0w1bXVnV05GWVVVbS1tUVpGSEl4Q0VR?oc=5"
+  },
+  {
+   "t": "vocus.cc 標題：台股封關外資賣超",
+   "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1TbmlERGxFWTNGMkVkTnVoVWw5Mk50Z2hvV2RVMi00Y0otb3pLREpWWXVrZ0ViLWk1U3pYRjNJalBVM3oxejJENFpWREdsQzhhbmNwLXBkajRUSjZ1MXfSAWNBVV95cUxOeXVib0s5RV9CN2RWZF9lMy1KZkZxUUVCdkZoMklEMDNGVDMtVUpUZGQ0dkhHcVZxMXhweFR1M3pob1N0Zng0QzlYWHpoWjNqT3h0QmN5NVcyUi1GN1dhV0U5ekU?oc=5"
+  },
+  {
+   "t": "BigGo 財經標題：台積電法說會",
+   "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0wLVkxUDFSQUhpUTN3bmJ2endCemNCT2txYVY1bmpaYWxiSTZDcjgyZUxJRlk4cXNyMFRNQTBpaVFieU15Z2dTdmVaOENSMm1YY0lkbGFCeHdaWWNfd0dMNDhMVXR0djZlSUUtZUNNRGw0dll3VEg4cGRB?oc=5"
+  },
+  {
+   "t": "Singtaousa 標題：SpaceX 與 Claude",
+   "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZkhUeDBfS2k4cHFDejZMUGtWcnhROFZXRzEtZ3dfaDNRaHNReC1YTlpYdmE3a0hfQTNoMHlFeW4yY0RuUGVHdDlWUFpDS1U1V0pUTnVPUHBIdFhPdUlqams1dFdFMWM2Ym5fTmFPcUZpRXlhUUQ3UjU2TE00c1NUT0t1WWVldWlVVi1ncVBFQ0pGR3A2YzVj?oc=5"
+  },
+  {
+   "t": "CMoney 標題：債市提前收盤",
+   "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOVWlncm95Qm0yN05jRWx0RUxQMDI0RzFKZ09jVnNUYV82eFAwVHVQM285S0FkOVJWd3ZtSkRfTHhEdzl1Zm1xX0YxQ3BOX2Zyc09vNzJEaE45QTJiOHZSOXhpc09obE9uUzFtVFZEU1N3Y204SVV2T2Z4T2FYMlAzdHZ4eU53TEhzNy1JMXh3?oc=5"
+  },
+  {
+   "t": "CNBC 標題：中國演練台海",
+   "u": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html"
+  },
+  {
+   "t": "鉅亨網標題：Fed 會議紀錄曝鷹訊",
+   "u": "https://news.cnyes.com/news/id/6709348"
+  },
+  {
+   "t": "鉅亨網標題：兩官員曾考慮升 2 碼",
+   "u": "https://news.cnyes.com/news/id/6709690"
+  },
+  {
+   "t": "民視新聞網標題：油價飆升與 AI 疑慮",
+   "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4tTlNWUERKdThsdUtaX1FMbXFTUEJuLUpZZXdGd3paRFAxdFBhamtGa2dYZERlREhIQjZ3UVRFM2N1MmJuUlFEVG9ONzVHemFZdEVZeE9idWNEN1pVSnM2RA?oc=5"
+  },
+  {
+   "t": "Yahoo新聞標題：自研 AI 晶片",
+   "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNU013SFFrTmRQTkVQN1FDNHZYMEp1NVNIZkZkeFdLT2c5TG1HVW84cVdlRmRmUXhHbXVwaHI2TVV6Smh4R0dkdE5lSlhWUEFiaXdBMkdBWnhnYllCeWRmNEpKcEpxcmF6cExaWjVFZndIZ3JfYlNjYWVxWGp1LUdEeWs0dFY0WlVjZUtwd0dqQUU4UDBpUFVNRkRqN29OcndwSEpxOTR3V25IV0RtT04wQVIwcw?oc=5"
+  },
+  {
+   "t": "BigGo 財經標題：微軟 AI 預測",
+   "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTE0yRVc1X0lLc3o5a1dFa1YzR05VMXpwT1BmSEd4aDQtUkN1SXFkbnBjZ0RKSy1hc0RBY0owWlQ1c0k3WDZEdk5zYkI5MW5LdkZIcHlWeHFLa1NueExwRHZuM1o1elhWb245U0VsdVYtaGFCQTRiSjJ4WGlR?oc=5"
+  },
+  {
+   "t": "MEXC 標題：博通融資甲骨文",
+   "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZTF6ckxJNF9YZl9UUktkaEEwZFNUSE5PbnFiWkFWN0NoOEJiNVpJQmgyWG9yMDdLTm1tb2ZLbXQ3YURkdnE1QUJzbFhXOUpCTW1oamlhcHVOWWp4bFprRGMyUDBRNnNDQzlEOUxEYmsyYXdNbFhlcmtxYkI4Z3hwUThHQ0lBUkxEZlVuLXowRmVSZDdHVUpuTi1lbldBLTVUeVE?oc=5"
+  }
+ ]
+}
