@@ -113,10 +113,13 @@
         var cnt=EN?(n.toLocaleString('en-US')+' subscriber'+(n===1?'':'s')):('目前 '+n.toLocaleString('zh-TW')+' 人訂閱');
         return '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 0;border-bottom:1px solid var(--line);"><span style="color:var(--ink);">'+m.code+' <span style="color:var(--ink-2);font-size:13.5px;">'+(EN?TEN[m.tier]:m.tier)+'</span></span><span style="font-weight:600;color:var(--ink);white-space:nowrap;">'+cnt+'</span></div>';
       }).join('');
-      el.innerHTML='<h3 style="margin:0 0 8px;font-size:16px;color:var(--ink);">'+(EN?'Current subscribers':'目前訂閱人數')+'</h3>'+rows;
+      el.innerHTML='<h3 style="margin:0 0 8px;font-size:16px;color:var(--ink);">'+(EN?'Current subscribers':'目前訂閱人數')+'</h3><div style="clear:both;">'+rows+'</div>';
     }
     render(null);
-    fetch('data/site.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){render(j&&j.subs);}).catch(function(){});
+    fetch('data/site.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.subs&&!fresh)render(j.subs);}).catch(function(){});
+    // 後台剛存完、網站還在部署（約 1～2 分鐘）時：直接讀 GitHub 上 main 的最新那份，重新整理就看得到
+    var fresh=false;
+    fetch('https://api.github.com/repos/WUYANLIN8866/BNASDAQ/contents/data/site.json?ref=main&t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.subs){fresh=true;render(j.subs);}}).catch(function(){});
   })();
   // 動態走勢（2026-11-21 站主：所有功能都要）：從最低的資產級距依序播到最高（每格約 1.3 秒），看月費怎麼隨資產變化；播完回到原本選的金額
   if(window.BN&&BN.play){var keep=null,tool=document.querySelector('.plan-tool');
