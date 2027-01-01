@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2027-01-02",
  "session": "2026-12-31",
- "generated": "2027-01-01T16:02:17Z",
+ "generated": "2027-01-01T19:02:05Z",
  "indices": [
   {
    "key": "NDX",
@@ -63,8 +63,8 @@
  "summary": [
   "①US market status: Closed Jan 1; Saturday Jan 2; next trading day is Monday Jan 4. Last close 12/31: SOX -1.60%, Nasdaq-100 -1.06%, Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90%, Dow -0.88%; only SOX and Nasdaq-100 moved more than ±1%. VIX 17.69÷16.82−1＝+5.17%.",
   "②Index table: Index and weekly tables keep the 12/31 close (this site, read Taipei 1/2 00:01; no new values while closed). Week to date (vs 12/24 close): SOX -4.14%, Nasdaq-100 -2.64%, S&P 500 -2.22%. 10-year yield 5.200%, previous close 5.056%; WTI 80.64÷76.36−1＝+5.61%, gold 3,588.9÷3,533.6−1＝+1.56% (futures, not settlement); Bitcoin 49,175.79÷49,938.203−1＝-1.53% (quote at Taipei 1/1 23:05).",
-  "③New items: All below are headline only, body unread. CNBC (1/1 22:21, headline): Anthropic to audit data practices and vendor ties. CNBC (22:12, headline): Gold had a terrible 2026; what the Street expects in 2027. CNBC (19:00, headline): New York's RAISE Act took effect Jan 1, regulating AI companies such as OpenAI, Anthropic, Google and Meta. Anue (1/1 20:05, headline): US-Iran conflict, AI cyberattacks and US-China tech rivalry named the three big risks for US stocks in 2027. Anue (19:50, headline): China MERS outbreak, 3 confirmed and 1 death; WHO investigating human-to-human spread. RTHK (19:44, headline): US stocks move to 23-hour trading; brokers see no large fund outflow from Hong Kong stocks.",
-  "④TAIEX and Asia: TAIEX and most Asian markets closed Jan 1; Saturday Jan 2, no new close. CMoney (1/1 16:40, headline): AI security incident hit SOX, Taiwan index futures night session fell. No new foreign investor flows or Japan, Korea, Hong Kong, China data found this round, not used.",
+  "③New items: all headline only, body unread. CMoney (1/2 01:52, headline): Nvidia appears at CES and Tesla reports deliveries; AI and jobs are the focus of the first week of the year. Yahoo Finance Taiwan (1/2 01:34, headline): Foreign media expect European stocks to outperform Wall Street in 2027, with AI investment growth possibly slowing. CNBC (1/2 01:29, headline): US intelligence says Cuba and Nicaragua depend on China for drone systems. CNBC (1/1 22:21, headline): Anthropic will audit its data practices and vendor ties. CNBC (1/1 22:12, headline): Gold had a poor 2026; Wall Street weighs in on 2027.",
+  "④TAIEX and Asia: TAIEX and most Asian markets were closed on January 1; January 2 is a Saturday, so there are no new closes. Economic Daily News (1/2 00:54, headline): Extended US trading hours may boost tokenized-asset business. No new foreign-investor flow or Japan, Korea, Hong Kong or China data was found this round, so none is used.",
   "⑤What to watch today: Saturday; US and Taiwan stock markets closed, crypto trades as usual. The Iran strike report still has only one source, CNBC; watch for a second source. The deadline for American Airlines' Cuba flight suspension is today. US stocks resume Jan 4; the first week of the year has the nonfarm payrolls data, and the market is watching rate hike expectations."
  ],
  "week_path": {
@@ -499,14 +499,26 @@
   {
    "cat": "New this round (all headline only, body unread)",
    "items": [
+    "CMoney (1/2 01:52, headline): Nvidia appears at the CES show and Tesla reports deliveries; the first week of the year focuses on AI and jobs.",
+    "Yahoo Finance Taiwan (1/2 01:34, headline): Foreign media expect European stocks to outperform Wall Street in 2027, with AI investment growth possibly slowing.",
+    "CNBC (1/2 01:29, headline): US intelligence says Cuba and Nicaragua depend on China for drone systems.",
     "CNBC (1/1 22:21, headline): Anthropic to audit data practices and vendor ties after privacy incidents.",
     "CNBC (1/1 22:12, headline): Gold had a terrible 2026; what the Street expects in 2027.",
-    "CNBC (1/1 19:00, headline): New York's RAISE Act took effect Jan 1, regulating AI companies such as OpenAI, Anthropic, Google and Meta.",
-    "Anue (1/1 20:10, headline): Nvidia-backed Starcloud space data center approved by the FCC, up to 88,000 compute satellites.",
-    "Anue (1/1 20:05, headline): US-Iran conflict, AI cyberattacks and US-China tech rivalry are the three big risks for US stocks in 2027.",
-    "RTHK (1/1 19:44, headline): US stocks move to 23-hour trading; brokers see no large fund outflow from Hong Kong stocks. Anue (19:50, headline): China MERS outbreak, 3 confirmed and 1 death."
+    "Economic Daily News (1/2 00:54, headline): Extended US trading hours may boost tokenized-asset business."
    ],
    "tags": [
+    [
+     "tech",
+     "mkt"
+    ],
+    [
+     "mkt",
+     "intl"
+    ],
+    [
+     "geo",
+     "tech"
+    ],
     [
      "tech",
      "corp"
@@ -514,6 +526,20 @@
     [
      "mkt"
     ],
+    [
+     "mkt",
+     "crypto"
+    ]
+   ]
+  },
+  {
+   "cat": "Evening items on January 1 (previous round, still developing)",
+   "items": [
+    "CNBC (1/1 19:00, headline): New York's RAISE Act took effect Jan 1, regulating AI companies such as OpenAI, Anthropic, Google and Meta.",
+    "Anue (1/1 20:10, headline): Nvidia-backed Starcloud's space data center wins FCC approval.",
+    "Anue (1/1 20:05, headline): US-Iran conflict, AI cyberattacks and US-China tech rivalry are the three big risks for US stocks in 2027."
+   ],
+   "tags": [
     [
      "pol",
      "tech"
@@ -525,10 +551,6 @@
     [
      "geo",
      "mkt"
-    ],
-    [
-     "mkt",
-     "intl"
     ]
    ]
   },
@@ -930,7 +952,7 @@
    "date": "12/31",
    "src": "vocus.cc (headline)"
   },
-  "asof": "2027-01-01T16:02:17Z",
+  "asof": "2027-01-01T19:02:05Z",
   "data": {
    "dxy": {
     "v": 107.447,
