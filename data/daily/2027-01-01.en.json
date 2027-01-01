@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2027-01-01",
  "session": "2026-12-31",
- "generated": "2027-01-01T04:02:17Z",
+ "generated": "2027-01-01T07:02:08Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": -1.06,
    "prev_week": 28003.51,
    "wk": -2.64,
-   "note": "12/31 close (this site's quote board, read 1/1 12:01 Taipei): 27,264.36÷27,555.18−1＝-1.06%; this week 27,264.36÷28,003.51−1＝-2.64% (last week's final close 12/24)."
+   "note": "12/31 close (this site's quote board, read Taipei 1/1 15:01): 27,264.36÷27,555.18−1＝-1.06%; week 27,264.36÷28,003.51−1＝-2.64% (last close of prior week: 12/24)."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -1.6,
    "prev_week": 9743.25,
    "wk": -4.14,
-   "note": "12/31 close (this site's quote board, read 1/1 12:01 Taipei): 9,339.92÷9,491.35−1＝-1.60%; this week 9,339.92÷9,743.25−1＝-4.14% (last week's final close 12/24)."
+   "note": "12/31 close (this site's quote board, read Taipei 1/1 15:01): 9,339.92÷9,491.35−1＝-1.60%; week 9,339.92÷9,743.25−1＝-4.14% (last close of prior week: 12/24)."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": -0.9,
    "prev_week": 7430.93,
    "wk": -2.22,
-   "note": "12/31 close (this site's quote board, read 1/1 12:01 Taipei): 7,265.61÷7,331.44−1＝-0.90%; this week 7,265.61÷7,430.93−1＝-2.22% (last week's final close 12/24)."
+   "note": "12/31 close (this site's quote board, read Taipei 1/1 15:01): 7,265.61÷7,331.44−1＝-0.90%; week 7,265.61÷7,430.93−1＝-2.22% (last close of prior week: 12/24)."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": -0.88,
    "prev_week": 50539.15,
    "wk": -2.02,
-   "note": "12/31 close (this site's quote board, read 1/1 12:01 Taipei): 49,520.78÷49,962.51−1＝-0.88%; this week 49,520.78÷50,539.15−1＝-2.02% (last week's final close 12/24)."
+   "note": "12/31 close (this site's quote board, read Taipei 1/1 15:01): 49,520.78÷49,962.51−1＝-0.88%; week 49,520.78÷50,539.15−1＝-2.02% (last close of prior week: 12/24)."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": -0.9,
    "prev_week": 2701.4,
    "wk": -2.96,
-   "note": "12/31 close (this site's quote board, read 1/1 12:01 Taipei): 2,621.44÷2,645.18−1＝-0.90%; this week 2,621.44÷2,701.40−1＝-2.96% (last week's final close 12/24)."
+   "note": "12/31 close (this site's quote board, read Taipei 1/1 15:01): 2,621.44÷2,645.18−1＝-0.90%; week 2,621.44÷2,701.40−1＝-2.96% (last close of prior week: 12/24)."
   },
   {
    "key": "IXIC",
@@ -56,15 +56,15 @@
    "chg": -0.96,
    "prev_week": 25187.15,
    "wk": -2.76,
-   "note": "12/31 close (this site's quote board, read 1/1 12:01 Taipei): 24,493.17÷24,729.82−1＝-0.96%; this week 24,493.17÷25,187.15−1＝-2.76% (last week's final close 12/24)."
+   "note": "12/31 close (this site's quote board, read Taipei 1/1 15:01): 24,493.17÷24,729.82−1＝-0.96%; week 24,493.17÷25,187.15−1＝-2.76% (last close of prior week: 12/24)."
   }
  ],
- "headline": "下午版：All six US indexes fell on the 12/31 year-end session: PHLX Semiconductor -1.60%, Nasdaq-100 -1.06%; US and most Asian markets are closed on January 1; WTI +5.61%, 10-year yield 5.200%",
+ "headline": "下午版：Afternoon edition: All six US indexes fell on the 12/31 year-end session, PHLX Semiconductor -1.60% and Nasdaq-100 -1.06%; US and most Asian markets are closed on January 1 so there is no new close, WTI +5.61%, 10-year yield 5.200%",
  "summary": [
   "①US market status: 12/31 was the last trading day of 2026. Markets are closed on January 1, and the next trading day is January 4 (Monday). All six indexes closed lower: PHLX Semiconductor -1.60%, Nasdaq-100 -1.06%, Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90%, Dow -0.88% (441.73 points); only PHLX Semiconductor and Nasdaq-100 moved beyond ±1%. VIX 17.69÷16.82−1＝+5.17%. After-hours ETF trades (this site, around 09:00 Taipei on 1/1, after-hours, not a close): QQQ 661.97÷669.63−1＝-1.14%, SPY 722.47÷729.61−1＝-0.98%. TSMC ADR 339.09÷341.38−1＝-0.67%, Anthropic 144.70÷153.37−1＝-5.65%.",
-  "②Index table: the index and weekly tables use the 12/31 close; there is no new close during the holiday. Week to date (vs the 12/24 close): PHLX Semiconductor -4.14%, Nasdaq-100 -2.64%, S&P 500 -2.22%. Dollar index 107.447÷107.0−1＝+0.42%, USD/TWD 33.114÷33.006−1＝+0.33%. 10-year yield 5.200%, previous close 5.056%, +0.144 percentage points. WTI 80.64÷76.36−1＝+5.61%, Brent 90.26÷87.03−1＝+3.71%, gold 3,588.9÷3,533.6−1＝+1.56% (all futures, not settlement prices), Bitcoin 49,175.79÷49,938.203−1＝-1.53% (this site, quote at 09:05 Taipei on 1/1).",
-  "③New items: all headline only, body unread. Goldman Sachs expects the Fed to hike one more notch in January (Yahoo Finance, 1/1 10:48, headline). Citi sees three cuts starting in June and Goldman sees cuts starting in November (Anue, 10:30, headline). Traders expect three Fed hikes before June (Anue, 10:00, headline). A look back at the ten events that shook global markets in 2026 (Anue, 11:11, headline). Next week's US earnings are relayed by industrial and packaged-food companies (Yahoo Finance, 10:25, headline).",
-  "④TAIEX and Asia: Taiwan and most Asian markets are closed on January 1, so there are no new closes. The report that Taiwan index futures fell sharply in the New Year's Eve night session comes from headlines (vocus.cc, 1/1 11:03; Storm Media, 09:34, headline); body unread. No verifiable data was found for Japan, Korea, Hong Kong or China this round, so none is used.",
+  "②Index table: The index and weekly tables show the 12/31 close; there is no new close during the holiday (this site, read Taipei 1/1 15:01). Week to date (vs 12/24 close): PHLX Semiconductor -4.14%, Nasdaq-100 -2.64%, S&P 500 -2.22%. US dollar index 107.447÷107.0−1＝+0.42%, USD/TWD 33.114÷33.006−1＝+0.33%. 10-year yield 5.200%, previous close 5.056%, +0.144 percentage points. WTI 80.64÷76.36−1＝+5.61%, Brent 90.26÷87.03−1＝+3.71%, gold 3,588.9÷3,533.6−1＝+1.56% (all futures, not settlement prices), Bitcoin 49,175.79÷49,938.203−1＝-1.53% (this site, quoted Taipei 1/1 09:05).",
+  "③New items: All new items this round are headline only, body unread. An Anthropic engineering lead publicly apologized over privacy disputes, with a hidden scanning program accused of violating user privacy (Anue, 1/1 13:10, headline). Nvidia had its worst year since 2022, Wall Street expects a rebound in 2027 (Anue, 12:25, headline). In the 2026 US stock scorecard only 3 of the Magnificent Seven beat the market (China Times, 12:25, headline). Energy stocks led for the year as the AI trade cooled and value stocks rebounded (Anue, 12:00, headline). Barron's names Bitcoin, gold, long bonds and natural gas as 2027 comeback candidates (Anue, 12:51, headline). New FINRA rules take effect in 2027, with 3 key points on US market regulation (Yahoo News, 13:12, headline).",
+  "④TAIEX and Asia: Taiwan and most Asian markets are closed on January 1, with no new close. No verifiable data was found this round for Japan, Korea, Hong Kong or China, so none is used. Foreign investors' net trading in Taiwan stocks on the year-end session is known only from a headline (vocus.cc), body unread.",
   "⑤What to watch today: US markets are closed on January 1, the bond market closed early, and crypto trades as usual. The Iran strike report has only one source (CNBC); watch for a second source to confirm it. The refined copper tariff and the new law on chips to China take effect today. January 2 is the deadline for the American Airlines Cuba flight suspension. US markets reopen on January 4, and the first week of the new year has the nonfarm payrolls data, with markets focused on rate-hike expectations."
  ],
  "week_path": {
@@ -498,6 +498,32 @@
  "events": [
   {
    "cat": "New this round (all headline only, body unread)",
+   "items": [
+    "Anue (1/1 13:10, headline): An Anthropic engineering lead publicly apologized as privacy disputes multiplied, and a hidden scanning program was accused of violating user privacy.",
+    "Anue (1/1 12:25, headline): Nvidia had its worst year since 2022, and Wall Street expects a strong rebound in 2027. China Times (12:25, headline): Micron rose and Nvidia fell for the full year, and only 3 of the Magnificent Seven beat the market.",
+    "Anue (1/1 12:00, headline): The 2026 US stock winners and losers were reshuffled, with energy leading, the AI trade cooling and value stocks rebounding. Anue (12:51, headline): Barron's names Bitcoin, gold, long bonds and natural gas as 2027 comeback candidates.",
+    "Yahoo News (1/1 13:12, headline): New FINRA rules take effect in 2027, with 3 key points on US market regulation."
+   ],
+   "tags": [
+    [
+     "tech",
+     "corp"
+    ],
+    [
+     "tech",
+     "corp"
+    ],
+    [
+     "mkt",
+     "crypto"
+    ],
+    [
+     "mkt"
+    ]
+   ]
+  },
+  {
+   "cat": "January 1 morning news (previous round, still developing)",
    "items": [
     "Yahoo Finance (1/1 10:48, headline): Goldman Sachs expects the Fed to hike one more notch in January; high rates may hit first-half US valuations. Anue (10:00, headline): traders expect three Fed hikes before June, raising inflation risk.",
     "Anue (1/1 10:30, headline): a Fed hike followed by cuts may be the biggest surprise of 2027; Citi sees three cuts starting in June, Goldman sees cuts starting in November.",
@@ -1012,7 +1038,7 @@
    "date": "12/31",
    "src": "vocus.cc (headline)"
   },
-  "asof": "2027-01-01T04:02:17Z",
+  "asof": "2027-01-01T07:02:08Z",
   "data": {
    "dxy": {
     "v": 107.447,
@@ -1393,6 +1419,18 @@
   {
    "t": "Anue headline: ten events that shook global markets in 2026",
    "u": "https://news.cnyes.com/news/id/6710905"
+  },
+  {
+   "t": "Anue headline: Anthropic engineering lead publicly apologizes",
+   "u": "https://news.cnyes.com/news/id/6711115"
+  },
+  {
+   "t": "Anue headline: Nvidia's worst year since 2022",
+   "u": "https://news.cnyes.com/news/id/6710928"
+  },
+  {
+   "t": "Anue headline: Barron's 2027 comeback candidates",
+   "u": "https://news.cnyes.com/news/id/6710942"
   }
  ],
  "lang": "en"
