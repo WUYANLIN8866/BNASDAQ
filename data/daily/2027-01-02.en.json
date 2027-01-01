@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2027-01-02",
  "session": "2026-12-31",
- "generated": "2027-01-01T19:02:05Z",
+ "generated": "2027-01-01T22:02:01Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": -1.06,
    "prev_week": 28003.51,
    "wk": -2.64,
-   "note": "12/31 close (this site's quote board, read Taipei 1/2 00:01; market closed, no new close): 27,264.36÷27,555.18−1＝-1.06%; this week 27,264.36÷28,003.51−1＝-2.64% (last week's final close 12/24)."
+   "note": "12/31 close (this site's quote board, read 1/2 06:01 Taipei time; market closed, no new close): 27,264.36÷27,555.18−1＝-1.06%; week 27,264.36÷28,003.51−1＝-2.64% (last close of the prior week 12/24)."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -1.6,
    "prev_week": 9743.25,
    "wk": -4.14,
-   "note": "12/31 close (this site's quote board, read Taipei 1/2 00:01; market closed, no new close): 9,339.92÷9,491.35−1＝-1.60%; this week 9,339.92÷9,743.25−1＝-4.14% (last week's final close 12/24)."
+   "note": "12/31 close (this site's quote board, read 1/2 06:01 Taipei time; market closed, no new close): 9,339.92÷9,491.35−1＝-1.60%; week 9,339.92÷9,743.25−1＝-4.14% (last close of the prior week 12/24)."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": -0.9,
    "prev_week": 7430.93,
    "wk": -2.22,
-   "note": "12/31 close (this site's quote board, read Taipei 1/2 00:01; market closed, no new close): 7,265.61÷7,331.44−1＝-0.90%; this week 7,265.61÷7,430.93−1＝-2.22% (last week's final close 12/24)."
+   "note": "12/31 close (this site's quote board, read 1/2 06:01 Taipei time; market closed, no new close): 7,265.61÷7,331.44−1＝-0.90%; week 7,265.61÷7,430.93−1＝-2.22% (last close of the prior week 12/24)."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": -0.88,
    "prev_week": 50539.15,
    "wk": -2.02,
-   "note": "12/31 close (this site's quote board, read Taipei 1/2 00:01; market closed, no new close): 49,520.78÷49,962.51−1＝-0.88%; this week 49,520.78÷50,539.15−1＝-2.02% (last week's final close 12/24)."
+   "note": "12/31 close (this site's quote board, read 1/2 06:01 Taipei time; market closed, no new close): 49,520.78÷49,962.51−1＝-0.88%; week 49,520.78÷50,539.15−1＝-2.02% (last close of the prior week 12/24)."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": -0.9,
    "prev_week": 2701.4,
    "wk": -2.96,
-   "note": "12/31 close (this site's quote board, read Taipei 1/2 00:01; market closed, no new close): 2,621.44÷2,645.18−1＝-0.90%; this week 2,621.44÷2,701.40−1＝-2.96% (last week's final close 12/24)."
+   "note": "12/31 close (this site's quote board, read 1/2 06:01 Taipei time; market closed, no new close): 2,621.44÷2,645.18−1＝-0.90%; week 2,621.44÷2,701.40−1＝-2.96% (last close of the prior week 12/24)."
   },
   {
    "key": "IXIC",
@@ -56,15 +56,15 @@
    "chg": -0.96,
    "prev_week": 25187.15,
    "wk": -2.76,
-   "note": "12/31 close (this site's quote board, read Taipei 1/2 00:01; market closed, no new close): 24,493.17÷24,729.82−1＝-0.96%; this week 24,493.17÷25,187.15−1＝-2.76% (last week's final close 12/24)."
+   "note": "12/31 close (this site's quote board, read 1/2 06:01 Taipei time; market closed, no new close): 24,493.17÷24,729.82−1＝-0.96%; week 24,493.17÷25,187.15−1＝-2.76% (last close of the prior week 12/24)."
   }
  ],
  "headline": "早上版：US and most Asian markets closed for the weekend and New Year; last close 12/31: SOX -1.60%, Nasdaq-100 -1.06%; all new items are headline only",
  "summary": [
   "①US market status: Closed Jan 1; Saturday Jan 2; next trading day is Monday Jan 4. Last close 12/31: SOX -1.60%, Nasdaq-100 -1.06%, Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90%, Dow -0.88%; only SOX and Nasdaq-100 moved more than ±1%. VIX 17.69÷16.82−1＝+5.17%.",
   "②Index table: Index and weekly tables keep the 12/31 close (this site, read Taipei 1/2 00:01; no new values while closed). Week to date (vs 12/24 close): SOX -4.14%, Nasdaq-100 -2.64%, S&P 500 -2.22%. 10-year yield 5.200%, previous close 5.056%; WTI 80.64÷76.36−1＝+5.61%, gold 3,588.9÷3,533.6−1＝+1.56% (futures, not settlement); Bitcoin 49,175.79÷49,938.203−1＝-1.53% (quote at Taipei 1/1 23:05).",
-  "③New items: all headline only, body unread. CMoney (1/2 01:52, headline): Nvidia appears at CES and Tesla reports deliveries; AI and jobs are the focus of the first week of the year. Yahoo Finance Taiwan (1/2 01:34, headline): Foreign media expect European stocks to outperform Wall Street in 2027, with AI investment growth possibly slowing. CNBC (1/2 01:29, headline): US intelligence says Cuba and Nicaragua depend on China for drone systems. CNBC (1/1 22:21, headline): Anthropic will audit its data practices and vendor ties. CNBC (1/1 22:12, headline): Gold had a poor 2026; Wall Street weighs in on 2027.",
-  "④TAIEX and Asia: TAIEX and most Asian markets were closed on January 1; January 2 is a Saturday, so there are no new closes. Economic Daily News (1/2 00:54, headline): Extended US trading hours may boost tokenized-asset business. No new foreign-investor flow or Japan, Korea, Hong Kong or China data was found this round, so none is used.",
+  "③New items: headlines only, body unread. UDN (1/2 03:45, headline): Wall Street flags six risks for US stocks this year, including AI financing, cybersecurity problems and a possible Chinese blockade of Taiwan. NTDTV (1/2 03:46, headline): US stocks lagged European stocks in 2026, with the AI boom and geopolitical risk in focus. HKEJ (1/2 03:34, headline): since US 23-hour trading began, no large fund shift away from Hong Kong stocks has been seen. Economic Daily News (1/2 03:22, headline): analysts bet Nvidia turns around this year, but two concerns remain. CNBC (1/1 22:21, headline): Anthropic will audit its data handling and vendor relationships.",
+  "④TAIEX and Asia: Taiwan and most Asian markets were closed on January 1; January 2 is a Saturday, so there is no new close. No new foreign-investor net buy/sell data or Japan, Korea, Hong Kong or China data was found, so none is used.",
   "⑤What to watch today: Saturday; US and Taiwan stock markets closed, crypto trades as usual. The Iran strike report still has only one source, CNBC; watch for a second source. The deadline for American Airlines' Cuba flight suspension is today. US stocks resume Jan 4; the first week of the year has the nonfarm payrolls data, and the market is watching rate hike expectations."
  ],
  "week_path": {
@@ -952,7 +952,7 @@
    "date": "12/31",
    "src": "vocus.cc (headline)"
   },
-  "asof": "2027-01-01T19:02:05Z",
+  "asof": "2027-01-01T22:02:01Z",
   "data": {
    "dxy": {
     "v": 107.447,
