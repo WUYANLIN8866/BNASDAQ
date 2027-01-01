@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2027-01-01",
  "session": "2026-12-31",
- "generated": "2027-01-01T07:02:08Z",
+ "generated": "2027-01-01T10:02:14Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": -1.06,
    "prev_week": 28003.51,
    "wk": -2.64,
-   "note": "12/31 close (this site's quote board, read Taipei 1/1 15:01): 27,264.36÷27,555.18−1＝-1.06%; week 27,264.36÷28,003.51−1＝-2.64% (last close of prior week: 12/24)."
+   "note": "12/31 close (this site's quote board, read 1/1 18:01 Taipei; market closed, no new close): 27,264.36÷27,555.18−1＝-1.06%; this week 27,264.36÷28,003.51−1＝-2.64% (last week's final close 12/24)."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -1.6,
    "prev_week": 9743.25,
    "wk": -4.14,
-   "note": "12/31 close (this site's quote board, read Taipei 1/1 15:01): 9,339.92÷9,491.35−1＝-1.60%; week 9,339.92÷9,743.25−1＝-4.14% (last close of prior week: 12/24)."
+   "note": "12/31 close (this site's quote board, read 1/1 18:01 Taipei; market closed, no new close): 9,339.92÷9,491.35−1＝-1.60%; this week 9,339.92÷9,743.25−1＝-4.14% (last week's final close 12/24)."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": -0.9,
    "prev_week": 7430.93,
    "wk": -2.22,
-   "note": "12/31 close (this site's quote board, read Taipei 1/1 15:01): 7,265.61÷7,331.44−1＝-0.90%; week 7,265.61÷7,430.93−1＝-2.22% (last close of prior week: 12/24)."
+   "note": "12/31 close (this site's quote board, read 1/1 18:01 Taipei; market closed, no new close): 7,265.61÷7,331.44−1＝-0.90%; this week 7,265.61÷7,430.93−1＝-2.22% (last week's final close 12/24)."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": -0.88,
    "prev_week": 50539.15,
    "wk": -2.02,
-   "note": "12/31 close (this site's quote board, read Taipei 1/1 15:01): 49,520.78÷49,962.51−1＝-0.88%; week 49,520.78÷50,539.15−1＝-2.02% (last close of prior week: 12/24)."
+   "note": "12/31 close (this site's quote board, read 1/1 18:01 Taipei; market closed, no new close): 49,520.78÷49,962.51−1＝-0.88%; this week 49,520.78÷50,539.15−1＝-2.02% (last week's final close 12/24)."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": -0.9,
    "prev_week": 2701.4,
    "wk": -2.96,
-   "note": "12/31 close (this site's quote board, read Taipei 1/1 15:01): 2,621.44÷2,645.18−1＝-0.90%; week 2,621.44÷2,701.40−1＝-2.96% (last close of prior week: 12/24)."
+   "note": "12/31 close (this site's quote board, read 1/1 18:01 Taipei; market closed, no new close): 2,621.44÷2,645.18−1＝-0.90%; this week 2,621.44÷2,701.40−1＝-2.96% (last week's final close 12/24)."
   },
   {
    "key": "IXIC",
@@ -56,16 +56,16 @@
    "chg": -0.96,
    "prev_week": 25187.15,
    "wk": -2.76,
-   "note": "12/31 close (this site's quote board, read Taipei 1/1 15:01): 24,493.17÷24,729.82−1＝-0.96%; week 24,493.17÷25,187.15−1＝-2.76% (last close of prior week: 12/24)."
+   "note": "12/31 close (this site's quote board, read 1/1 18:01 Taipei; market closed, no new close): 24,493.17÷24,729.82−1＝-0.96%; this week 24,493.17÷25,187.15−1＝-2.76% (last week's final close 12/24)."
   }
  ],
- "headline": "下午版：Afternoon edition: All six US indexes fell on the 12/31 year-end session, PHLX Semiconductor -1.60% and Nasdaq-100 -1.06%; US and most Asian markets are closed on January 1 so there is no new close, WTI +5.61%, 10-year yield 5.200%",
+ "headline": "晚上版：US and most Asian markets closed on January 1 with no new close; on the 12/31 year-end session SOX -1.60% and Nasdaq-100 -1.06%; US index futures reported lower in the evening (headline)",
  "summary": [
-  "①US market status: 12/31 was the last trading day of 2026. Markets are closed on January 1, and the next trading day is January 4 (Monday). All six indexes closed lower: PHLX Semiconductor -1.60%, Nasdaq-100 -1.06%, Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90%, Dow -0.88% (441.73 points); only PHLX Semiconductor and Nasdaq-100 moved beyond ±1%. VIX 17.69÷16.82−1＝+5.17%. After-hours ETF trades (this site, around 09:00 Taipei on 1/1, after-hours, not a close): QQQ 661.97÷669.63−1＝-1.14%, SPY 722.47÷729.61−1＝-0.98%. TSMC ADR 339.09÷341.38−1＝-0.67%, Anthropic 144.70÷153.37−1＝-5.65%.",
-  "②Index table: The index and weekly tables show the 12/31 close; there is no new close during the holiday (this site, read Taipei 1/1 15:01). Week to date (vs 12/24 close): PHLX Semiconductor -4.14%, Nasdaq-100 -2.64%, S&P 500 -2.22%. US dollar index 107.447÷107.0−1＝+0.42%, USD/TWD 33.114÷33.006−1＝+0.33%. 10-year yield 5.200%, previous close 5.056%, +0.144 percentage points. WTI 80.64÷76.36−1＝+5.61%, Brent 90.26÷87.03−1＝+3.71%, gold 3,588.9÷3,533.6−1＝+1.56% (all futures, not settlement prices), Bitcoin 49,175.79÷49,938.203−1＝-1.53% (this site, quoted Taipei 1/1 09:05).",
-  "③New items: All new items this round are headline only, body unread. An Anthropic engineering lead publicly apologized over privacy disputes, with a hidden scanning program accused of violating user privacy (Anue, 1/1 13:10, headline). Nvidia had its worst year since 2022, Wall Street expects a rebound in 2027 (Anue, 12:25, headline). In the 2026 US stock scorecard only 3 of the Magnificent Seven beat the market (China Times, 12:25, headline). Energy stocks led for the year as the AI trade cooled and value stocks rebounded (Anue, 12:00, headline). Barron's names Bitcoin, gold, long bonds and natural gas as 2027 comeback candidates (Anue, 12:51, headline). New FINRA rules take effect in 2027, with 3 key points on US market regulation (Yahoo News, 13:12, headline).",
-  "④TAIEX and Asia: Taiwan and most Asian markets are closed on January 1, with no new close. No verifiable data was found this round for Japan, Korea, Hong Kong or China, so none is used. Foreign investors' net trading in Taiwan stocks on the year-end session is known only from a headline (vocus.cc), body unread.",
-  "⑤What to watch today: US markets are closed on January 1, the bond market closed early, and crypto trades as usual. The Iran strike report has only one source (CNBC); watch for a second source to confirm it. The refined copper tariff and the new law on chips to China take effect today. January 2 is the deadline for the American Airlines Cuba flight suspension. US markets reopen on January 4, and the first week of the new year has the nonfarm payrolls data, with markets focused on rate-hike expectations."
+  "①US market status: Closed January 1 with no new close; the next trading day is Monday, January 4. The latest close is 12/31: PHLX Semiconductor -1.60%, Nasdaq-100 -1.06%, Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90%, Dow -0.88%; only PHLX Semiconductor and Nasdaq-100 moved beyond ±1%. VIX 17.69÷16.82−1＝+5.17%. Last ETF trades (this site, read 1/1 18:01 Taipei, holiday, not a close): QQQ 661.97÷669.63−1＝-1.14%, SPY 722.47÷729.61−1＝-0.98%.",
+  "②Index table: The index and weekly tables are still the 12/31 close; there are no new values during the holiday (this site, read 1/1 18:01 Taipei). Week to date (vs. 12/24 close): PHLX Semiconductor -4.14%, Nasdaq-100 -2.64%, S&P 500 -2.22%. Dollar index 107.447÷107.0−1＝+0.42%, USD/TWD 33.114÷33.006−1＝+0.33%. 10-year yield 5.200%, prior close 5.056%, +0.144 percentage points. WTI 80.64÷76.36−1＝+5.61%, Brent 90.26÷87.03−1＝+3.71%, gold 3,588.9÷3,533.6−1＝+1.56% (futures, not settlement prices), bitcoin 49,175.79÷49,938.203−1＝-1.53% (latest quote read 1/1 18:01 Taipei).",
+  "③New items: All items added this round are headline only, body unread. Fubon Net (16:33, headline) reports US index futures fell in the evening. CNBC (16:05, headline): experts weigh whether the Iran war ends in 2027, leaning toward a prolonged standoff. CNBC (13:01, headline): a strong El Niño may lift shipping and food prices in 2027. Anue (16:44, headline): Nvidia-backed Starcloud cleared by the FCC to operate up to 88,000 satellites. Reddit's CEO expects AI to create more jobs (Anue, 16:44, headline). The Anthropic apology story continues (Anue Hao, 16:36, headline).",
+  "④TAIEX and Asia: Taiwan and most Asian markets were closed January 1 with no new close. TVBS News (15:36, headline) says Taiwan index futures fell sharply in the night session this evening; body unread. No verifiable data was found this round for Japan, Korea, Hong Kong or China, so none is used. Foreign investors net sold NT$21.5 billion on the year-end session; headline only (vocus.cc).",
+  "⑤What to watch today: US stocks are closed tonight, the bond market closed early, and crypto trades as usual. The Iran attack report still has only one source (CNBC); watch for a second. The refined copper tariff and the new China chip law take effect today. January 2 is the deadline for the suspension of American Airlines flights to Cuba. US stocks resume trading January 4; the first week of the new year brings the nonfarm payrolls report, and the market is watching rate-hike expectations."
  ],
  "week_path": {
   "dates": [
@@ -296,7 +296,7 @@
  "big_move": {
   "threshold": 1,
   "triggered": true,
-  "intro": "12/31 close (this site, read 1/1 12:01 Taipei): PHLX Semiconductor -1.60% and Nasdaq-100 -1.06% moved beyond ±1%; Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90% and Dow -0.88% stayed within ±1%. The three items below are subjective estimates based on this site's quotes and headlines; body unread.",
+  "intro": "12/31 close (this site, read 1/1 18:01 Taipei): PHLX Semiconductor -1.60% and Nasdaq-100 -1.06% exceeded ±1%; Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90% and Dow -0.88% stayed within ±1%. The three items below are subjective estimates based on this site's quotes and headlines; bodies unread.",
   "causes": [
    {
     "p": 45,
@@ -498,6 +498,33 @@
  "events": [
   {
    "cat": "New this round (all headline only, body unread)",
+   "items": [
+    "Fubon Net (1/1 16:33, headline): US index futures fell in the evening. TVBS News (15:36, headline): Taiwan index futures fell sharply in the night session.",
+    "CNBC (1/1 16:05, headline): experts see the Iran war possibly dragging on as a long standoff in 2027. CNBC (13:01, headline): a strong El Niño may lift shipping and food prices.",
+    "Anue (1/1 16:44, headline): Nvidia-backed Starcloud cleared by the FCC, plans to operate up to 88,000 satellites. Anue (16:44, headline): Reddit CEO expects AI to create more jobs.",
+    "Anue Hao (1/1 16:36, headline): Anthropic apologizes. NTDTV (15:32, headline): US stocks lagged European stocks in 2026. Liudong Daily (1/1, headline): Apple stock rose 24% in 2026, the top of the Magnificent Seven."
+   ],
+   "tags": [
+    [
+     "mkt",
+     "intl"
+    ],
+    [
+     "geo",
+     "oil"
+    ],
+    [
+     "tech",
+     "corp"
+    ],
+    [
+     "corp",
+     "mkt"
+    ]
+   ]
+  },
+  {
+   "cat": "January 1 afternoon items (previous round, still developing)",
    "items": [
     "Anue (1/1 13:10, headline): An Anthropic engineering lead publicly apologized as privacy disputes multiplied, and a hidden scanning program was accused of violating user privacy.",
     "Anue (1/1 12:25, headline): Nvidia had its worst year since 2022, and Wall Street expects a strong rebound in 2027. China Times (12:25, headline): Micron rose and Nvidia fell for the full year, and only 3 of the Magnificent Seven beat the market.",
@@ -739,7 +766,7 @@
     "cap": "About 4.92 trillion (estimate)",
     "px": "337.33",
     "wk": "-0.78%",
-    "news": "No new company news found",
+    "news": "Liudong Daily (1/1, headline): Apple stock rose 24% in 2026, topping the Magnificent Seven. Body unread.",
     "impact": "A personal share sale, little effect on operations.",
     "win": [
      "—"
@@ -758,7 +785,7 @@
     "cap": "About 3.04 trillion (estimate)",
     "px": "134.85",
     "wk": "-1.33%",
-    "news": "CMoney (1/1 00:09, headline): Nvidia's market value slips to $3.2 trillion as Trump's chip ban and AI worries hit tech stocks. Futu (00:11, headline): Nvidia reportedly plans to invest $6.8 billion to support Samsung Electro-Mechanics. Body unread.",
+    "news": "Anue (1/1 16:44, headline): Nvidia-backed Starcloud cleared by the FCC, plans to operate up to 88,000 satellites. Body unread.",
     "impact": "Substrate capacity is a supply-chain theme; amounts and effects unread in the body.",
     "win": [
      "Samsung Electro-Mechanics 009150.KS"
@@ -1038,7 +1065,7 @@
    "date": "12/31",
    "src": "vocus.cc (headline)"
   },
-  "asof": "2027-01-01T07:02:08Z",
+  "asof": "2027-01-01T10:02:14Z",
   "data": {
    "dxy": {
     "v": 107.447,
@@ -1431,6 +1458,14 @@
   {
    "t": "Anue headline: Barron's 2027 comeback candidates",
    "u": "https://news.cnyes.com/news/id/6710942"
+  },
+  {
+   "t": "Anue news snapshot (1/1 16:44)",
+   "u": "https://news.cnyes.com/news/id/6711094"
+  },
+  {
+   "t": "CNBC: Will the Iran war end in 2027? (1/1 16:05, headline)",
+   "u": "https://www.cnbc.com/2027/01/01/will-the-iran-war-end-in-2027.html"
   }
  ],
  "lang": "en"
