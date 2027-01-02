@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2027-01-02",
  "session": "2026-12-31",
- "generated": "2027-01-02T07:02:12Z",
+ "generated": "2027-01-02T10:01:55Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": -1.06,
    "prev_week": 28003.51,
    "wk": -2.64,
-   "note": "12/31 close (this site's quote board, read Taipei 1/2 15:01; market closed, no new close): 27,264.36÷27,555.18−1＝-1.06%; this week 27,264.36÷28,003.51−1＝-2.64% (last close of prior week 12/24)."
+   "note": "Dec 31 close (this site's quote board, read Taipei Jan 2 18:01; market closed, no new close): 27,264.36÷27,555.18−1＝-1.06%; this week 27,264.36÷28,003.51−1＝-2.64% (last week's final close Dec 24)."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -1.6,
    "prev_week": 9743.25,
    "wk": -4.14,
-   "note": "12/31 close (this site's quote board, read Taipei 1/2 15:01; market closed, no new close): 9,339.92÷9,491.35−1＝-1.60%; this week 9,339.92÷9,743.25−1＝-4.14% (last close of prior week 12/24)."
+   "note": "Dec 31 close (this site's quote board, read Taipei Jan 2 18:01; market closed, no new close): 9,339.92÷9,491.35−1＝-1.60%; this week 9,339.92÷9,743.25−1＝-4.14% (last week's final close Dec 24)."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": -0.9,
    "prev_week": 7430.93,
    "wk": -2.22,
-   "note": "12/31 close (this site's quote board, read Taipei 1/2 15:01; market closed, no new close): 7,265.61÷7,331.44−1＝-0.90%; this week 7,265.61÷7,430.93−1＝-2.22% (last close of prior week 12/24)."
+   "note": "Dec 31 close (this site's quote board, read Taipei Jan 2 18:01; market closed, no new close): 7,265.61÷7,331.44−1＝-0.90%; this week 7,265.61÷7,430.93−1＝-2.22% (last week's final close Dec 24)."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": -0.88,
    "prev_week": 50539.15,
    "wk": -2.02,
-   "note": "12/31 close (this site's quote board, read Taipei 1/2 15:01; market closed, no new close): 49,520.78÷49,962.51−1＝-0.88%; this week 49,520.78÷50,539.15−1＝-2.02% (last close of prior week 12/24)."
+   "note": "Dec 31 close (this site's quote board, read Taipei Jan 2 18:01; market closed, no new close): 49,520.78÷49,962.51−1＝-0.88%; this week 49,520.78÷50,539.15−1＝-2.02% (last week's final close Dec 24)."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": -0.9,
    "prev_week": 2701.4,
    "wk": -2.96,
-   "note": "12/31 close (this site's quote board, read Taipei 1/2 15:01; market closed, no new close): 2,621.44÷2,645.18−1＝-0.90%; this week 2,621.44÷2,701.40−1＝-2.96% (last close of prior week 12/24)."
+   "note": "Dec 31 close (this site's quote board, read Taipei Jan 2 18:01; market closed, no new close): 2,621.44÷2,645.18−1＝-0.90%; this week 2,621.44÷2,701.40−1＝-2.96% (last week's final close Dec 24)."
   },
   {
    "key": "IXIC",
@@ -56,15 +56,15 @@
    "chg": -0.96,
    "prev_week": 25187.15,
    "wk": -2.76,
-   "note": "12/31 close (this site's quote board, read Taipei 1/2 15:01; market closed, no new close): 24,493.17÷24,729.82−1＝-0.96%; this week 24,493.17÷25,187.15−1＝-2.76% (last close of prior week 12/24)."
+   "note": "Dec 31 close (this site's quote board, read Taipei Jan 2 18:01; market closed, no new close): 24,493.17÷24,729.82−1＝-0.96%; this week 24,493.17÷25,187.15−1＝-2.76% (last week's final close Dec 24)."
   }
  ],
- "headline": "下午版：Afternoon edition: US and Asian markets are closed for the weekend with no new close; last close 12/31 SOX -1.60%, Nasdaq-100 -1.06%; headlines on the US-Israel strikes on Iran have shifted to the oil war premium and a possible deal before Monday's open, body unread",
+ "headline": "晚上版：US and Asian markets are closed for the weekend with no new close. Latest close Dec 31: PHLX Semiconductor -1.60%, Nasdaq-100 -1.06%. Talk of a deal before Monday's open and the oil war premium are still headlines only; body unread.",
  "summary": [
   "①US market status: US markets are closed Saturday and resume Monday, Jan 4. Latest close 12/31: PHLX Semiconductor -1.60%, Nasdaq-100 -1.06%, Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90%, Dow -0.88%; only the semiconductor index and Nasdaq-100 moved beyond ±1%. VIX 17.69, previous close 16.82.",
-  "②Index table: Index and weekly tables carry the 12/31 close; the market is closed so there are no new values (this site, read Taipei 1/2 15:01). This week vs the 12/24 close: SOX -4.14%, Nasdaq-100 -2.64%, S&P 500 -2.22%. Oil, gold and yield on the quote board are the last quotes around the 12/31 close and have not updated over the weekend.",
-  "③New items: All headline only, body unread. Interactive Brokers via AASTOCKS (Taipei 1/2 12:14, headline): the US may announce talks or a deal before Monday's US open, as in past patterns. CMoney blog (13:00, headline): the US-Israel-Iran conflict reignites oil prices and the market may return to a war premium. CMoney (14:03, headline): US-Israel strikes on Iran hit crypto first. World Journal (13:30, headline): Trump often makes big moves while US markets are closed, from the tariff war to the Iran war. Each outlet has a headline only, with no second body to cross-check.",
-  "④TAIEX and Asia: TAIEX and most Asian markets are closed today with no new close. Business Today (12:15, headline): with TAIEX reopening 1/5, watch oil and inflation pressure. No new foreign net buy/sell or Japan, Korea, Hong Kong, China data was found this round.",
+  "②Index table: Indexes and the weekly table carry over the Dec 31 close; the market is closed, so there are no new values (this site, read Taipei Jan 2 18:01). Versus the Dec 24 close this week: PHLX Semiconductor -4.14%, Nasdaq-100 -2.64%, S&P 500 -2.22%. Oil, gold and yield on the quote board are the last quotes around the Dec 31 close and have not updated over the weekend.",
+  "③New items: All of the following are headline only, body unread. Interactive Brokers via AASTOCKS (Taipei Jan 2 12:14, headline): the US may follow its past pattern and announce talks or a deal before Monday's US open. CMoney blog (13:00, headline): the US-Iran-Israel conflict may bring the market back to a war premium. CMoney (14:03, headline): US-Israeli strikes on Iran hit crypto first. World Journal (13:30, headline): Trump often makes big moves when US markets are closed, a pattern from the tariff war to the Iran war. Each has only a headline, with no second body text to cross-check. CMoney (Taipei Jan 2 15:35, headline): why money rotation is flowing into financial stocks; headline only, no second body text to cross-check.",
+  "④TAIEX and Asia: Taiwan and most Asian markets are closed today, with no new close. Business Today (12:15, headline): the TAIEX reopens on Jan 5, with oil prices and inflation pressure to watch. No new foreign-investor flows or Japan, Korea, Hong Kong and China data were found this round, and European markets have no new values because of the weekend closure.",
   "⑤What to watch today: US and Taiwan markets are closed today; crypto trades as usual. Watch for the body of the strike reports, casualties and Iran's response, any deal news before Monday's open, and how oil and US stock futures react when they reopen Sunday night. US markets resume 1/4, and the first week of the new year has the nonfarm payrolls data. TSMC earnings call 1/14."
  ],
  "week_path": {
@@ -296,7 +296,7 @@
  "big_move": {
   "threshold": 1,
   "triggered": true,
-  "intro": "12/31 close (this site, read Taipei 1/2 15:01, market closed so no new values): SOX -1.60% and Nasdaq-100 -1.06% exceeded ±1%; Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90% and Dow -0.88% were within ±1%. The three items below are subjective estimates from this site's quotes and headlines, body unread.",
+  "intro": "Dec 31 close (this site, read Taipei Jan 2 18:01; market closed, no new values): PHLX Semiconductor -1.60% and Nasdaq-100 -1.06% are beyond ±1%; Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90% and Dow -0.88% are within ±1%. The three items below are subjective estimates based on this site's quotes and headlines; body unread.",
   "causes": [
    {
     "p": 40,
@@ -504,7 +504,8 @@
     "CMoney (1/2 14:03, headline): US-Israel strikes on Iran hit crypto first.",
     "World Journal (1/2 13:30, headline): Trump often makes big moves while US markets are closed; from the tariff war to the Iran war there is a pattern.",
     "Business Today (1/2 12:15, headline): ahead of the TAIEX reopening, the US-Iran war escalation, oil prices in off-hours trading and inflation pressure are three key points.",
-    "CMoney blog (1/2 12:00, headline): value stocks led growth stocks by 27.8 percentage points in 2026, the largest gap since 2000."
+    "CMoney blog (1/2 12:00, headline): value stocks led growth stocks by 27.8 percentage points in 2026, the largest gap since 2000.",
+    "CMoney (Jan 2 15:35, headline): why money rotation is flowing into financial stocks; body unread."
    ],
    "tags": [
     [
@@ -526,6 +527,9 @@
     [
      "mkt",
      "oil"
+    ],
+    [
+     "mkt"
     ],
     [
      "mkt"
@@ -1055,7 +1059,7 @@
    "date": "12/31",
    "src": "vocus.cc (headline)"
   },
-  "asof": "2027-01-02T07:02:12Z",
+  "asof": "2027-01-02T10:01:55Z",
   "data": {
    "dxy": {
     "v": 107.447,
