@@ -2,7 +2,7 @@
  "schema": "bnasdaq-daily/1",
  "date": "2027-01-02",
  "session": "2026-12-31",
- "generated": "2027-01-01T22:02:01Z",
+ "generated": "2027-01-02T01:02:22Z",
  "indices": [
   {
    "key": "NDX",
@@ -11,7 +11,7 @@
    "chg": -1.06,
    "prev_week": 28003.51,
    "wk": -2.64,
-   "note": "12/31 close (this site's quote board, read 1/2 06:01 Taipei time; market closed, no new close): 27,264.36÷27,555.18−1＝-1.06%; week 27,264.36÷28,003.51−1＝-2.64% (last close of the prior week 12/24)."
+   "note": "12/31 close (this site quote board, read Taipei 1/2 09:01; market closed, no new close): 27,264.36÷27,555.18−1＝-1.06%; week 27,264.36÷28,003.51−1＝-2.64%(last week's final close 12/24)."
   },
   {
    "key": "SOX",
@@ -20,7 +20,7 @@
    "chg": -1.6,
    "prev_week": 9743.25,
    "wk": -4.14,
-   "note": "12/31 close (this site's quote board, read 1/2 06:01 Taipei time; market closed, no new close): 9,339.92÷9,491.35−1＝-1.60%; week 9,339.92÷9,743.25−1＝-4.14% (last close of the prior week 12/24)."
+   "note": "12/31 close (this site quote board, read Taipei 1/2 09:01; market closed, no new close): 9,339.92÷9,491.35−1＝-1.60%; week 9,339.92÷9,743.25−1＝-4.14%(last week's final close 12/24)."
   },
   {
    "key": "SPX",
@@ -29,7 +29,7 @@
    "chg": -0.9,
    "prev_week": 7430.93,
    "wk": -2.22,
-   "note": "12/31 close (this site's quote board, read 1/2 06:01 Taipei time; market closed, no new close): 7,265.61÷7,331.44−1＝-0.90%; week 7,265.61÷7,430.93−1＝-2.22% (last close of the prior week 12/24)."
+   "note": "12/31 close (this site quote board, read Taipei 1/2 09:01; market closed, no new close): 7,265.61÷7,331.44−1＝-0.90%; week 7,265.61÷7,430.93−1＝-2.22%(last week's final close 12/24)."
   },
   {
    "key": "DJI",
@@ -38,7 +38,7 @@
    "chg": -0.88,
    "prev_week": 50539.15,
    "wk": -2.02,
-   "note": "12/31 close (this site's quote board, read 1/2 06:01 Taipei time; market closed, no new close): 49,520.78÷49,962.51−1＝-0.88%; week 49,520.78÷50,539.15−1＝-2.02% (last close of the prior week 12/24)."
+   "note": "12/31 close (this site quote board, read Taipei 1/2 09:01; market closed, no new close): 49,520.78÷49,962.51−1＝-0.88%; week 49,520.78÷50,539.15−1＝-2.02%(last week's final close 12/24)."
   },
   {
    "key": "RUT",
@@ -47,7 +47,7 @@
    "chg": -0.9,
    "prev_week": 2701.4,
    "wk": -2.96,
-   "note": "12/31 close (this site's quote board, read 1/2 06:01 Taipei time; market closed, no new close): 2,621.44÷2,645.18−1＝-0.90%; week 2,621.44÷2,701.40−1＝-2.96% (last close of the prior week 12/24)."
+   "note": "12/31 close (this site quote board, read Taipei 1/2 09:01; market closed, no new close): 2,621.44÷2,645.18−1＝-0.90%; week 2,621.44÷2,701.40−1＝-2.96%(last week's final close 12/24)."
   },
   {
    "key": "IXIC",
@@ -56,16 +56,16 @@
    "chg": -0.96,
    "prev_week": 25187.15,
    "wk": -2.76,
-   "note": "12/31 close (this site's quote board, read 1/2 06:01 Taipei time; market closed, no new close): 24,493.17÷24,729.82−1＝-0.96%; week 24,493.17÷25,187.15−1＝-2.76% (last close of the prior week 12/24)."
+   "note": "12/31 close (this site quote board, read Taipei 1/2 09:01; market closed, no new close): 24,493.17÷24,729.82−1＝-0.96%; week 24,493.17÷25,187.15−1＝-2.76%(last week's final close 12/24)."
   }
  ],
- "headline": "早上版：US and most Asian markets closed for the weekend and New Year; last close 12/31: SOX -1.60%, Nasdaq-100 -1.06%; all new items are headline only",
+ "headline": "早上版：US and Taiwan markets closed for the weekend with no new close; latest close 12/31 SOX -1.60%, Nasdaq-100 -1.06%; new Iran headlines, bodies unread",
  "summary": [
   "①US market status: Closed Jan 1; Saturday Jan 2; next trading day is Monday Jan 4. Last close 12/31: SOX -1.60%, Nasdaq-100 -1.06%, Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90%, Dow -0.88%; only SOX and Nasdaq-100 moved more than ±1%. VIX 17.69÷16.82−1＝+5.17%.",
-  "②Index table: Index and weekly tables keep the 12/31 close (this site, read Taipei 1/2 00:01; no new values while closed). Week to date (vs 12/24 close): SOX -4.14%, Nasdaq-100 -2.64%, S&P 500 -2.22%. 10-year yield 5.200%, previous close 5.056%; WTI 80.64÷76.36−1＝+5.61%, gold 3,588.9÷3,533.6−1＝+1.56% (futures, not settlement); Bitcoin 49,175.79÷49,938.203−1＝-1.53% (quote at Taipei 1/1 23:05).",
-  "③New items: headlines only, body unread. UDN (1/2 03:45, headline): Wall Street flags six risks for US stocks this year, including AI financing, cybersecurity problems and a possible Chinese blockade of Taiwan. NTDTV (1/2 03:46, headline): US stocks lagged European stocks in 2026, with the AI boom and geopolitical risk in focus. HKEJ (1/2 03:34, headline): since US 23-hour trading began, no large fund shift away from Hong Kong stocks has been seen. Economic Daily News (1/2 03:22, headline): analysts bet Nvidia turns around this year, but two concerns remain. CNBC (1/1 22:21, headline): Anthropic will audit its data handling and vendor relationships.",
-  "④TAIEX and Asia: Taiwan and most Asian markets were closed on January 1; January 2 is a Saturday, so there is no new close. No new foreign-investor net buy/sell data or Japan, Korea, Hong Kong or China data was found, so none is used.",
-  "⑤What to watch today: Saturday; US and Taiwan stock markets closed, crypto trades as usual. The Iran strike report still has only one source, CNBC; watch for a second source. The deadline for American Airlines' Cuba flight suspension is today. US stocks resume Jan 4; the first week of the year has the nonfarm payrolls data, and the market is watching rate hike expectations."
+  "②Index table: Index and weekly tables carry over the 12/31 close (this site, read Taipei 1/2 09:01; market closed, no new values). Week to date (vs 12/24 close): SOX -4.14%, Nasdaq-100 -2.64%, S&P 500 -2.22%. 10-year yield 5.200%, previous close 5.056%; WTI 80.64÷76.36−1＝+5.61%, gold 3,588.9÷3,533.6−1＝+1.56% (futures, not settlement prices); bitcoin 49,175.79÷49,938.203−1＝-1.53% (quote at Taipei 1/1 23:05).",
+  "③New items: all headline only, bodies unread. CNBC (1/2 05:01, headline): UK withdraws embassy staff from Iran as Trump weighs major military strikes. CNBC (1/2 07:13, headline): Iranian state media reports explosions in Tehran and other cities as US-Iran tensions rise. CMoney (1/2 05:39, headline): TAIEX closed for the holiday, gold and silver up first. SUN Media (1/2 06:41, headline): copper tariff lifts copper miners against the market.",
+  "④TAIEX and Asia: TAIEX and most Asian markets are closed today (Saturday) with no new close. No new foreign net buy/sell or Japan, Korea, Hong Kong, China data found this round, so none used.",
+  "⑤What to watch today: Saturday, US and Taiwan markets closed, crypto trades as usual. Two CNBC headlines on Iran so far, still awaiting body text or other outlets to confirm. The US airline Cuba flight suspension deadline is today. US markets reopen January 4; the first week of the year brings the nonfarm payrolls report, and markets are watching rate-hike expectations."
  ],
  "week_path": {
   "dates": [
@@ -291,22 +291,22 @@
     ]
    }
   ],
-  "note": "Base 11/20＝100, extended to the 12/31 close; each point＝(1＋previous cumulative)×(daily close÷previous close)−1, computed fresh (this site's quote board, 12/31 close, read Taipei 1/2 00:01); 12/25 closed, 12/26–27 weekend; no citable source for the 12/8 close, so that point is not plotted."
+  "note": "Base 11/20 (=100), extended to the 12/31 close; each point = (1+previous cumulative)×(day close÷prior close)−1, computed fresh (this site quote board, 12/31 close, read Taipei 1/2 09:01); 12/25 closed, 12/26-27 weekend; no citable source for the 12/8 close, so that point is absent."
  },
  "big_move": {
   "threshold": 1,
   "triggered": true,
-  "intro": "12/31 close (this site, read Taipei 1/2 00:01, no new values while closed): SOX -1.60% and Nasdaq-100 -1.06% exceeded ±1%; Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90%, Dow -0.88% stayed within ±1%. The three items below are subjective estimates from this site's quotes and headlines; bodies unread.",
+  "intro": "12/31 close (this site, read Taipei 1/2 09:01; market closed, no new values): SOX -1.60% and Nasdaq-100 -1.06% exceed ±1%; Nasdaq Composite -0.96%, S&P 500 -0.90%, Russell 2000 -0.90%, Dow -0.88% are within ±1%. The three items below are subjective estimates based on this site's quotes and headlines; bodies unread.",
   "causes": [
    {
     "p": 45,
     "title": "Reports of new strikes on Iran lift oil and yields, pressing growth stocks",
     "evidence": [
-     "CNBC (00:52 Taipei, headline only): a report says Trump is weighing a new round of major strikes on Iran, oil jumped 6%, and crude is heading for its biggest annual gain in five years",
-     "UAnalyze (01:53, headline only): midday losses widen, Nasdaq down 1.4%, oil surges 6%",
+     "CNBC (Taipei 1/2 05:01, headline): UK withdraws embassy staff from Iran as Trump weighs major military strikes",
+     "CNBC (1/2 07:13, headline): Iranian state media reports explosions in Tehran and other cities",
      "This site's WTI 80.64÷76.36−1＝+5.61% (futures, not a settlement price); 10-year yield 5.200%, prior close 5.056%"
     ],
-    "counter": "CNBC body unread, and no second source confirming the strike plan was found this round; WTI's gain has narrowed from the earlier +6.43%.",
+    "counter": "All three are headline only, bodies unread; the cause and scale of the explosions are not confirmed by a second outlet.",
     "tags": [
      "geo",
      "oil",
@@ -498,6 +498,32 @@
  "events": [
   {
    "cat": "New this round (all headline only, body unread)",
+   "items": [
+    "CNBC (1/2 05:01, headline): UK withdraws embassy staff from Iran as Trump weighs major military strikes.",
+    "CNBC (1/2 07:13, headline): Iranian state media reports explosions in Tehran and other cities as US-Iran tensions rise.",
+    "CMoney (1/2 05:39, headline): TAIEX closed for the holiday, gold and silver up first.",
+    "SUN Media (1/2 06:41, headline): copper tariff lifts copper miners against the market."
+   ],
+   "tags": [
+    [
+     "geo",
+     "oil"
+    ],
+    [
+     "geo",
+     "mkt"
+    ],
+    [
+     "mkt"
+    ],
+    [
+     "mkt",
+     "pol"
+    ]
+   ]
+  },
+  {
+   "cat": "January 2 early-morning items (previous round, still developing)",
    "items": [
     "CMoney (1/2 01:52, headline): Nvidia appears at the CES show and Tesla reports deliveries; the first week of the year focuses on AI and jobs.",
     "Yahoo Finance Taiwan (1/2 01:34, headline): Foreign media expect European stocks to outperform Wall Street in 2027, with AI investment growth possibly slowing.",
@@ -952,7 +978,7 @@
    "date": "12/31",
    "src": "vocus.cc (headline)"
   },
-  "asof": "2027-01-01T22:02:01Z",
+  "asof": "2027-01-02T01:02:22Z",
   "data": {
    "dxy": {
     "v": 107.447,
@@ -1036,7 +1062,7 @@
    {
     "kind": "Global politics",
     "title": "Middle East conflict, from oil prices to interest rates",
-    "plain": "If fighting in the Middle East flares up again, oil gets pricier, prices rise, and borrowing costs more. Taipei 1/1 09:01: WTI 80.64 (+5.61%, this site, not a settlement price), 10-year yield 5.200% (this site).",
+    "plain": "If the Middle East flares up again, oil gets pricier, prices rise and borrowing costs more. At Taipei January 2, 09:01, WTI 80.64 (+5.61%, this site, not a settlement price), 10-year yield 5.200% (this site).",
     "steps": [
      {
       "t": "Dec 15 and 18: Fed bank officials say more hikes are coming",
@@ -1048,6 +1074,10 @@
      },
      {
       "t": "December 31 CNBC headline: Trump reportedly weighs new strikes on Iran, Iran says it is ready to return to war",
+      "tag": "報導"
+     },
+     {
+      "t": "January 2 CNBC headlines: UK withdraws embassy staff from Iran; Iranian state media reports explosions in Tehran",
       "tag": "報導"
      },
      {
@@ -1063,9 +1093,9 @@
       "tag": "推演"
      }
     ],
-    "now": 5,
+    "now": 6,
     "stop": "The Iran report is denied or has no follow-up, oil falls back below the prior close of 76.36, and the yield retreats below 5.1%",
-    "watch": "Whether a second source confirms the Iran report; oil and yields after the Jan 4 open"
+    "watch": "Body text of the Iran reports and other outlets; oil and yields after the January 4 open"
    },
    {
     "kind": "Industry",
@@ -1183,7 +1213,7 @@
  },
  "sources": [
   {
-   "t": "This site's live snapshot (US stocks, Taiwan stocks, news; fetched Taipei 1/2 00:01)",
+   "t": "This site's live snapshot (US, Taiwan, news; fetched Taipei 1/2 09:01)",
    "u": "https://raw.githubusercontent.com/WUYANLIN8866/BNASDAQ/heatmap-live/us.json"
   },
   {
@@ -1357,6 +1387,18 @@
   {
    "t": "CNBC BYD sales (1/1 18:53, headline)",
    "u": "https://www.cnbc.com/2027/01/01/chinas-byd-weak-sales-growth-as-competition-intensifies.html"
+  },
+  {
+   "t": "CNBC UK withdraws embassy staff from Iran (headline, 1/2 05:01)",
+   "u": "https://www.cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html"
+  },
+  {
+   "t": "CNBC Iranian state media reports explosions in Tehran and other cities (headline, 1/2 07:13)",
+   "u": "https://www.cnbc.com/2027/01/01/iranian-state-media-reports-explosions-in-tehran-and-other-cities-as-us-iran-tensions-ratchet-up.html"
+  },
+  {
+   "t": "SUN Media copper tariff lifts copper miners (headline, 1/2 06:41)",
+   "u": "https://news.google.com/rss/articles/CBMi_gJBVV95cUxQcDgyWXZLUzRpWHYtMzVrYzAwMERXOHZzcVRFNDBGTUNGQWZHWXRJTDhvMGdWVjRPSi1jWVVpRlA0OXlFVjV6MTMxSFBnck9lTkZpclV3SU1xYUFxaFJnQldfOGdNRTBneFpIa3RIWWE5MkFDd3k5UTJzUmtWNmQ5MDVuNEZCOWhQX1RaYjA2RHNjcERmUEZMVHJGZzFrUGRtUWI2M3dLN0k3QWNiS2Vyd21SWVJnMUJsOFBUc211b0dxVkdTQzM4Y2cyMnhTWU1pZEFFUUlpOGlDWW55cDd3YnhCaWJCa01UNXh1a1JuMmlROHh4dWN2MU14Rk5LWXBRYzVTd0Y2V3ZESTI3Nnp2T3J5bjRCVWl5R0FaZnRvUnpMMFJULXdqanZvaklTU3Q5WGRCY0RlUGwyMEV2a0FXakw4UlFkS0xBT0J1b0dlVkplRm5iZERGMWtLUVE3Wk02MEczT2Y0cWZJaEZFT1B0Sm9VdzVGc0xVdi1zX0NB?oc=5"
   }
  ],
  "lang": "en"
