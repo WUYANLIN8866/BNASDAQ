@@ -1,34 +1,46 @@
 {
 "00972": {
 "error": "RuntimeError('yahoo 404 (no such symbol)')",
-"when": "2026-12-02"
+"when": "2027-01-02"
 },
 "00838B": {
 "error": "RuntimeError('yahoo 404 (no such symbol)')",
-"when": "2026-12-02"
+"when": "2027-01-02"
 },
 "3718": {
 "error": "RuntimeError('yahoo 404 (no such symbol)')",
-"when": "2026-12-02"
+"when": "2027-01-02"
 },
 "7856": {
 "error": "RuntimeError('yahoo 404 (no such symbol)')",
-"when": "2026-12-02"
+"when": "2027-01-02"
 },
 "PSTG": {
 "error": "no data",
-"when": "2026-12-02"
+"when": "2027-01-02"
 },
 "SPLG": {
 "error": "no data",
-"when": "2026-12-02"
+"when": "2027-01-02"
 },
 "VYLR": {
 "error": "<HTTPError 400: 'Bad Request'>",
-"when": "2026-12-02"
+"when": "2027-01-02"
 },
 "ROKU": {
 "error": "no data",
-"when": "2026-12-02"
+"when": "2027-01-02"
+},
+"ANSS": {
+"error": "<HTTPError 400: 'Bad Request'>",
+"when": "2027-01-02"
+},
+"EA": {
+"error": "no data",
+"when": "2027-01-02"
+},
+"WBD": {
+"error": "no data",
+"when": "2027-01-02"
 }
 }
